@@ -177,12 +177,22 @@ def build_and_export_xmodel():
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
 
+    # Compensar el factor de unidades de pv_blender_cod (por defecto divide entre 0.0254 -> x39.37)
+    # para exportar 1:1 ya que MONTECALO.blend ya esta escalado a pulgadas Radiant.
+    export_global_scale = 0.0254
+    try:
+        import _pv_blender_cod.shared as pv_shared
+        export_global_scale = pv_shared.calculate_unit_scale_factor(bpy.context.scene)
+    except Exception:
+        pass
+    print(f"[EXPORT] Compensando unidad de pv_blender_cod con global_scale={export_global_scale:.6f} (1:1)")
+
     res = bpy.ops.export_scene.xmodel(
         filepath=MODEL_OUT_FILE,
         target_format="xmodel_bin",
         version="7",
         use_selection=True,
-        global_scale=1.0,
+        global_scale=export_global_scale,
         use_vertex_colors=True,
         apply_modifiers=True,
         use_armature=False,

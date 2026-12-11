@@ -82,6 +82,7 @@ Las texturas originales de `Montecalo_Zombies/Texture/` se quedan en **Google Dr
 - **Face Orientation** todo azul (sin caras rojas; si las hay, *Edit Mode* → `Shift+N`).
 - Nombres de objeto y material en ASCII minúsculas (`mc_prop_*`, `mc_mat_*`), sin espacios ni puntos.
 - Pivote en la base del prop (para objetos repetibles) o en `(0, 0, 0)` (para secciones encajadas del circuito).
+- **Escala en `pv_blender_cod` (CRÍTICO — evitar doble `×39.37`):** Como `MONTECALO.blend` ya está escalado a pulgadas (`1 BU = 1 u. Radiant`) pero mantiene `METRIC (scale_length=1.0)`, `pv_blender_cod` por defecto (unidad `Inches = 0.0254`) vuelve a multiplicar por `39.3701` al exportar. Para exportar **1:1**, usa **`Scale = 0.0254`** en el diálogo de exportación (o cambia en *Edit → Preferences → Add-ons → pv_blender_cod → Units* a **`Meters`**). En el GDT de BO3, `BulletCollisionLOD` usa `"High"` (para LOD 0) o `"None"`, nunca `"LOD0"`.
 
 ---
 

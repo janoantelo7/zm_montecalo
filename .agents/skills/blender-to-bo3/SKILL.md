@@ -38,6 +38,8 @@ Script principal: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_mont
 
 ## 3. Exportación por bloques (`pv_blender_cod` → `model_export\zm_montecalo\`)
 
+> **Regla crítica de escala en `pv_blender_cod` v0.9.2:** `export_xmodel.py` divide `global_scale` entre `calculate_unit_scale_factor(scene)` (por defecto `0.0254`, lo que multiplica por `39.37`). Como `MONTECALO.blend` ya está escalado a pulgadas, al exportar desde scripts pasar `global_scale = _pv_blender_cod.shared.calculate_unit_scale_factor(bpy.context.scene)` (`0.0254` con escena en `METRIC 1.0`) o configurar en preferencias del add-on `Units = Meters` para exportar **1:1**. En los `.gdt`, usar `"BulletCollisionLOD" "High"` (o `"None"`), nunca `"LOD0"`.
+
 1. **Bloque 0 (`00_test/`):** Exportar 1 edificio/prop mediano (ej. `BAR` → `mc_test_bar.XMODEL_BIN`), importarlo en APE y validar escala (jugador = 72 u.), materiales y colisiones en Radiant antes de exportar el resto.
 2. **Bloque 1 (`01_graybox/`):** Exportar `1ROAD0`, `Terrain` y copias convertidas de `1KERB*` solo como referencia visual en Radiant; construir el suelo jugable con Brushes/Terrain Patches nativos para el NavMesh.
 3. **Bloque 2 (`02_edificios/`):** `BAR`, `BAR2*`, `CARTEL_*`, `bridge` y `BOX` dividido si pasa de ~30k tris.
