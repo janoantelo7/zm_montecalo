@@ -249,7 +249,7 @@ def write_gdt(material_names):
     mats_field = "\\r\\n".join(material_names) + "\\r\\n"
     xmodel_block = f'''\t"{MODEL_NAME}" ( "xmodel.gdf" )
 \t{{
-\t\t"BulletCollisionLOD" "LOD0"
+\t\t"BulletCollisionLOD" "High"
 \t\t"ShadowLOD" "Auto"
 \t\t"dropLOD" "Auto"
 \t\t"filename" "zm_montecalo\\\\00_test\\\\{MODEL_NAME}.XMODEL_BIN"
