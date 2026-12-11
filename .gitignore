@@ -11,6 +11,8 @@
 zone/
 zone_source/all/
 zone_source/loc/
+zone_source/english/
+english/
 
 # Temporales y backups de Radiant / APE / Compilador
 *.bak
