@@ -1,0 +1,94 @@
+# Game Design Document (GDD): Montecalo Zombies
+**Proyecto:** Mapa Custom de Zombies para *Call of Duty: Black Ops 3* (Mod Tools)  
+**Ubicación Real:** Karting Montecalo, Vimianzo, Galicia, España (`43.1121° N, 8.9514° W`)  
+**Temática:** Instalación Experimental del Grupo 935 / Zona de Brote de Requiem  
+**Objetivo del Documento:** Especificación técnica y de diseño para iniciar la producción y el desarrollo del mod.
+
+---
+
+## 1. Concepto General y Atmósfera
+**Montecalo** transforma el circuito de karts al aire libre de Vimianzo en un mapa de supervivencia frenético de tamaño **pequeño-mediano**, ideal para rondas altas y *training* (dar vueltas en tren a los zombis) aprovechando el trazado real de las curvas.
+
+* **Estética:** Noche cerrada con **Luna de Sangre**, cielo tormentoso con destellos verdes y púrpuras, niebla densa y humo negro elevándose desde los bosques gallegos circundantes.
+* **Narrativa Ambiental:** El circuito fue requisado como puesto de avanzada militar/científico para estudiar cristales de Éter Oscuro. El brote ocurrió durante una evacuación fallida (evidenciado por el helicóptero estrellado en la carretera adyacente y las barricadas improvisadas).
+
+---
+
+## 2. Integración del Modelo 3D de Blender (Assetto Corsa $\rightarrow$ BO3)
+> **Respuesta rápida:** Sí, tu modelo 3D de *Assetto Corsa* es una **ventaja enorme** y ahorrará semanas de trabajo, ya que nos da la topografía, las elevaciones y las proporciones exactas del circuito real. Sin embargo, no se puede importar "tal cual" en un solo bloque; requiere preparación previa.
+
+### Flujo de Trabajo Técnico (Pipeline)
+1. **Conversión de Escala:**
+   * *Assetto Corsa* (Blender) trabaja en **metros** ($1\text{ unidad} = 1\text{ m}$).
+   * *Radiant Black* (BO3) trabaja en **pulgadas** ($1\text{ metro} \approx 39.37\text{ unidades}$).
+   * *Acción:* Escalar el modelo correctamente antes de exportar o configurar la escala en el plugin de exportación (*Blender-CoD*).
+2. **Segmentación de Mallas (Modularidad):**
+   * En BO3, importar todo el circuito como un único `xmodel` gigante romperá la iluminación, el *culling* (optimización de FPS) y las colisiones.
+   * *Acción:* Dividir el modelo en Blender en piezas lógicas:
+     * **Base/Terreno y Asfalto:** Usar como *Graybox* (referencia) en Radiant para recrear el suelo con *Terrain Patches* y *Brushes* nativos de BO3 (esto garantiza que el **NavMesh** de los zombis y las texturas con *blend* de sangre/barro funcionen al 100%).
+     * **Props y Barreras:** Exportar las barreras de neumáticos, pianos (bordillos), edificios y karts como `xmodels` individuales en formato `.xmodel_export` o `.fbx` para importarlos vía **APE (Asset Property Editor)**.
+3. **Optimización y Colisiones:**
+   * Reducir polígonos innecesarios heredados del simulador de conducción.
+   * Desactivar la colisión por polígonos complejos en las pilas de neumáticos y usar `clip brushes` simples en Radiant para evitar que los zombis o el jugador se atasquen.
+4. **Adaptación Visual (Degradación):**
+   * En Blender o mediante *Vertex Paint* en Radiant, añadir grietas en el asfalto, agujeros, neumáticos desplazados y texturas desgastadas/sucias para romper el aspecto "limpio" del mod de *Assetto Corsa*.
+
+---
+
+## 3. Diseño de Nivel y Zonas (Layout)
+El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprables (*debris*) para controlar el flujo inicial:
+
+### Zona 1: Curva Sur (Zona de Spawn)
+* **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
+* **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
+* **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquina de *Quick Revive* (o *GobbleGum*).
+* **Salidas:** Dos rutas (hacia la Recta Principal o hacia la Zona de Curvas Técnicas).
+
+### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
+* **Ubicación:** Parte izquierda del circuito.
+* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista, cristales púrpuras incrustados en las barreras.
+* **Equipamiento:** **Juggernog** (ubicado junto al muro de neumáticos izquierdo), armas de pared (Subfusil / Rifle de asalto).
+
+### Zona 3: Recta Principal y Boxes (Este)
+* **Ubicación:** Lado derecho paralelo a la carretera nacional.
+* **Elementos:** Contenedores militares, karts volcados, manchas de sangre, valla perimetral rota hacia la carretera.
+* **Equipamiento:** **Speed Cola** (brillando en verde junto al contenedor central), acceso hacia la parte norte.
+
+### Zona 4: Paddock Central / Búnker del Grupo 935 (Centro)
+* **Ubicación:** La antigua zona de la carpa blanca, ahora fortificada con muros amarillos de peligro biológico, antenas parabólicas, generadores y una estructura metálica elevada.
+* **Elementos Clave:**
+  * **Interruptor de Electricidad:** Dentro de la caseta militar central.
+  * **Caja Misteriosa (Mystery Box):** Ubicación inicial garantizada en el centro del paddock (rayo azul visible desde todo el mapa).
+  * **Pack-a-Punch:** Situado en la plataforma elevada central (accesible mediante escaleras metálicas tras activar la electricidad y completar un paso breve).
+
+### Zona 5: Carretera Nacional y Helicóptero Estrellado (Norte/Este - Opcional/Endgame)
+* **Ubicación:** Fuera de la valla del circuito, en la carretera adyacente.
+* **Uso:** Zona de **Extracción (Exfil)** estilo *Cold War* o escenario del paso final del Easter Egg, con un helicóptero en llamas y humo denso.
+
+---
+
+## 4. Mecánicas de Juego
+* **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
+* **Cristales de Éter Oscuro (Mecánica Única):**
+  * Dispersos en 5-6 puntos clave del circuito.
+  * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).
+* **Trampas del Mapa:**
+  * *Barrera Eléctrica en la Recta:* Al activarse (1000 pts), electrifica un tramo estrecho de la pista entre los neumáticos.
+* **Enemigos:** Zombis estándar, Perros Infernales (*Hellhounds*) en rondas especiales (con niebla roja/verde intensificada) y opcionalmente un mini-jefe (Panzer Soldat o Mangler) a partir de la ronda 12.
+
+---
+
+## 5. Dirección de Arte, Iluminación y Audio
+* **Skybox:** Noche tormentosa con Luna de Sangre y relámpagos ocasionales en el horizonte.
+* **Iluminación (Radiant):**
+  * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, cristales púrpuras, focos blancos de las torres de vigilancia).
+* **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el zumbido característico de los cristales de Éter Oscuro.
+
+---
+
+## 6. Hoja de Ruta (Roadmap para Desarrollo en BO3 Mod Tools)
+1. **Fase 1 - Preparación de Assets (Blender):** Escalar el circuito de *Assetto Corsa*, separar props (neumáticos, karts, vallas) y exportar la geometría base.
+2. **Fase 2 - Blockout y Terreno (Radiant):** Importar referencia, construir el suelo jugable con *brushes/patches*, configurar el `NavMesh` y probar que los zombis naveguen bien por las curvas.
+3. **Fase 3 - Lógica Base (GSC/CSC):** Configurar zonas (`zone_manager`), spawners de zombis, puertas comprables, electricidad, Perks, Wallbuys y Caja Misteriosa.
+4. **Fase 4 - Detallado y Estética:** Colocar torres de vigilancia, contenedores, cristales, fuego/humo (FX) y ajustar la iluminación nocturna y el *Skybox*.
+5. **Fase 5 - Mecánicas Especiales y Testing:** Implementar los cristales rompibles, desbloqueo del Pack-a-Punch, pruebas de rendimiento (FPS) y balanceo de dificultad.

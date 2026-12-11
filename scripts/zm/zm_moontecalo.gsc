@@ -52,30 +52,38 @@
 
 #using scripts\zm\zm_usermap;
 
+// Modulos custom de Montecalo
+#using scripts\zm\_zm_moontecalo_zones;
+#using scripts\zm\_zm_moontecalo_crystals;
+#using scripts\zm\_zm_moontecalo_power;
+#using scripts\zm\_zm_moontecalo_traps;
+#using scripts\zm\_zm_moontecalo_ending;
+
 //*****************************************************************************
 // MAIN
 //*****************************************************************************
 
 function main()
 {
+	// Pre-inicializacion antes de zm_usermap::main()
+	level._zombie_custom_add_weapons = &custom_add_weapons;
+
 	zm_usermap::main();
-	
-	level._zombie_custom_add_weapons =&custom_add_weapons;
-	
-	//Setup the levels Zombie Zone Volumes
+
+	// Configuracion de Zonas del circuito (despues de zm_usermap::main())
 	level.zones = [];
-	level.zone_manager_init_func =&usermap_test_zone_init;
+	level.zone_manager_init_func = &zm_moontecalo_zones::zone_init;
 	init_zones[0] = "start_zone";
 	level thread zm_zonemgr::manage_zones( init_zones );
 
 	level.pathdist_type = PATHDIST_ORIGINAL;
-}
 
-function usermap_test_zone_init()
-{
-	level flag::init( "always_on" );
-	level flag::set( "always_on" );
-}	
+	// Inicializacion de modulos gameplay de Montecalo
+	zm_moontecalo_crystals::init();
+	zm_moontecalo_power::init();
+	zm_moontecalo_traps::init();
+	zm_moontecalo_ending::init();
+}
 
 function custom_add_weapons()
 {

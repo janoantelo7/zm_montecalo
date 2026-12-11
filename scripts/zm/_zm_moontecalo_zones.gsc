@@ -1,0 +1,30 @@
+#using scripts\shared\flag_shared;
+#using scripts\zm\_zm_zonemgr;
+
+#insert scripts\shared\shared.gsh;
+
+#namespace zm_moontecalo_zones;
+
+//*****************************************************************************
+// ZONES - Configuracion de adyacencia del circuito de Montecalo
+//*****************************************************************************
+
+function zone_init()
+{
+	if ( !level flag::exists( "always_on" ) )
+	{
+		level flag::init( "always_on" );
+	}
+	level flag::set( "always_on" );
+
+	// Conexion inicial desde Spawn (start_zone) hacia las dos rutas del circuito
+	zm_zonemgr::add_adjacent_zone( "start_zone", "curva_sur_zone", "enter_curva_sur" );
+	zm_zonemgr::add_adjacent_zone( "start_zone", "recta_meta_zone", "enter_recta_meta" );
+
+	// Conexion entre Curva Sur / Curvas Tecnicas y Recta de Meta
+	zm_zonemgr::add_adjacent_zone( "curva_sur_zone", "recta_meta_zone", "enter_curva_recta_link" );
+
+	// Acceso al Paddock Central desde ambos lados del circuito
+	zm_zonemgr::add_adjacent_zone( "curva_sur_zone", "paddock_central_zone", "enter_paddock_from_curva" );
+	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "paddock_central_zone", "enter_paddock_from_recta" );
+}
