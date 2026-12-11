@@ -48,7 +48,11 @@ function private watch_crystals()
 function private crystal_think()
 {
 	self SetCanDamage( true );
-	n_hp = ( isdefined( self.script_int ) && self.script_int > 0 ) ? self.script_int : CRYSTAL_DEFAULT_HP;
+	n_hp = CRYSTAL_DEFAULT_HP;
+	if ( isdefined( self.script_int ) && self.script_int > 0 )
+	{
+		n_hp = self.script_int;
+	}
 
 	while ( n_hp > 0 )
 	{

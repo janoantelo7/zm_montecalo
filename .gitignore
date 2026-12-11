@@ -9,6 +9,8 @@
 *.sabs
 *.d3dbsp
 zone/
+zone_source/all/
+zone_source/loc/
 
 # Temporales y backups de Radiant / APE / Compilador
 *.bak

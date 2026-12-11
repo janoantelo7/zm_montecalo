@@ -74,7 +74,11 @@ function private watch_pap_gate()
 
 function private open_pap_gate()
 {
-	v_move = isdefined( self.script_vector ) ? self.script_vector : ( 0, 0, 128 );
+	v_move = ( 0, 0, 128 );
+	if ( isdefined( self.script_vector ) )
+	{
+		v_move = self.script_vector;
+	}
 	n_time = 2.5;
 
 	self PlaySound( "zmb_perks_packa_ready" );
