@@ -13,7 +13,8 @@ Guía operativa del pipeline 3D para adaptar `Montecalo_Zombies/Project/MONTECAL
 
 Referencia completa para el equipo: [BLENDER_TO_BO3.md](../../../BLENDER_TO_BO3.md)  
 Script de auditoría/escalado: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_montecalo_bo3.py)  
-Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../../tools/blender/export_block0_test.py)
+Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../../tools/blender/export_block0_test.py)  
+Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../../../tools/blender/export_block1_graybox.py)
 
 ## 1. Auditoría y escalado seguro (`prepare_montecalo_bo3.py`)
 
@@ -43,7 +44,7 @@ Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../
 > **Regla crítica de escala en `pv_blender_cod` v0.9.2:** `export_xmodel.py` divide `global_scale` entre `calculate_unit_scale_factor(scene)` (por defecto `0.0254`, lo que multiplica por `39.37`). Como `MONTECALO.blend` ya está escalado a pulgadas, al exportar desde scripts pasar `global_scale = _pv_blender_cod.shared.calculate_unit_scale_factor(bpy.context.scene)` (`0.0254` con escena en `METRIC 1.0`) o configurar en preferencias del add-on `Units = Meters` para exportar **1:1**. En los `.gdt`, usar `"BulletCollisionLOD" "High"` (o `"None"`), nunca `"LOD0"`.
 
 1. **Bloque 0 (`00_test/`):** Exportar 1 edificio/prop mediano (ej. `BAR` → `mc_test_bar.XMODEL_BIN`), importarlo en APE y validar escala (jugador = 72 u.), materiales y colisiones en Radiant antes de exportar el resto.
-2. **Bloque 1 (`01_graybox/`):** Exportar `1ROAD0`, `Terrain` y copias convertidas de `1KERB*` solo como referencia visual en Radiant; construir el suelo jugable con Brushes/Terrain Patches nativos para el NavMesh.
+2. **Bloque 1 (`01_graybox/`):** Exportar `1ROAD0`, `1ROAD1..5`/`1PIT0`, copias evaluadas de `1KERB*`, `1GRASS*`/`TERRAPLEN_RECTA` y `Terrain` **recortado dentro de `±16,000` u.** (el `Terrain` completo de `160k` u. rebasa el límite `±65,536` u. de Radiant), todos en espacio de mundo con **origen compartido `(0, 0, 0)`**, `BulletCollisionLOD = "None"` y `noCastShadow = "1"` como referencia visual en la capa `00_Graybox_Ref`.
 3. **Bloque 2 (`02_edificios/`):** `BAR`, `BAR2*`, `CARTEL_*`, `bridge` y `BOX` dividido si pasa de ~30k tris.
 4. **Bloque 3 (`03_barreras/`):** Convertir copias con `ARRAY + CURVE`, dividir obligatoriamente `1WALL30` (126k verts / 247k tris) y `1WALL28` (67k tris, escala negativa) en piezas < 20k–30k tris, desactivar colisión por polígonos en APE y usar `clip` simple en Radiant.
 5. **Bloque 4 (`04_entorno/`):** Exportar 2–3 árboles/setos individuales (`KSTREE_*`) con pivote en la base para instanciarlos en Radiant.
@@ -61,3 +62,7 @@ Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../
      & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\gdtdb\gdtdb.exe" /update
      ```
 - **Colocación en Radiant Black:** buscar los `.xmodel` en la pestaña **`Models`** (arriba izquierda, junto a `Camera`), no en el *Entity Browser* (que solo lista clases de entidad como `misc_model` o `info_player_start`).
+- **Fusión segura de GDT por bloques:** los scripts de exportación deben fusionar/actualizar entradas por nombre en `zm_montecalo_assets.gdt` sin sobrescribir bloques anteriores.
+- **Verificación y control de Radiant Black (`Radiant_modtools.exe`, Qt5):**
+  - Para comprobar alineación exacta de piezas encajadas (`origin = 0 0 0`) o capa activa (`"000_Global" flags expanded active` frente a `"000_Global/00_Graybox_Ref"`), leer directamente `<BO3_ROOT>\map_source\zm\zm_montecalo.map` (`iwmap 4`). Si Radiant marca `Saved.`, corregir el `.map` en disco y recargarlo desde Radiant.
+  - Al usar `cua-driver` sobre Radiant (Qt5): pasar siempre `screenshot_out_file` en `get_window_state`, usar `list_windows({pid})` para detectar diálogos modales (`Open Map`, `Qt5QWindowIcon` sin UIA) y preferir `bring_to_front` + `delivery_mode: "foreground"` con coordenadas de captura (ya que UIA en segundo plano es *no-op* en pestañas Qt5 y bloquea en diálogos modales).
