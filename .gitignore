@@ -1,0 +1,51 @@
+# ==========================================
+# BLACK OPS 3 MOD TOOLS - COMPILADOS Y CACHÉ
+# ==========================================
+# Archivos compilados por el Linker (pesados, cada PC genera los suyos)
+*.ff
+*.xpak
+*.ipak
+*.sabl
+*.sabs
+*.d3dbsp
+zone/
+
+# Temporales y backups de Radiant / APE / Compilador
+*.bak
+*.lin
+*.prt
+*.grid
+*.log
+*.tmp
+*.cache
+*.gdt.bak
+*.csv.bak
+*.map.bak
+share/
+
+# ==========================================
+# BLENDER Y ASSETS PESADOS (Guardar en Drive)
+# ==========================================
+# Evita subir accidentalmente proyectos de Blender o archivos brutos pesados
+*.blend
+*.blend1
+*.blend2
+*.fbx
+*.obj
+*.psd
+*.tif
+*.tiff
+*.dds
+*.tga
+*.wav
+*.mp4
+Montecalo_Zombies/
+
+# ==========================================
+# SISTEMA OPERATIVO Y EDITORES
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
