@@ -1,69 +1,97 @@
-# Guía Blender → Black Ops III (`zm_moontecalo`)
+# Guía Blender → Black Ops III (`zm_montecalo`)
 
-Flujo de trabajo para preparar el circuito `Montecalo_Zombies/Project/MONTECALO.blend` (procedente de Assetto Corsa) y pasarlo a **APE** y **Radiant Black** de forma modular y segura.
+Flujo de trabajo completo para preparar `Montecalo_Zombies/Project/MONTECALO.blend` (Assetto Corsa) y exportarlo por bloques modulares mediante **`pv_blender_cod` v0.9.2 → `model_export` → APE → Radiant Black**.
 
 > **Regla de almacenamiento (Git vs. Google Drive):**
-> `Montecalo_Zombies/` (~399 MB entre `.blend` y texturas) está ignorado en `.gitignore`. **Nunca** subas `.blend`, `.fbx`, `.dds`, `.tif`, `.png` ni `.tga` pesados a GitHub; compártelos por **Google Drive** y trabaja siempre sobre una copia con tu nombre (por ejemplo `MONTECALO_jano.blend`).
+> `Montecalo_Zombies/` (~399 MB entre `.blend` y texturas) está ignorado en `.gitignore`. **Nunca** subas `.blend`, `.fbx`, `.dds`, `.tif`, `.png` ni `.tga` pesados a GitHub; compártelos por **Google Drive** y trabaja siempre sobre una copia con tu nombre (ej. `MONTECALO_jano.blend`).
 
 ---
 
-## 1. Ejecutar el script de auditoría y preparación
+## 1. Ejecutar `prepare_montecalo_bo3.py` (Dry-Run y Escalado Seguro)
 
-El script [prepare_montecalo_bo3.py](./tools/blender/prepare_montecalo_bo3.py) soporta modo prueba (`--dry-run`, por defecto) y modo aplicación con backup automático.
+El script [prepare_montecalo_bo3.py](./tools/blender/prepare_montecalo_bo3.py) arranca por defecto con `DRY_RUN = True` (solo auditoría).
 
-### Opción A — Desde PowerShell (recomendado para auditar rápido)
+### Opción A — Desde PowerShell (headless)
 ```powershell
-# 1) Auditoría sin modificar nada (dry-run)
+# 1) Solo auditoría (no toca el archivo)
 & "E:\SteamLibrary\steamapps\common\Blender\blender.exe" -b "Montecalo_Zombies\Project\MONTECALO.blend" --python "tools\blender\prepare_montecalo_bo3.py" -- --dry-run
 
 # 2) Escalar a pulgadas (x39.3701), organizar colecciones BO3_* y guardar (crea backup automático)
 & "E:\SteamLibrary\steamapps\common\Blender\blender.exe" -b "Montecalo_Zombies\Project\MONTECALO.blend" --python "tools\blender\prepare_montecalo_bo3.py" -- --apply --organize --save
 ```
 
-### Opción B — Desde la interfaz de Blender (pestaña *Scripting*)
-1. Abre tu copia de `MONTECALO.blend` (Blender 5.x con `pv_blender_cod` instalado).
-2. Abre `tools/blender/prepare_montecalo_bo3.py` en *Scripting*.
-3. Déjalo con `DRY_RUN = True` la primera vez y revisa el informe en **Window → Toggle System Console**.
-4. Cuando quieras aplicar cambios, pon `DRY_RUN = False` y ejecuta de nuevo (se genera automáticamente `*_backup_YYYYMMDD_HHMMSS.blend`).
+### Opción B — Desde Blender (pestaña *Scripting*)
+1. Abre tu copia de `MONTECALO.blend` (Blender 5.x con `pv_blender_cod` v0.9.2).
+2. Carga `tools/blender/prepare_montecalo_bo3.py` y ejecútalo primero con `DRY_RUN = True` mirando **Window → Toggle System Console**.
+3. Cambia a `DRY_RUN = False` para ejecutar sobre la escena. El script creará automáticamente `MONTECALO_backup_YYYYMMDD_HHMMSS.blend` antes de modificar nada.
+
+### Qué hace exactamente con `DRY_RUN = False`
+- **Backup automático:** Copia el `.blend` actual con timestamp antes de cualquier cambio.
+- **Escalado de datos (sin `bpy.ops`):** Multiplica posiciones, `matrix_parent_inverse.translation`, mallas `MESH`, curvas `CURVE` (`NurbsPath*`, `kerb*`, `TrackPath`, incluyendo `bevel_depth`/`extrude`) y parámetros de distancia de modificadores (`SHRINKWRAP.offset`, `SOLIDIFY.thickness`, `BEVEL.width`, `ARRAY.constant_offset_displace` / `fit_length` / `merge_threshold`) por **`39.3701`**.
+  - Los objetos ocultos protegidos (`AUX_SUELO_KERB2`, `AUX_SUELO_KERB5`) se escalan de forma coherente y **nunca se borran**.
+  - `SUBSURF` es adimensional y no necesita reescalado.
+- **Rotación/escala y escalas negativas (`1WALL28`, `KSTREE_GROUP_C_0.009`):** Aplica rotación y escala solo en mallas `single-user` sin modificadores activos ni hijos. Si el determinante es negativo (`det < 0`), invierte normales con `flip_normals()` y avisa para comprobar **Face Orientation**. Si algún objeto con escala negativa tiene modificadores activos o hijos, el script lo omite y lo lista explícitamente para corrección manual (`Ctrl+A` → `Shift+N`).
+- **Nombres con puntos/espacios:** El script **solo los audita** (no los renombra automáticamente) para no romper targets de modificadores. El renombrado limpio (`mc_*`) se hace por bloque antes de exportar.
 
 ---
 
-## 2. Checklist en Blender antes de exportar a `model_export/`
+## 2. Plan de Texturas para APE
 
-1. **No borrar objetos auxiliares:** Mantén intactos `AUX_SUELO_KERB2` y `AUX_SUELO_KERB5` (sostienen modificadores `SHRINKWRAP` de los pianos) y los helpers `AC_*` mientras sigas editando la pista.
-2. **Modificadores activos (34 objetos):** Los pianos (`1KERB*`) usan `SUBSURF`/`SHRINKWRAP` y varios muros (`1WALL*`) usan `ARRAY`/`CURVE`. Antes de exportar cada pieza individual, duplica o convierte a malla (**Object → Convert → Mesh**) y aplica **Ctrl+A → Rotation & Scale**.
-3. **Normales y escala negativa:** Activa el overlay **Face Orientation** (todo lo visible debe verse azul, nunca rojo). Presta especial atención a `1WALL28` y `KSTREE_GROUP_C_0.009` (tienen escala negativa en el `.blend` original): aplica escala y ejecuta **Shift+N (Recalculate Outside)** en *Edit Mode*.
-4. **Dividir mallas demasiado densas:** BO3 sufre o falla si un único `xmodel` supera ~65k vértices o es demasiado grande para el culling. Divide en piezas modulares:
-   - `1WALL30` (~126k verts / 247k tris) → **obligatorio** dividir/optimizar (ej. tramos de neumáticos).
-   - `Plane.002`, `1WALL28`, `Plane`, `1WALL29`, `BOX`, `1ROAD0` → separar por sectores/curvas o usar `1ROAD0`/`Terrain` solo como **Graybox** de referencia en Radiant y reconstruir el suelo jugable con *Brushes/Terrain Patches* nativos para que el **NavMesh** de zombis funcione al 100%.
-5. **Nombres limpios (ASCII minúsculas sin espacios ni puntos):** Renombra objetos y materiales antes de exportar (evitar `Material.001`, `Dots Stroke`, `1WALL15.002`, `Piano - copia.dds`). Usa prefijos claros del proyecto, por ejemplo:
-   - Objetos/xmodels: `mc_prop_tyrestack_01`, `mc_bld_bar_main`, `mc_kerb_curva_sur`
-   - Materiales: `mc_mat_asphalt_01`, `mc_mat_tyre_stack`, `mc_mat_piano_redwhite`
-6. **Texturas para APE:**
-   - Sustituir la textura faltante `Map__10_Raytrace.tga` (ventana).
-   - Convertir las texturas `.dds` usadas por el modelo a **`.tif` o `.png` (sin compresión rara, potencias de 2: 1024 / 2048 / máximo 4096)**.
-   - Reducir las texturas 8K (`Asphalt024A.dds`, `Ground003_9K_Color.jpg`) a **2048×2048** (o 4096 máx.) antes de meterlas en APE.
-   - Separar mapas PBR de Assetto Corsa (`*_maps.dds`) a los canales que espera BO3 (*Color*, *Normal*, *Gloss*, *Specular*, *AO*).
-7. **Exportación modular con `pv_blender_cod`:**
-   - Selecciona solo los props de una pieza (con su pivote centrado en la base si es un prop repetible, o en `(0,0,0)` si es una sección encajada del circuito).
-   - Exporta en formato **`.XMODEL_BIN`** (o `.XMODEL_EXPORT`) dentro de `<BO3_ROOT>/model_export/zm_moontecalo/<categoria>/`.
+Las texturas originales de `Montecalo_Zombies/Texture/` se quedan en **Google Drive**. Solo las versiones convertidas y optimizadas se copian en `<BO3_ROOT>\texture_assets\zm_montecalo\`:
+
+| Elemento | Acción obligatoria para BO3 APE |
+| :--- | :--- |
+| **`Map__10_Raytrace.tga`** (ruta rota `C:\Users\alvar\Downloads\...`) | Sustituir en Blender por una textura propia de cristal/ventana (`mc_img_window_glass_c.png` / `.tif`, 512 o 1024 px) o por un material nativo de cristal de BO3 en APE. |
+| **24 texturas `.dds`** referenciadas | APE requiere **`.tif`, `.tga` o `.png`** (8-bit, potencias de 2: 512 / 1024 / 2048 / máx. 4096), nunca `.dds` directo. Convierte solo las que uses (aprovechando las variantes `_opt.dds` existentes cuando tengan buena calidad). |
+| **`Asphalt024A.dds` (64 MB, 8K)** y **`Ground003_9K_Color.jpg` (32,7 MB, 8K)** | Redimensionar a **2048×2048** (o **4096×4096** máximo para el asfalto principal) en `.tif`/`.png` antes de importar en APE. |
+| **Mapas PBR de Assetto Corsa (`*_maps.dds`, `*_NM.dds`)** | Separar a los mapas estándar de BO3: **Color** (`_c`, sRGB), **Normal** (`_n`, linear; revisar orientación del canal verde Y) y **Gloss / Specular** (`_g` / `_s`). |
 
 ---
 
-## 3. Importación en APE (Asset Property Editor)
+## 3. Flujo de Exportación por Bloques (`pv_blender_cod` → `model_export`)
 
-1. Copia las texturas convertidas (`.tif`/`.png`) en `<BO3_ROOT>/texture_assets/zm_moontecalo/`.
-2. Abre **APE** desde el Launcher de BO3 y crea (o abre) un GDT dedicado, por ejemplo `zm_moontecalo_assets.gdt`.
-3. **Imágenes (`image`):** Crea cada imagen (`mc_img_<nombre>_c`, `_n`, `_g`) con el `imageType` adecuado (`2d`), formato `color` (sRGB) para difuso y `normalMap` (linear) para normales.
-4. **Materiales (`material`):** Crea cada material con el **mismo nombre exacto** que tenía en Blender (`mc_mat_*`), tipo `lit` (o `lit_alphatest` para vallas/árboles) y asigna Color, Normal y Gloss.
-5. **Modelos (`xmodel`):** Crea cada `xmodel` apuntando al `.XMODEL_BIN` / `.XMODEL_EXPORT` en `model_export/zm_moontecalo/...` (LOD0).
-   - Para pilas de neumáticos, árboles y mallas complejas, **desactiva colisión por polígonos** en el xmodel y coloca `clip` brushes simples en Radiant para evitar que los zombis o el jugador se atasquen.
+### Rutas destino en BO3 Mod Tools
+- Modelos exportados (`.XMODEL_BIN` recomendado con `pv_blender_cod` v0.9.2, o `.XMODEL_EXPORT`):
+  `<BO3_ROOT>\model_export\zm_montecalo\<bloque>\`
+- Texturas fuente convertidas:
+  `<BO3_ROOT>\texture_assets\zm_montecalo\`
+- Archivo GDT en APE:
+  `<BO3_ROOT>\source_data\zm_montecalo_assets.gdt`
+
+### Orden recomendado de exportación por bloques
+
+1. **Bloque 0 — Prueba piloto de escala y materiales (`00_test/`):**
+   - Exportar **un solo edificio o prop mediano** (ej. `BAR` → `mc_test_bar.XMODEL_BIN`) con nombres limpios (`mc_mat_*`) y normales revisadas.
+   - Importarlo en APE y colocarlo en Radiant junto a un `info_player_start` (altura de jugador = `72` u.) para validar escala, orientación, texturas y colisiones antes de exportar el resto del circuito.
+2. **Bloque 1 — *Graybox* de pista y elevaciones (`01_graybox/`):**
+   - Duplicar `1ROAD0` (37k tris), `Terrain` (46k tris) y `1KERB*` (convirtiendo `SUBSURF`/`SHRINKWRAP` a malla solo en las copias, manteniendo `AUX_SUELO_KERB2`/`AUX_SUELO_KERB5` intactos).
+   - Exportar como referencia visual en Radiant (`capa 00_Graybox_Ref`) para construir el suelo jugable encima con *Brushes* y *Terrain Patches* nativos de BO3 (imprescindible para que el **NavMesh** de zombis funcione bien). Ocultar/quitar el graybox en el compilado final.
+3. **Bloque 2 — Edificios y Paddock (`02_edificios/`):**
+   - Exportar por separado `BAR`, `BAR2*`, `CARTEL_*`, `bridge` y dividir `BOX` (41,8k tris) en 2–3 subpiezas si supera los 30k tris o necesita culling independiente.
+4. **Bloque 3 — Barreras y neumáticos (`03_barreras/`):**
+   - Convertir modificadores `ARRAY + CURVE` a malla sobre copias y separar por tramos/curvas (`curva_sur`, `recta_meta`, `chicane`).
+   - **Obligatorio dividir/decimar `1WALL30` (126k verts / 247k tris)** en piezas de < 20k–30k tris cada una (BO3 falla por encima de ~65k vértices por xmodel).
+   - Revisar `1WALL28` (67k tris y escala negativa): dividir en 2+ bloques y verificar normales azules en **Face Orientation**.
+5. **Bloque 4 — Entorno y vegetación (`04_entorno/`):**
+   - Corregir escala negativa en `KSTREE_GROUP_C_0.009` y exportar solo **2–3 árboles/setos individuales** con el pivote en la base para instanciarlos como `misc_model` en Radiant en vez de exportar todo el bosque unido.
+
+### Checklist rápida por pieza antes de pulsar Export en `pv_blender_cod`
+- Trabajar sobre una copia con modificadores convertidos (**Object → Convert → Mesh**).
+- **Ctrl+A → Rotation & Scale** aplicado (`scale = 1,1,1`).
+- **Face Orientation** todo azul (sin caras rojas; si las hay, *Edit Mode* → `Shift+N`).
+- Nombres de objeto y material en ASCII minúsculas (`mc_prop_*`, `mc_mat_*`), sin espacios ni puntos.
+- Pivote en la base del prop (para objetos repetibles) o en `(0, 0, 0)` (para secciones encajadas del circuito).
 
 ---
 
-## 4. Colocación y prueba en Radiant Black
+## 4. Validación del Bloque 0 en APE y Radiant Black
 
-1. Coloca el bloque base del circuito (`1ROAD0` / `Terrain` exportado como referencia) en una capa temporal (`00_Graybox_Ref`) y alinéalo a la rejilla.
-2. Construye el suelo jugable con *Brushes* y *Terrain Patches* nativos de BO3 sobre la referencia, coloca *skybox*, `nav_mesh` / `info_volume` (ver [RADIANT_CHECKLIST.md](./RADIANT_CHECKLIST.md)) y oculta/elimina el graybox antes de compilar la versión jugable.
-3. Añade los props exportados (`misc_model`) por zonas y envuelve barreras/neumáticos con `clip` simple.
-4. Compila en el Launcher con **Compile + Light + Link** (recordando la regla del separador decimal `.` en Windows para `snd_convert.exe`).
+1. **APE (`zm_moontecalo_assets.gdt` / `zm_montecalo_assets.gdt`):**
+   - Crear las **imágenes (`image`)** desde `<BO3_ROOT>\texture_assets\zm_montecalo\` (`color` sRGB para difuso, `normalMap` linear para normales).
+   - Crear los **materiales (`material`)** con el **nombre exacto** asignado en Blender (`mc_mat_*`, tipo `lit` o `lit_alphatest`).
+   - Crear el **`xmodel`** apuntando a `model_export\zm_montecalo\00_test\mc_test_bar.XMODEL_BIN` (LOD0).
+   - En props complejos (neumáticos, vallas, árboles), **desactivar la colisión por polígonos** en el xmodel para sustituirla por `clip` simple en Radiant.
+2. **Radiant Black:**
+   - Insertar el `misc_model` del Bloque 0 junto al `info_player_start` y comprobar proporciones (puertas ~80–96 u., altura de jugador 72 u.).
+   - Envolver barreras y paredes del prop con brushes `clip` simples y comprobar que no haya huecos donde se atasquen los zombis.
+   - Compilar en el Launcher (**Compile + Light + Link**) con el separador decimal de Windows en `.` (ver skill `bo3-linker-troubleshooting`) y validar en **Run**.

@@ -436,7 +436,12 @@ def inspect_scene():
 # =============================================================================
 
 def _scale_curve_datablock(curve, factor):
-    """Escala todos los puntos de control y manejadores de un datablock Curve."""
+    """Escala puntos de control, manejadores y grosor/extrusion de un datablock Curve."""
+    if getattr(curve, "bevel_depth", 0.0):
+        curve.bevel_depth *= factor
+    if getattr(curve, "extrude", 0.0):
+        curve.extrude *= factor
+
     for spline in curve.splines:
         if spline.type == "BEZIER":
             for pt in spline.bezier_points:
@@ -459,8 +464,13 @@ def _scale_object_modifiers(obj, factor):
             mod.thickness *= factor
         elif mod.type == "BEVEL" and hasattr(mod, "width"):
             mod.width *= factor
-        elif mod.type == "ARRAY" and getattr(mod, "use_constant_offset", False):
-            mod.constant_offset_displace = Vector(mod.constant_offset_displace) * factor
+        elif mod.type == "ARRAY":
+            if getattr(mod, "use_constant_offset", False):
+                mod.constant_offset_displace = Vector(mod.constant_offset_displace) * factor
+            if getattr(mod, "fit_type", None) == "FIXED_LENGTH" and hasattr(mod, "fit_length"):
+                mod.fit_length *= factor
+            if getattr(mod, "use_merge_vertices", False) and hasattr(mod, "merge_threshold"):
+                mod.merge_threshold *= factor
 
 
 def scale_scene_to_inches(apply_rot_scale=True, force_scale=False):
@@ -478,9 +488,13 @@ def scale_scene_to_inches(apply_rot_scale=True, force_scale=False):
 
     scale_mat = Matrix.Scale(METERS_TO_INCHES, 4)
 
-    # 1) Escalar posiciones de todos los objetos y offsets de modificadores
+    # 1) Escalar posiciones, parent-inverse y offsets de modificadores
     for obj in bpy.data.objects:
         obj.location = obj.location * METERS_TO_INCHES
+        if obj.parent is not None:
+            obj.matrix_parent_inverse.translation = (
+                obj.matrix_parent_inverse.translation * METERS_TO_INCHES
+            )
         _scale_object_modifiers(obj, METERS_TO_INCHES)
 
     # 2) Escalar cada datablock Mesh y Curve una sola vez (conserva instancias)
@@ -500,21 +514,34 @@ def scale_scene_to_inches(apply_rot_scale=True, force_scale=False):
         f"{len(bpy.data.objects)} posiciones escaladas x{METERS_TO_INCHES}."
     )
 
-    # 3) Aplicar rotacion y escala en mallas single-user SIN modificadores activos
+    # 3) Aplicar rotacion y escala en mallas single-user sin modificadores ni hijos
     if apply_rot_scale:
         applied = 0
         skipped_multi = 0
         skipped_mods = 0
+        skipped_parents = 0
         flipped_normals = []
+        skipped_negative = []
 
         for obj in bpy.data.objects:
             if obj.type != "MESH" or not obj.data:
                 continue
+            has_neg_scale = obj.scale.x < 0 or obj.scale.y < 0 or obj.scale.z < 0
+
             if obj.data.users > 1:
                 skipped_multi += 1
+                if has_neg_scale:
+                    skipped_negative.append((obj.name, "multi-user"))
                 continue
             if obj.modifiers:
                 skipped_mods += 1
+                if has_neg_scale:
+                    skipped_negative.append((obj.name, "modificadores activos"))
+                continue
+            if obj.children:
+                skipped_parents += 1
+                if has_neg_scale:
+                    skipped_negative.append((obj.name, "tiene hijos"))
                 continue
 
             rot_mat = obj.rotation_euler.to_matrix().to_4x4()
@@ -534,7 +561,8 @@ def scale_scene_to_inches(apply_rot_scale=True, force_scale=False):
 
         print(
             f"[TRANSFORM] Rotacion/escala aplicadas en {applied} mallas single-user "
-            f"(omitidas {skipped_multi} instancias y {skipped_mods} con modificadores activos)."
+            f"(omitidas {skipped_multi} instancias, {skipped_mods} con modificadores, "
+            f"{skipped_parents} con hijos)."
         )
         if flipped_normals:
             print(
@@ -542,6 +570,13 @@ def scale_scene_to_inches(apply_rot_scale=True, force_scale=False):
                 f"{len(flipped_normals)} objetos ({', '.join(flipped_normals)}); "
                 "revisar Face Orientation en viewport."
             )
+        if skipped_negative:
+            print(
+                "[!] ATENCION: Objetos con escala negativa omitidos (corregir manualmente "
+                "con Ctrl+A y Shift+N tras aplicar/revisar sus dependencias):"
+            )
+            for name, reason in skipped_negative:
+                print(f"      - {name} ({reason})")
 
     # Ajustar clip_end del viewport para trabajar comodamente en pulgadas BO3
     for area in getattr(bpy.context.screen, "areas", []) or []:
