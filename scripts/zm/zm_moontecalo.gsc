@@ -58,6 +58,7 @@
 #using scripts\zm\_zm_moontecalo_power;
 #using scripts\zm\_zm_moontecalo_traps;
 #using scripts\zm\_zm_moontecalo_ending;
+#using scripts\zm\_zm_moontecalo_rounds;
 
 //*****************************************************************************
 // MAIN
@@ -79,6 +80,7 @@ function main()
 	level.pathdist_type = PATHDIST_ORIGINAL;
 
 	// Inicializacion de modulos gameplay de Montecalo
+	zm_moontecalo_rounds::init();
 	zm_moontecalo_crystals::init();
 	zm_moontecalo_power::init();
 	zm_moontecalo_traps::init();

@@ -33,6 +33,9 @@ function private watch_crystals()
 	a_crystals = GetEntArray( "aether_crystal", "targetname" );
 	if ( !isdefined( a_crystals ) || a_crystals.size == 0 )
 	{
+		// Sin cristales colocados en Radiant (p.ej. blockout temprano) el PaP
+		// quedaria bloqueado para siempre: lo desbloqueamos directamente.
+		level flag::set( "pap_unlocked" );
 		return;
 	}
 
