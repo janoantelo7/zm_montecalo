@@ -61,7 +61,8 @@ Las texturas originales de `Montecalo_Zombies/Texture/` se quedan en **Google Dr
 ### Orden recomendado de exportación por bloques
 
 1. **Bloque 0 — Prueba piloto de escala y materiales (`00_test/`):**
-   - Exportar **un solo edificio o prop mediano** (ej. `BAR` → `mc_test_bar.XMODEL_BIN`) con nombres limpios (`mc_mat_*`) y normales revisadas.
+   - Exportar **una pieza piloto pequeña/mediana** (ej. `BAR` → `mc_test_bar.XMODEL_BIN`, fachada de 4 tris y `157.4` u. de altura; o el conjunto `BAR` + `BAR2` si se quiere volumen cerrado) con nombres limpios (`mc_mat_*`) y normales revisadas.
+   - Texturas a preparar para el piloto `BAR`: `BAR.tif` (1024×1024, re-guardar como `.tif`/`.png` plano 8-bit para bajar de 9,4 MB) y `CorrugatedSteel009_2k.dds` (convertir de `.dds` a `.png`/`.tif` 2048×1024; opcionalmente convertir también `CorrugatedSteel009_NM.dds` y `CorrugatedSteel009_maps.dds`). Si se incluye `Window`, sustituir antes la referencia rota `Map__10_Raytrace.tga` (`C:\Users\alvar\Downloads\...`).
    - Importarlo en APE y colocarlo en Radiant junto a un `info_player_start` (altura de jugador = `72` u.) para validar escala, orientación, texturas y colisiones antes de exportar el resto del circuito.
 2. **Bloque 1 — *Graybox* de pista y elevaciones (`01_graybox/`):**
    - Duplicar `1ROAD0` (37k tris), `Terrain` (46k tris) y `1KERB*` (convirtiendo `SUBSURF`/`SHRINKWRAP` a malla solo en las copias, manteniendo `AUX_SUELO_KERB2`/`AUX_SUELO_KERB5` intactos).
@@ -86,7 +87,7 @@ Las texturas originales de `Montecalo_Zombies/Texture/` se quedan en **Google Dr
 
 ## 4. Validación del Bloque 0 en APE y Radiant Black
 
-1. **APE (`zm_moontecalo_assets.gdt` / `zm_montecalo_assets.gdt`):**
+1. **APE (`zm_montecalo_assets.gdt`):**
    - Crear las **imágenes (`image`)** desde `<BO3_ROOT>\texture_assets\zm_montecalo\` (`color` sRGB para difuso, `normalMap` linear para normales).
    - Crear los **materiales (`material`)** con el **nombre exacto** asignado en Blender (`mc_mat_*`, tipo `lit` o `lit_alphatest`).
    - Crear el **`xmodel`** apuntando a `model_export\zm_montecalo\00_test\mc_test_bar.XMODEL_BIN` (LOD0).

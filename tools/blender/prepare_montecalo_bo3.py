@@ -280,11 +280,17 @@ def inspect_scene():
     ref_road = bpy.data.objects.get(TRACK_REF_OBJECT)
     if ref_road is not None:
         rd = ref_road.dimensions
-        print(
-            f"Pista ({TRACK_REF_OBJECT})  : {rd.x:.2f} x {rd.y:.2f} x {rd.z:.2f} m "
-            f"-> BO3 estimado: {rd.x * METERS_TO_INCHES:.1f} x "
-            f"{rd.y * METERS_TO_INCHES:.1f} x {rd.z * METERS_TO_INCHES:.1f} pulgadas"
-        )
+        if is_track_likely_scaled():
+            print(
+                f"Pista ({TRACK_REF_OBJECT})  : {rd.x:.2f} x {rd.y:.2f} x {rd.z:.2f} u. "
+                "(ya escalada a pulgadas BO3)"
+            )
+        else:
+            print(
+                f"Pista ({TRACK_REF_OBJECT})  : {rd.x:.2f} x {rd.y:.2f} x {rd.z:.2f} m "
+                f"-> BO3 estimado: {rd.x * METERS_TO_INCHES:.1f} x "
+                f"{rd.y * METERS_TO_INCHES:.1f} x {rd.z * METERS_TO_INCHES:.1f} pulgadas"
+            )
 
     total_verts = 0
     total_tris = 0
@@ -390,12 +396,22 @@ def inspect_scene():
             + (f" (+{len(hidden_objs) - 12})" if len(hidden_objs) > 12 else "")
         )
     if objs_with_modifiers:
+        mod_type_counts = {}
+        for _, mtypes in objs_with_modifiers:
+            for mt in mtypes:
+                mod_type_counts[mt] = mod_type_counts.get(mt, 0) + 1
+        summary = ", ".join(f"{k}={v}" for k, v in sorted(mod_type_counts.items()))
         print(
-            f"  [!] Modificadores activos ({len(objs_with_modifiers)} objetos, ej. SHRINKWRAP/ARRAY/CURVE): "
-            "aplicar/revisar antes de exportar cada pieza a xmodel."
+            f"  [!] Modificadores activos ({len(objs_with_modifiers)} objetos: {summary}): "
+            "aplicar/revisar (y comprobar normales Shift+N si aplica) antes de exportar cada pieza a xmodel."
         )
+        for name, mtypes in objs_with_modifiers:
+            print(f"      - {name}: {', '.join(mtypes)}")
     if negative_scale:
-        print(f"  [!] ESCALA NEGATIVA (riesgo normales invertidas): {len(negative_scale)} objetos")
+        print(
+            f"  [!] ESCALA NEGATIVA (riesgo normales invertidas; revisar Face Orientation / Shift+N): "
+            f"{len(negative_scale)} objetos"
+        )
         for name, sc in negative_scale[:10]:
             print(f"      - {name}: scale={sc}")
     if unapplied_scale:
@@ -643,10 +659,13 @@ def main():
         create_blend_backup()
 
     if cfg["scale"]:
-        scale_scene_to_inches(
+        scaled_ok = scale_scene_to_inches(
             apply_rot_scale=cfg["apply_rot_scale"],
             force_scale=cfg["force_scale"],
         )
+        if not scaled_ok:
+            print("[AVISO] Ejecucion detenida porque el escalado fue cancelado por seguridad.")
+            return
 
     if cfg["organize"]:
         organize_into_collections(report["categories"])
