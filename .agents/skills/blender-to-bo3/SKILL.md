@@ -12,7 +12,8 @@ description: >-
 Guía operativa del pipeline 3D para adaptar `Montecalo_Zombies/Project/MONTECALO.blend` a Call of Duty: Black Ops III Mod Tools.
 
 Referencia completa para el equipo: [BLENDER_TO_BO3.md](../../../BLENDER_TO_BO3.md)  
-Script principal: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_montecalo_bo3.py)
+Script de auditoría/escalado: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_montecalo_bo3.py)  
+Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../../tools/blender/export_block0_test.py)
 
 ## 1. Auditoría y escalado seguro (`prepare_montecalo_bo3.py`)
 
@@ -35,6 +36,7 @@ Script principal: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_mont
 - Convertir solo las texturas `.dds` usadas a `.tif`/`.tga`/`.png` (8-bit, potencias de 2, ≤ 4096 px); reducir `Asphalt024A.dds` (8K) y `Ground003_9K_Color.jpg` (8K) a 2K/4K.
 - Separar mapas Assetto Corsa (`*_maps.dds`, `*_NM.dds`) a Color (`_c`), Normal (`_n`) y Gloss/Specular (`_g`/`_s`).
 - Mantener `Montecalo_Zombies/` (`.blend` y texturas pesadas) en **Google Drive**, nunca en Git.
+- Al convertir texturas en Blender headless por script, guardar siempre mediante `img.filepath_raw = out_path; img.file_format = "TIFF"; img.save()` (nunca `img.save_render()`, para evitar que el *View Transform* AgX/Filmic altere el albedo difuso).
 
 ## 3. Exportación por bloques (`pv_blender_cod` → `model_export\zm_montecalo\`)
 
@@ -45,3 +47,17 @@ Script principal: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_mont
 3. **Bloque 2 (`02_edificios/`):** `BAR`, `BAR2*`, `CARTEL_*`, `bridge` y `BOX` dividido si pasa de ~30k tris.
 4. **Bloque 3 (`03_barreras/`):** Convertir copias con `ARRAY + CURVE`, dividir obligatoriamente `1WALL30` (126k verts / 247k tris) y `1WALL28` (67k tris, escala negativa) en piezas < 20k–30k tris, desactivar colisión por polígonos en APE y usar `clip` simple en Radiant.
 5. **Bloque 4 (`04_entorno/`):** Exportar 2–3 árboles/setos individuales (`KSTREE_*`) con pivote en la base para instanciarlos en Radiant.
+
+## 4. Generación de GDT, validación automática y Radiant
+
+- **Esquema verificado en `<BO3_ROOT>\source_data\zm_montecalo_assets.gdt`:**
+  - `image.gdf`: `"baseImage"` relativo a `<BO3_ROOT>` (`texture_assets\\zm_montecalo\\<archivo>.tif`), `"colorSRGB" "0"`, `"coreSemantic" "sRGB3chAlpha"`, `"semantic" "diffuseMap"`, `"compressionMethod" "compressed no alpha"`, `"streamable" "1"`.
+  - `material.gdf`: `"materialCategory" "Geometry"`, `"materialType" "lit"`, `"template" "material.template"`, `"usage" "<not in editor>"`, `"glossSurfaceType" "<custom>"`, `"surfaceType"` válido (`metal`, `asphalt`, `concrete`, `plastic`, `foliage`, etc.).
+  - `xmodel.gdf`: `"filename"` relativo a `<BO3_ROOT>\model_export\` (`zm_montecalo\\<bloque>\\<nombre>.XMODEL_BIN`), `"type" "rigid"`, `"BulletCollisionLOD"` en `"High"` (LOD 0) o `"None"` (**nunca `"LOD0"`**).
+- **Verificación obligatoria antes de abrir APE/Radiant:**
+  1. Comprobar dimensiones reales y materiales embebidos leyendo el binario con `_pv_blender_cod.PyCoD.xmodel.Model().LoadFile_Bin(...)` (confirmar escala 1:1 sin doble `×39.37`).
+  2. Indexar y validar el GDT ejecutando:
+     ```powershell
+     & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\gdtdb\gdtdb.exe" /update
+     ```
+- **Colocación en Radiant Black:** buscar los `.xmodel` en la pestaña **`Models`** (arriba izquierda, junto a `Camera`), no en el *Entity Browser* (que solo lista clases de entidad como `misc_model` o `info_player_start`).
