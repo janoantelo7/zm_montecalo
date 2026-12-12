@@ -12,6 +12,7 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 - Todo nuevo módulo `.gsc` o `.csc` añadido en `scripts/zm/` debe registrarse con `scriptparsetree,scripts/zm/<archivo>` en `zone_source/zm_montecalo.zone`.
 - Las inicializaciones en `scripts/zm/zm_montecalo.gsc` deben respetar el orden de carga de Treyarch respecto a `zm_usermap::main()` y `zm_zonemgr::manage_zones()`.
 - Cuando se añada o modifique algún `targetname`, `script_flag` o tipo de entidad requerido en Radiant, actualizar `RADIANT_CHECKLIST.md`.
+- **Assets custom vs. nativos de BO3:** Reservar las exportaciones de Blender (`MONTECALO.blend`) para el graybox del trazado y los elementos identificativos del circuito real de Montecalo (`https://maps.app.goo.gl/W8uqh5Huys8PSYg16`: Bar, carteles, puente, boxes/carpas). Para props genéricos estéticos (árboles, vegetación, neumáticos, farolas, mobiliario), usar siempre modelos y materiales nativos de BO3 Radiant.
 - **Consistencia de nombre del mapa:** El nombre de la carpeta en `usermaps/<mapa>` debe coincidir exactamente con `zone_source/<mapa>.zone`, `scripts/zm/<mapa>.gsc/.csc`, `sound/zoneconfig/<mapa>.szc` y `map_source/zm/<mapa>.map`. No renombrar la carpeta sin planificar el renombrado de esos archivos (nota: la carpeta actual es `zm_montecalo` mientras los archivos base siguen como `zm_montecalo` hasta unificarlo).
 
 ## Git y Artefactos de Compilación
@@ -19,3 +20,14 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 - Los commits en este repositorio se firman mediante SSH (`ssh-agent`).
 - Desarrollar cambios de pipeline o herramientas nuevas en ramas `feat/*` antes de fusionar a `main`.
 - Si se renombra o mueve la carpeta raíz del proyecto en disco, abrir la nueva ruta como workspace en Antigravity para que la terminal (`run_command`) no apunte a la ruta antigua.
+
+## Archivos fuera del repo (Radiant / GDT / modelos)
+- Copia de trabajo (la que usan Radiant y el Linker), en la raíz de BO3: `map_source/zm/zm_montecalo.map`, `source_data/zm_montecalo_assets.gdt`, `model_export/zm_montecalo/`.
+- La copia versionada está en el repo con las mismas rutas relativas. Antes de commitear, copiar de la raíz de BO3 al repo; tras un pull, copiar del repo a la raíz de BO3.
+- Nunca borrar ni mover los originales de la raíz de BO3.
+- Nadie más toca el .map mientras uno lo edita (sus conflictos no se pueden resolver).
+
+## Flujo de ramas
+- Antes de abrir un PR a `main`, hacer `git fetch` y fusionar `origin/main` en la rama; ante conflictos de scripts, conservar la versión más completa de `main` y aplicar encima el renombrado.
+- Los comandos git que escriben en `.git` (checkout, merge, commit, push, fetch) requieren bypass del sandbox.
+- Comprobar `git branch --show-current` antes de trabajar: la rama puede haber cambiado.

@@ -41,13 +41,19 @@ Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../
 
 ## 3. Exportación por bloques (`pv_blender_cod` → `model_export\zm_montecalo\`)
 
+> **Criterio Custom (Blender) vs. Nativo (BO3 Radiant):**
+> Referencia del lugar real: `https://maps.app.goo.gl/W8uqh5Huys8PSYg16`.
+> - **Exportar desde Blender (custom):** únicamente el **graybox de trazado/elevaciones** (para calcar el terreno jugable) y los **hitos identificativos del circuito de Montecalo** (`BAR`, carteles `KARTING MONTECALO` / `CARTEL_CORDON` / `PLACA_MONTECALO`, puente peatonal `bridge`, carpas `BOX` del paddock y señalética propia).
+> - **Reaprovechar assets nativos de BO3 en Radiant:** cualquier prop genérico que solo aporte estética (árboles, setos/vegetación, neumáticos, farolas, barriles, vallas genéricas). Los modelos nativos de BO3 ofrecen mejor calidad PBR, *LODs*, *wind shaders* y menor consumo de memoria/GDT.
+> - Si se exporta un bloque de AC con elementos genéricos (como `03_barreras`), tratarlo como **referencia temporal de colocación** y sustituir progresivamente los neumáticos/vallas genéricas por `misc_model` y `clip` nativos en Radiant.
+
 > **Regla crítica de escala en `pv_blender_cod` v0.9.2:** `export_xmodel.py` divide `global_scale` entre `calculate_unit_scale_factor(scene)` (por defecto `0.0254`, lo que multiplica por `39.37`). Como `MONTECALO.blend` ya está escalado a pulgadas, al exportar desde scripts pasar `global_scale = _pv_blender_cod.shared.calculate_unit_scale_factor(bpy.context.scene)` (`0.0254` con escena en `METRIC 1.0`) o configurar en preferencias del add-on `Units = Meters` para exportar **1:1**. En los `.gdt`, usar `"BulletCollisionLOD" "High"` (o `"None"`), nunca `"LOD0"`.
 
 1. **Bloque 0 (`00_test/`):** Exportar 1 edificio/prop mediano (ej. `BAR` → `mc_test_bar.XMODEL_BIN`), importarlo en APE y validar escala (jugador = 72 u.), materiales y colisiones en Radiant antes de exportar el resto.
 2. **Bloque 1 (`01_graybox/`):** Exportar `1ROAD0`, `1ROAD1..5`/`1PIT0`, copias evaluadas de `1KERB*`, `1GRASS*`/`TERRAPLEN_RECTA` y `Terrain` **recortado dentro de `±16,000` u.** (el `Terrain` completo de `160k` u. rebasa el límite `±65,536` u. de Radiant), todos en espacio de mundo con **origen compartido `(0, 0, 0)`**, `BulletCollisionLOD = "None"` y `noCastShadow = "1"` como referencia visual en la capa `00_Graybox_Ref`.
 3. **Bloque 2 (`02_edificios/`):** `BAR`, `BAR2*`, `CARTEL_*`, `bridge` y `BOX` dividido si pasa de ~30k tris.
-4. **Bloque 3 (`03_barreras/`):** Convertir copias con `ARRAY + CURVE`, dividir obligatoriamente `1WALL30` (126k verts / 247k tris) y `1WALL28` (67k tris, escala negativa) en piezas < 20k–30k tris, desactivar colisión por polígonos en APE y usar `clip` simple en Radiant.
-5. **Bloque 4 (`04_entorno/`):** Exportar 2–3 árboles/setos individuales (`KSTREE_*`) con pivote en la base para instanciarlos en Radiant.
+4. **Bloque 3 (`03_barreras/` — referencia/híbrido):** Mantener solo barreras específicas del trazado o usar los XModels de AC como guía posicional; sustituir pilas de neumáticos y props genéricos por modelos nativos de BO3 + `clip` simple en Radiant.
+5. **Bloque 4 (`04_entorno/` — nativo BO3 en Radiant):** **No exportar** `KSTREE_*`, `SETO_RECTA` ni `light*` desde Blender. Vestir la vegetación, setos y farolas directamente en Radiant con modelos nativos de BO3 (`foliage` / `street_light` / props de entorno) tomando como referencia visual el lugar real (`https://maps.app.goo.gl/W8uqh5Huys8PSYg16`).
 
 ## 4. Generación de GDT, validación automática y Radiant
 
