@@ -21,6 +21,11 @@ scriptparsetree,scripts/zm/_zm_montecalo_ending.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_rounds.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_perks.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_trials.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_util.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_craftables.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_sentry.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_overdrive.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_secrets.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg_reward.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_fx.gsc

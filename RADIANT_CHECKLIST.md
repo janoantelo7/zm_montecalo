@@ -178,7 +178,53 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 
 ---
 
-## 12. Resumen de Flags Globales del Nivel
+## 12. Taller de Boxes: Crafteo, Torreta y Nitro (`_zm_montecalo_craftables.gsc` / `_sentry.gsc` / `_overdrive.gsc`)
+
+Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct`. Coloca **2-4 structs por pieza** repartidos por el mapa. Si a una receta le falta la mesa o algún punto de spawn de una pieza, esa receta entera se desactiva (log `[Craft]`) y el resto del mapa sigue igual.
+
+**Piezas** (todas: `script_struct`, `targetname` = `craft_part_spawn`):
+
+| Receta | Pieza | `script_noteworthy` |
+| :--- | :--- | :--- |
+| Torreta de Boxes | Batería | `sentry_battery` |
+| Torreta de Boxes | Cañón | `sentry_barrel` |
+| Torreta de Boxes | Sensor | `sentry_sensor` |
+| Estación de Nitro | Depósito de Nitro | `overdrive_tank` |
+| Estación de Nitro | Inyector | `overdrive_injector` |
+| Estación de Nitro | Válvula | `overdrive_valve` |
+
+> **Modelo de la pieza:** si el struct tiene la clave `model` (p. ej. `p7_zm_..._part`), se usa ese modelo; si no, un placeholder (`p7_zm_power_up_carpenter`). Un modelo custom tiene que estar en la zone (`xmodel,<nombre>`). El trigger de recogida (radio 48, alto 64) lo crea el script: coloca el struct a la altura del suelo o de la mesa donde debe verse la pieza.
+
+**Mesas y torreta:**
+
+| Elemento | Tipo de Entidad | `targetname` | Detalles |
+| :--- | :--- | :--- | :--- |
+| **Mesa de la Torreta** | `trigger_use` (+ modelo de mesa de trabajo) | `craft_bench_sentry` | Muestra las piezas que faltan; con las 3, se construye (2,5 s) y activa `craft_sentry_built`. |
+| **Torreta** | `script_model` | `montecalo_sentry_gun` | Punto de montaje en Boxes. Gira en Yaw/Pitch hacia el objetivo: el modelo debe mirar a +X (si no, ajustar `SENTRY_YAW_OFFSET`). Dispara desde 40 u sobre su origen. |
+| **Activación de la Torreta** | `trigger_use` | `montecalo_sentry_trigger` | Junto a la torreta. Coste `1000`, activa `45` s, recarga `60` s. Radio de detección `1200` u con línea de visión. Las bajas cuentan para quien la activó. |
+| **Mesa de Nitro** | `trigger_use` (+ modelo de mesa/bombona) | `craft_bench_overdrive` | Construida, la propia mesa vende **Nitro de Circuito**: coste `750`, `20` s de velocidad ×1.3, cooldown de `60` s por jugador. Se pierde al caer abatido. Sugerencia: Paddock. |
+
+**Flags:** `craft_sentry_built`, `craft_overdrive_built`, `sentry_active`. **Notifies:** `montecalo_craft_part_picked`, `montecalo_craft_built`. **FX opcional:** si se define `level._effect["montecalo_sentry_flash"]`, se usa como fogonazo de la torreta.
+
+---
+
+## 13. Secretos: Canción Secreta y Radios de Lore (`_zm_montecalo_secrets.gsc`)
+
+| Elemento | Tipo de Entidad | `targetname` | `script_int` | Detalles |
+| :--- | :--- | :--- | :--- | :--- |
+| **Objetos de la canción** (x3 recomendado) | `trigger_use` (+ modelo: osito, altavoz, trofeo...) | `montecalo_music_ee` | — | Sin texto de ayuda (es un secreto). Cada uno se activa una vez. Con todos: canción, flag `music_ee_activated` y `+1000` pts al equipo. Funciona con cualquier número de objetos. |
+| **Radio de lore 1** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `1` | Diario de la Dra. Valcárcel (llegada al circuito). |
+| **Radio de lore 2** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `2` | Informe del Capitán Ruiz (perímetro). |
+| **Radio de lore 3** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `3` | Diario de Valcárcel (el brote en boxes). |
+| **Radio de lore 4** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `4` | Canal de evacuación (helicóptero estrellado). Sugerencia: junto al helicóptero. |
+
+Solo suena una radio a la vez; se pueden volver a escuchar. Cada cinta nueva muestra "Cinta de Lore X/N descubierta" (N = radios válidas colocadas). Con todas: flag `lore_all_heard`. Una radio sin `script_int`, duplicada o sin texto en `build_lore_tapes()` se ignora con log.
+
+**Audio pendiente** (alias custom, opcionales): `MUSIC_EE_ALIAS` (canción; hasta definirlo suena un sonido nativo) y `RADIO_STATIC_SOUND` (estática; vacío = silencio), ambos `#define` al inicio del script.
+
+---
+
+## 14. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
 - `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`: Desbloquean la adyacencia entre zonas.
@@ -187,4 +233,6 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
 - `eegg_step_1_done` … `eegg_step_4_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
 - `trial_active` / `trial_cooldown` / `trial_reward_ready`: estado de los Desafíos del Circuito (`_zm_montecalo_trials.gsc`).
+- `craft_sentry_built` / `craft_overdrive_built` / `sentry_active`: Taller de Boxes (`_zm_montecalo_craftables.gsc`, `_sentry.gsc`, `_overdrive.gsc`).
+- `music_ee_activated` / `lore_all_heard`: secretos de exploración (`_zm_montecalo_secrets.gsc`).
 - `dog_round`: Flag de `_zm_ai_dogs`, activo durante las rondas de perros (lo usa la Luna de Sangre).
