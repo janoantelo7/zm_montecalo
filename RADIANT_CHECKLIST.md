@@ -80,8 +80,9 @@ Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_s
 | **3** | Baliza 2 | `trigger_use` | `eegg_beacon` | `script_int` = `2` | **Nueva.** |
 | **3** | Baliza 3 | `trigger_use` | `eegg_beacon` | `script_int` = `3` | **Nueva.** Si falta alguna (o su `script_int`), el Easter Egg se detiene en este paso. |
 | **4** | Área del helicóptero | `trigger_use` + (opcional) `trigger_multiple` | `heli_exfil_trigger` / `heli_exfil_zone` | Ver sección 5 | Reutiliza el área de la extracción. Empieza en la **siguiente** ronda: al terminarla debe haber ≥1 jugador vivo (no caído) en el área; si no, se repite. Sin `heli_exfil_trigger`, el Easter Egg se detiene. |
+| **Recompensa** | Punto de power-up *(opcional)* | `script_struct` | `eegg_reward_drop` | — | Al completar el Easter Egg (`_zm_montecalo_eegg_reward.gsc`) suelta aquí un power-up `free_perk` (o `full_ammo` si no está registrado). Si no existe, solo se hace log. Colócalo en un sitio accesible y con nav mesh, p. ej. junto al helicóptero. |
 
-**Flags:** `eegg_step_1_done` … `eegg_step_4_done`, `eegg_complete`. **Notifies:** `montecalo_eegg_beacon_activated`, `montecalo_eegg_beacons_done`, `montecalo_eegg_complete`. **Gancho de recompensa** (opcional): `level.montecalo_eegg_reward_func = &mi_modulo::recompensa;`.
+**Flags:** `eegg_step_1_done` … `eegg_step_4_done`, `eegg_complete`. **Notifies:** `montecalo_eegg_beacon_activated`, `montecalo_eegg_beacons_done`, `montecalo_eegg_complete`. **Recompensa** (`_zm_montecalo_eegg_reward.gsc`, vía `level.montecalo_eegg_reward_func`): a cada jugador válido +5000 puntos, munición máxima y todas las perks registradas que no tenga (Perkaholic).
 
 ---
 
