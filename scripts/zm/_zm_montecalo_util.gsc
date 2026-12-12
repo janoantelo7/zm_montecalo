@@ -18,7 +18,7 @@
 // Log en consola con prefijo de modulo, p.ej. log( "[Craft] ", "texto" ).
 function log( str_prefix, str_msg )
 {
-	PrintLn( str_prefix + str_msg );
+	/# PrintLn( str_prefix + str_msg ); #/
 }
 
 // Crea un flag de nivel si aun no existe.
