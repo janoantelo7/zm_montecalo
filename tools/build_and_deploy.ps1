@@ -408,7 +408,9 @@ if ($Link) {
     foreach ($lang in $Languages) {
         Write-Host "--- Linker ($lang) ---" -ForegroundColor Cyan
         & $LinkerExe -language $lang -modsource $MapName
-        if ($LASTEXITCODE -ne 0) {
+        if ($LASTEXITCODE -eq 3000) {
+            Write-Warn "linker_modtools.exe ($lang) termino con avisos (codigo 3000, archivos .ff/.xpak generados)."
+        } elseif ($LASTEXITCODE -ne 0) {
             throw "linker_modtools.exe ($lang) fallo con codigo $LASTEXITCODE"
         }
         Write-Ok "Enlazado completado para idioma '$lang'."

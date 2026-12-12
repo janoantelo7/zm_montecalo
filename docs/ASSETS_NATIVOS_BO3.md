@@ -18,8 +18,7 @@ Referencia rápida de modelos (`misc_model`) y materiales nativos **verificados 
 | :--- | :--- | :--- |
 | Neumáticos apilables | `p7_tire_rubber_worn` | Apilar cada `+14` u. en Z y rotar Yaw aleatoriamente |
 | Guardarraíl metálico | `p7_road_guard_metal` | Sustituye `1WALL15` en bordes de pista |
-| Barrera de hormigón | `p7_barricade_concrete_modular_01` | Muros de seguridad del paddock/chicanes |
-| Vallas / puertas metálicas | `p7_barricade_metal_gate_01` / `p7_barricade_metal_gate_02` | Accesos y cierres de zonas comprables |
+| Barrera de hormigón | `p7_barricade_concrete_modular_01` | Muros de seguridad del paddock/chicanes y sellos permanentes (verificado con `cod2map64`) |
 
 ## 3. Materiales Nativos para Suelo Jugable (`000_Global/01_Suelo_Jugable`)
 

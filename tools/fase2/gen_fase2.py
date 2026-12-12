@@ -414,14 +414,117 @@ def main():
         u = u2
     rep.append('volumenes: ' + ', '.join('%s %d' % (z, len(vol_brushes[z])) for z in zones))
 
-    # c2) sellos (clip invisible en el worldspawn)
+    # c2) sellos y clips de curvas nativas (en el worldspawn)
     seal_lines = [B_SEALS]
+    seal_visuals = []
     for c in CFG['cuts']:
         if c['kind'] != 'seal':
             continue
         A, B = extend(c['a'], c['b'], 20)
         zs = [zgr(grid, A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t) for t in np.linspace(0, 1, 9)]
-        seal_lines += brush(oriented_box(A, B, 8, min(zs) - 32, max(zs) + 320), 'clip', comment='fase2_sello %s' % c['label'])
+        z_top = max(zs) + 180
+        # Fase 2.5: los sellos bajo el puente NUNCA pueden superar el tablero (z=281)
+        if c.get('under_bridge') or any(under_deck(p[0], p[1]) for p in (A, B, ((A[0]+B[0])/2, (A[1]+B[1])/2))):
+            z_top = min(z_top, BRIDGE_DECK_Z - 8)
+        seal_lines += brush(oriented_box(A, B, 8, min(zs) - 32, z_top), 'clip', comment='fase2_sello %s' % c['label'])
+        # Modelo visual real en el sello para que no sea un muro invisible
+        if c.get('model'):
+            sa, sb = c['a'], c['b']
+            L = math.hypot(sb[0] - sa[0], sb[1] - sa[1])
+            step = c.get('step', 96)
+            n = max(1, int(math.ceil(L / step)))
+            yaw = yaw_of(sb[0] - sa[0], sb[1] - sa[1])
+            for k in range(n):
+                t = (k + 0.5) / n
+                px, py = sa[0] + (sb[0] - sa[0]) * t, sa[1] + (sb[1] - sa[1]) * t
+                pz = zgr(grid, px, py)
+                seal_visuals += ent([
+                    ('classname', 'misc_model'), ('model', c['model']),
+                    ('origin', '%s %s %s' % (fm(px), fm(py), fm(pz))),
+                    ('angles', '0 %s 0' % fm(yaw)),
+                    ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
+                    ('modelscale', '1'), ('static', '1'),
+                ])
+
+    # Fase 2.5 (Opcion B): curvas de barreras de hormigon + pilas de neumaticos nativos BO3
+    curve_visuals = []
+    for cv in CFG.get('native_curves', []):
+        pts = cv['points']
+        b_model = cv.get('barrier_model', 'p7_barricade_concrete_modular_01')
+        b_step = cv.get('barrier_step', 96)
+        t_model = cv.get('tire_model', 'p7_tire_rubber_worn')
+        t_step = cv.get('tire_step', 44)
+        t_from = cv.get('tire_from_seg', 0)
+        t_stacks = cv.get('tire_stacks', 3)
+        for seg_i in range(len(pts) - 1):
+            sa, sb = pts[seg_i], pts[seg_i + 1]
+            L = math.hypot(sb[0] - sa[0], sb[1] - sa[1])
+            if L < 4:
+                continue
+            ux, uy = (sb[0] - sa[0]) / L, (sb[1] - sa[1]) / L
+            yaw = yaw_of(ux, uy)
+            # Clip solido para el segmento de la curva (colision + NavMesh limpios)
+            zs = [zgr(grid, sa[0] + (sb[0] - sa[0]) * t, sa[1] + (sb[1] - sa[1]) * t) for t in np.linspace(0, 1, 5)]
+            ea, eb = extend(sa, sb, 12)
+            seal_lines += brush(oriented_box(ea, eb, 18, min(zs) - 24, max(zs) + 96), 'clip',
+                                comment='fase2_curva %s_%d' % (cv['label'], seg_i))
+            # Barreras de hormigon a lo largo del segmento
+            nb = max(1, int(math.ceil(L / b_step)))
+            for k in range(nb):
+                t = (k + 0.5) / nb
+                px, py = sa[0] + (sb[0] - sa[0]) * t, sa[1] + (sb[1] - sa[1]) * t
+                pz = zgr(grid, px, py)
+                curve_visuals += ent([
+                    ('classname', 'misc_model'), ('model', b_model),
+                    ('origin', '%s %s %s' % (fm(px), fm(py), fm(pz))),
+                    ('angles', '0 %s 0' % fm(yaw)),
+                    ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
+                    ('modelscale', '1'), ('static', '1'),
+                ])
+            # Pilas de neumaticos en el tramo curvo / vertice
+            if seg_i >= t_from:
+                nt = max(1, int(math.ceil(L / t_step)))
+                # desplazar ligeramente hacia fuera de la pista interior (lado izquierdo del recorrido E->O)
+                nx_, ny_ = -uy * 16.0, ux * 16.0
+                for k in range(nt):
+                    t = (k + 0.5) / nt
+                    px, py = sa[0] + (sb[0] - sa[0]) * t + nx_, sa[1] + (sb[1] - sa[1]) * t + ny_
+                    pz = zgr(grid, px, py)
+                    for st in range(t_stacks):
+                        curve_visuals += ent([
+                            ('classname', 'misc_model'), ('model', t_model),
+                            ('origin', '%s %s %s' % (fm(px), fm(py), fm(pz + st * 14.0))),
+                            ('angles', '0 %d 0' % random.randint(0, 359)),
+                            ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
+                            ('modelscale', '1'), ('static', '1'),
+                        ])
+        rep.append('curva nativa %s: %d tramos' % (cv['label'], len(pts) - 1))
+
+    # Marcos visuales de las 3 barricadas reparables (en worldspawn, contents detail para no interferir con traverse/NavMesh)
+    for c in CFG['cuts']:
+        if c['kind'] != 'barricade':
+            continue
+        sa, sb = c['a'], c['b']
+        mx, my = (sa[0] + sb[0]) / 2.0, (sa[1] + sb[1]) / 2.0
+        mz = zgr(grid, mx, my)
+        L = math.hypot(sb[0] - sa[0], sb[1] - sa[1])
+        ux, uy = (sb[0] - sa[0]) / L, (sb[1] - sa[1]) / L
+        # Dos postes laterales (10 u ancho cada uno) + alfeizar bajo (0..34 u) + dintel (98..112 u)
+        p_l0, p_l1 = (mx - ux * 52, my - uy * 52), (mx - ux * 40, my - uy * 40)
+        p_r0, p_r1 = (mx + ux * 40, my + uy * 40), (mx + ux * 52, my + uy * 52)
+        p_s0, p_s1 = (mx - ux * 42, my - uy * 42), (mx + ux * 42, my + uy * 42)
+        for tag, qa, qb, bz0, bz1 in (
+            ('poste_izq', p_l0, p_l1, mz - 16, mz + 112),
+            ('poste_der', p_r0, p_r1, mz - 16, mz + 112),
+            ('alfeizar', p_s0, p_s1, mz - 16, mz + 34),
+            ('dintel', p_s0, p_s1, mz + 98, mz + 112),
+        ):
+            br = brush(oriented_box(qa, qb, 5, bz0, bz1), 'core_wood_dark',
+                       comment='fase2_barricade_%s_%s' % (c['label'], tag))
+            # Marcar como detail para que no interfiera con el traverse del prefab (despues de layer)
+            br.insert(4, '  contents detail;')
+            seal_lines += br
+
     seal_lines.append(E_SEALS)
     wa, wb = doc.find(G_WORLD)
     doc.lines[wb:wb] = seal_lines
@@ -435,11 +538,48 @@ def main():
     doc = MapDoc(t2)
 
     new = [B_ENTS]
+    new += seal_visuals
+    new += curve_visuals
     for z in zones:
         new += ent([('classname', 'info_volume'), ('script_noteworthy', 'player_volume'), ('target', z + '_spawners'),
                     ('targetname', z), ('layer_note', 'fase2')], vol_brushes[z])
     # quitar el kv inventado (Radiant no lo necesita)
     new = [l for l in new if not l.startswith('"layer_note"')]
+
+    # d0) ventanas / barricadas reparables (Fase 2.5)
+    barricade_count = 0
+    for c in CFG['cuts']:
+        if c['kind'] != 'barricade':
+            continue
+        sa, sb = c['a'], c['b']
+        mx, my = (sa[0] + sb[0]) / 2.0, (sa[1] + sb[1]) / 2.0
+        mz = zgr(grid, mx, my)
+        byaw = c['yaw']
+        sstr = c.get('script_string', 'start_south_barricades')
+        new += ent([
+            ('classname', 'misc_prefab'),
+            ('model', '_prefabs/zm/zm_core/barricade_reciever_wood.map'),
+            ('origin', '%s %s %s' % (fm(mx), fm(my), fm(mz))),
+            ('angles', '0 %s 0' % fm(byaw)),
+            ('script_string', sstr),
+        ])
+        # Spawner exterior de zombis detras de la barricada (+Y local = exterior, cerca para terreno suave)
+        ex = -math.sin(math.radians(byaw))
+        ey = math.cos(math.radians(byaw))
+        rx, ry = mx + ex * 90.0, my + ey * 90.0
+        rz = zgr(grid, rx, ry)
+        new += ent([
+            ('classname', 'script_struct'),
+            ('origin', '%s %s %s' % (fm(rx), fm(ry), fm(rz))),
+            ('angles', '0 %s 0' % fm((byaw - 90) % 360)),
+            ('script_noteworthy', 'riser_location'),
+            ('script_string', sstr),
+            ('targetname', 'start_zone_spawners'),
+            ('_color', '0 1 0'),
+        ])
+        barricade_count += 1
+    if barricade_count:
+        rep.append('barricadas reparables: %d ventanas + %d risers exteriores' % (barricade_count, barricade_count))
 
     # d) escombros comprables
     door_pts = []

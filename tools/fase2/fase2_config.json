@@ -15,11 +15,19 @@
     {"kind": "door", "label": "5", "a": [-700, -1314], "b": [-700, -1566], "snap": false, "zones": ["recta_meta_zone", "paddock_central_zone"], "flag": "enter_paddock_from_recta", "cost": 1250},
     {"kind": "door", "label": "6", "a": [291, -340], "b": [445, -371], "breach": 70, "zones": ["recta_meta_zone", "carretera_heli_zone"], "flag": "enter_carretera_heli", "cost": 1500},
     {"kind": "open", "label": "bar", "a": [1866, -1350], "b": [1975, -1322], "breach": 50, "zones": [], "note": "hueco en el guardarrail al sur del Bar (abre el bar)"},
-    {"kind": "seal", "label": "s1", "a": [1385, -1030], "b": [1385, -1180], "snap": false, "zones": []},
-    {"kind": "seal", "label": "s2", "a": [1385, -1170], "b": [1270, -1260], "snap": false, "zones": []}
+    {"kind": "barricade", "label": "barricade_south_1", "a": [1204, -1733], "b": [1302, -1701], "breach": 55, "zones": [], "yaw": 197.65, "script_string": "start_south_barricades", "note": "Fase 2.5: ventana reparable 1 a ras del guardarrail azul"},
+    {"kind": "barricade", "label": "barricade_south_2", "a": [1664, -1589], "b": [1762, -1557], "breach": 55, "zones": [], "yaw": 197.65, "script_string": "start_south_barricades", "note": "Fase 2.5: ventana reparable 2 a ras del guardarrail azul"},
+    {"kind": "barricade", "label": "barricade_south_3", "a": [2124, -1442], "b": [2222, -1410], "breach": 55, "zones": [], "yaw": 197.65, "script_string": "start_south_barricades", "note": "Fase 2.5: ventana reparable 3 a ras del guardarrail azul"},
+    {"kind": "seal", "label": "s1", "a": [1385, -1030], "b": [1385, -1180], "snap": false, "zones": [], "model": "p7_barricade_concrete_modular_01", "step": 96, "under_bridge": true},
+    {"kind": "seal", "label": "s2", "a": [1385, -1170], "b": [1270, -1260], "snap": false, "zones": [], "model": "p7_barricade_concrete_modular_01", "step": 96, "under_bridge": true},
+    {"kind": "seal", "label": "s3", "a": [2735, -1268], "b": [2960, -1196], "snap": false, "zones": [], "model": "p7_barricade_concrete_modular_01", "step": 96, "note": "Fase 2.5: cierra el boquete abierto al este de la valla sur (Foto 2)"}
   ],
+  "mesh_lifts": [
+    {"model": "mc_barr_props_guardrails", "x0": 1315, "x1": 1430, "y0": -1675, "y1": -1390, "z_min": 260, "dz": 36.0, "note": "Fase 2.5: sube +36 u la pantalla/arco de meta para pasar de pie comodamente"}
+  ],
+  "native_curves": [],
   "bridge_door": {"label": "7", "u": -300, "zones": ["start_zone", "paddock_central_zone"], "flag": "enter_paddock_from_bridge", "cost": 1500},
-  "spawners": {"start_zone": [6, 3], "recta_meta_zone": [6, 3], "curva_sur_zone": [8, 3], "paddock_central_zone": [6, 3], "carretera_heli_zone": [5, 2]},
+  "spawners": {"start_zone": [4, 3], "recta_meta_zone": [6, 3], "curva_sur_zone": [8, 3], "paddock_central_zone": [6, 3], "carretera_heli_zone": [5, 2]},
   "perks": {
     "{C928822F-A511-4A5B-8917-315DD36C441E}": {"name": "quick_revive", "zone": "start_zone", "target": [1500, -1180]},
     "{857BDCD7-4531-4F22-9810-7BAFA84FDF40}": {"name": "juggernog", "zone": "curva_sur_zone", "target": [-1650, -1350]},
