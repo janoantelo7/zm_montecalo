@@ -1,6 +1,6 @@
 # zm_moontecalo — Requisitos de Blender
 
-Para trabajar en los assets 3D de este proyecto (`zm_moontecalo` / Call of Duty: Black Ops III) en **Blender 5.1+** (probado en Blender 5.3.1), es necesario tener instalados y activados los siguientes **2 addons**:
+Para trabajar en los assets 3D de este proyecto (`zm_montecalo` / Call of Duty: Black Ops III) en **Blender 5.1+** (probado en Blender 5.3.1), es necesario tener instalados y activados los siguientes **2 addons**:
 
 ## 1. Blender Lab MCP (Oficial)
 Permite conectar un cliente/agente MCP (como Antigravity) con la instancia activa de Blender.
