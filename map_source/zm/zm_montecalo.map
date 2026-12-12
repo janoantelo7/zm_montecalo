@@ -4,6 +4,8 @@ iwmap 4
 "000_Global/00_Graybox_Ref" flags 
 "000_Global/02_Edificios" flags 
 "000_Global/03_Barreras" flags 
+"000_Global/01_Suelo_Jugable" flags 
+"000_Global/04_Entorno_Nativo" flags 
 "000_Global/No Comp" flags hidden ignore 
 "The Map" flags expanded 
 // entity 0
@@ -894,6 +896,111 @@ guid "{B3030009-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/03_Barreras"
 "classname" "misc_model"
 "model" "mc_barr_props_guardrails"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 54
+{
+guid "{B4040001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/04_Entorno_Nativo"
+"classname" "misc_model"
+"model" "p7_foliage_tree_albizia_tall_full_sway"
+"origin" "2350 -1320 204"
+"angles" "0 25 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 55
+{
+guid "{B4040002-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/04_Entorno_Nativo"
+"classname" "misc_model"
+"model" "p7_foliage_tree_albizia_tall_full_sway"
+"origin" "2520 -950 204"
+"angles" "0 140 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.1"
+"static" "1"
+}
+// entity 56
+{
+guid "{B4040003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/04_Entorno_Nativo"
+"classname" "misc_model"
+"model" "p7_foliage_tree_olive_small_sway"
+"origin" "1550 -1420 198"
+"angles" "0 60 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 57
+{
+guid "{B4040004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/04_Entorno_Nativo"
+"classname" "misc_model"
+"model" "p7_foliage_hedge_box_128_48_60_sway"
+"origin" "2050 -1260 204"
+"angles" "0 0 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 58
+{
+guid "{B4040005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/04_Entorno_Nativo"
+"classname" "misc_model"
+"model" "p7_foliage_hedge_box_128_48_60_sway"
+"origin" "2178 -1260 204"
+"angles" "0 0 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 59
+{
+guid "{B4040006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/04_Entorno_Nativo"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "1660 -1160 204"
+"angles" "0 15 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 60
+{
+guid "{B4040007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/04_Entorno_Nativo"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "1660 -1160 218"
+"angles" "0 80 0"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"

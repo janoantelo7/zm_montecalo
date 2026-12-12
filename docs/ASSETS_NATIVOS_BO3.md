@@ -1,0 +1,31 @@
+# Catálogo de Assets Nativos de BO3 Radiant (`zm_montecalo`)
+
+Referencia rápida de modelos (`misc_model`) y materiales nativos **verificados en `gdt.db`** de esta instalación de Call of Duty: Black Ops III Mod Tools para vestir el circuito de Montecalo ([Google Maps](https://maps.app.goo.gl/W8uqh5Huys8PSYg16)) sin importar props genéricos desde Assetto Corsa.
+
+## 1. Vegetación y Entorno (`000_Global/04_Entorno_Nativo`)
+
+| Uso en Montecalo | Modelo nativo BO3 (`Models` en Radiant) | Notas |
+| :--- | :--- | :--- |
+| Árboles grandes (perímetro/bosque) | `p7_foliage_tree_albizia_tall_full_sway` | Con animación de viento (*sway*) y LODs nativos |
+| Árboles medianos / claros | `p7_foliage_tree_olive_small_sway` / `p7_foliage_tree_olive_small` | Ideal para variar alturas y siluetas |
+| Seto de la recta (`SETO_RECTA`) | `p7_foliage_hedge_box_128_48_60_sway` | Bloques de 128 u. de largo; duplicar con `Space` |
+| Seto bajo / bordes | `p7_foliage_hedge_box_128_48_36_sway` / `p7_foliage_hedge_box_48_48_36_vibrant` | Variantes con verde más vivo |
+| Arbusto redondo | `p7_foliage_hedge_round_48_48_36_vibrant` | Relleno junto al Bar y parking |
+
+## 2. Neumáticos, Barreras y Circuito
+
+| Uso en Montecalo | Modelo nativo BO3 (`Models` en Radiant) | Notas |
+| :--- | :--- | :--- |
+| Neumáticos apilables | `p7_tire_rubber_worn` | Apilar cada `+14` u. en Z y rotar Yaw aleatoriamente |
+| Guardarraíl metálico | `p7_road_guard_metal` | Sustituye `1WALL15` en bordes de pista |
+| Barrera de hormigón | `p7_barricade_concrete_modular_01` | Muros de seguridad del paddock/chicanes |
+| Vallas / puertas metálicas | `p7_barricade_metal_gate_01` / `p7_barricade_metal_gate_02` | Accesos y cierres de zonas comprables |
+
+## 3. Materiales Nativos para Suelo Jugable (`000_Global/01_Suelo_Jugable`)
+
+Usar sobre *Brushes* y *Terrain Patches* calcados encima de `000_Global/00_Graybox_Ref` para que el **NavMesh** de zombis funcione correctamente:
+
+- **Asfalto de pista:** `t7_asphalt_damaged_dark_wet_nw`, `t7_asphalt_damaged_dark_wet`, `t7_asphalt_dirty_dark_desert`
+- **Paddock / zona Bar:** `t7_concrete_floor_sealed_01_warm`, `t7_concrete_floor_sealed_01_warm_drk`
+- **Césped interior:** `t7_grass_lawn_medium_small_green`, `t7_grass_lawn_medium_small_green_vibrant`, `t7_grass_crab_low_sparse_green`
+- **Tierra / taludes:** `t7_dirt_grassy_forest_ground`, `t7_dirt_rocky_01_blend`
