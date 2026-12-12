@@ -41,11 +41,11 @@ PLAY_X = (-2048.0, 2944.0)
 PLAY_Y = (-2432.0, -128.0)
 
 CELL = 8.0          # resolucion de la planta
-FILL = 0.62         # relleno minimo del rectangulo orientado
-MIN_LONG = 40.0     # no partir trozos mas cortos que esto
+FILL = 0.78         # relleno minimo del rectangulo orientado (Fase 2.5: evita muros invisibles en esquinas/curvas)
+MIN_LONG = 28.0     # no partir trozos mas cortos que esto
 MIN_THICK = 12.0    # grosor minimo del brush
-PAD = 2.0           # holgura alrededor de la geometria
-TOP_EXTRA = 56.0    # el clip sube por encima de la barrera (evita saltarla)
+PAD = 1.0           # holgura alrededor de la geometria
+TOP_EXTRA = 48.0    # el clip sube por encima de la barrera (evita saltarla sin sobresalir de mas)
 BOTTOM_EXTRA = 16.0
 MIN_CELLS = 3       # ignora tornillos/detalles diminutos
 
@@ -111,7 +111,7 @@ def min_rect(points):
     return best
 
 
-def raster(v, t, zcut):
+def raster(v, t, zcut, model_name=None):
     cells = {}
     for idx, o, m in t:
         if max(idx) >= len(v):
@@ -121,6 +121,13 @@ def raster(v, t, zcut):
         if zcut is not None and zmin > zcut:
             continue
         xs = [p[0] for p in P]; ys = [p[1] for p in P]
+        # Fase 2.5: pantalla/arco de meta sobre la pista (mc_barr_props_guardrails, X 1310..1435, Y -1680..-1385):
+        # ignorar el travesano aereo (zmin >= 255) para que solo los dos postes laterales tengan clip
+        # y el jugador pueda pasar de pie sin agacharse por debajo de la pantalla.
+        if model_name == 'mc_barr_props_guardrails' and zmin >= 255.0:
+            mx = sum(xs) / 3.0; my = sum(ys) / 3.0
+            if 1310.0 <= mx <= 1435.0 and -1680.0 <= my <= -1385.0:
+                continue
         i0, i1 = int(math.floor(min(xs)/CELL)), int(math.floor(max(xs)/CELL))
         j0, j1 = int(math.floor(min(ys)/CELL)), int(math.floor(max(ys)/CELL))
         area = (xs[1]-xs[0])*(ys[2]-ys[0]) - (ys[1]-ys[0])*(xs[2]-xs[0])
@@ -286,13 +293,39 @@ def bridge_walkable_brushes():
     return res
 
 
+def bridge_local(x, y):
+    cx, cy, a = BRIDGE_AXIS
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    dx, dy = x - cx, y - cy
+    return dx * c + dy * s, -dx * s + dy * c
+
+
+def in_bridge_ramp_corridor(x, y, pad_w=16.0, pad_u=14.0):
+    """True si (x, y) cae dentro de las rampas oeste/este transitables del puente."""
+    u, w = bridge_local(x, y)
+    if abs(w) > BRIDGE_HALF_W + pad_w:
+        return False
+    return (-505.0 - pad_u <= u < -300.0 + 4.0) or (320.0 - 4.0 < u <= 495.0 + pad_u)
+
+
+def under_bridge_deck(x, y, pad_w=14.0, pad_u=12.0):
+    """True si (x, y) cae bajo el tablero del puente (donde los clips deben topar en z=281)."""
+    u, w = bridge_local(x, y)
+    return (-300.0 - pad_u <= u <= 320.0 + pad_u) and abs(w) <= BRIDGE_HALF_W + pad_w
+
+
 def build(bridge_mode):
     specs = list(MODELS) + [BRIDGE[bridge_mode]]
     brushes = []; stats = []
     for name, folder, zcut in specs:
         path = os.path.join(MODEL_DIR, folder, name + '.XMODEL_BIN')
         v, t = parse(path)
-        cells = raster(v, t, zcut)
+        cells = raster(v, t, zcut, model_name=name)
+        if bridge_mode == 'walkable' and name != 'mc_bldg_bridge':
+            # Fase 2.5: quitar celdas de barreras dentro de las rampas/escaleras del puente
+            # para que sus clips nunca atraviesen la escalera (las rampas ya son macizas hasta el suelo).
+            cells = {q: zv for q, zv in cells.items()
+                     if not in_bridge_ramp_corridor((q[0] + 0.5) * CELL, (q[1] + 0.5) * CELL)}
         pieces = []
         for g in comps(cells):
             if len(g) < MIN_CELLS:
@@ -306,12 +339,18 @@ def build(bridge_mode):
                 continue
             z0 = min(cells[q][0] for q in g) - BOTTOM_EXTRA
             z1 = max(cells[q][1] for q in g) + TOP_EXTRA
-            if name == 'mc_bldg_bridge' and bridge_mode == 'walkable':
-                # solo el pilar central, y sin atravesar el tablero
-                if math.hypot(cx - BRIDGE_AXIS[0], cy - BRIDGE_AXIS[1]) > 150:
-                    continue
-                z1 = min(z1, BRIDGE_DECK_Z - BRIDGE_DECK_THICK)
+            if bridge_mode == 'walkable':
+                if name == 'mc_bldg_bridge':
+                    # solo el pilar central, y sin atravesar el tablero
+                    if math.hypot(cx - BRIDGE_AXIS[0], cy - BRIDGE_AXIS[1]) > 150:
+                        continue
+                    z1 = min(z1, BRIDGE_DECK_Z - BRIDGE_DECK_THICK)
+                elif any(under_bridge_deck(p[0], p[1]) for p in pts + [(cx, cy)]):
+                    # Fase 2.5: ningun clip de barrera bajo el tablero puede subir por encima del suelo del tablero
+                    z1 = min(z1, BRIDGE_DECK_Z - BRIDGE_DECK_THICK)
             z0 = round(z0); z1 = round(z1)
+            if z1 <= z0 + 2:
+                continue
             brushes.append((name, [(p[0], p[1], z0) for p in pts] + [(p[0], p[1], z1) for p in pts]))
         stats.append((name, len(cells), len(brushes) - n0))
     if bridge_mode == 'walkable':

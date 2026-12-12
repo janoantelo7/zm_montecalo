@@ -276,30 +276,34 @@ def brushes():
 TABLES = [(110, 270), (270, 285), (430, 285)]
 
 
-def ent_model(model, s, t, zz, yaw_off=0.0, scale=1.0):
+def ent_model(model, s, t, zz, yaw_off=0.0, scale=1.0, pitch=0.0, roll=0.0):
     x, y = W2(s, t)
     yaw = (WALL_YAW + yaw_off) % 360
     return [
         f'layer "{LAYER}"', '"classname" "misc_model"', f'"model" "{model}"',
-        f'"origin" "{fmt(x)} {fmt(y)} {fmt(zz)}"', f'"angles" "0 {fmt(yaw)} 0"',
+        f'"origin" "{fmt(x)} {fmt(y)} {fmt(zz)}"', f'"angles" "{fmt(pitch)} {fmt(yaw)} {fmt(roll)}"',
         '"lightingstate1" "1"', '"lightingstate2" "1"', '"lightingstate3" "1"', '"lightingstate4" "1"',
         f'"modelscale" "{fmt(scale)}"', '"static" "1"',
     ]
 
 
-def ent_light(name, s, t, zz, color="1 0.78 0.55", radius=260, stops=17):
+def ent_light(name, s, t, zz, color="0.72 0.96 0.90", radius=220, stops=10.5, spot=True, fov_outer=115, fov_inner=45):
     x, y = W2(s, t)
-    return [
+    light_type = "PRIMARY_SPOT" if spot else "PRIMARY_OMNI"
+    out = [
         f'layer "{LAYER}"', '"classname" "light"', '"PRIMARY_NOSHADOWMAP" "0"', f'"_color" "{color}"',
         '"animmode" "loop"', '"animscale" "1"', '"bulbRadius" "0.01"', '"culling_cutoff" "400"',
         '"culling_falloff" "500"', '"def" "white_light"', '"dirSpan" "100 100 100"', '"exploderFade" "1"',
         f'"name" "{name}"', f'"origin" "{fmt(x)} {fmt(y)} {fmt(zz)}"', f'"radius" "{radius}"',
-        '"shadowUpdate" "Never"', f'"stops" "{stops}"', '"ENABLE_FALLOFF" "1"', '"PRIMARY_TYPE" "PRIMARY_OMNI"',
-        '"client_server" "ClientSide"', '"def_tile" "1 1"', '"excludeDedicated" "Off"', '"falloffdistance" "12"',
-        '"far_edge" "0.95"', '"fov_outer" "90"', '"lightingstate1" "1"', '"lightingstate2" "1"',
-        '"lightingstate3" "1"', '"lightingstate4" "1"', '"penumbraRadius" "1.5"', '"roundness" "0.5"',
+        '"shadowUpdate" "Never"', f'"stops" "{stops}"', '"ENABLE_FALLOFF" "1"', f'"PRIMARY_TYPE" "{light_type}"',
+        '"client_server" "ClientSide"', '"def_tile" "1 1"', '"excludeDedicated" "Off"', '"falloffdistance" "24"',
+        '"far_edge" "0.95"', f'"fov_outer" "{fov_outer}"', f'"fov_inner" "{fov_inner}"', '"lightingstate1" "1"', '"lightingstate2" "1"',
+        '"lightingstate3" "1"', '"lightingstate4" "1"', '"penumbraRadius" "2.5"', '"roundness" "0.5"',
         '"shadowmapScale" "1"', '"superellipse" "0.75 1 0.75 1"', '"volumetricSampleCount" "8"', '"spawnflags" "66"',
     ]
+    if spot:
+        out.append('"angles" "90 0 0"')
+    return out
 
 
 def ent_probe(s, t, zz):
@@ -351,12 +355,25 @@ def entities():
     ents.append(ent_model("p7_debris_trash_paper_02", 205, 330, z + 0.5, yaw_off=45))
     ents.append(ent_model("p7_debris_trash_paper_04", 60, 180, z + 0.5, yaw_off=200))
     ents.append(ent_model("p7_trashcan_metal_modern_paper", -100, 290, z, yaw_off=0))
-    # Luz calida interior y probe de reflejos
-    ents.append(ent_light("bar_light_oeste", 80, 200, 335))
-    ents.append(ent_light("bar_light_centro", 300, 190, 340))
-    ents.append(ent_light("bar_light_barra", 320, 60, 335, radius=220))
-    ents.append(ent_light("bar_light_este", 480, 230, 340))
-    ents.append(ent_light("bar_light_puerta", -120, 300, 330, radius=180))
+    # Iluminacion nocturna (Fase 2.5): 3 focos LED en el techo (por debajo de las vigas) +
+    # 2 focos de obra en el suelo (conjunto nativo de The Giant) equilibrados para no quemar las paredes blancas.
+    for fx_s, fx_t in ((270, 225), (310, 68), (85, 145)):
+        ents.append(ent_model("p7_light_metal_recessed_led", fx_s, fx_t, CEIL_Z - 1, yaw_off=0))
+    ents.append(ent_light("bar_light_centro", 270, 225, CEIL_Z - 14, color="0.72 0.96 0.90", radius=255, stops=10.5, spot=True, fov_outer=128, fov_inner=52))
+    ents.append(ent_light("bar_light_barra", 310, 68, CEIL_Z - 14, color="0.96 0.80 0.56", radius=215, stops=10.2, spot=True, fov_outer=120, fov_inner=48))
+    ents.append(ent_light("bar_light_entrada", 85, 145, CEIL_Z - 14, color="0.70 0.94 0.90", radius=200, stops=9.8, spot=True, fov_outer=118, fov_inner=45))
+    # Focos de obra en el suelo (conjunto nativo de The Giant: base + soporte + carcasa)
+    # PRIMARY_OMNI a stops 10.8-11.0 (punto medio entre 10.0 casi invisible y 12.6 sobreexpuesto).
+    for wl_name, ws, wt, wyaw, wcol, wrad, wstops in (
+        ("bar_worklight_este", 445, 275, 225, "1.0 0.90 0.72", 260, 11.0),
+        ("bar_worklight_oeste", -40, 250, -30, "0.86 0.96 1.0", 250, 10.8),
+    ):
+        ents.append(ent_model("p7_zm_der_light_spot_base_plate", ws, wt, z, yaw_off=wyaw))
+        ents.append(ent_model("p7_zm_der_light_spot_frame", ws, wt, z + 4, yaw_off=wyaw))
+        ents.append(ent_model("p7_zm_der_light_spot_housing", ws, wt, z + 22, yaw_off=wyaw, pitch=-20))
+        rad = math.radians(wyaw)
+        ents.append(ent_light(wl_name, ws + math.cos(rad) * 20, wt + math.sin(rad) * 20, z + 30,
+                              color=wcol, radius=wrad, stops=wstops, spot=False))
     # Sin reflection probe propio: un probe sin brushes da 'Multi-face probe has an unclosed shape' al iluminar.
     return ents
 
@@ -385,11 +402,16 @@ def main():
                             f'"000_Global/04_Entorno_Nativo" flags \n"{LAYER}" flags \n', 1)
         assert f'"{LAYER}"' in text, "no se pudo anadir la capa"
 
-    # 4) brushes dentro del worldspawn (antes del cierre tras END_AUTO...)
-    marker = "// === END_AUTO_MONTECALO_GROUND_AND_CLIPS ===\n}\n"
-    assert marker in text, "no encuentro el final del worldspawn"
+    # 4) brushes dentro del worldspawn (idempotente antes o despues de FASE1_CLIPS)
     block = BEGIN + "\n" + "\n".join(brushes()) + "\n" + END + "\n"
-    text = text.replace(marker, "// === END_AUTO_MONTECALO_GROUND_AND_CLIPS ===\n" + block + "}\n", 1)
+    anchor_f1 = "// === END_AUTO_MONTECALO_FASE1_CLIPS ===\n"
+    anchor_g = "// === END_AUTO_MONTECALO_GROUND_AND_CLIPS ===\n"
+    if anchor_f1 in text:
+        text = text.replace(anchor_f1, anchor_f1 + block, 1)
+    elif anchor_g in text:
+        text = text.replace(anchor_g, anchor_g + block, 1)
+    else:
+        raise AssertionError("no encuentro el ancla en worldspawn para insertar el Bar")
 
     # 5) entidades al final
     last = max(int(m) for m in re.findall(r"^// entity (\d+)$", text, flags=re.M))

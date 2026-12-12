@@ -32,12 +32,23 @@ MODELS = ['mc_barr_tyres_west', 'mc_barr_tyres_east', 'mc_barr_plastic_curves', 
 ORIG_DIR = os.path.join(os.path.expanduser('~'), 'Documents', 'zm_montecalo_backups', 'model_originals')
 
 
-def save_without(src_bytes, drop, dst):
+def save_modified(src_bytes, drop, lifts, dst):
+    """Guarda un XMODEL_BIN eliminando triangulos `drop` y elevando vertices segun `lifts`."""
     d = bytearray(src_bytes)
-    cnt_off = None; tris = []
-    i = 0
+    cnt_off = None; tris = []; lifted = 0
+    i = 0; v_idx = 0
     while i < len(d) - 8:
         t, p = struct.unpack_from('<HH', d, i)
+        if t == 0x9383 and p == 0:
+            if v_idx > 0 and lifts:
+                vx, vy, vz = struct.unpack_from('<3f', d, i + 4)
+                for lf in lifts:
+                    if lf['x0'] <= vx <= lf['x1'] and lf['y0'] <= vy <= lf['y1'] and vz >= lf['z_min']:
+                        struct.pack_into('<f', d, i + 12, vz + lf['dz'])
+                        lifted += 1
+                        break
+            v_idx += 1
+            i += 16; continue
         if t == 0xBE92 and p == 0 and cnt_off is None:
             cnt_off = i + 4
         if t == 0x562F and struct.unpack_from('<H', d, i + 4)[0] == 0x8F03:
@@ -60,22 +71,29 @@ def save_without(src_bytes, drop, dst):
     assert lz4_block(bytes(out), L) == bytes(d)
     with open(dst, 'wb') as fh:
         fh.write(b'*LZ4*' + struct.pack('<I', L) + bytes(out))
-    return n, n - len(drop)
+    return n, n - len(drop), lifted
+
+
+def load_cfg():
+    return json.load(open(os.path.join(HERE, 'fase2_config.json'), encoding='utf-8-sig'))
 
 
 def breaches():
-    cfg = json.load(open(os.path.join(HERE, 'fase2_config.json'), encoding='utf-8-sig'))
-    return [c for c in cfg['cuts'] if c.get('breach')]
+    return [c for c in load_cfg()['cuts'] if c.get('breach')]
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args()
     os.makedirs(ORIG_DIR, exist_ok=True)
+    cfg = load_cfg()
+    lifts_by_model = {}
+    for lf in cfg.get('mesh_lifts', []):
+        lifts_by_model.setdefault(lf['model'], []).append(lf)
     rects = []
-    for c in breaches():
+    for c in [c for c in cfg['cuts'] if c.get('breach')]:
         (ax, ay), (bx, by) = c['a'], c['b']
         L = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / L, (by - ay) / L
-        rects.append((c['label'], ax, ay, ux, uy, L, c['breach']))
+        rects.append((c['label'], ax, ay, ux, uy, L, c['breach'], set(c['models']) if c.get('models') else None))
     for name in MODELS:
         live = os.path.join(BO3, 'model_export', 'zm_montecalo', FOLDER, name + '.XMODEL_BIN')
         orig = os.path.join(ORIG_DIR, name + '.XMODEL_BIN')
@@ -86,7 +104,9 @@ def main():
         for k, (idx, o, m) in enumerate(t):
             P = [v[i] for i in idx]
             hit = False
-            for lbl, ax, ay, ux, uy, L, d in rects:
+            for lbl, ax, ay, ux, uy, L, d, only_models in rects:
+                if only_models is not None and name not in only_models:
+                    continue
                 # muestreo del triangulo: quita tambien los triangulos largos que cruzan el hueco
                 for w0 in (0, .25, .5, .75, 1):
                     for w1 in (0, .25, .5, .75, 1):
@@ -102,16 +122,19 @@ def main():
                         break
                 if hit:
                     drop.append(k); break
-        if not drop:
+        model_lifts = lifts_by_model.get(name, [])
+        if not drop and not model_lifts:
             if not a.dry_run:
                 for dst in (live, os.path.join(REPO, 'model_export', 'zm_montecalo', FOLDER, name + '.XMODEL_BIN')):
                     shutil.copy2(orig, dst)
             continue
-        print('[CUT] %s: quito %d de %d triangulos' % (name, len(drop), len(t)))
         if not a.dry_run:
             raw = load(orig)
-            save_without(raw, drop, live)
+            _, _, lifted = save_modified(raw, drop, model_lifts, live)
             shutil.copy2(live, os.path.join(REPO, 'model_export', 'zm_montecalo', FOLDER, name + '.XMODEL_BIN'))
+            print('[CUT] %s: quito %d de %d triangulos, elevo %d vertices' % (name, len(drop), len(t), lifted))
+        else:
+            print('[CUT] %s: quitaria %d de %d triangulos (lifts=%d)' % (name, len(drop), len(t), len(model_lifts)))
 
 
 if __name__ == '__main__':

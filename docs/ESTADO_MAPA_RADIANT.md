@@ -2,7 +2,7 @@
 
 Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD / `RADIANT_CHECKLIST.md` si afecta a ellos), para que los dos sepamos qué hay en el `.map` sin tener que abrir Radiant.
 
-Última actualización: 2026-12-12 (Fase 2, rama `feat/radiant-fase2-loop`: 5 zonas, 7 escombros, spawners, perks, cajas y wallbuys).
+Última actualización: 2026-12-13 (Fase 2.5, rama `feat/fase2-5-fixes`: iluminación nocturna del Bar con focos de obra, despeje del puente, pantalla de meta y sellos visuales `s1`/`s2`/`s3`, 3 barricadas reparables en la valla sur y sincronización de `03_barreras`).
 
 ---
 
@@ -12,12 +12,12 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | :--- | :--- | :--- |
 | `000_Global/00_Graybox_Ref` (`hidden ignore`) | 5 XModels graybox del Bloque 1 (solo referencia, no se compilan) | `tools/blender/export_block1_graybox.py` |
 | `000_Global/01_Suelo_Jugable` | 32 Terrain Patches 9×9 (25 asfalto + 7 césped), `X -2048..2944`, `Y -2432..-128` | `tools/blender/generate_playable_ground_and_clips.py` |
-| `000_Global/01_Colisiones_Clip` | 5 clips base (4 muros perimetrales + cartel del cordón) **+ 1032 clips de la Fase 1** | base: `generate_playable_ground_and_clips.py`; Fase 1: `tools/fase1/gen_fase1_clips.py` |
+| `000_Global/01_Colisiones_Clip` | 5 clips base (4 muros perimetrales + cartel del cordón) **+ 3334 clips de alta precisión (Fase 1 + 2.5)** | base: `generate_playable_ground_and_clips.py`; Fase 1/2.5: `tools/fase1/gen_fase1_clips.py` |
 | `000_Global/02_Edificios` | `mc_bldg_cartel_bar`, `mc_bldg_cartel_cordon`, `mc_bldg_placa_montecalo`, `mc_bldg_bridge`, `mc_bldg_box_west`, `mc_bldg_box_east` | `export_block2_buildings.py` |
-| `000_Global/03_Barreras` | 9 XModels de barreras (`BulletCollisionLOD None`: la colisión la dan los clips) | `export_block3_barriers.py` |
+| `000_Global/03_Barreras` | 9 XModels de barreras (`BulletCollisionLOD None`: la colisión la dan los clips; recortados en puertas 3/6, Bar y 3 barricadas sur) | `export_block3_barriers.py` + `tools/fase2/cut_barriers.py` |
 | `000_Global/04_Entorno_Nativo` | Árboles, setos y neumáticos nativos de muestra | a mano |
-| `000_Global/05_Interior_Bar` | Edificio del Bar hecho con brushes nativos + interior (barra, taburetes, mesas, nevera, 5 luces) | `tools/bar_interior/gen_bar_interior.py` |
-| `000_Global/06_Fase2_Zonas` | Volúmenes de las 5 zonas, 2 sellos de clip invisibles y los brushes (trigger + clip) de los 7 escombros | `tools/fase2/gen_fase2.py` |
+| `000_Global/05_Interior_Bar` | Edificio del Bar hecho con brushes nativos + interior (barra, taburetes, mesas, nevera, 3 focos LED de techo + 2 focos de obra en el suelo) | `tools/bar_interior/gen_bar_interior.py` |
+| `000_Global/06_Fase2_Zonas` | Volúmenes de las 5 zonas, 3 sellos visuales (`s1`, `s2`, `s3`), 3 barricadas reparables en valla sur y 7 escombros | `tools/fase2/gen_fase2.py` |
 | `000_Global/No Comp` (`hidden ignore`) | Actor `actor_zm_nuked_basic_01` del template (no se compila) | — |
 
 **El modelo `mc_bldg_bar` ya NO está en el `.map`** (sigue en el GDT): el Bar es ahora de brushes (capa 05). Su `XMODEL_BIN` está restaurado al original. Si se reexporta el Bar desde Blender, no volver a colocarlo encima de los brushes.
@@ -28,6 +28,7 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 - **Puerta sur (Fase 2, decisión de Álvaro "abre el bar"):** hueco de 64 u. en la pared sur, a 40–104 u. de la esquina suroeste (junto a los spawns), con dintel a suelo+96. Además se abrió un hueco de unas 110 u. en el guardarrail que encerraba el Bar por el sur (`(1866,-1350)–(1975,-1322)`), porque el Bar y su explanada estaban rodeados de guardarraíles y la rampa este del puente. El Bar forma parte de `start_zone`.
 - Cristalera de 6 paños (`com_glass_clear` + `glass_clip`) en la fachada oeste, 9 u. hacia dentro para quedar detrás del cartel.
 - Eje del edificio girado −11,85°. Cara exterior de la pared sur: de `(1839.8, -1130.7)` a `(2355.5, -1238.8)`.
+- **Iluminación nocturna (Fase 2.5):** 3 focos `PRIMARY_SPOT` en el techo por debajo de las vigas (`stops` 9.8–10.5, luminarias `p7_light_metal_recessed_led`) + **2 focos de obra en el suelo** (`p7_zm_der_light_spot_base_plate`/`frame`/`housing` con `PRIMARY_OMNI` a `stops` 10.8–11.0) en las esquinas este y noroeste para aclarar las zonas oscuras sin quemar las paredes bajo `zm_factory`.
 - Sin reflection probe propio (lo cubre el probe general, ver §3).
 
 ---
@@ -84,10 +85,10 @@ Plano: `docs/img/fase2_zonas_final.png` (azul `start_zone`, naranja `recta_meta_
 
 | Zona | Qué abarca | Volumen |
 | :--- | :--- | :--- |
-| `start_zone` | Spawn junto al Bar, el Bar por dentro, el tablero del puente y la franja sur detrás de la valla | 56 brushes `volume` + rodajas sobre el tablero del puente |
-| `recta_meta_zone` | La recta norte (paralela a la carretera) y la esquina noroeste | 51 brushes |
-| `curva_sur_zone` | Las curvas oeste y la banda sur (Juggernog) | 52 brushes |
-| `paddock_central_zone` | El centro: carpas, PaP, interruptor | 41 brushes; bajo el tablero del puente termina a z≈265 |
+| `start_zone` | Spawn junto al Bar, el Bar por dentro y el tablero del puente (cerrada al sur por la valla + 3 barricadas reparables y al este por el sello `s3`) | 38 brushes `volume` + rodajas sobre el tablero del puente |
+| `recta_meta_zone` | La recta norte (paralela a la carretera) y la esquina noroeste | 52 brushes |
+| `curva_sur_zone` | Las curvas oeste y la banda sur (Juggernog) | 35 brushes |
+| `paddock_central_zone` | El centro: carpas, PaP, interruptor | 42 brushes; bajo el tablero del puente termina a z≈265 |
 | `carretera_heli_zone` | Fuera de la valla norte (carretera y helicóptero) | 27 brushes |
 
 Cada zona es **un** `info_volume` (`targetname` = zona, `script_noteworthy player_volume`, `target <zona>_spawners`) hecho de muchas cajas de 32 u. que siguen el área de la zona, desde suelo−64 hasta suelo+320.
@@ -131,13 +132,13 @@ Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script
 
 `script_struct` con `targetname <zona>_spawners`: `riser_location` (+ `script_string find_flesh`) para zombis y `dog_location` para perros. Se reparten lo más separados posible, lejos de las puertas, las perks y el spawn de jugadores.
 
-| Zona | Risers | Perros |
-| :--- | :--- | :--- |
-| `start_zone` | 6 | 3 |
-| `recta_meta_zone` | 6 | 3 |
-| `curva_sur_zone` | 8 | 3 |
-| `paddock_central_zone` | 6 | 3 |
-| `carretera_heli_zone` | 5 | 2 |
+| Zona | Risers | Perros | Notas |
+| :--- | :--- | :--- | :--- |
+| `start_zone` | 4 interiores + 3 exteriores (barricadas) | 3 | Los 3 risers exteriores (`script_string start_south_barricades`) están 130 u. tras las 3 barricadas reparables (`barricade_reciever_wood.map`) de la valla sur. |
+| `recta_meta_zone` | 6 | 3 | |
+| `curva_sur_zone` | 8 | 3 | |
+| `paddock_central_zone` | 6 | 3 | |
+| `carretera_heli_zone` | 5 | 2 | |
 
 Plantillas (una para todo el mapa): `actor_spawner_zm_factory_zombie` en 929 -375 y el nuevo `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`, `targetname special_dog_spawner`) junto al spawn de jugadores. Las rondas de perros ya están activadas en `_zm_montecalo_rounds.gsc`.
 
@@ -150,17 +151,20 @@ Orientación de los prefabs (deducida de la sala del template): perks y Quick Re
 
 ---
 
-## 6. Colisiones (Fase 1)
+## 6. Colisiones (Fase 1 + Fase 2.5)
 
-`tools/fase1/gen_fase1_clips.py` lee los triángulos reales de cada `.XMODEL_BIN`, los proyecta en planta (celdas de 8 u.) y los convierte en prismas `clip` orientados que siguen las curvas (sin escalones). Cada clip sube 56 u. por encima de la barrera, para que no se pueda saltar.
+`tools/fase1/gen_fase1_clips.py` lee los triángulos reales de cada `.XMODEL_BIN`, los proyecta en planta (celdas de 8 u.) y los convierte en prismas `clip` orientados que siguen las curvas (`FILL = 0.78`, `MIN_LONG = 28`, `PAD = 1`, `TOP_EXTRA = 48` en Fase 2.5 para eliminar los bloques invisibles en esquinas y vallas).
 
 | Modelo | Clips | Notas |
 | :--- | :--- | :--- |
-| `mc_bldg_box_west` / `mc_bldg_box_east` | 24 / 34 | Solo patas y lonas laterales (por debajo de z 230/250): **el interior de las carpas y su lado abierto se pueden recorrer**. |
-| Barreras (`tyres_*`, `plastic_*`, `fence_*`, `props_guardrails`) | 968 | Solo lo que cae dentro del muro perimetral. |
+| `mc_bldg_box_west` / `mc_bldg_box_east` | 84 / 71 | Solo patas y lonas laterales (por debajo de z 230/250): **el interior de las carpas y su lado abierto se pueden recorrer**. |
+| Barreras (`tyres_*`, `plastic_*`, `fence_*`, `props_guardrails`) | 3173 | Solo dentro del muro perimetral. Las celdas que caen sobre las rampas del puente se omiten y las de debajo del tablero topan en `z = 281` para no bloquear las escaleras ni el tablero. |
 | `mc_bldg_bridge` | 6 | **Transitable** (decisión de Álvaro): rampa oeste (u -505..-300), tablero a z=289 (8 u. de grosor) con barandillas de 44 u., rampa este (u 320..495), y el pilar central. Por debajo del tablero quedan unas 85–95 u., así que también se pasa por debajo. Eje del puente: centro `1365.6 -1160`, −5,08°, 68 u. de ancho. |
 
-**Accesos entre zonas (Fase 2):** las puertas 1, 2, 4 y 5 cortan la pista; las 3 y 6 atraviesan una barrera, así que `cut_barriers.py` quita esos triángulos del modelo y `gen_fase1_clips.py` deja de generar clip ahí. Los sellos `s1` y `s2` (clip invisible junto al pilar del puente) evitan que `start_zone` y el Paddock se toquen por debajo del puente.
+**Accesos, sellos y pantalla de meta (Fase 2 + 2.5):**
+- Las puertas 1, 2, 4 y 5 cortan la pista; las 3 y 6, el guardarrail del Bar y las 3 ventanas reparables de la valla sur se recortan con `cut_barriers.py` (importante sincronizar `model_export/zm_montecalo/03_barreras/*.XMODEL_BIN` con la raíz de BO3 tras un pull).
+- Los sellos `s1` y `s2` (junto al pilar del puente) topan ahora en `z = 281` (nunca atraviesan el tablero) y llevan barreras de hormigón visuales `p7_barricade_concrete_modular_01`. El sello `s3` cierra con el mismo modelo el boquete al este de la valla sur (`X 2735..2960`).
+- **Pantalla / arco de meta (`mc_barr_props_guardrails`, `X 1315..1430, Y -1675..-1390`):** `cut_barriers.py` eleva visualmente la pantalla `+36 u.` (`Z 271 → 307`, ~113 u. libres sobre el suelo) y `gen_fase1_clips.py` ignora los triángulos aéreos (`zmin ≥ 255`) para conservar solo el clip de los dos postes laterales.
 
 **NavMesh:** se genera con `cod2map64 -navmesh` (unos 16.700 triángulos de entrada). Importante: hay que lanzar `cod2map64.exe` **desde la carpeta `bin`**. Si no, sale `Unable to load navigation mesh generation settings` y el navmesh queda casi vacío (pasaba antes de la Fase 1).
 

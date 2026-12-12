@@ -34,7 +34,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + modelos `p7_zm_der_barricade_wall_main` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
 
-> **Spawners por zona (hecho en la Fase 2):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` (+ `script_string find_flesh`) para zombis, o `dog_location` para perros. Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
+> **Spawners y barricadas (Fase 2 + 2.5):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` (`script_string find_flesh` para interiores; `script_string start_south_barricades` para los 3 risers exteriores tras las 3 barricadas reparables `barricade_reciever_wood.map` en la valla sur de `start_zone`) o `dog_location` para perros (siempre interiores). Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
 
 ---
 
@@ -164,17 +164,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
 | **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas. Falta `pap_gate` (sección 3). |
---- | :--- | :--- | :--- |
-| **Spawns de jugador** (x4) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | Mínimo 4 para cooperativo. |
-| **Arma de pared inicial** (500 pts) | `start_zone` | Prefab de wallbuy (pistola/escopeta básica) | — |
-| **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | — |
-| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | Junto al muro de neumáticos izquierdo. |
-| **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | Prefab de wallbuy | — |
-| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | Junto al contenedor central. |
-| **Double Tap 2.0 / Stamin-Up** | A repartir | Prefabs `vending_doubletap2` / `vending_staminup` | Stamin-Up es clave para el training en las curvas. |
-| **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | Dentro de la caseta militar central. |
-| **Caja Misteriosa (inicial)** | `paddock_central_zone` | Prefab de la caja, `script_noteworthy` = `start_chest` | Ubicación inicial garantizada. Añadir más cajas en otras zonas para el Fire Sale. |
-| **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP en la plataforma elevada | Detrás de `pap_gate` (ver sección 3). |
+| **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. |
 
 ---
 
