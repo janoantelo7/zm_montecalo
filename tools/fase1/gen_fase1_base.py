@@ -240,6 +240,10 @@ def main():
 
     with open(MAP_PATH, 'r', encoding='utf-8', newline='') as fh:
         text = fh.read()
+    if 'BEGIN_AUTO_MONTECALO_FASE2_ENTS' in text:
+        # La Fase 2 (tools/fase2/gen_fase2.py) ya recoloco perks, caja, spawners y zonas:
+        # volver a ejecutar este script desharia ese trabajo.
+        sys.exit('[BASE] El .map ya tiene la Fase 2. No ejecutes gen_fase1_base.py; usa tools/fase2/gen_fase2.py.')
     doc = MapDoc(text)
     ground = Ground(text)
     clips, _ = CL.build('walkable')
