@@ -26,12 +26,11 @@
 
 #using scripts\shared\ai\zombie_utility;
 
-//Perks
+//Perks (solo las del GDD: Juggernog, Speed Cola, Quick Revive, Double Tap 2, Stamin-Up)
+// Deadshot y Mule Kick quitados: si el mapa conserva sus maquinas del template, borrarlas en Radiant.
 #using scripts\zm\_zm_pack_a_punch;
 #using scripts\zm\_zm_pack_a_punch_util;
-#using scripts\zm\_zm_perk_additionalprimaryweapon;
 #using scripts\zm\_zm_perk_doubletap2;
-#using scripts\zm\_zm_perk_deadshot;
 #using scripts\zm\_zm_perk_juggernaut;
 #using scripts\zm\_zm_perk_quick_revive;
 #using scripts\zm\_zm_perk_sleight_of_hand;
@@ -59,6 +58,7 @@
 #using scripts\zm\_zm_moontecalo_traps;
 #using scripts\zm\_zm_moontecalo_ending;
 #using scripts\zm\_zm_moontecalo_rounds;
+#using scripts\zm\_zm_moontecalo_perks;
 
 //*****************************************************************************
 // MAIN
@@ -85,6 +85,7 @@ function main()
 	zm_moontecalo_power::init();
 	zm_moontecalo_traps::init();
 	zm_moontecalo_ending::init();
+	zm_moontecalo_perks::init();
 }
 
 function custom_add_weapons()

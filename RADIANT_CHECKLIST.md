@@ -29,7 +29,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 | `recta_meta_zone` ↔ `paddock_central_zone` | `trigger_use` (prefab puerta/debris) | `enter_paddock_from_recta` |
 | `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` (prefab debris en la valla rota) | `enter_carretera_heli` |
 
-> **Nota:** Para cada zona nueva (`curva_sur_zone`, `recta_meta_zone`, `paddock_central_zone`, `carretera_heli_zone`), añade sus `script_struct` de spawn con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `zombie_spawner` (o `dog_location` si usas perros).
+> **Nota:** Para cada zona nueva (`curva_sur_zone`, `recta_meta_zone`, `paddock_central_zone`, `carretera_heli_zone`), añade sus `script_struct` de spawn con `targetname` = `<nombre_zona>_spawners` y enlázalos desde el volumen (KVP `target` del `info_volume` = `<nombre_zona>_spawners`). En el template de BO3 esos structs llevan `script_noteworthy` = `spawn_location` (zombi que entra andando) o `riser_location` (sale del suelo), y `dog_location` para perros; lo más seguro es duplicar los de `start_zone` del template y renombrarlos. `zombie_spawner` es el `script_noteworthy` del *actor* spawner, no de los structs (corregido: antes ponía lo contrario).
 
 ---
 
@@ -99,10 +99,14 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | Junto al muro de neumáticos izquierdo. |
 | **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | Prefab de wallbuy | — |
 | **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | Junto al contenedor central. |
-| **Double Tap 2.0 / Stamin-Up** | A repartir | Prefabs `vending_doubletap2` / `vending_staminup` | Stamin-Up es clave para el training en las curvas. |
+| **Stamin-Up** | `recta_meta_zone` | Prefab de perk `vending_staminup` | *Suposición*: el GDD no le da zona; la recta larga encaja con correr. |
+| **Double Tap 2.0** | `paddock_central_zone` | Prefab de perk `vending_doubletap2` | *Suposición*: el GDD no le da zona; premio por llegar al centro. |
+| **Deadshot / Mule Kick** | — | **Borrar** sus máquinas del template | No están en el GDD y sus scripts ya no se cargan. |
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | Dentro de la caseta militar central. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | Prefab de la caja, `script_noteworthy` = `start_chest` | Ubicación inicial garantizada. Añadir más cajas en otras zonas para el Fire Sale. |
 | **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP en la plataforma elevada | Detrás de `pap_gate` (ver sección 3). |
+
+**Comprobación automática de perks** (`_zm_moontecalo_perks.gsc`): al empezar la partida, cada máquina (trigger `zombie_vending`, `script_noteworthy` = `specialty_*`) se compara con la tabla del GDD y se avisa arriba a la izquierda si falta alguna, sobra alguna o está en otra zona. El origen del trigger debe quedar **dentro** del `info_volume` de su zona. Desactivar con `#define MOONTECALO_PERK_CHECK 0` antes de publicar.
 
 ---
 
