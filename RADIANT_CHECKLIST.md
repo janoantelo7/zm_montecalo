@@ -2,6 +2,8 @@
 
 Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_montecalo` funcionen sin errores.
 
+> **Qué hay ya colocado en el `.map`** (capas, generadores, posiciones provisionales, cielo, probe y clips): ver [`docs/ESTADO_MAPA_RADIANT.md`](docs/ESTADO_MAPA_RADIANT.md). Actualízalo cada vez que cambies el diseño del mapa.
+
 ---
 
 ## 1. Zonas del Circuito (`_zm_montecalo_zones.gsc`)
@@ -123,6 +125,8 @@ No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant**
 | `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
 | `fx_montecalo_exfil_flares` | Durante el aguante de la extracción | Bengalas/humo junto al helicóptero. Se detiene al acabar o fallar. |
 
+**Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
+
 **Banco de niebla:** definir un **segundo banco de niebla (banco 2)** en la configuración de niebla del mapa (rojiza, densa). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
 
 **Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits). Mantener idénticos en `.gsc` y `.csc`.
@@ -140,6 +144,8 @@ El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola ve
 ## 10. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)
 
 Estas no las controla ningún script custom: basta con colocar el prefab estándar en la zona indicada.
+
+> **Fase 1:** Quick Revive, Juggernog, Speed Cola, Double Tap, PaP, caja, escopeta de pared e interruptor ya están colocados **provisionalmente** (todo dentro de `start_zone`, spawn junto al Bar). Las posiciones están en `docs/ESTADO_MAPA_RADIANT.md` §5. Faltan Stamin-Up, los wallbuys de subfusil y fusil, y el spawner de perros.
 
 | Elemento | Zona (GDD) | Prefab / entidad | Notas |
 | :--- | :--- | :--- | :--- |
@@ -224,7 +230,19 @@ Solo suena una radio a la vez; se pueden volver a escuchar. Cada cinta nueva mue
 
 ---
 
-## 14. Resumen de Flags Globales del Nivel
+## 14. HUD del Circuito (`_zm_montecalo_hud.gsc`)
+
+No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_volume` de zonas, los contadores de cristales (`_zm_montecalo_crystals.gsc`), la Luna de Sangre (`_zm_montecalo_rounds.gsc`), los Desafíos (`_zm_montecalo_trials.gsc`), el Nitro (`_zm_montecalo_overdrive.gsc`) y la Extracción (`_zm_montecalo_ending.gsc`).
+
+- **Zona actual (por jugador):** esquina superior izquierda (`y=12`, con indicador `[NITRO]` activo) + banner centrado arriba (`y=22`) con fundido suave al entrar en una zona nueva (`Curva Sur`, `Curvas Técnicas`, `Recta de Meta`, `Paddock Central`, `Carretera`).
+- **Progreso de Cristales / Electricidad / PaP:** esquina superior izquierda (`y=30`).
+- **Aviso de Luna de Sangre:** indicador pulsante en rojo (`y=46`) durante las rondas de perros.
+- **Estado de Desafíos / Trials:** esquina superior izquierda (`y=62`: activo, recompensa lista en el terminal, recargando o total completados) + marcador centrado (`y=102`) mientras dura un reto.
+- **Cuenta atrás de Extracción:** banner y temporizador nativo `MM:SS` (`SetTimer`) centrados arriba (`y=64`/`y=80`), dorado en fase de aguante y verde en fase de embarque (sin solaparse con los subtítulos de radio en `y=130`).
+
+---
+
+## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
 - `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`: Desbloquean la adyacencia entre zonas.
