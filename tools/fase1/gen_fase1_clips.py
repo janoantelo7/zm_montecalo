@@ -1,0 +1,392 @@
+"""
+gen_fase1_clips.py  (Fase 1 - colisiones clip de boxes, puente y barreras)
+=========================================================================
+Genera brushes `clip` convexos y simples a partir de la geometria REAL de los
+XModels exportados (`model_export/zm_montecalo/**.XMODEL_BIN`) y los inyecta en
+`<BO3_ROOT>/map_source/zm/zm_montecalo.map`, capa `000_Global/01_Colisiones_Clip`.
+
+Metodo (sin Blender, solo Python):
+  1. Lee los triangulos del XModel (tools/bar_interior/xbin_mesh.py).
+  2. Los rasteriza en planta en celdas de CELL unidades (z min / z max por celda).
+     Por modelo se puede ignorar lo que esta por encima de `zcut` (techos de
+     carpas, tablero del puente...) para no cerrar pasillos.
+  3. Agrupa celdas conexas y las parte recursivamente hasta que cada trozo
+     llena >= FILL de su rectangulo orientado minimo; cada trozo = 1 brush
+     prisma (4 caras verticales + suelo + techo). Asi un muro curvo de
+     neumaticos queda como una cadena de brushes orientados, sin escalones.
+  4. Solo se emiten trozos dentro del area jugable (muros perimetrales).
+
+Idempotente: reemplaza el bloque entre BEGIN/END_AUTO_MONTECALO_FASE1_CLIPS.
+Con --dry-run solo informa y genera una vista previa PNG.
+
+Uso (PowerShell, Python de Blender porque el de la Store no funciona):
+  & "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe" tools\\fase1\\gen_fase1_clips.py [--dry-run] [--bridge blocked|walkable]
+"""
+import os, sys, re, math, zlib, struct, argparse, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+BO3_ROOT = os.path.abspath(os.path.join(REPO, '..', '..'))
+sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
+from xbin_mesh import parse  # noqa: E402
+
+MAP_PATH = os.path.join(BO3_ROOT, 'map_source', 'zm', 'zm_montecalo.map')
+MODEL_DIR = os.path.join(BO3_ROOT, 'model_export', 'zm_montecalo')
+LAYER = '000_Global/01_Colisiones_Clip'
+BEGIN = '// === BEGIN_AUTO_MONTECALO_FASE1_CLIPS ==='
+END = '// === END_AUTO_MONTECALO_FASE1_CLIPS ==='
+
+# Area jugable = interior de los muros clip perimetrales
+PLAY_X = (-2048.0, 2944.0)
+PLAY_Y = (-2432.0, -128.0)
+
+CELL = 8.0          # resolucion de la planta
+FILL = 0.62         # relleno minimo del rectangulo orientado
+MIN_LONG = 40.0     # no partir trozos mas cortos que esto
+MIN_THICK = 12.0    # grosor minimo del brush
+PAD = 2.0           # holgura alrededor de la geometria
+TOP_EXTRA = 56.0    # el clip sube por encima de la barrera (evita saltarla)
+BOTTOM_EXTRA = 16.0
+MIN_CELLS = 3       # ignora tornillos/detalles diminutos
+
+# (modelo, carpeta, zcut) - zcut: ignora triangulos cuyo z minimo supera este valor
+MODELS = [
+    ('mc_bldg_box_west', '02_edificios', 230.0),   # patas + lona lateral, no el tejado
+    ('mc_bldg_box_east', '02_edificios', 250.0),
+    ('mc_barr_tyres_west', '03_barreras', None),
+    ('mc_barr_tyres_east', '03_barreras', None),
+    ('mc_barr_plastic_curves', '03_barreras', None),
+    ('mc_barr_plastic_blocks', '03_barreras', None),
+    ('mc_barr_plastic_chicane', '03_barreras', None),
+    ('mc_barr_fence_a', '03_barreras', None),
+    ('mc_barr_fence_b', '03_barreras', None),
+    ('mc_barr_fence_c', '03_barreras', None),
+    ('mc_barr_props_guardrails', '03_barreras', None),
+]
+BRIDGE = {
+    # bloqueado: rampas + pilar central con clip; se pasa solo por debajo
+    'blocked': ('mc_bldg_bridge', '02_edificios', 235.0),
+    # transitable: solo el pilar central (las rampas usan la colision del modelo)
+    'walkable': ('mc_bldg_bridge', '02_edificios', 200.0),
+}
+
+
+# ---------------------------------------------------------------- geometria
+def hull(points):
+    pts = sorted(set(points))
+    if len(pts) <= 2:
+        return pts
+    def cr(o, a, b):
+        return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cr(up[-2], up[-1], p) <= 0: up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+
+def min_rect(points):
+    """Rectangulo orientado de area minima: (area, ang, (umin,umax,vmin,vmax))."""
+    h = hull(points)
+    if len(h) < 3:
+        h = list(points)
+    best = None
+    n = len(h)
+    angs = set()
+    for i in range(n):
+        a = h[i]; b = h[(i+1) % n]
+        angs.add(round(math.atan2(b[1]-a[1], b[0]-a[0]) % (math.pi/2), 6))
+    angs.add(0.0)
+    for ang in angs:
+        c, s = math.cos(ang), math.sin(ang)
+        us = [p[0]*c + p[1]*s for p in h]
+        vs = [-p[0]*s + p[1]*c for p in h]
+        r = (min(us), max(us), min(vs), max(vs))
+        area = (r[1]-r[0]) * (r[3]-r[2])
+        if best is None or area < best[0]:
+            best = (area, ang, r)
+    return best
+
+
+def raster(v, t, zcut):
+    cells = {}
+    for idx, o, m in t:
+        if max(idx) >= len(v):
+            continue
+        P = [v[i] for i in idx]
+        zmin = min(p[2] for p in P); zmax = max(p[2] for p in P)
+        if zcut is not None and zmin > zcut:
+            continue
+        xs = [p[0] for p in P]; ys = [p[1] for p in P]
+        i0, i1 = int(math.floor(min(xs)/CELL)), int(math.floor(max(xs)/CELL))
+        j0, j1 = int(math.floor(min(ys)/CELL)), int(math.floor(max(ys)/CELL))
+        area = (xs[1]-xs[0])*(ys[2]-ys[0]) - (ys[1]-ys[0])*(xs[2]-xs[0])
+        for i in range(i0, i1+1):
+            for j in range(j0, j1+1):
+                hit = False
+                if (i1-i0) <= 1 and (j1-j0) <= 1 or abs(area) < 1e-3:
+                    hit = True  # triangulo pequeno o vertical: marca su caja
+                else:
+                    px, py = (i+0.5)*CELL, (j+0.5)*CELL
+                    # punto dentro, o celda tocada por una arista (tolerancia media celda)
+                    def ed(ax, ay, bx, by):
+                        return (bx-ax)*(py-ay) - (by-ay)*(px-ax)
+                    w = [ed(xs[0], ys[0], xs[1], ys[1]), ed(xs[1], ys[1], xs[2], ys[2]), ed(xs[2], ys[2], xs[0], ys[0])]
+                    # w_k = longitud_arista_k * distancia con signo -> tolerancia de 0.75 celdas
+                    L = [math.hypot(xs[(k+1) % 3]-xs[k], ys[(k+1) % 3]-ys[k]) for k in range(3)]
+                    sg = 1.0 if area > 0 else -1.0
+                    hit = all(sg * w[k] >= -0.75 * CELL * L[k] for k in range(3))
+                if hit:
+                    c = cells.get((i, j))
+                    if c is None:
+                        cells[(i, j)] = [zmin, zmax]
+                    else:
+                        c[0] = min(c[0], zmin); c[1] = max(c[1], zmax)
+    return cells
+
+
+def comps(cells):
+    seen = set(); out = []
+    for k in cells:
+        if k in seen:
+            continue
+        stack = [k]; seen.add(k); g = []
+        while stack:
+            c = stack.pop(); g.append(c)
+            for di in (-1, 0, 1):
+                for dj in (-1, 0, 1):
+                    n = (c[0]+di, c[1]+dj)
+                    if n in cells and n not in seen:
+                        seen.add(n); stack.append(n)
+        out.append(g)
+    return out
+
+
+def corners_of(g):
+    pts = []
+    for i, j in g:
+        x0, y0 = i*CELL, j*CELL
+        pts += [(x0, y0), (x0+CELL, y0), (x0, y0+CELL), (x0+CELL, y0+CELL)]
+    return pts
+
+
+def split(g, out, depth=0):
+    area, ang, r = min_rect(corners_of(g))
+    lu, lv = r[1]-r[0], r[3]-r[2]
+    fill = len(g) * CELL * CELL / max(area, 1e-6)
+    if fill >= FILL or max(lu, lv) <= MIN_LONG or len(g) <= 2 or depth > 40:
+        out.append((g, ang, r)); return
+    c, s = math.cos(ang), math.sin(ang)
+    if lu >= lv:
+        key = lambda q: ((q[0]+.5)*CELL)*c + ((q[1]+.5)*CELL)*s
+    else:
+        key = lambda q: -((q[0]+.5)*CELL)*s + ((q[1]+.5)*CELL)*c
+    gs = sorted(g, key=key)
+    mid = len(gs)//2
+    split(gs[:mid], out, depth+1); split(gs[mid:], out, depth+1)
+
+
+def rect_corners(ang, r):
+    u0, u1, v0, v1 = r
+    u0 -= PAD; u1 += PAD; v0 -= PAD; v1 += PAD
+    if u1-u0 < MIN_THICK:
+        m = (u0+u1)/2; u0, u1 = m-MIN_THICK/2, m+MIN_THICK/2
+    if v1-v0 < MIN_THICK:
+        m = (v0+v1)/2; v0, v1 = m-MIN_THICK/2, m+MIN_THICK/2
+    c, s = math.cos(ang), math.sin(ang)
+    def w(u, vv):
+        return (round(u*c - vv*s), round(u*s + vv*c))
+    pts = [w(u0, v0), w(u1, v0), w(u1, v1), w(u0, v1)]
+    # CCW visto desde arriba
+    a2 = sum(pts[k][0]*pts[(k+1) % 4][1] - pts[(k+1) % 4][0]*pts[k][1] for k in range(4))
+    if a2 < 0:
+        pts.reverse()
+    return pts
+
+
+# ---------------------------------------------------------------- .map
+def fm(x):
+    return ('%.3f' % x).rstrip('0').rstrip('.')
+
+
+def brush_text(idx, label, pts, z0, z1):
+    guid = '{F1C1%04X-F5B1-11F1-9084-50BBB5EE4073}' % idx
+    s = 'clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0'
+    P = lambda p, z: '( %s %s %s )' % (fm(p[0]), fm(p[1]), fm(z))
+    c0, c1, c2, c3 = pts
+    faces = [
+        ' %s %s %s %s' % (P(c2, z0), P(c3, z0), P(c0, z0), s),   # suelo
+        ' %s %s %s %s' % (P(c0, z1), P(c3, z1), P(c2, z1), s),   # techo
+    ]
+    for k in range(4):
+        a, b = pts[k], pts[(k+1) % 4]
+        faces.append(' %s %s %s %s' % (P(a, z1), P(b, z1), P(b, z0), s))
+    return '\n'.join(['// fase1_clip %d (%s)' % (idx, label), '{', ' guid "%s"' % guid, ' layer "%s"' % LAYER] + faces + ['}'])
+
+
+def poly_brush_text(idx, label, verts):
+    """Brush convexo a partir de sus 8 vertices (prisma con techo inclinado).
+    verts: 4 de abajo + 4 de arriba, mismo orden en planta. Cada cara se escribe
+    con 3 puntos cuyo (p2-p1)x(p3-p1) apunta HACIA DENTRO (convencion del .map)."""
+    guid = '{F1C1%04X-F5B1-11F1-9084-50BBB5EE4073}' % idx
+    s = 'clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0'
+    b = verts[:4]; tp = verts[4:]
+    cen = [sum(p[k] for p in verts) / 8.0 for k in range(3)]
+    quads = [b, tp] + [[b[k], b[(k+1) % 4], tp[(k+1) % 4], tp[k]] for k in range(4)]
+    out = ['// fase1_clip %d (%s)' % (idx, label), '{', ' guid "%s"' % guid, ' layer "%s"' % LAYER]
+    for q in quads:
+        p1, p2, p3 = q[0], q[1], q[2]
+        u = [p2[k]-p1[k] for k in range(3)]; w = [p3[k]-p1[k] for k in range(3)]
+        n = [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]]
+        if sum(n[k]*(cen[k]-p1[k]) for k in range(3)) < 0:
+            p2, p3 = p3, p2
+        out.append(' ( %s ) ( %s ) ( %s ) %s' % tuple([' '.join(fm(c) for c in p) for p in (p1, p2, p3)] + [s]))
+    out.append('}')
+    return '\n'.join(out)
+
+
+# Puente transitable: rampas + tablero de clip siguiendo el perfil real del modelo
+# (eje a -5.08 grados, centro 1365.6,-1160; tablero a z=289, rampas hasta el suelo).
+BRIDGE_AXIS = (1365.6, -1160.0, -5.08)
+BRIDGE_HALF_W = 34.0
+BRIDGE_DECK_Z = 289.0
+BRIDGE_DECK_THICK = 8.0
+BRIDGE_PROFILE = [  # (u0, z_top0, u1, z_top1, etiqueta)
+    (-505.0, 186.0, -300.0, 289.0, 'puente_rampa_oeste'),
+    (-300.0, 289.0, 320.0, 289.0, 'puente_tablero'),
+    (320.0, 289.0, 495.0, 213.0, 'puente_rampa_este'),
+]
+
+
+def bridge_walkable_brushes():
+    cx, cy, a = BRIDGE_AXIS
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    def W(u, w, z):
+        return (round(cx + u*c - w*s, 1), round(cy + u*s + w*c, 1), round(z, 1))
+    res = []
+    hw = BRIDGE_HALF_W
+    for u0, z0, u1, z1, label in BRIDGE_PROFILE:
+        if label == 'puente_tablero':
+            bot0 = bot1 = BRIDGE_DECK_Z - BRIDGE_DECK_THICK   # hueco por debajo
+        else:
+            bot0 = min(z0, z1) - 24.0; bot1 = bot0          # rampa maciza hasta el suelo
+        verts = [W(u0, -hw, bot0), W(u1, -hw, bot1), W(u1, hw, bot1), W(u0, hw, bot0),
+                 W(u0, -hw, z0), W(u1, -hw, z1), W(u1, hw, z1), W(u0, hw, z0)]
+        res.append((label, verts))
+        # barandillas (solo en el tablero; por debajo queda libre)
+        if label == 'puente_tablero':
+            for side in (-1, 1):
+                w0, w1 = sorted((side*hw, side*(hw+8)))
+                zb, zt = BRIDGE_DECK_Z - BRIDGE_DECK_THICK, BRIDGE_DECK_Z + 44
+                res.append(('puente_barandilla', [W(u0, w0, zb), W(u1, w0, zb), W(u1, w1, zb), W(u0, w1, zb),
+                                                  W(u0, w0, zt), W(u1, w0, zt), W(u1, w1, zt), W(u0, w1, zt)]))
+    return res
+
+
+def build(bridge_mode):
+    specs = list(MODELS) + [BRIDGE[bridge_mode]]
+    brushes = []; stats = []
+    for name, folder, zcut in specs:
+        path = os.path.join(MODEL_DIR, folder, name + '.XMODEL_BIN')
+        v, t = parse(path)
+        cells = raster(v, t, zcut)
+        pieces = []
+        for g in comps(cells):
+            if len(g) < MIN_CELLS:
+                continue
+            split(g, pieces)
+        n0 = len(brushes)
+        for g, ang, r in pieces:
+            pts = rect_corners(ang, r)
+            cx = sum(p[0] for p in pts)/4.0; cy = sum(p[1] for p in pts)/4.0
+            if not (PLAY_X[0] - 16 <= cx <= PLAY_X[1] + 16 and PLAY_Y[0] - 16 <= cy <= PLAY_Y[1] + 16):
+                continue
+            z0 = min(cells[q][0] for q in g) - BOTTOM_EXTRA
+            z1 = max(cells[q][1] for q in g) + TOP_EXTRA
+            if name == 'mc_bldg_bridge' and bridge_mode == 'walkable':
+                # solo el pilar central, y sin atravesar el tablero
+                if math.hypot(cx - BRIDGE_AXIS[0], cy - BRIDGE_AXIS[1]) > 150:
+                    continue
+                z1 = min(z1, BRIDGE_DECK_Z - BRIDGE_DECK_THICK)
+            z0 = round(z0); z1 = round(z1)
+            brushes.append((name, [(p[0], p[1], z0) for p in pts] + [(p[0], p[1], z1) for p in pts]))
+        stats.append((name, len(cells), len(brushes) - n0))
+    if bridge_mode == 'walkable':
+        extra = bridge_walkable_brushes()
+        brushes += extra
+        stats.append(('puente transitable (rampas/tablero)', 0, len(extra)))
+    return brushes, stats
+
+
+def preview(brushes, out_png, res=6.0):
+    x0, x1 = PLAY_X[0]-64, PLAY_X[1]+64; y0, y1 = PLAY_Y[0]-64, PLAY_Y[1]+64
+    W = int((x1-x0)/res); H = int((y1-y0)/res)
+    img = [[(20, 20, 20)]*W for _ in range(H)]
+    for gx in range(int(x0//256)*256, int(x1), 256):
+        for yy in range(H):
+            xx = int((gx-x0)/res)
+            if 0 <= xx < W: img[yy][xx] = (45, 45, 45)
+    for gy in range(int(y0//256)*256, int(y1), 256):
+        yy = int((y1-gy)/res)
+        if 0 <= yy < H: img[yy] = [(45, 45, 45)]*W
+    pal = [(255, 90, 90), (90, 200, 255), (255, 210, 80), (120, 255, 120), (230, 120, 255), (255, 150, 60), (80, 255, 220), (200, 200, 200), (255, 120, 180), (160, 160, 255), (180, 255, 90), (255, 255, 255)]
+    names = sorted(set(b[0] for b in brushes))
+    for name, verts in brushes:
+        pts = [(p[0], p[1]) for p in verts[:4]]
+        col = pal[names.index(name) % len(pal)]
+        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+        for yy in range(max(0, int((y1-max(ys))/res)), min(H, int((y1-min(ys))/res)+1)):
+            wy = y1 - (yy+.5)*res
+            for xx in range(max(0, int((min(xs)-x0)/res)), min(W, int((max(xs)-x0)/res)+1)):
+                wx = x0 + (xx+.5)*res
+                inside = all((pts[(k+1) % 4][0]-pts[k][0])*(wy-pts[k][1]) - (pts[(k+1) % 4][1]-pts[k][1])*(wx-pts[k][0]) >= -res for k in range(4))
+                if inside: img[yy][xx] = col
+    raw = b''.join(b'\x00' + bytes([c for px in row for c in px]) for row in img)
+    def ch(tp, d):
+        return struct.pack('>I', len(d)) + tp + d + struct.pack('>I', zlib.crc32(tp+d) & 0xffffffff)
+    open(out_png, 'wb').write(b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', W, H, 8, 2, 0, 0, 0)) + ch(b'IDAT', zlib.compress(raw, 9)) + ch(b'IEND', b''))
+    return [(n, pal[i % len(pal)]) for i, n in enumerate(names)]
+
+
+def inject(brushes):
+    with open(MAP_PATH, 'r', encoding='utf-8', newline='') as fh:
+        text = fh.read()
+    nl = '\r\n' if '\r\n' in text else '\n'
+    block = nl.join([BEGIN] + [poly_brush_text(i, n, vv).replace('\n', nl) for i, (n, vv) in enumerate(brushes)] + [END])
+    pat = re.compile(re.escape(BEGIN) + r'.*?' + re.escape(END), re.DOTALL)
+    if pat.search(text):
+        text = pat.sub(lambda m: block, text, count=1)
+    else:
+        anchor = '// === END_AUTO_MONTECALO_GROUND_AND_CLIPS ==='
+        k = text.find(anchor)
+        if k < 0:
+            raise RuntimeError('No encuentro el bloque del suelo jugable para anclar los clips')
+        k += len(anchor)
+        text = text[:k] + nl + block + text[k:]
+    with open(MAP_PATH, 'w', encoding='utf-8', newline='') as fh:
+        fh.write(text)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--bridge', choices=sorted(BRIDGE), default='walkable')
+    ap.add_argument('--preview', default=os.path.join(HERE, 'fase1_clips_preview.png'))
+    a = ap.parse_args()
+    brushes, stats = build(a.bridge)
+    for n, c, b in stats:
+        print('[CLIP] %-28s celdas=%6d brushes=%4d' % (n, c, b))
+    print('[CLIP] total brushes: %d' % len(brushes))
+    legend = preview(brushes, a.preview)
+    print('[CLIP] vista previa: %s' % a.preview)
+    for n, col in legend:
+        print('       %s rgb%s' % (n, col))
+    if not a.dry_run:
+        inject(brushes)
+        print('[MAP] actualizado: %s' % MAP_PATH)
+
+
+if __name__ == '__main__':
+    main()

@@ -53,5 +53,7 @@ Montecalo_Zombies/
 .DS_Store
 Thumbs.db
 desktop.ini
+__pycache__/
+*.pyc
 .vscode/
 .idea/
