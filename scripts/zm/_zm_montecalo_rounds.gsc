@@ -7,7 +7,7 @@
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_rounds;
+#namespace zm_montecalo_rounds;
 
 //*****************************************************************************
 // ROUNDS - Configuracion de rondas, Perros Infernales y Luna de Sangre
@@ -21,24 +21,24 @@
 //   4. Avisos en pantalla en rondas hito (p.ej. ronda 12 = futuro mini-jefe).
 //   5. Comandos de desarrollo (solo en modo developer, bloques /# #/).
 //
-// Uso: llamar a zm_moontecalo_rounds::init() DESPUES de zm_usermap::main().
+// Uso: llamar a zm_montecalo_rounds::init() DESPUES de zm_usermap::main().
 //*****************************************************************************
 
 // --- Ajustes de balance (cambiar aqui, no en el codigo) ---------------------
-#define MOONTECALO_STARTING_POINTS     500
-#define MOONTECALO_DOG_ROUNDS_ENABLED  1
-#define MOONTECALO_MILESTONE_EVERY     5
-#define MOONTECALO_MINIBOSS_ROUND      12
+#define montecalo_STARTING_POINTS     500
+#define montecalo_DOG_ROUNDS_ENABLED  1
+#define montecalo_MILESTONE_EVERY     5
+#define montecalo_MINIBOSS_ROUND      12
 
 // Nombre del exploder de Radiant para la niebla de Luna de Sangre.
 // Si no existe en el mapa, la llamada no tiene efecto.
-#define MOONTECALO_BLOOD_MOON_EXPLODER "fx_moontecalo_blood_moon"
+#define montecalo_BLOOD_MOON_EXPLODER "fx_montecalo_blood_moon"
 
 function init()
 {
-	level.player_starting_points = MOONTECALO_STARTING_POINTS;
+	level.player_starting_points = montecalo_STARTING_POINTS;
 
-	if ( MOONTECALO_DOG_ROUNDS_ENABLED )
+	if ( montecalo_DOG_ROUNDS_ENABLED )
 	{
 		enable_hellhound_rounds();
 	}
@@ -95,22 +95,22 @@ function private watch_blood_moon()
 
 function private blood_moon_start()
 {
-	level.moontecalo_blood_moon_active = true;
+	level.montecalo_blood_moon_active = true;
 
-	exploder::exploder( MOONTECALO_BLOOD_MOON_EXPLODER );
+	exploder::exploder( montecalo_BLOOD_MOON_EXPLODER );
 	IPrintLnBold( "La Luna de Sangre se alza sobre Montecalo..." );
 
 	// Gancho para otros modulos (FX de cristales, audio de radio, CSC...)
-	level notify( "moontecalo_blood_moon_start" );
+	level notify( "montecalo_blood_moon_start" );
 }
 
 function private blood_moon_stop()
 {
-	level.moontecalo_blood_moon_active = false;
+	level.montecalo_blood_moon_active = false;
 
-	exploder::stop_exploder( MOONTECALO_BLOOD_MOON_EXPLODER );
+	exploder::stop_exploder( montecalo_BLOOD_MOON_EXPLODER );
 
-	level notify( "moontecalo_blood_moon_end" );
+	level notify( "montecalo_blood_moon_end" );
 }
 
 //*****************************************************************************
@@ -131,11 +131,11 @@ function private watch_round_milestones()
 			continue;
 		}
 
-		if ( n_round == MOONTECALO_MINIBOSS_ROUND )
+		if ( n_round == montecalo_MINIBOSS_ROUND )
 		{
 			trigger_miniboss_hook();
 		}
-		else if ( ( n_round % MOONTECALO_MILESTONE_EVERY ) == 0 )
+		else if ( ( n_round % montecalo_MILESTONE_EVERY ) == 0 )
 		{
 			IPrintLnBold( "Ronda " + n_round + ": el Eter Oscuro se intensifica" );
 		}
@@ -143,73 +143,73 @@ function private watch_round_milestones()
 }
 
 // Gancho limpio del mini-jefe (GDD: Panzer Soldat / Mangler desde la ronda 12).
-// Un modulo futuro asigna level.moontecalo_miniboss_spawn_func = &mi_funcion;
-// que recibe un array de structs de spawn (targetname "moontecalo_miniboss_spawn").
+// Un modulo futuro asigna level.montecalo_miniboss_spawn_func = &mi_funcion;
+// que recibe un array de structs de spawn (targetname "montecalo_miniboss_spawn").
 // Solo se dispara una vez por partida. Sin spawn_func no se muestra ningun aviso.
 function private trigger_miniboss_hook()
 {
-	if ( IS_TRUE( level.moontecalo_miniboss_triggered ) )
+	if ( IS_TRUE( level.montecalo_miniboss_triggered ) )
 	{
 		return;
 	}
-	level.moontecalo_miniboss_triggered = true;
+	level.montecalo_miniboss_triggered = true;
 
-	a_spawns = struct::get_array( "moontecalo_miniboss_spawn", "targetname" );
+	a_spawns = struct::get_array( "montecalo_miniboss_spawn", "targetname" );
 
-	level notify( "moontecalo_miniboss_round", a_spawns );
+	level notify( "montecalo_miniboss_round", a_spawns );
 
-	if ( isdefined( level.moontecalo_miniboss_spawn_func ) )
+	if ( isdefined( level.montecalo_miniboss_spawn_func ) )
 	{
 		IPrintLnBold( "Algo grande se acerca por la carretera..." );
-		level thread [[ level.moontecalo_miniboss_spawn_func ]]( a_spawns );
+		level thread [[ level.montecalo_miniboss_spawn_func ]]( a_spawns );
 	}
 	else
 	{
-		/# IPrintLn( "moontecalo: ronda de mini-jefe sin spawn_func asignada" ); #/
+		/# IPrintLn( "montecalo: ronda de mini-jefe sin spawn_func asignada" ); #/
 	}
 }
 
 //*****************************************************************************
 // COMANDOS DE DESARROLLO (solo developer 1/2, se eliminan en build normal)
 //
-//   /set moontecalo_dev_points <n>   -> da <n> puntos a todos los jugadores
-//   /set moontecalo_dev_power 1      -> activa el flag power_on (solo afecta a
+//   /set montecalo_dev_points <n>   -> da <n> puntos a todos los jugadores
+//   /set montecalo_dev_power 1      -> activa el flag power_on (solo afecta a
 //                                       los modulos Montecalo: focos, trampa,
 //                                       compuerta PaP, extraccion; las perks
 //                                       siguen necesitando el interruptor real)
-//   /set moontecalo_dev_crystals 1   -> desbloquea el PaP (pap_unlocked)
+//   /set montecalo_dev_crystals 1   -> desbloquea el PaP (pap_unlocked)
 //*****************************************************************************
 
 /#
 function private dev_commands_think()
 {
-	SetDvar( "moontecalo_dev_points", "0" );
-	SetDvar( "moontecalo_dev_power", "0" );
-	SetDvar( "moontecalo_dev_crystals", "0" );
+	SetDvar( "montecalo_dev_points", "0" );
+	SetDvar( "montecalo_dev_power", "0" );
+	SetDvar( "montecalo_dev_crystals", "0" );
 
 	level flag::wait_till( "initial_blackscreen_passed" );
 
 	while ( true )
 	{
-		n_points = GetDvarInt( "moontecalo_dev_points" );
+		n_points = GetDvarInt( "montecalo_dev_points" );
 		if ( n_points > 0 )
 		{
-			SetDvar( "moontecalo_dev_points", "0" );
+			SetDvar( "montecalo_dev_points", "0" );
 			foreach ( e_player in GetPlayers() )
 			{
 				e_player zm_score::add_to_player_score( n_points );
 			}
 		}
 
-		if ( GetDvarInt( "moontecalo_dev_power" ) > 0 )
+		if ( GetDvarInt( "montecalo_dev_power" ) > 0 )
 		{
-			SetDvar( "moontecalo_dev_power", "0" );
+			SetDvar( "montecalo_dev_power", "0" );
 			level flag::set( "power_on" );
 		}
 
-		if ( GetDvarInt( "moontecalo_dev_crystals" ) > 0 )
+		if ( GetDvarInt( "montecalo_dev_crystals" ) > 0 )
 		{
-			SetDvar( "moontecalo_dev_crystals", "0" );
+			SetDvar( "montecalo_dev_crystals", "0" );
 			if ( level flag::exists( "pap_unlocked" ) )
 			{
 				level flag::set( "pap_unlocked" );

@@ -4,7 +4,7 @@
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_power;
+#namespace zm_montecalo_power;
 
 //*****************************************************************************
 // POWER - Eventos tras activar la electricidad (power_on)

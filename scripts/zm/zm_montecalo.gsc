@@ -52,14 +52,14 @@
 #using scripts\zm\zm_usermap;
 
 // Modulos custom de Montecalo
-#using scripts\zm\_zm_moontecalo_fx;
-#using scripts\zm\_zm_moontecalo_zones;
-#using scripts\zm\_zm_moontecalo_crystals;
-#using scripts\zm\_zm_moontecalo_power;
-#using scripts\zm\_zm_moontecalo_traps;
-#using scripts\zm\_zm_moontecalo_ending;
-#using scripts\zm\_zm_moontecalo_rounds;
-#using scripts\zm\_zm_moontecalo_perks;
+#using scripts\zm\_zm_montecalo_fx;
+#using scripts\zm\_zm_montecalo_zones;
+#using scripts\zm\_zm_montecalo_crystals;
+#using scripts\zm\_zm_montecalo_power;
+#using scripts\zm\_zm_montecalo_traps;
+#using scripts\zm\_zm_montecalo_ending;
+#using scripts\zm\_zm_montecalo_rounds;
+#using scripts\zm\_zm_montecalo_perks;
 
 //*****************************************************************************
 // MAIN
@@ -74,19 +74,19 @@ function main()
 
 	// Configuracion de Zonas del circuito (despues de zm_usermap::main())
 	level.zones = [];
-	level.zone_manager_init_func = &zm_moontecalo_zones::zone_init;
+	level.zone_manager_init_func = &zm_montecalo_zones::zone_init;
 	init_zones[0] = "start_zone";
 	level thread zm_zonemgr::manage_zones( init_zones );
 
 	level.pathdist_type = PATHDIST_ORIGINAL;
 
 	// Inicializacion de modulos gameplay de Montecalo
-	zm_moontecalo_rounds::init();
-	zm_moontecalo_crystals::init();
-	zm_moontecalo_power::init();
-	zm_moontecalo_traps::init();
-	zm_moontecalo_ending::init();
-	zm_moontecalo_perks::init();
+	zm_montecalo_rounds::init();
+	zm_montecalo_crystals::init();
+	zm_montecalo_power::init();
+	zm_montecalo_traps::init();
+	zm_montecalo_ending::init();
+	zm_montecalo_perks::init();
 }
 
 function custom_add_weapons()

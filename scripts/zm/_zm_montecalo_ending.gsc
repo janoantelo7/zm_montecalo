@@ -4,11 +4,11 @@
 #using scripts\shared\util_shared;
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
-#using scripts\zm\_zm_moontecalo_fx;
+#using scripts\zm\_zm_montecalo_fx;
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_ending;
+#namespace zm_montecalo_ending;
 
 #define EXFIL_COST              25000
 #define EXFIL_HOLDOUT_TIME      90     // segundos de aguante hasta que llega el helicoptero
@@ -78,14 +78,14 @@ function private setup_exfil_ending()
 		if ( b_success )
 		{
 			level flag::set( "exfil_success" );
-			zm_moontecalo_fx::exfil_state( 2 );
+			zm_montecalo_fx::exfil_state( 2 );
 			IPrintLnBold( "Extraccion completada! Has escapado de Montecalo." );
 			wait( 3.0 );
 			level notify( "end_game" );
 			return;
 		}
 
-		zm_moontecalo_fx::exfil_state( 0 );
+		zm_montecalo_fx::exfil_state( 0 );
 		IPrintLnBold( "La extraccion ha fallado: nadie llego al helicoptero. Reintento disponible en " + EXFIL_RETRY_DELAY + "s" );
 		wait( EXFIL_RETRY_DELAY );
 		e_trig TriggerEnable( true );
@@ -118,7 +118,7 @@ function private wait_for_purchase( e_trig )
 // Devuelve true si la extraccion tiene exito.
 function private run_extraction( e_trig, e_area, e_buyer )
 {
-	zm_moontecalo_fx::exfil_state( 1 );
+	zm_montecalo_fx::exfil_state( 1 );
 	IPrintLnBold( "Extraccion solicitada! Resiste " + EXFIL_HOLDOUT_TIME + " segundos cerca del helicoptero." );
 
 	level thread watch_downed_players( e_trig, e_area );
@@ -150,7 +150,7 @@ function private run_extraction( e_trig, e_area, e_buyer )
 	}
 
 	hud_timer Destroy();
-	level notify( "moontecalo_exfil_holdout_done" );
+	level notify( "montecalo_exfil_holdout_done" );
 
 	return resolve_extraction( e_trig, e_area );
 }
@@ -202,7 +202,7 @@ function private is_in_area( e_player, e_trig, e_area )
 // Avisa una vez cuando un jugador cae durante la extraccion.
 function private watch_downed_players( e_trig, e_area )
 {
-	level endon( "moontecalo_exfil_holdout_done" );
+	level endon( "montecalo_exfil_holdout_done" );
 	level endon( "end_game" );
 
 	while ( true )
@@ -211,14 +211,14 @@ function private watch_downed_players( e_trig, e_area )
 		{
 			b_down = e_player laststand::player_is_in_laststand();
 
-			if ( b_down && !IS_TRUE( e_player.moontecalo_exfil_down_notified ) )
+			if ( b_down && !IS_TRUE( e_player.montecalo_exfil_down_notified ) )
 			{
-				e_player.moontecalo_exfil_down_notified = true;
+				e_player.montecalo_exfil_down_notified = true;
 				IPrintLnBold( e_player.playername + " ha caido! Revivelo antes de que parta el helicoptero" );
 			}
 			else if ( !b_down )
 			{
-				e_player.moontecalo_exfil_down_notified = false;
+				e_player.montecalo_exfil_down_notified = false;
 			}
 		}
 

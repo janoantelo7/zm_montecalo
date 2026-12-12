@@ -7,7 +7,7 @@
 #insert scripts\shared\shared.gsh;
 #insert scripts\shared\version.gsh;
 
-#namespace zm_moontecalo_fx;
+#namespace zm_montecalo_fx;
 
 //*****************************************************************************
 // FX (lado cliente) - Luna de Sangre, relampagos y feedback audiovisual
@@ -18,28 +18,28 @@
 //*****************************************************************************
 
 // Bancos de niebla (bitmask). El banco 2 debe definirse en la niebla del mapa.
-#define MOONTECALO_FOG_BANK_NORMAL     1
-#define MOONTECALO_FOG_BANK_BLOOD_MOON 2
+#define montecalo_FOG_BANK_NORMAL     1
+#define montecalo_FOG_BANK_BLOOD_MOON 2
 
-#define MOONTECALO_EXP_LIGHTNING       "fx_moontecalo_lightning"
-#define MOONTECALO_EXP_TRAP            "fx_moontecalo_trap_active"
-#define MOONTECALO_EXP_EXFIL           "fx_moontecalo_exfil_flares"
-#define MOONTECALO_EXP_CRYSTAL_PREFIX  "fx_moontecalo_crystal_break_"
+#define montecalo_EXP_LIGHTNING       "fx_montecalo_lightning"
+#define montecalo_EXP_TRAP            "fx_montecalo_trap_active"
+#define montecalo_EXP_EXFIL           "fx_montecalo_exfil_flares"
+#define montecalo_EXP_CRYSTAL_PREFIX  "fx_montecalo_crystal_break_"
 
 function autoexec __init__sytem__()
 {
-	system::register( "zm_moontecalo_fx", &__init__, &__main__, undefined );
+	system::register( "zm_montecalo_fx", &__init__, &__main__, undefined );
 }
 
 function __init__()
 {
-	// Mismo orden y bits que _zm_moontecalo_fx.gsc
-	clientfield::register( "world", "moontecalo_blood_moon",  VERSION_SHIP, 1, "int", &cb_blood_moon,  false, false );
-	clientfield::register( "world", "moontecalo_crystal_hit", VERSION_SHIP, 6, "int", &cb_crystal_hit, false, false );
-	clientfield::register( "world", "moontecalo_trap_active", VERSION_SHIP, 1, "int", &cb_trap_active, false, false );
-	clientfield::register( "world", "moontecalo_exfil_state", VERSION_SHIP, 2, "int", &cb_exfil_state, false, false );
+	// Mismo orden y bits que _zm_montecalo_fx.gsc
+	clientfield::register( "world", "montecalo_blood_moon",  VERSION_SHIP, 1, "int", &cb_blood_moon,  false, false );
+	clientfield::register( "world", "montecalo_crystal_hit", VERSION_SHIP, 6, "int", &cb_crystal_hit, false, false );
+	clientfield::register( "world", "montecalo_trap_active", VERSION_SHIP, 1, "int", &cb_trap_active, false, false );
+	clientfield::register( "world", "montecalo_exfil_state", VERSION_SHIP, 2, "int", &cb_exfil_state, false, false );
 
-	level.moontecalo_blood_moon_cl = false;
+	level.montecalo_blood_moon_cl = false;
 }
 
 function __main__()
@@ -55,13 +55,13 @@ function cb_blood_moon( n_local_client, n_old, n_new, b_new_ent, b_initial_snap,
 {
 	if ( n_new == 1 )
 	{
-		level.moontecalo_blood_moon_cl = true;
-		SetWorldFogActiveBank( n_local_client, MOONTECALO_FOG_BANK_BLOOD_MOON );
+		level.montecalo_blood_moon_cl = true;
+		SetWorldFogActiveBank( n_local_client, montecalo_FOG_BANK_BLOOD_MOON );
 	}
 	else
 	{
-		level.moontecalo_blood_moon_cl = false;
-		SetWorldFogActiveBank( n_local_client, MOONTECALO_FOG_BANK_NORMAL );
+		level.montecalo_blood_moon_cl = false;
+		SetWorldFogActiveBank( n_local_client, montecalo_FOG_BANK_NORMAL );
 	}
 }
 
@@ -70,7 +70,7 @@ function private lightning_think()
 {
 	while ( true )
 	{
-		if ( level.moontecalo_blood_moon_cl )
+		if ( level.montecalo_blood_moon_cl )
 		{
 			wait( RandomFloatRange( 3.0, 8.0 ) );
 		}
@@ -79,9 +79,9 @@ function private lightning_think()
 			wait( RandomFloatRange( 18.0, 40.0 ) );
 		}
 
-		exploder::stop_exploder( MOONTECALO_EXP_LIGHTNING );
+		exploder::stop_exploder( montecalo_EXP_LIGHTNING );
 		wait( 0.05 );
-		exploder::exploder( MOONTECALO_EXP_LIGHTNING );
+		exploder::exploder( montecalo_EXP_LIGHTNING );
 	}
 }
 
@@ -96,7 +96,7 @@ function cb_crystal_hit( n_local_client, n_old, n_new, b_new_ent, b_initial_snap
 		return;
 	}
 
-	str_exploder = MOONTECALO_EXP_CRYSTAL_PREFIX + n_new;
+	str_exploder = montecalo_EXP_CRYSTAL_PREFIX + n_new;
 	exploder::stop_exploder( str_exploder );
 	exploder::exploder( str_exploder );
 
@@ -111,12 +111,12 @@ function cb_trap_active( n_local_client, n_old, n_new, b_new_ent, b_initial_snap
 {
 	if ( n_new == 1 )
 	{
-		exploder::exploder( MOONTECALO_EXP_TRAP );
+		exploder::exploder( montecalo_EXP_TRAP );
 		shake_local( n_local_client, 0.15, 1.0 );
 	}
 	else
 	{
-		exploder::stop_exploder( MOONTECALO_EXP_TRAP );
+		exploder::stop_exploder( montecalo_EXP_TRAP );
 	}
 }
 
@@ -128,7 +128,7 @@ function cb_exfil_state( n_local_client, n_old, n_new, b_new_ent, b_initial_snap
 {
 	if ( n_new == 1 )
 	{
-		exploder::exploder( MOONTECALO_EXP_EXFIL );
+		exploder::exploder( montecalo_EXP_EXFIL );
 	}
 	else if ( n_new == 2 )
 	{
@@ -136,7 +136,7 @@ function cb_exfil_state( n_local_client, n_old, n_new, b_new_ent, b_initial_snap
 	}
 	else
 	{
-		exploder::stop_exploder( MOONTECALO_EXP_EXFIL );
+		exploder::stop_exploder( montecalo_EXP_EXFIL );
 	}
 }
 

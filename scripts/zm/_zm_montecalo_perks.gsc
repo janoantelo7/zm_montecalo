@@ -5,14 +5,14 @@
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_perks;
+#namespace zm_montecalo_perks;
 
 //*****************************************************************************
 // PERKS - Reparto de perks por zona segun el GDD
 //
 // Las maquinas de perks de BO3 NO se crean por script: se colocan en Radiant
 // (prefabs del template). Lo que hace este modulo es:
-//   1. Guardar en level.moontecalo_perk_zones que perk va en que zona, para que
+//   1. Guardar en level.montecalo_perk_zones que perk va en que zona, para que
 //      otros modulos (Easter Egg, HUD...) puedan consultarlo.
 //   2. Comprobar al empezar la partida que cada maquina colocada en Radiant
 //      esta dentro de la zona correcta y avisar en pantalla si falta alguna,
@@ -26,17 +26,17 @@
 //   Double Tap 2  -> paddock_central_zone (SUPOSICION: el GDD no le da zona)
 //
 // Para cambiar el reparto basta con editar register_gdd_perks().
-// Uso: llamar a zm_moontecalo_perks::init() DESPUES de zm_usermap::main().
+// Uso: llamar a zm_montecalo_perks::init() DESPUES de zm_usermap::main().
 //*****************************************************************************
 
 // 1 = muestra avisos en pantalla al empezar la partida. Poner 0 al publicar.
-#define MOONTECALO_PERK_CHECK 1
+#define montecalo_PERK_CHECK 1
 
 function init()
 {
 	register_gdd_perks();
 
-	if ( MOONTECALO_PERK_CHECK )
+	if ( montecalo_PERK_CHECK )
 	{
 		level thread check_perk_machines();
 	}
@@ -48,8 +48,8 @@ function init()
 
 function private register_gdd_perks()
 {
-	level.moontecalo_perk_zones = [];
-	level.moontecalo_perk_names = [];
+	level.montecalo_perk_zones = [];
+	level.montecalo_perk_names = [];
 
 	add_gdd_perk( "specialty_quickrevive", "Quick Revive",  "start_zone" );
 	add_gdd_perk( "specialty_armorvest",   "Juggernog",     "curva_sur_zone" );
@@ -60,19 +60,19 @@ function private register_gdd_perks()
 
 function private add_gdd_perk( str_perk, str_name, str_zone )
 {
-	level.moontecalo_perk_zones[ str_perk ] = str_zone;
-	level.moontecalo_perk_names[ str_perk ] = str_name;
+	level.montecalo_perk_zones[ str_perk ] = str_zone;
+	level.montecalo_perk_names[ str_perk ] = str_name;
 }
 
 // Devuelve la zona del GDD para una perk (p.ej. "specialty_armorvest"),
 // o undefined si la perk no esta en el GDD.
 function get_gdd_zone_for_perk( str_perk )
 {
-	if ( !isdefined( level.moontecalo_perk_zones ) )
+	if ( !isdefined( level.montecalo_perk_zones ) )
 	{
 		return undefined;
 	}
-	return level.moontecalo_perk_zones[ str_perk ];
+	return level.montecalo_perk_zones[ str_perk ];
 }
 
 //*****************************************************************************
@@ -114,7 +114,7 @@ function private check_perk_machines()
 		}
 
 		str_actual = zm_zonemgr::get_zone_from_position( e_trig.origin + ( 0, 0, 32 ), true );
-		str_name = level.moontecalo_perk_names[ str_perk ];
+		str_name = level.montecalo_perk_names[ str_perk ];
 
 		if ( !isdefined( str_actual ) )
 		{
@@ -128,11 +128,11 @@ function private check_perk_machines()
 		}
 	}
 
-	foreach ( str_perk in GetArrayKeys( level.moontecalo_perk_zones ) )
+	foreach ( str_perk in GetArrayKeys( level.montecalo_perk_zones ) )
 	{
 		if ( !isdefined( a_found[ str_perk ] ) )
 		{
-			IPrintLn( "^3[Perks] Falta " + level.moontecalo_perk_names[ str_perk ] + " (va en " + level.moontecalo_perk_zones[ str_perk ] + ")." );
+			IPrintLn( "^3[Perks] Falta " + level.montecalo_perk_names[ str_perk ] + " (va en " + level.montecalo_perk_zones[ str_perk ] + ")." );
 			n_problems++;
 		}
 	}

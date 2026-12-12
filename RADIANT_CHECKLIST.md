@@ -1,10 +1,10 @@
-# Radiant Checklist — `zm_moontecalo`
+# Radiant Checklist — `zm_montecalo`
 
-Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_moontecalo` funcionen sin errores.
+Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_montecalo` funcionen sin errores.
 
 ---
 
-## 1. Zonas del Circuito (`_zm_moontecalo_zones.gsc`)
+## 1. Zonas del Circuito (`_zm_montecalo_zones.gsc`)
 
 Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectados a sus spawners (`actor_spawner_zm_factory` / `struct` de spawn).
 
@@ -33,7 +33,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 2. Cristales de Éter Oscuro (`_zm_moontecalo_crystals.gsc`)
+## 2. Cristales de Éter Oscuro (`_zm_montecalo_crystals.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
@@ -41,7 +41,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 3. Electricidad, Focos y Pack-a-Punch (`_zm_moontecalo_power.gsc`)
+## 3. Electricidad, Focos y Pack-a-Punch (`_zm_montecalo_power.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
@@ -51,7 +51,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 4. Trampa Eléctrica de la Chicane (`_zm_moontecalo_traps.gsc`)
+## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
@@ -60,7 +60,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 5. Final / Extracción en Helicóptero (`_zm_moontecalo_ending.gsc`)
+## 5. Final / Extracción en Helicóptero (`_zm_montecalo_ending.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
@@ -68,56 +68,56 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 6. Rondas, Perros Infernales y Luna de Sangre (`_zm_moontecalo_rounds.gsc`)
+## 6. Rondas, Perros Infernales y Luna de Sangre (`_zm_montecalo_rounds.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` / `script_noteworthy` | Detalles |
 | :--- | :--- | :--- | :--- |
 | **Spawner de perros** | `actor_spawner_zm_dog` (prefab de perro de los Mod Tools) | `script_noteworthy` = `zombie_dog_spawner` | Uno basta para todo el mapa. Sin él, las rondas de perros no generan perros. |
 | **Puntos de aparición de perros** | `script_struct` dentro del volumen de cada zona | `script_noteworthy` = `dog_location` | Colocar 2-4 por zona, enlazados al volumen igual que los spawners de zombis. |
-| **Niebla de Luna de Sangre** *(opcional)* | Exploder de Radiant (FX de niebla roja/verde) | Nombre del exploder: `fx_moontecalo_blood_moon` | Se enciende al empezar una ronda de perros y se apaga al terminar. Si no existe, no pasa nada. |
+| **Niebla de Luna de Sangre** *(opcional)* | Exploder de Radiant (FX de niebla roja/verde) | Nombre del exploder: `fx_montecalo_blood_moon` | Se enciende al empezar una ronda de perros y se apaga al terminar. Si no existe, no pasa nada. |
 
 **Ajustes en código** (`#define` al inicio del script): puntos iniciales (`500`), activar/desactivar perros, cada cuántas rondas sale el aviso de ronda hito (`5`) y ronda del futuro mini-jefe (`12`).
 
-**Notifies disponibles para otros módulos:** `moontecalo_blood_moon_start`, `moontecalo_blood_moon_end` y `moontecalo_miniboss_round`.
+**Notifies disponibles para otros módulos:** `montecalo_blood_moon_start`, `montecalo_blood_moon_end` y `montecalo_miniboss_round`.
 
 **Comandos de desarrollo** (solo con `developer 1`, en la consola del juego):
-- `/set moontecalo_dev_points 50000`: da puntos a todos los jugadores.
-- `/set moontecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
-- `/set moontecalo_dev_crystals 1`: activa `pap_unlocked`.
+- `/set montecalo_dev_points 50000`: da puntos a todos los jugadores.
+- `/set montecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
+- `/set montecalo_dev_crystals 1`: activa `pap_unlocked`.
 
 ---
 
-**Flujo de la extracción (Zona 5, ver sección 5):** aguante 90 s (contador en pantalla, los zombis siguen spawneando) → helicóptero aterriza 15 s (se puede revivir a caídos) → éxito si hay ≥1 jugador vivo (no caído) dentro del área; los caídos o ausentes se quedan atrás. Si nadie es extraíble, falla y el trigger se reabre a los 20 s (sin reembolso). Flags nuevos: `exfil_started`, `exfil_success`. Notify: `moontecalo_exfil_holdout_done`.
+**Flujo de la extracción (Zona 5, ver sección 5):** aguante 90 s (contador en pantalla, los zombis siguen spawneando) → helicóptero aterriza 15 s (se puede revivir a caídos) → éxito si hay ≥1 jugador vivo (no caído) dentro del área; los caídos o ausentes se quedan atrás. Si nadie es extraíble, falla y el trigger se reabre a los 20 s (sin reembolso). Flags nuevos: `exfil_started`, `exfil_success`. Notify: `montecalo_exfil_holdout_done`.
 
 | Elemento | Tipo | targetname | Notas |
 | :--- | :--- | :--- | :--- |
 | **Área de extracción** (opcional) | `trigger_multiple` / volumen | `heli_exfil_zone` | Define quién cuenta como "a bordo". Si no existe, se usa un radio de 700 u alrededor de `heli_exfil_trigger`. |
 
-## 7. FX de Cliente y Atmósfera (`_zm_moontecalo_fx.gsc` / `.csc`)
+## 7. FX de Cliente y Atmósfera (`_zm_montecalo_fx.gsc` / `.csc`)
 
 No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant** (si no existen, no pasa nada).
 
 | Exploder (`script_exploder` / nombre) | Cuándo se dispara | Notas |
 | :--- | :--- | :--- |
-| `fx_moontecalo_blood_moon` | Servidor, durante rondas de perros | Niebla/humo rojo-verde (ya existente). |
-| `fx_moontecalo_lightning` | Cliente: relámpagos aleatorios (3-8 s en Luna de Sangre, 18-40 s normal) | Flash de luz + destello verde/púrpura en el horizonte. |
-| `fx_moontecalo_crystal_break_<id>` | Al romper el cristal con `script_count` = `<id>` | Un exploder por cristal (p. ej. `_1`, `_2`, `_3`), en su posición. |
-| `fx_moontecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
-| `fx_moontecalo_exfil_flares` | Durante el aguante de la extracción | Bengalas/humo junto al helicóptero. Se detiene al acabar o fallar. |
+| `fx_montecalo_blood_moon` | Servidor, durante rondas de perros | Niebla/humo rojo-verde (ya existente). |
+| `fx_montecalo_lightning` | Cliente: relámpagos aleatorios (3-8 s en Luna de Sangre, 18-40 s normal) | Flash de luz + destello verde/púrpura en el horizonte. |
+| `fx_montecalo_crystal_break_<id>` | Al romper el cristal con `script_count` = `<id>` | Un exploder por cristal (p. ej. `_1`, `_2`, `_3`), en su posición. |
+| `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
+| `fx_montecalo_exfil_flares` | Durante el aguante de la extracción | Bengalas/humo junto al helicóptero. Se detiene al acabar o fallar. |
 
 **Banco de niebla:** definir un **segundo banco de niebla (banco 2)** en la configuración de niebla del mapa (rojiza, densa). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
 
-**Clientfields** (todos `world`, `VERSION_SHIP`): `moontecalo_blood_moon` (1 bit), `moontecalo_crystal_hit` (6 bits), `moontecalo_trap_active` (1 bit), `moontecalo_exfil_state` (2 bits). Mantener idénticos en `.gsc` y `.csc`.
+**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits). Mantener idénticos en `.gsc` y `.csc`.
 
-## 8. Mini-jefe de la Ronda 12 (`moontecalo_miniboss_round`)
+## 8. Mini-jefe de la Ronda 12 (`montecalo_miniboss_round`)
 
-El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola vez) se emite `level notify("moontecalo_miniboss_round", a_spawns)` y, si existe, se llama a `level.moontecalo_miniboss_spawn_func( a_spawns )`.
+El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola vez) se emite `level notify("montecalo_miniboss_round", a_spawns)` y, si existe, se llama a `level.montecalo_miniboss_spawn_func( a_spawns )`.
 
 | Requisito | Detalle |
 | :--- | :--- |
-| **Structs de spawn** (Radiant) | `script_struct` con `targetname` = `moontecalo_miniboss_spawn`; 1-3 en la carretera / paddock con espacio libre y nav mesh. Opcionales de momento (el array puede llegar vacío). |
+| **Structs de spawn** (Radiant) | `script_struct` con `targetname` = `montecalo_miniboss_spawn`; 1-3 en la carretera / paddock con espacio libre y nav mesh. Opcionales de momento (el array puede llegar vacío). |
 | **Spawner / prefab** | Sí requerirá un actor spawner o módulo propio (Panzer Soldat/Mangler no están en el template base); se decidirá al implementar el módulo. |
-| **Cómo enganchar** | `level.moontecalo_miniboss_spawn_func = &mi_modulo::spawn_miniboss;` antes de la ronda 12. |
+| **Cómo enganchar** | `level.montecalo_miniboss_spawn_func = &mi_modulo::spawn_miniboss;` antes de la ronda 12. |
 
 ## 9. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)
 
@@ -143,6 +143,6 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 - `always_on`: Activo desde el inicio (`start_zone`).
 - `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`: Desbloquean la adyacencia entre zonas.
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
-- `exfil_started` / `exfil_success`: estado de la extracción (`_zm_moontecalo_ending.gsc`).
+- `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
 - `dog_round`: Flag de `_zm_ai_dogs`, activo durante las rondas de perros (lo usa la Luna de Sangre).

@@ -4,11 +4,11 @@
 #using scripts\zm\_zm_powerups;
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
-#using scripts\zm\_zm_moontecalo_fx;
+#using scripts\zm\_zm_montecalo_fx;
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_crystals;
+#namespace zm_montecalo_crystals;
 
 #define CRYSTAL_DEFAULT_HP        100
 #define CRYSTAL_BASE_POINTS       500     // puntos para el jugador que lo rompe
@@ -21,7 +21,7 @@
 // CRYSTALS - Cristales de Eter Oscuro destructibles
 //
 // Radiant: script_int = vida (def. 100), script_count = id 1..63 para el FX
-// de rotura (exploder "fx_moontecalo_crystal_break_<id>").
+// de rotura (exploder "fx_montecalo_crystal_break_<id>").
 //*****************************************************************************
 
 function init()
@@ -31,9 +31,9 @@ function init()
 		level flag::init( "pap_unlocked" );
 	}
 
-	level.moontecalo_crystals_total = 0;
-	level.moontecalo_crystals_remaining = 0;
-	level.moontecalo_crystals_destroyed = 0;
+	level.montecalo_crystals_total = 0;
+	level.montecalo_crystals_remaining = 0;
+	level.montecalo_crystals_destroyed = 0;
 
 	level thread watch_crystals();
 }
@@ -51,17 +51,17 @@ function private watch_crystals()
 		return;
 	}
 
-	level.moontecalo_crystals_total = a_crystals.size;
-	level.moontecalo_crystals_remaining = a_crystals.size;
+	level.montecalo_crystals_total = a_crystals.size;
+	level.montecalo_crystals_remaining = a_crystals.size;
 
 	n_auto_id = 0;
 	foreach ( e_crystal in a_crystals )
 	{
 		n_auto_id++;
-		e_crystal.moontecalo_fx_id = n_auto_id;
+		e_crystal.montecalo_fx_id = n_auto_id;
 		if ( isdefined( e_crystal.script_count ) && e_crystal.script_count > 0 )
 		{
-			e_crystal.moontecalo_fx_id = e_crystal.script_count;
+			e_crystal.montecalo_fx_id = e_crystal.script_count;
 		}
 
 		e_crystal thread crystal_think();
@@ -92,21 +92,21 @@ function private crystal_think()
 	}
 
 	v_origin = self.origin;
-	n_fx_id = self.moontecalo_fx_id;
+	n_fx_id = self.montecalo_fx_id;
 	self PlaySound( "zmb_perks_packa_ready" );
 	self Delete();
 
 	// Contadores ANTES de las recompensas: GSC es cooperativo (un solo hilo a la
 	// vez) pero asi dos cristales rotos en el mismo frame no repiten progreso.
-	level.moontecalo_crystals_remaining--;
-	level.moontecalo_crystals_destroyed++;
-	n_destroyed = level.moontecalo_crystals_destroyed;
-	b_last = ( level.moontecalo_crystals_remaining <= 0 );
+	level.montecalo_crystals_remaining--;
+	level.montecalo_crystals_destroyed++;
+	n_destroyed = level.montecalo_crystals_destroyed;
+	b_last = ( level.montecalo_crystals_remaining <= 0 );
 
-	level thread zm_moontecalo_fx::crystal_break( n_fx_id );
+	level thread zm_montecalo_fx::crystal_break( n_fx_id );
 	grant_crystal_reward( e_breaker, v_origin, n_destroyed, b_last );
 
-	IPrintLnBold( "Cristal de Eter Oscuro destruido (" + n_destroyed + "/" + level.moontecalo_crystals_total + ")" );
+	IPrintLnBold( "Cristal de Eter Oscuro destruido (" + n_destroyed + "/" + level.montecalo_crystals_total + ")" );
 
 	if ( b_last )
 	{

@@ -3,7 +3,7 @@
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_zones;
+#namespace zm_montecalo_zones;
 
 //*****************************************************************************
 // ZONES - Configuracion de adyacencia del circuito de Montecalo
@@ -30,7 +30,7 @@ function zone_init()
 
 	// Zona 5 (GDD): Carretera Nacional y Helicoptero Estrellado, fuera de la valla.
 	// Se accede desde la Recta de Meta por la valla perimetral rota. Aqui esta
-	// el trigger de extraccion (heli_exfil_trigger) de _zm_moontecalo_ending.gsc,
+	// el trigger de extraccion (heli_exfil_trigger) de _zm_montecalo_ending.gsc,
 	// asi que necesita zona propia para que spawneen zombis mientras se extrae.
 	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "carretera_heli_zone", "enter_carretera_heli" );
 }
