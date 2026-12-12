@@ -1,0 +1,44 @@
+{
+  "_nota": "Configuracion de la Fase 2 (zonas, puertas, spawners, perks...). La leen cut_barriers.py, zones.py y gen_fase2.py. Coordenadas en unidades de Radiant (x, y).",
+  "seeds": {
+    "start_zone": [1556, -1335],
+    "recta_meta_zone": [0, -400],
+    "curva_sur_zone": [-1650, -1350],
+    "paddock_central_zone": [480, -1300],
+    "carretera_heli_zone": [0, -200]
+  },
+  "cuts": [
+    {"kind": "door", "label": "1", "a": [800, -1594], "b": [800, -1830], "snap": false, "zones": ["start_zone", "curva_sur_zone"], "flag": "enter_curva_sur", "cost": 750},
+    {"kind": "door", "label": "2", "a": [1250, -612], "b": [1250, -896], "snap": false, "zones": ["start_zone", "recta_meta_zone"], "flag": "enter_recta_meta", "cost": 750},
+    {"kind": "door", "label": "3", "a": [-1611, -1118], "b": [-1489, -1186], "breach": 120, "zones": ["curva_sur_zone", "recta_meta_zone"], "flag": "enter_curva_recta_link", "cost": 1000},
+    {"kind": "door", "label": "4", "a": [-267, -1506], "b": [-205, -1816], "snap": false, "zones": ["curva_sur_zone", "paddock_central_zone"], "flag": "enter_paddock_from_curva", "cost": 1250},
+    {"kind": "door", "label": "5", "a": [-700, -1314], "b": [-700, -1566], "snap": false, "zones": ["recta_meta_zone", "paddock_central_zone"], "flag": "enter_paddock_from_recta", "cost": 1250},
+    {"kind": "door", "label": "6", "a": [291, -340], "b": [445, -371], "breach": 70, "zones": ["recta_meta_zone", "carretera_heli_zone"], "flag": "enter_carretera_heli", "cost": 1500},
+    {"kind": "open", "label": "bar", "a": [1866, -1350], "b": [1975, -1322], "breach": 50, "zones": [], "note": "hueco en el guardarrail al sur del Bar (abre el bar)"},
+    {"kind": "seal", "label": "s1", "a": [1385, -1030], "b": [1385, -1180], "snap": false, "zones": []},
+    {"kind": "seal", "label": "s2", "a": [1385, -1170], "b": [1270, -1260], "snap": false, "zones": []}
+  ],
+  "bridge_door": {"label": "7", "u": -300, "zones": ["start_zone", "paddock_central_zone"], "flag": "enter_paddock_from_bridge", "cost": 1500},
+  "spawners": {"start_zone": [6, 3], "recta_meta_zone": [6, 3], "curva_sur_zone": [8, 3], "paddock_central_zone": [6, 3], "carretera_heli_zone": [5, 2]},
+  "perks": {
+    "{C928822F-A511-4A5B-8917-315DD36C441E}": {"name": "quick_revive", "zone": "start_zone", "target": [1500, -1180]},
+    "{857BDCD7-4531-4F22-9810-7BAFA84FDF40}": {"name": "juggernog", "zone": "curva_sur_zone", "target": [-1650, -1350]},
+    "{3EEF199B-E31C-4B4E-AEE5-4CA29115A060}": {"name": "speed_cola", "zone": "recta_meta_zone", "target": [158, -468]},
+    "{B312D909-A6A6-4351-8775-370135DD09A2}": {"name": "double_tap2", "zone": "paddock_central_zone", "target": [200, -1300]},
+    "{1127C9B4-8853-4BC7-A81D-DD7CB0A50EBB}": {"name": "pack_a_punch", "zone": "paddock_central_zone", "target": [480, -1350], "yaw_off": 180},
+    "new_staminup": {"name": "stamin_up", "zone": "recta_meta_zone", "target": [650, -620], "prefab": "_prefabs/zm/zm_core/vending_marathon_struct.map"}
+  },
+  "chests": [
+    {"name": "start_chest", "zone": "paddock_central_zone", "target": [700, -1300]},
+    {"name": "chest_curva", "zone": "curva_sur_zone", "target": [-1100, -1850]},
+    {"name": "chest_recta", "zone": "recta_meta_zone", "target": [-1500, -450]}
+  ],
+  "wallbuys": [
+    {"name": "smg_standard", "zone": "curva_sur_zone", "target": [-1300, -1700], "prefab": "_prefabs/zm/zm_core/spawnable_weapon_smg_standard.map"},
+    {"name": "ar_standard", "zone": "curva_sur_zone", "target": [-1750, -2000], "prefab": "_prefabs/zm/zm_core/spawnable_weapon_ar_standard.map"}
+  ],
+  "reach": {"start_zone": [[2100, -1000], [1910, -1170], [1556, -1335]], "paddock_central_zone": [[478, -1348]]},
+  "bar_south_door": {"s0": 40, "s1": 104},
+  "shotgun_wall_t": 0.57
+}
+

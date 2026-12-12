@@ -22,16 +22,19 @@ Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectad
 
 Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` exacto correspondiente a la conexión que desbloquean:
 
-| Conexión entre Zonas | Tipo de Entidad | `script_flag` |
-| :--- | :--- | :--- |
-| `start_zone` ↔ `curva_sur_zone` | `trigger_use` (prefab puerta/debris) | `enter_curva_sur` |
-| `start_zone` ↔ `recta_meta_zone` | `trigger_use` (prefab puerta/debris) | `enter_recta_meta` |
-| `curva_sur_zone` ↔ `recta_meta_zone` | `trigger_use` (prefab puerta/debris) | `enter_curva_recta_link` |
-| `curva_sur_zone` ↔ `paddock_central_zone` | `trigger_use` (prefab puerta/debris) | `enter_paddock_from_curva` |
-| `recta_meta_zone` ↔ `paddock_central_zone` | `trigger_use` (prefab puerta/debris) | `enter_paddock_from_recta` |
-| `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` (prefab debris en la valla rota) | `enter_carretera_heli` |
+| # | Conexión entre Zonas | Tipo de Entidad | `script_flag` | Precio | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `start_zone` ↔ `curva_sur_zone` | `trigger_use` `zombie_debris` | `enter_curva_sur` | 750 | ✅ Fase 2 |
+| 2 | `start_zone` ↔ `recta_meta_zone` | `trigger_use` `zombie_debris` | `enter_recta_meta` | 750 | ✅ Fase 2 |
+| 3 | `curva_sur_zone` ↔ `recta_meta_zone` | `trigger_use` `zombie_debris` (hueco en el muro de neumáticos) | `enter_curva_recta_link` | 1000 | ✅ Fase 2 |
+| 4 | `curva_sur_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` | `enter_paddock_from_curva` | 1250 | ✅ Fase 2 |
+| 5 | `recta_meta_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` | `enter_paddock_from_recta` | 1250 | ✅ Fase 2 |
+| 6 | `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` `zombie_debris` (hueco en la valla norte) | `enter_carretera_heli` | 1500 | ✅ Fase 2 |
+| 7 | `start_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` (arriba de la rampa oeste del puente) | `enter_paddock_from_bridge` | 1500 | ✅ Fase 2 (nueva, decisión de Álvaro) |
 
-> **Nota:** Para cada zona nueva (`curva_sur_zone`, `recta_meta_zone`, `paddock_central_zone`, `carretera_heli_zone`), añade sus `script_struct` de spawn con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `zombie_spawner` (o `dog_location` si usas perros).
+Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + modelos `p7_zm_der_barricade_wall_main` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
+
+> **Spawners por zona (hecho en la Fase 2):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` (+ `script_string find_flesh`) para zombis, o `dog_location` para perros. Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
 
 ---
 
@@ -145,10 +148,23 @@ El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola ve
 
 Estas no las controla ningún script custom: basta con colocar el prefab estándar en la zona indicada.
 
-> **Fase 1:** Quick Revive, Juggernog, Speed Cola, Double Tap, PaP, caja, escopeta de pared e interruptor ya están colocados **provisionalmente** (todo dentro de `start_zone`, spawn junto al Bar). Las posiciones están en `docs/ESTADO_MAPA_RADIANT.md` §5. Faltan Stamin-Up, los wallbuys de subfusil y fusil, y el spawner de perros.
+> **Fase 2 (hecho):** todo colocado en su zona del GDD. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5.
 
-| Elemento | Zona (GDD) | Prefab / entidad | Notas |
+| Elemento | Zona (GDD) | Prefab / entidad | Estado |
 | :--- | :--- | :--- | :--- |
+| **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | ✅ Junto al Bar. |
+| **Arma de pared inicial** (escopeta) | `start_zone` | Prefab de wallbuy | ✅ Pared sur del Bar, por fuera. |
+| **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Junto al spawn. |
+| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Junto al muro de neumáticos. |
+| **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | `spawnable_weapon_smg_standard` / `spawnable_weapon_ar_standard` | ✅ Pegados a barreras. |
+| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Recta norte. |
+| **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Nueva en la Fase 2. |
+| **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Movida al Paddock (antes era inalcanzable). |
+| **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ En la lona de la carpa oeste (aún no hay caseta militar). |
+| **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
+| **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
+| **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas. Falta `pap_gate` (sección 3). |
+--- | :--- | :--- | :--- |
 | **Spawns de jugador** (x4) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | Mínimo 4 para cooperativo. |
 | **Arma de pared inicial** (500 pts) | `start_zone` | Prefab de wallbuy (pistola/escopeta básica) | — |
 | **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | — |
@@ -245,7 +261,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 ## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
-- `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`: Desbloquean la adyacencia entre zonas.
+- `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`, `enter_paddock_from_bridge`: Desbloquean la adyacencia entre zonas.
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
 - `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).

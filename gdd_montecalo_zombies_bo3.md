@@ -44,7 +44,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 * **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
 * **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquina de *Quick Revive* (o *GobbleGum*).
 * **Salidas:** Dos rutas (hacia la Recta Principal o hacia la Zona de Curvas Técnicas).
-* **Estado actual (Fase 1, 2026-12-12):** de momento el spawn de jugadores está **junto al Bar** (decisión de Álvaro) y no en la Curva Sur. Se revisará al montar las zonas en la Fase 2. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md`.
+* **Estado actual (Fase 2, 2026-12-12):** el spawn de jugadores sigue **junto al Bar** (decisión de Álvaro), así que en el `.map` la zona de spawn (`start_zone`) es el Bar (abierto por una puerta en su pared sur), los spawns, el tablero del puente y la franja sur detrás de la valla. La Curva Sur del GDD se reparte entre `start_zone` y `curva_sur_zone`. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5.
 
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
@@ -66,6 +66,21 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 ### Zona 5: Carretera Nacional y Helicóptero Estrellado (Norte/Este - Opcional/Endgame)
 * **Ubicación:** Fuera de la valla del circuito, en la carretera adyacente.
 * **Uso:** Zona de **Extracción (Exfil)** estilo *Cold War* o escenario del paso final del Easter Egg, con un helicóptero en llamas y humo denso.
+
+### Puertas entre zonas (Fase 2, aprobado por Álvaro)
+Plano: `docs/img/fase2_zonas_final.png`.
+
+| # | Une | Precio |
+| :--- | :--- | :--- |
+| 1 | Spawn ↔ Curva Sur | 750 |
+| 2 | Spawn ↔ Recta Principal | 750 |
+| 3 | Curva Sur ↔ Recta Principal (hueco en el muro de neumáticos) | 1000 |
+| 4 | Curva Sur ↔ Paddock | 1250 |
+| 5 | Recta Principal ↔ Paddock | 1250 |
+| 6 | Recta Principal ↔ Carretera / Helicóptero (hueco en la valla) | 1500 |
+| 7 | Spawn ↔ Paddock por el puente (atajo, añadido en la Fase 2) | 1500 |
+
+**Reparto actual:** Quick Revive y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola y **Stamin-Up** en la Recta Principal; Double Tap 2.0, PaP, interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta.
 
 ---
 

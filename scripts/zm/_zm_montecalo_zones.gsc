@@ -28,6 +28,10 @@ function zone_init()
 	zm_zonemgr::add_adjacent_zone( "curva_sur_zone", "paddock_central_zone", "enter_paddock_from_curva" );
 	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "paddock_central_zone", "enter_paddock_from_recta" );
 
+	// Atajo por el puente (puerta 7, decision de Alvaro en la Fase 2): escombro arriba
+	// de la rampa oeste del puente, que baja del Bar (start_zone) al Paddock Central.
+	zm_zonemgr::add_adjacent_zone( "start_zone", "paddock_central_zone", "enter_paddock_from_bridge" );
+
 	// Zona 5 (GDD): Carretera Nacional y Helicoptero Estrellado, fuera de la valla.
 	// Se accede desde la Recta de Meta por la valla perimetral rota. Aqui esta
 	// el trigger de extraccion (heli_exfil_trigger) de _zm_montecalo_ending.gsc,

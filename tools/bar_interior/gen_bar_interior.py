@@ -25,7 +25,8 @@ W = (1688.8, -750.3)     # esquina NO (pared con la puerta)
 DOOR_E = (1763.6, -753.2)
 DOOR_W = (1699.8, -750.7)
 
-FLOOR_Z = 222.0          # justo por encima del terrain patch (216-221 dentro del bar)
+SOUTH_DOOR_S = (40.0, 104.0)   # puerta sur (Fase 2), en u. desde la esquina SO a lo largo de la pared sur
+FLOOR_Z = 222.0         # justo por encima del terrain patch (216-221 dentro del bar)
 
 # Marco local: s a lo largo de la pared sur (P0->P1), t hacia dentro (norte)
 ux, uy = P1[0] - P0[0], P1[1] - P0[1]
@@ -199,8 +200,18 @@ def building():
     out = []
     fz = FLOOR_Z
     EDGE_S, EDGE_E, EDGE_N, EDGE_NW, EDGE_WIN = 0, 1, 2, 3, 4
-    # Paredes macizas sur, este y norte
-    for i, name in ((EDGE_S, "sur"), (EDGE_E, "este"), (EDGE_N, "norte")):
+    # Pared sur con puerta (Fase 2: la puerta noroeste da contra la valla norte, asi que el Bar
+    # se abre por el sur, hacia el spawn). s = distancia desde la esquina SO, 40-104 u.
+    Ls = math.hypot(OUTLINE[1][0] - OUTLINE[0][0], OUTLINE[1][1] - OUTLINE[0][1])
+    sa, sb = SOUTH_DOOR_S[0] / Ls, SOUTH_DOOR_S[1] / Ls
+    out.append(wall_piece(EDGE_S, 0.0, sa, WALL_Z0, CEIL_Z, "pared_sur_puerta_a", end=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sb, 1.0, WALL_Z0, CEIL_Z, "pared_sur_puerta_b", end=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sa, sb, fz + 96, CEIL_Z, "dintel_puerta_sur", ext=MAT_EXT, inn=MAT_INT, end=MAT_ZOC, bottom=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sa, sb, WALL_Z0, fz, "umbral_puerta_sur", ext=MAT_ZOC, inn=MAT_ZOC, end=MAT_ZOC, top=MAT_ZOC))
+    out.append(inner_strip(EDGE_S, 0.0, sa, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_sur_a"))
+    out.append(inner_strip(EDGE_S, sb, 1.0, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_sur_b"))
+    # Paredes macizas este y norte
+    for i, name in ((EDGE_E, "este"), (EDGE_N, "norte")):
         out.append(wall_piece(i, 0.0, 1.0, WALL_Z0, CEIL_Z, f"pared_{name}"))
         out.append(inner_strip(i, 0.0, 1.0, fz, fz + 8, 1.5, MAT_ZOC, f"zocalo_{name}"))
     # Pared noroeste con la puerta (la abertura que ya tenia el modelo)
