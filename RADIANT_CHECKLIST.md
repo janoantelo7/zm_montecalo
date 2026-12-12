@@ -156,7 +156,29 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 
 ---
 
-## 11. Resumen de Flags Globales del Nivel
+## 11. Desafíos del Circuito / Trials (`_zm_montecalo_trials.gsc`)
+
+| Elemento | Tipo de Entidad | `targetname` | Obligatorio | Detalles |
+| :--- | :--- | :--- | :--- | :--- |
+| **Terminal de desafíos** | `trigger_use` | `montecalo_trial_terminal` | Sí (sin él, los desafíos no existen; solo hay un log `[Trials]`) | Uno solo en todo el mapa. Coste `500` pts. Inicia un reto aleatorio (nunca el mismo dos veces seguidas); al completarlo se recoge aquí la recompensa. Cooldown de `30` s tras recoger la recompensa o fallar. Colócalo junto a un modelo de panel/ordenador (p. ej. en boxes o en el Paddock). No necesita electricidad. |
+| **Zona de control** | `trigger_multiple` | `montecalo_trial_zone` | No | Puede haber varias (p. ej. una curva técnica y el Paddock). Para el reto "Control de curva" cuenta la baja si el **jugador que la hace** está dentro de alguna. Sin ninguna, ese reto se quita del pool. |
+
+**Retos** (bajas de todo el equipo; objetivo y tiempo ajustables con `#define`):
+
+| Reto | Objetivo | Tiempo |
+| :--- | :--- | :--- |
+| Tiro limpio | `10` bajas a la cabeza (sin cuerpo a cuerpo) | `60` s |
+| Cuerpo a cuerpo | `6` bajas cuerpo a cuerpo | `60` s |
+| Control de curva | `15` bajas dentro de `montecalo_trial_zone` | `60` s |
+| Vuelta rápida | `20` bajas de cualquier tipo | `45` s |
+
+**Recompensa** (una sola vez por reto, al usar el terminal): `1000` pts para cada jugador válido (+`250` por cada reto ya superado, tope `3000`) y un power-up aleatorio (`full_ammo`, `double_points`, `insta_kill` o `carpenter`) a los pies de quien la recoge.
+
+**Flags:** `trial_active`, `trial_cooldown`, `trial_reward_ready`. **Notifies:** `montecalo_trial_started`, `montecalo_trial_kill`, `montecalo_trial_completed`, `montecalo_trial_failed`.
+
+---
+
+## 12. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
 - `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`: Desbloquean la adyacencia entre zonas.
@@ -164,4 +186,5 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 - `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
 - `eegg_step_1_done` … `eegg_step_4_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
+- `trial_active` / `trial_cooldown` / `trial_reward_ready`: estado de los Desafíos del Circuito (`_zm_montecalo_trials.gsc`).
 - `dog_round`: Flag de `_zm_ai_dogs`, activo durante las rondas de perros (lo usa la Luna de Sangre).
