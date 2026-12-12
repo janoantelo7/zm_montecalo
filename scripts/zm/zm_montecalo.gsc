@@ -61,6 +61,10 @@
 #using scripts\zm\_zm_montecalo_rounds;
 #using scripts\zm\_zm_montecalo_perks;
 #using scripts\zm\_zm_montecalo_trials;
+#using scripts\zm\_zm_montecalo_craftables;
+#using scripts\zm\_zm_montecalo_sentry;
+#using scripts\zm\_zm_montecalo_overdrive;
+#using scripts\zm\_zm_montecalo_secrets;
 #using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
 
@@ -91,6 +95,14 @@ function main()
 	zm_montecalo_ending::init();
 	zm_montecalo_perks::init();
 	zm_montecalo_trials::init();
+
+	// Taller de Boxes: el motor de crafteo ANTES de los modulos que registran recetas
+	zm_montecalo_craftables::init();
+	zm_montecalo_sentry::init();
+	zm_montecalo_overdrive::init();
+
+	// Secretos de exploracion (cancion secreta + radios de lore)
+	zm_montecalo_secrets::init();
 
 	// Recompensa del Easter Egg: registra el gancho antes de lanzar el Easter Egg
 	zm_montecalo_eegg_reward::init();
