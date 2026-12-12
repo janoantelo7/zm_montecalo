@@ -82,7 +82,7 @@ function private init_flag( str_flag )
 
 function private log( str_msg )
 {
-	PrintLn( TRIAL_LOG_PREFIX + str_msg );
+	/# PrintLn( TRIAL_LOG_PREFIX + str_msg ); #/
 }
 
 //*****************************************************************************

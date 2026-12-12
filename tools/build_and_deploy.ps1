@@ -1,0 +1,451 @@
+<#
+.SYNOPSIS
+    Valida scripts/GDT, enlaza (EN + ES), despliega al juego base y lanza zm_montecalo.
+
+.DESCRIPTION
+    Herramienta todo-en-uno para el equipo de zm_montecalo (Windows PowerShell 5.1+):
+      1. Comprueba el separador decimal de Windows (avisa si es ',' porque snd_convert.exe falla).
+      2. Valida todos los .gsc/.csc en scripts/zm/:
+         - Prohibe el operador ternario (? :) fuera de comentarios y cadenas.
+         - Exige que toda llamada a PrintLn(...) vaya dentro de un devblock /# ... #/.
+         - Comprueba que .csc no llame a Earthquake(...) global con 5 parametros.
+         - Verifica que cada .gsc/.csc de scripts/zm/ este registrado en zone_source/zm_montecalo.zone.
+      3. Valida zm_montecalo_assets.gdt:
+         - Detecta duplicados simultaneos entre <BO3_ROOT>\source_data\ y usermaps\zm_montecalo\source_data\.
+         - Detecta valores prohibidos ("BulletCollisionLOD" "LOD0" o "compressionMethod" "compressed").
+      4. Opcionalmente sincroniza zm_montecalo.map entre repo y <BO3_ROOT>\map_source\zm\ (-SyncMap).
+      5. Opcionalmente actualiza gdtdb (-UpdateGdt), enlaza en ingles y espanol (-Link),
+         copia zone\ a la carpeta real del juego (-Deploy) y lanza BlackOps3.exe (-Launch).
+
+.EXAMPLE
+    .\tools\build_and_deploy.ps1 -ValidateOnly
+    Solo ejecuta todas las validaciones sin tocar archivos ni compilar.
+
+.EXAMPLE
+    .\tools\build_and_deploy.ps1 -UpdateGdt -Link -Deploy
+    Valida, actualiza GDTDB, enlaza EN + ES y copia zone\ a Call of Duty Black Ops III\.
+
+.EXAMPLE
+    .\tools\build_and_deploy.ps1 -Link -Deploy -Launch
+    Enlaza EN + ES, despliega y arranca el mapa in-game con +devmap zm_montecalo.
+
+.EXAMPLE
+    .\tools\build_and_deploy.ps1 -SyncMap FromBO3 -ValidateOnly
+    Copia el .map editado en Radiant desde <BO3_ROOT>\map_source\zm\ hacia el repo antes de commitear.
+#>
+
+[CmdletBinding()]
+param(
+    [switch]$ValidateOnly,
+    [switch]$SkipValidate,
+    [ValidateSet("None", "FromBO3", "ToBO3")]
+    [string]$SyncMap = "None",
+    [switch]$UpdateGdt,
+    [switch]$Link,
+    [string[]]$Languages = @("english", "spanish"),
+    [switch]$Deploy,
+    [switch]$Launch,
+    [string]$MapName = "zm_montecalo",
+    [string]$ModToolsRoot = "",
+    [string]$GameRoot = ""
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+
+# ---------------------------------------------------------------------------
+# Resolucion de rutas
+# ---------------------------------------------------------------------------
+function Test-PathSafe {
+    param([string]$PathToCheck)
+    try {
+        return (Test-Path -LiteralPath $PathToCheck)
+    } catch {
+        return $false
+    }
+}
+
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$RepoRoot = (Resolve-Path (Join-Path $ScriptDir "..")).Path
+
+if ([string]::IsNullOrWhiteSpace($ModToolsRoot)) {
+    $ModToolsRoot = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot "..\.."))
+}
+
+if ([string]::IsNullOrWhiteSpace($GameRoot)) {
+    $SteamCommon = Split-Path -Parent $ModToolsRoot
+    $CandidateGameRoot = Join-Path $SteamCommon "Call of Duty Black Ops III"
+    if (Test-PathSafe (Join-Path $CandidateGameRoot "BlackOps3.exe")) {
+        $GameRoot = $CandidateGameRoot
+    } elseif (Test-PathSafe (Join-Path $ModToolsRoot "BlackOps3.exe")) {
+        $GameRoot = $ModToolsRoot
+    } else {
+        $GameRoot = $CandidateGameRoot
+    }
+}
+
+$RepoMapPath = Join-Path $RepoRoot "map_source\zm\$MapName.map"
+$Bo3MapPath = Join-Path $ModToolsRoot "map_source\zm\$MapName.map"
+$RepoGdtPath = Join-Path $RepoRoot "source_data\${MapName}_assets.gdt"
+$Bo3GdtPath = Join-Path $ModToolsRoot "source_data\${MapName}_assets.gdt"
+$ZoneFilePath = Join-Path $RepoRoot "zone_source\$MapName.zone"
+$ScriptsDir = Join-Path $RepoRoot "scripts\zm"
+$LinkerExe = Join-Path $ModToolsRoot "bin\linker_modtools.exe"
+$GdtDbExe = Join-Path $ModToolsRoot "gdtdb\gdtdb.exe"
+$SourceZoneDir = Join-Path $RepoRoot "zone"
+$TargetZoneDir = Join-Path $GameRoot "usermaps\$MapName\zone"
+$GameExe = Join-Path $GameRoot "BlackOps3.exe"
+
+function Write-Section {
+    param([string]$Title)
+    Write-Host ""
+    Write-Host "==================================================================" -ForegroundColor Cyan
+    Write-Host " $Title" -ForegroundColor Cyan
+    Write-Host "==================================================================" -ForegroundColor Cyan
+}
+
+function Write-Ok {
+    param([string]$Msg)
+    Write-Host "[OK]   $Msg" -ForegroundColor Green
+}
+
+function Write-Warn {
+    param([string]$Msg)
+    Write-Host "[WARN] $Msg" -ForegroundColor Yellow
+}
+
+function Write-Err {
+    param([string]$Msg)
+    Write-Host "[FAIL] $Msg" -ForegroundColor Red
+}
+
+function Get-NormalizedTextHash {
+    param([string]$FilePath)
+    $raw = [System.IO.File]::ReadAllText($FilePath)
+    $norm = $raw.Replace("`r`n", "`n")
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($norm)
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $hashBytes = $sha.ComputeHash($bytes)
+        return ([System.BitConverter]::ToString($hashBytes) -replace "-", "")
+    } finally {
+        $sha.Dispose()
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Validacion estatica de GSC / CSC, GDT y entorno
+# ---------------------------------------------------------------------------
+function Invoke-ProjectValidation {
+    Write-Section "1. Validacion de entorno, GSC/CSC y GDT ($MapName)"
+    $ErrorsFound = 0
+
+    # 1.1 Separador decimal de Windows (critico para snd_convert.exe)
+    $decSep = [System.Globalization.CultureInfo]::CurrentCulture.NumberFormat.NumberDecimalSeparator
+    if ($decSep -ne ".") {
+        Write-Warn "Separador decimal de Windows es '$decSep' (se recomienda '.'). snd_convert.exe puede fallar silenciosamente en Link."
+    } else {
+        Write-Ok "Separador decimal de Windows: '.'"
+    }
+
+    # 1.2 Registro en .zone y chequeo sintactico de scripts/zm/*.gsc y *.csc
+    if (-not (Test-Path $ZoneFilePath)) {
+        Write-Err "No se encuentra el archivo .zone: $ZoneFilePath"
+        $ErrorsFound++
+    }
+    $zoneText = if (Test-Path $ZoneFilePath) { [System.IO.File]::ReadAllText($ZoneFilePath) } else { "" }
+
+    $scriptFiles = Get-ChildItem -Path $ScriptsDir -File | Where-Object { $_.Extension -in @(".gsc", ".csc") }
+    Write-Host "Analizando $($scriptFiles.Count) archivos en scripts/zm/..." -ForegroundColor Gray
+
+    foreach ($file in $scriptFiles) {
+        $relZoneEntry = "scriptparsetree,scripts/zm/$($file.Name)"
+        if ($zoneText -notmatch [regex]::Escape($relZoneEntry)) {
+            Write-Err "$($file.Name) no esta registrado en zone_source/$MapName.zone (falta '$relZoneEntry')."
+            $ErrorsFound++
+        }
+
+        $lines = [System.IO.File]::ReadAllLines($file.FullName)
+        $inBlockComment = $false
+        $devBlockDepth = 0
+
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            $lineNo = $i + 1
+            $line = $lines[$i]
+            $len = $line.Length
+            $pos = 0
+            $codeOutsideDev = New-Object System.Text.StringBuilder
+            $codeAll = New-Object System.Text.StringBuilder
+            $inString = $false
+
+            while ($pos -lt $len) {
+                $ch = $line[$pos]
+                $next = if ($pos + 1 -lt $len) { $line[$pos + 1] } else { [char]0 }
+
+                if ($inBlockComment) {
+                    if ($ch -eq '*' -and $next -eq '/') {
+                        $inBlockComment = $false
+                        $pos += 2
+                        continue
+                    }
+                    $pos++
+                    continue
+                }
+
+                if ($inString) {
+                    if ($ch -eq '\' -and $pos + 1 -lt $len) {
+                        $pos += 2
+                        continue
+                    }
+                    if ($ch -eq '"') {
+                        $inString = $false
+                    }
+                    $pos++
+                    continue
+                }
+
+                # Comentario de linea //
+                if ($ch -eq '/' -and $next -eq '/') {
+                    break
+                }
+                # Comentario de bloque /*
+                if ($ch -eq '/' -and $next -eq '*') {
+                    $inBlockComment = $true
+                    $pos += 2
+                    continue
+                }
+                # Inicio devblock /#
+                if ($ch -eq '/' -and $next -eq '#') {
+                    $devBlockDepth++
+                    $pos += 2
+                    continue
+                }
+                # Fin devblock #/
+                if ($ch -eq '#' -and $next -eq '/') {
+                    if ($devBlockDepth -gt 0) {
+                        $devBlockDepth--
+                    }
+                    $pos += 2
+                    continue
+                }
+                # Cadena "..."
+                if ($ch -eq '"') {
+                    $inString = $true
+                    [void]$codeAll.Append('""')
+                    if ($devBlockDepth -eq 0) {
+                        [void]$codeOutsideDev.Append('""')
+                    }
+                    $pos++
+                    continue
+                }
+
+                [void]$codeAll.Append($ch)
+                if ($devBlockDepth -eq 0) {
+                    [void]$codeOutsideDev.Append($ch)
+                }
+                $pos++
+            }
+
+            $cleanAll = $codeAll.ToString()
+            $cleanOut = $codeOutsideDev.ToString()
+
+            # Regla 1: Prohibido operador ternario (? :)
+            if ($cleanAll -match '\?[^?]*:') {
+                Write-Err "$($file.Name):$lineNo -> Posible operador ternario (? :) prohibido en GSC/CSC: $($line.Trim())"
+                $ErrorsFound++
+            }
+
+            # Regla 2: PrintLn(...) fuera de devblock /# ... #/
+            if ($cleanOut -match '(?<![A-Za-z0-9_])PrintLn\s*\(') {
+                Write-Err "$($file.Name):$lineNo -> Llamada dev-only PrintLn(...) fuera de /# ... #/: $($line.Trim())"
+                $ErrorsFound++
+            }
+
+            # Regla 3: Earthquake(...) en .csc como funcion global de 5 argumentos
+            if ($file.Extension -eq ".csc" -and $cleanAll -match '(?<![A-Za-z0-9_])Earthquake\s*\(([^)]*)\)') {
+                $argsText = $Matches[1]
+                $argCount = ($argsText -split ',').Count
+                if ($argCount -ge 5) {
+                    Write-Err "$($file.Name):$lineNo -> Earthquake() en .csc con $argCount parametros (usar metodo de 4 params sobre GetLocalPlayer): $($line.Trim())"
+                    $ErrorsFound++
+                }
+            }
+        }
+
+        if ($devBlockDepth -ne 0) {
+            Write-Err "$($file.Name) -> Devblock /# ... #/ sin cerrar (profundidad final: $devBlockDepth)."
+            $ErrorsFound++
+        }
+    }
+
+    if ($ErrorsFound -eq 0) {
+        Write-Ok "Scripts GSC/CSC y registro en $MapName.zone validados sin errores."
+    }
+
+    # 1.3 GDT unico y reglas de valores
+    $hasRepoGdt = Test-PathSafe $RepoGdtPath
+    $hasBo3Gdt = Test-PathSafe $Bo3GdtPath
+    if ($hasRepoGdt -and $hasBo3Gdt) {
+        Write-Err "GDT duplicado detectado en ambas rutas:`n       - $RepoGdtPath`n       - $Bo3GdtPath`n       gdtdb.exe fallara con Duplicate asset. Conserva solo el del repo."
+        $ErrorsFound++
+    } elseif ($hasRepoGdt) {
+        Write-Ok "GDT unico activo: $RepoGdtPath"
+    } elseif ($hasBo3Gdt) {
+        Write-Warn "Solo existe GDT en raiz de BO3 ($Bo3GdtPath), no en el repo."
+    }
+
+    $activeGdt = if ($hasRepoGdt) { $RepoGdtPath } elseif ($hasBo3Gdt) { $Bo3GdtPath } else { "" }
+    if (-not [string]::IsNullOrWhiteSpace($activeGdt)) {
+        $gdtLines = [System.IO.File]::ReadAllLines($activeGdt)
+        $gdtErrors = 0
+        $gdtText = [System.IO.File]::ReadAllText($activeGdt)
+        for ($i = 0; $i -lt $gdtLines.Count; $i++) {
+            $ln = $gdtLines[$i]
+            if ($ln -match '"BulletCollisionLOD"\s+"LOD0"') {
+                Write-Err "GDT linea $($i + 1): BulletCollisionLOD usa 'LOD0' (usar 'High' o 'None')."
+                $ErrorsFound++
+                $gdtErrors++
+            }
+        }
+        # Comprobar compressionMethod "compressed" solo en bloques diffuseMap (es valido en normalMap/glossMap)
+        $imgBlocks = [regex]::Matches($gdtText, '"([^"]+)"\s*\(\s*"image\.gdf"\s*\)\s*\{([^}]*)\}')
+        foreach ($blk in $imgBlocks) {
+            $assetName = $blk.Groups[1].Value
+            $body = $blk.Groups[2].Value
+            if ($body -match '"semantic"\s+"diffuseMap"' -and $body -match '"compressionMethod"\s+"compressed"\s*(?:\r?\n|$)') {
+                Write-Err "GDT asset '$assetName' (diffuseMap): compressionMethod 'compressed' falla en Linker (usar 'compressed no alpha' o 'compressed high color')."
+                $ErrorsFound++
+                $gdtErrors++
+            }
+        }
+        if ($gdtErrors -eq 0) {
+            Write-Ok "Reglas de GDT verificadas (sin LOD0 ni diffuseMap con compressionMethod 'compressed')."
+        }
+    }
+
+    # 1.4 Aviso informativo de sincronizacion del .map (solo lectura)
+    if ((Test-PathSafe $RepoMapPath) -and (Test-PathSafe $Bo3MapPath)) {
+        $hRepo = Get-NormalizedTextHash $RepoMapPath
+        $hBo3 = Get-NormalizedTextHash $Bo3MapPath
+        if ($hRepo -eq $hBo3) {
+            Write-Ok "Copias de $MapName.map sincronizadas (repo == raiz BO3)."
+        } else {
+            Write-Warn "Las copias de $MapName.map difieren entre repo y raiz BO3 (usa -SyncMap FromBO3 o ToBO3 cuando corresponda)."
+        }
+    }
+
+    return $ErrorsFound
+}
+
+# ---------------------------------------------------------------------------
+# Sincronizacion explicita del .map (solo si el usuario lo pide)
+# ---------------------------------------------------------------------------
+if ($SyncMap -eq "FromBO3") {
+    Write-Section "Sincronizando $MapName.map (Raiz BO3 -> Repo)"
+    if (-not (Test-Path $Bo3MapPath)) {
+        throw "No existe la copia de trabajo en raiz BO3: $Bo3MapPath"
+    }
+    Copy-Item -Path $Bo3MapPath -Destination $RepoMapPath -Force
+    Write-Ok "Copiado $Bo3MapPath -> $RepoMapPath"
+} elseif ($SyncMap -eq "ToBO3") {
+    Write-Section "Sincronizando $MapName.map (Repo -> Raiz BO3)"
+    if (-not (Test-Path $RepoMapPath)) {
+        throw "No existe la copia versionada en repo: $RepoMapPath"
+    }
+    Copy-Item -Path $RepoMapPath -Destination $Bo3MapPath -Force
+    Write-Ok "Copiado $RepoMapPath -> $Bo3MapPath"
+}
+
+# ---------------------------------------------------------------------------
+# Ejecutar validaciones
+# ---------------------------------------------------------------------------
+if (-not $SkipValidate) {
+    $errCount = Invoke-ProjectValidation
+    if ($errCount -gt 0) {
+        Write-Host ""
+        Write-Err "Se encontraron $errCount error(es) de validacion. Corrige antes de continuar."
+        exit 1
+    }
+}
+
+if ($ValidateOnly) {
+    Write-Host ""
+    Write-Ok "Modo -ValidateOnly completado sin errores."
+    exit 0
+}
+
+# Si no se paso ninguna accion de build/deploy/launch, mostrar ayuda breve
+if (-not ($UpdateGdt -or $Link -or $Deploy -or $Launch)) {
+    Write-Host ""
+    Write-Host "Validacion completada. Para compilar/desplegar, usa por ejemplo:" -ForegroundColor Cyan
+    Write-Host "  .\tools\build_and_deploy.ps1 -UpdateGdt -Link -Deploy -Launch" -ForegroundColor White
+    exit 0
+}
+
+# ---------------------------------------------------------------------------
+# Actualizar GDTDB
+# ---------------------------------------------------------------------------
+if ($UpdateGdt) {
+    Write-Section "2. Actualizando GDTDB (gdtdb.exe /update)"
+    if (-not (Test-Path $GdtDbExe)) {
+        throw "No se encuentra gdtdb.exe en: $GdtDbExe"
+    }
+    & $GdtDbExe /update
+    if ($LASTEXITCODE -ne 0) {
+        throw "gdtdb.exe /update fallo con codigo $LASTEXITCODE"
+    }
+    Write-Ok "GDTDB actualizado correctamente."
+}
+
+# ---------------------------------------------------------------------------
+# Enlazar (Link) en los idiomas configurados (por defecto english + spanish)
+# ---------------------------------------------------------------------------
+if ($Link) {
+    Write-Section "3. Enlazando zonas ($($Languages -join ', '))"
+    if (-not (Test-Path $LinkerExe)) {
+        throw "No se encuentra linker_modtools.exe en: $LinkerExe"
+    }
+    foreach ($lang in $Languages) {
+        Write-Host "--- Linker ($lang) ---" -ForegroundColor Cyan
+        & $LinkerExe -language $lang -modsource $MapName
+        if ($LASTEXITCODE -ne 0) {
+            throw "linker_modtools.exe ($lang) fallo con codigo $LASTEXITCODE"
+        }
+        Write-Ok "Enlazado completado para idioma '$lang'."
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Desplegar carpeta zone\ al juego real (Call of Duty Black Ops III\)
+# ---------------------------------------------------------------------------
+if ($Deploy) {
+    Write-Section "4. Desplegando zone\ al juego real"
+    if (-not (Test-Path $SourceZoneDir)) {
+        throw "No existe la carpeta de salida zone\: $SourceZoneDir (ejecuta -Link primero)."
+    }
+
+    $srcNorm = (Resolve-Path $SourceZoneDir).Path.TrimEnd('\')
+    if (-not (Test-Path $TargetZoneDir)) {
+        New-Item -ItemType Directory -Path $TargetZoneDir -Force | Out-Null
+    }
+    $dstNorm = (Resolve-Path $TargetZoneDir).Path.TrimEnd('\')
+
+    if ($srcNorm -ieq $dstNorm) {
+        Write-Ok "Mod Tools y el juego comparten la misma carpeta; no hace falta copiar zone\."
+    } else {
+        Copy-Item -Path (Join-Path $SourceZoneDir "*") -Destination $TargetZoneDir -Recurse -Force
+        Write-Ok "Archivos copiados a: $TargetZoneDir"
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Lanzar BlackOps3.exe con el mapa cargado
+# ---------------------------------------------------------------------------
+if ($Launch) {
+    Write-Section "5. Lanzando BlackOps3.exe (+devmap $MapName)"
+    if (-not (Test-Path $GameExe)) {
+        throw "No se encuentra BlackOps3.exe en: $GameExe (usa -GameRoot para indicar la ruta)."
+    }
+    Start-Process -FilePath $GameExe -ArgumentList "+set", "fs_game", $MapName, "+devmap", $MapName -WorkingDirectory $GameRoot
+    Write-Ok "BlackOps3.exe lanzado desde $GameRoot"
+}
