@@ -14,7 +14,11 @@ Guía operativa del pipeline 3D para adaptar `Montecalo_Zombies/Project/MONTECAL
 Referencia completa para el equipo: [BLENDER_TO_BO3.md](../../../BLENDER_TO_BO3.md)  
 Script de auditoría/escalado: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_montecalo_bo3.py)  
 Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../../tools/blender/export_block0_test.py)  
-Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../../../tools/blender/export_block1_graybox.py)
+Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../../../tools/blender/export_block1_graybox.py)  
+Plantilla edificios y carpas (`02_edificios`): [export_block2_buildings.py](../../../tools/blender/export_block2_buildings.py)  
+Plantilla barreras (`03_barreras`): [export_block3_barriers.py](../../../tools/blender/export_block3_barriers.py)  
+Generador automático de suelo jugable y clips (`iwmap 4`): [generate_playable_ground_and_clips.py](../../../tools/blender/generate_playable_ground_and_clips.py)  
+Catálogo de assets nativos BO3 verificados: [ASSETS_NATIVOS_BO3.md](../../../docs/ASSETS_NATIVOS_BO3.md)
 
 ## 1. Auditoría y escalado seguro (`prepare_montecalo_bo3.py`)
 
@@ -58,9 +62,10 @@ Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../
 ## 4. Generación de GDT, validación automática y Radiant
 
 - **Esquema verificado en `<BO3_ROOT>\source_data\zm_montecalo_assets.gdt`:**
-  - `image.gdf`: `"baseImage"` relativo a `<BO3_ROOT>` (`texture_assets\\zm_montecalo\\<archivo>.tif`), `"colorSRGB" "0"`, `"coreSemantic" "sRGB3chAlpha"`, `"semantic" "diffuseMap"`, `"compressionMethod" "compressed no alpha"`, `"streamable" "1"`.
+  - `image.gdf`: `"baseImage"` relativo a `<BO3_ROOT>` (`texture_assets\\zm_montecalo\\<archivo>.tif`), `"colorSRGB" "0"`, `"coreSemantic" "sRGB3chAlpha"`, `"semantic" "diffuseMap"`, `"compressionMethod"` en `"compressed no alpha"` (opacas) o `"compressed high color"` (con alfa para `lit_alphatest`; **nunca `"compressed"`**, que falla en el Linker con `mismatch Image Format 'compressed'` y deja el modelo sin *techset*), `"streamable" "1"`.
   - `material.gdf`: `"materialCategory" "Geometry"`, `"materialType" "lit"`, `"template" "material.template"`, `"usage" "<not in editor>"`, `"glossSurfaceType" "<custom>"`, `"surfaceType"` válido (`metal`, `asphalt`, `concrete`, `plastic`, `foliage`, etc.).
   - `xmodel.gdf`: `"filename"` relativo a `<BO3_ROOT>\model_export\` (`zm_montecalo\\<bloque>\\<nombre>.XMODEL_BIN`), `"type" "rigid"`, `"BulletCollisionLOD"` en `"High"` (LOD 0) o `"None"` (**nunca `"LOD0"`**).
+- **Limpieza obligatoria de geometría antes de exportar `.XMODEL_BIN`:** ejecutar `bmesh.ops.dissolve_degenerate(bm, dist=0.001, edges=bm.edges)`, borrar caras con área `< 1e-4` y vértices huérfanos (`not v.link_faces`, como tras `DECIMATE` en `1WALL28`), corregir normales si `det < 0` y llamar `bm.normal_update()` para evitar `Vertex normal is 0` (`bad static model`) en el Linker.
 - **Verificación obligatoria antes de abrir APE/Radiant:**
   1. Comprobar dimensiones reales y materiales embebidos leyendo el binario con `_pv_blender_cod.PyCoD.xmodel.Model().LoadFile_Bin(...)` (confirmar escala 1:1 sin doble `×39.37`).
   2. Indexar y validar el GDT ejecutando:
@@ -68,7 +73,8 @@ Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../
      & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\gdtdb\gdtdb.exe" /update
      ```
 - **Colocación en Radiant Black:** buscar los `.xmodel` en la pestaña **`Models`** (arriba izquierda, junto a `Camera`), no en el *Entity Browser* (que solo lista clases de entidad como `misc_model` o `info_player_start`).
-- **Fusión segura de GDT por bloques:** los scripts de exportación deben fusionar/actualizar entradas por nombre en `zm_montecalo_assets.gdt` sin sobrescribir bloques anteriores.
+- **Fusión segura de GDT por bloques:** los scripts de exportación deben fusionar/actualizar entradas por nombre en `zm_montecalo_assets.gdt` sin sobrescribir bloques anteriores. **No duplicar** `zm_montecalo_assets.gdt` simultáneamente en `<BO3_ROOT>\source_data\` y en `usermaps\zm_montecalo\source_data\`: `gdtdb.exe` escanea ambas rutas y falla con `ERROR: Duplicate ... asset`.
+- **Sintaxis `iwmap 4` al generar *Terrain Patches* (`mesh`) por script:** la directiva `layer "..."` debe ir **dentro** del bloque `mesh { ... }` (nunca antes de `mesh`); colocarla fuera provoca `SANITY CHECK FAILURE (eclass.cpp:1615)` al abrir el `.map` en Radiant.
 - **Verificación y control de Radiant Black (`Radiant_modtools.exe`, Qt5):**
   - Para comprobar alineación exacta de piezas encajadas (`origin = 0 0 0`) o capa activa (`"000_Global" flags expanded active` frente a `"000_Global/00_Graybox_Ref"`), leer directamente `<BO3_ROOT>\map_source\zm\zm_montecalo.map` (`iwmap 4`). Si Radiant marca `Saved.`, corregir el `.map` en disco y recargarlo desde Radiant.
   - Al usar `cua-driver` sobre Radiant (Qt5): pasar siempre `screenshot_out_file` en `get_window_state`, usar `list_windows({pid})` para detectar diálogos modales (`Open Map`, `Qt5QWindowIcon` sin UIA) y preferir `bring_to_front` + `delivery_mode: "foreground"` con coordenadas de captura (ya que UIA en segundo plano es *no-op* en pestañas Qt5 y bloquea en diálogos modales).

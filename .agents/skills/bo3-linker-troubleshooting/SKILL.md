@@ -28,3 +28,18 @@ Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link
 
 ## 3. Limpieza de Git tras compilar
 - Comprobar con `git status` que las carpetas generadas por el Linker (`zone_source/all/`, `zone_source/loc/`, `zone_source/english/`, `english/`, `sound/zone/`) estén ignoradas en `.gitignore` antes de hacer commit.
+
+## 4. Error `Could not find zone 'es_zm_montecalo'` y arranque con carpeta `455130` separada
+1. Si Black Ops III está en español, el Mod Tools Launcher solo enlaza `en_<mapa>`. Enlazar la zona española manualmente:
+   ```powershell
+   & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\bin\linker_modtools.exe" -language spanish -modsource zm_montecalo
+   ```
+2. Si el Launcher se queda bloqueado al pulsar **Run** porque `BlackOps3.exe` está en `Call of Duty Black Ops III\` (y no en `Call of Duty Black Ops III 455130\`), copiar `zone\zm_montecalo.*`, `zone\es_zm_montecalo.*` y `zone\snd\` a `...\Call of Duty Black Ops III\usermaps\zm_montecalo\zone\` y lanzar:
+   ```powershell
+   & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\BlackOps3.exe" +set fs_game zm_montecalo +devmap zm_montecalo
+   ```
+
+## 5. Cierres silenciosos y errores de script al cargar el mapa
+- **Cierre silencioso al entrar al mapa (`there is no techset for surface N` en el log del Linker):** revisar que ninguna textura con alfa use `"compressionMethod" "compressed"` en el GDT (usar `"compressed high color"`) y que ningún `.XMODEL_BIN` tenga `Vertex normal is 0`.
+- **`Dev only calls must be wrapped in a devblock /#...#/`:** envolver cualquier `PrintLn(...)` en `/# ... #/`.
+- **`Unresolved external ... with 5 parameters` en `.csc`:** sustituir `Earthquake( localClient, scale, dur, pos, rad )` por `GetLocalPlayer( localClient ) Earthquake( scale, dur, pos, rad )`.

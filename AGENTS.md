@@ -6,6 +6,8 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 
 ## Compilador GSC / CSC (Treyarch T7)
 - **Prohibido el operador ternario (`? :`)** en archivos `.gsc` y `.csc`: el compilador de BO3 no lo soporta y falla con `syntax error, unexpected TOKEN_CONDITIONAL`. Usar siempre bloques `if / else` estándar.
+- **Llamadas *dev-only* siempre en `/# ... #/`:** funciones como `PrintLn(...)` en `.gsc`/`.csc` deben ir envueltas en bloques `/# ... #/`; fuera de ellos el juego aborta al cargar con `Dev only calls must be wrapped in a devblock /#...#/`.
+- **`Earthquake` en cliente (`.csc`):** no existe como función global de 5 parámetros (`Unresolved external ... with 5 parameters`); invocarla siempre como método de 4 parámetros sobre el jugador local: `GetLocalPlayer( localClientNum ) Earthquake( scale, duration, origin, radius )`.
 - Antes de dar por terminado un cambio en `.gsc` o `.csc`, comprobar que no exista ningún `? :` en `scripts/zm/`.
 
 ## Integración de Scripts y Radiant
