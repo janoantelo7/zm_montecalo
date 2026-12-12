@@ -14,7 +14,8 @@ Guía operativa del pipeline 3D para adaptar `Montecalo_Zombies/Project/MONTECAL
 Referencia completa para el equipo: [BLENDER_TO_BO3.md](../../../BLENDER_TO_BO3.md)  
 Script de auditoría/escalado: [prepare_montecalo_bo3.py](../../../tools/blender/prepare_montecalo_bo3.py)  
 Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../../tools/blender/export_block0_test.py)  
-Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../../../tools/blender/export_block1_graybox.py)
+Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../../../tools/blender/export_block1_graybox.py)  
+Plantilla edificios y carpas (`02_edificios`): [export_block2_buildings.py](../../../tools/blender/export_block2_buildings.py)
 
 ## 1. Auditoría y escalado seguro (`prepare_montecalo_bo3.py`)
 
@@ -62,7 +63,7 @@ Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../
      & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\gdtdb\gdtdb.exe" /update
      ```
 - **Colocación en Radiant Black:** buscar los `.xmodel` en la pestaña **`Models`** (arriba izquierda, junto a `Camera`), no en el *Entity Browser* (que solo lista clases de entidad como `misc_model` o `info_player_start`).
-- **Fusión segura de GDT por bloques:** los scripts de exportación deben fusionar/actualizar entradas por nombre en `zm_montecalo_assets.gdt` sin sobrescribir bloques anteriores.
+- **Fusión segura de GDT por bloques:** los scripts de exportación deben fusionar/actualizar entradas por nombre en `zm_montecalo_assets.gdt` sin sobrescribir bloques anteriores. Evitar duplicar `zm_montecalo_assets.gdt` simultáneamente en `<BO3_ROOT>\source_data\` y en `usermaps\zm_montecalo\source_data\` porque `gdtdb.exe` escanea ambas rutas y reportará `ERROR: Duplicate ... asset`.
 - **Verificación y control de Radiant Black (`Radiant_modtools.exe`, Qt5):**
   - Para comprobar alineación exacta de piezas encajadas (`origin = 0 0 0`) o capa activa (`"000_Global" flags expanded active` frente a `"000_Global/00_Graybox_Ref"`), leer directamente `<BO3_ROOT>\map_source\zm\zm_montecalo.map` (`iwmap 4`). Si Radiant marca `Saved.`, corregir el `.map` en disco y recargarlo desde Radiant.
   - Al usar `cua-driver` sobre Radiant (Qt5): pasar siempre `screenshot_out_file` en `get_window_state`, usar `list_windows({pid})` para detectar diálogos modales (`Open Map`, `Qt5QWindowIcon` sin UIA) y preferir `bring_to_front` + `delivery_mode: "foreground"` con coordenadas de captura (ya que UIA en segundo plano es *no-op* en pestañas Qt5 y bloquea en diálogos modales).
