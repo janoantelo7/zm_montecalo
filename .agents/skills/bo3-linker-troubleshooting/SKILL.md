@@ -8,7 +8,7 @@ description: >-
 
 # BO3 Mod Tools Linker & Sound Troubleshooting
 
-Procedimiento verificado en `zm_moontecalo` para resolver errores de compilación y enlace en Windows.
+Procedimiento verificado en `zm_montecalo` para resolver errores de compilación y enlace en Windows.
 
 ## 1. Error `syntax error, unexpected TOKEN_CONDITIONAL` en `.gsc` / `.csc`
 1. Buscar operadores ternarios (`? :`) en `scripts/zm/*.gsc` y `scripts/zm/*.csc`.

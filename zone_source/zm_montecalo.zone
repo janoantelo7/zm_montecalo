@@ -1,0 +1,23 @@
+>class,zm_mod_level
+>group,modtools
+
+xmodel,skybox_default_day
+material,luts_t7_default
+	
+// BSP
+col_map,maps/zm/zm_montecalo.d3dbsp
+gfx_map,maps/zm/zm_montecalo.d3dbsp
+
+// Audio
+sound,zm_montecalo
+
+scriptparsetree,scripts/zm/zm_montecalo.gsc
+scriptparsetree,scripts/zm/zm_montecalo.csc
+scriptparsetree,scripts/zm/_zm_montecalo_zones.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_crystals.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_power.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_traps.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_ending.gsc
+
+	
+	

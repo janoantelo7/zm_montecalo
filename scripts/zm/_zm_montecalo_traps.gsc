@@ -5,7 +5,7 @@
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_traps;
+#namespace zm_montecalo_traps;
 
 #define TRAP_COST 1000
 #define TRAP_ACTIVE_TIME 25
@@ -40,7 +40,7 @@ function private setup_chicane_trap()
 
 	level flag::wait_till( "power_on" );
 
-	level.moontecalo_chicane_trap_busy = false;
+	level.montecalo_chicane_trap_busy = false;
 
 	foreach ( e_trig in a_triggers )
 	{
@@ -56,7 +56,7 @@ function private chicane_trap_trigger_think( a_triggers, e_damage_trig )
 	{
 		self waittill( "trigger", e_player );
 
-		if ( IS_TRUE( level.moontecalo_chicane_trap_busy ) )
+		if ( IS_TRUE( level.montecalo_chicane_trap_busy ) )
 		{
 			continue;
 		}
@@ -72,7 +72,7 @@ function private chicane_trap_trigger_think( a_triggers, e_damage_trig )
 			continue;
 		}
 
-		level.moontecalo_chicane_trap_busy = true;
+		level.montecalo_chicane_trap_busy = true;
 		e_player zm_score::minus_to_player_score( TRAP_COST );
 		e_player PlaySound( "zmb_cha_ching" );
 
@@ -82,7 +82,7 @@ function private chicane_trap_trigger_think( a_triggers, e_damage_trig )
 		set_trap_triggers_hint( a_triggers, "Barrera electrica en enfriamiento..." );
 		wait( TRAP_COOLDOWN_TIME );
 
-		level.moontecalo_chicane_trap_busy = false;
+		level.montecalo_chicane_trap_busy = false;
 		set_trap_triggers_hint( a_triggers, "Pulsa ^3&&1^7 para activar la Barrera Electrica [Coste: " + TRAP_COST + "]" );
 	}
 }

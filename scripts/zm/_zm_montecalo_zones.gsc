@@ -3,7 +3,7 @@
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_zones;
+#namespace zm_montecalo_zones;
 
 //*****************************************************************************
 // ZONES - Configuracion de adyacencia del circuito de Montecalo

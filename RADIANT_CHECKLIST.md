@@ -1,10 +1,10 @@
-# Radiant Checklist — `zm_moontecalo`
+# Radiant Checklist — `zm_montecalo`
 
-Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_moontecalo` funcionen sin errores.
+Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_montecalo` funcionen sin errores.
 
 ---
 
-## 1. Zonas del Circuito (`_zm_moontecalo_zones.gsc`)
+## 1. Zonas del Circuito (`_zm_montecalo_zones.gsc`)
 
 Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectados a sus spawners (`actor_spawner_zm_factory` / `struct` de spawn).
 
@@ -31,7 +31,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 2. Cristales de Éter Oscuro (`_zm_moontecalo_crystals.gsc`)
+## 2. Cristales de Éter Oscuro (`_zm_montecalo_crystals.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 3. Electricidad, Focos y Pack-a-Punch (`_zm_moontecalo_power.gsc`)
+## 3. Electricidad, Focos y Pack-a-Punch (`_zm_montecalo_power.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
@@ -49,7 +49,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 4. Trampa Eléctrica de la Chicane (`_zm_moontecalo_traps.gsc`)
+## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
@@ -58,7 +58,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 5. Final / Extracción en Helicóptero (`_zm_moontecalo_ending.gsc`)
+## 5. Final / Extracción en Helicóptero (`_zm_montecalo_ending.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |

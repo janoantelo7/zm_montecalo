@@ -7,7 +7,7 @@
 
 #insert scripts\shared\shared.gsh;
 
-#namespace zm_moontecalo_crystals;
+#namespace zm_montecalo_crystals;
 
 #define CRYSTAL_DEFAULT_HP 100
 #define CRYSTAL_BONUS_POINTS 500
@@ -36,8 +36,8 @@ function private watch_crystals()
 		return;
 	}
 
-	level.moontecalo_crystals_total = a_crystals.size;
-	level.moontecalo_crystals_remaining = a_crystals.size;
+	level.montecalo_crystals_total = a_crystals.size;
+	level.montecalo_crystals_remaining = a_crystals.size;
 
 	foreach ( e_crystal in a_crystals )
 	{
@@ -72,12 +72,12 @@ function private crystal_think()
 
 	grant_crystal_reward( e_attacker, v_origin );
 
-	level.moontecalo_crystals_remaining--;
-	n_destroyed = level.moontecalo_crystals_total - level.moontecalo_crystals_remaining;
+	level.montecalo_crystals_remaining--;
+	n_destroyed = level.montecalo_crystals_total - level.montecalo_crystals_remaining;
 
-	IPrintLnBold( "Cristal de Eter Oscuro destruido (" + n_destroyed + "/" + level.moontecalo_crystals_total + ")" );
+	IPrintLnBold( "Cristal de Eter Oscuro destruido (" + n_destroyed + "/" + level.montecalo_crystals_total + ")" );
 
-	if ( level.moontecalo_crystals_remaining <= 0 )
+	if ( level.montecalo_crystals_remaining <= 0 )
 	{
 		level flag::set( "pap_unlocked" );
 		IPrintLnBold( "Energia del Eter canalizada: compuerta del Pack-a-Punch desbloqueada" );
