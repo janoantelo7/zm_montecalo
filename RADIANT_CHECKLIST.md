@@ -37,7 +37,11 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida del cristal (por defecto `100`) | Al recibir daño de un jugador se destruyen, sueltan un Power-Up aleatorio o `+500` puntos. Al destruir todos, se activa el flag `pap_unlocked`. |
+| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida del cristal (por defecto `100`) | Al recibir daño de un jugador se destruyen, sueltan un Power-Up aleatorio o `+500` puntos. Al destruir los necesarios (por defecto todos), se activa el flag `pap_unlocked`. |
+
+**Pulido (solo script, no hay que colocar nada nuevo):** sacudida al recibir disparos, aviso al jugador cuando se agrieta (66 % y 33 % de vida), efecto y temblor al romperse, mensaje "+500 Eter", aviso inicial de cuántos cristales hay y mensaje final distinto según haya o no electricidad. Ajustes en los `#define` del script: cristales necesarios (`CRYSTALS_REQUIRED`, 0 = todos; el GDD pone 3 como ejemplo), probabilidad de Power-Up, sonidos y FX. El zumbido en bucle y el brillo morado quedan apagados hasta tener un alias de sonido y un FX propios.
+
+Notify para otros módulos: `moontecalo_crystal_destroyed` (con el origen del cristal).
 
 ---
 
