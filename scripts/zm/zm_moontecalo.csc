@@ -35,6 +35,9 @@
 
 #using scripts\zm\zm_usermap;
 
+// Modulo cliente de Montecalo (Luna de Sangre, relampagos, feedback)
+#using scripts\zm\_zm_moontecalo_fx;
+
 function main()
 {
 	zm_usermap::main();

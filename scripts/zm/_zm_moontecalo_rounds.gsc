@@ -1,3 +1,4 @@
+#using scripts\codescripts\struct;
 #using scripts\shared\exploder_shared;
 #using scripts\shared\flag_shared;
 #using scripts\shared\util_shared;
@@ -132,15 +133,39 @@ function private watch_round_milestones()
 
 		if ( n_round == MOONTECALO_MINIBOSS_ROUND )
 		{
-			// Placeholder del GDD: aqui se lanzara el mini-jefe (Panzer / Mangler)
-			// cuando exista su modulo. De momento solo se notifica.
-			level notify( "moontecalo_miniboss_round" );
-			IPrintLnBold( "Algo grande se acerca por la carretera..." );
+			trigger_miniboss_hook();
 		}
 		else if ( ( n_round % MOONTECALO_MILESTONE_EVERY ) == 0 )
 		{
 			IPrintLnBold( "Ronda " + n_round + ": el Eter Oscuro se intensifica" );
 		}
+	}
+}
+
+// Gancho limpio del mini-jefe (GDD: Panzer Soldat / Mangler desde la ronda 12).
+// Un modulo futuro asigna level.moontecalo_miniboss_spawn_func = &mi_funcion;
+// que recibe un array de structs de spawn (targetname "moontecalo_miniboss_spawn").
+// Solo se dispara una vez por partida. Sin spawn_func no se muestra ningun aviso.
+function private trigger_miniboss_hook()
+{
+	if ( IS_TRUE( level.moontecalo_miniboss_triggered ) )
+	{
+		return;
+	}
+	level.moontecalo_miniboss_triggered = true;
+
+	a_spawns = struct::get_array( "moontecalo_miniboss_spawn", "targetname" );
+
+	level notify( "moontecalo_miniboss_round", a_spawns );
+
+	if ( isdefined( level.moontecalo_miniboss_spawn_func ) )
+	{
+		IPrintLnBold( "Algo grande se acerca por la carretera..." );
+		level thread [[ level.moontecalo_miniboss_spawn_func ]]( a_spawns );
+	}
+	else
+	{
+		/# IPrintLn( "moontecalo: ronda de mini-jefe sin spawn_func asignada" ); #/
 	}
 }
 
