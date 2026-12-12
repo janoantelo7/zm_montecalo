@@ -2,6 +2,8 @@
 
 Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_montecalo` funcionen sin errores.
 
+> **Qué hay ya colocado en el `.map`** (capas, generadores, posiciones provisionales, cielo, probe y clips): ver [`docs/ESTADO_MAPA_RADIANT.md`](docs/ESTADO_MAPA_RADIANT.md). Actualízalo cada vez que cambies el diseño del mapa.
+
 ---
 
 ## 1. Zonas del Circuito (`_zm_montecalo_zones.gsc`)
@@ -123,6 +125,8 @@ No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant**
 | `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
 | `fx_montecalo_exfil_flares` | Durante el aguante de la extracción | Bengalas/humo junto al helicóptero. Se detiene al acabar o fallar. |
 
+**Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
+
 **Banco de niebla:** definir un **segundo banco de niebla (banco 2)** en la configuración de niebla del mapa (rojiza, densa). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
 
 **Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits). Mantener idénticos en `.gsc` y `.csc`.
@@ -140,6 +144,8 @@ El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola ve
 ## 10. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)
 
 Estas no las controla ningún script custom: basta con colocar el prefab estándar en la zona indicada.
+
+> **Fase 1:** Quick Revive, Juggernog, Speed Cola, Double Tap, PaP, caja, escopeta de pared e interruptor ya están colocados **provisionalmente** (todo dentro de `start_zone`, spawn junto al Bar). Las posiciones están en `docs/ESTADO_MAPA_RADIANT.md` §5. Faltan Stamin-Up, los wallbuys de subfusil y fusil, y el spawner de perros.
 
 | Elemento | Zona (GDD) | Prefab / entidad | Notas |
 | :--- | :--- | :--- | :--- |

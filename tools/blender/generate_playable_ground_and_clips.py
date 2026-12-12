@@ -226,7 +226,7 @@ def generate_blocks():
         ("perimetro_norte", X_MIN - 32, X_MAX + 32, Y_MAX, Y_MAX + 32, -128, 640),
         ("perimetro_oeste", X_MIN - 32, X_MIN, Y_MIN, Y_MAX, -128, 640),
         ("perimetro_este", X_MAX, X_MAX + 32, Y_MIN, Y_MAX, -128, 640),
-        ("bar_edificio", 1688, 2428, -1230, -750, 180, 380),
+        # ("bar_edificio", ...) eliminado: el interior del bar tiene sus propios clips (tools/bar_interior/gen_bar_interior.py)
         ("cartel_cordon", 1488, 1685, -1646, -1584, 180, 320),
     ]
     for ci, (label, x0, x1, y0, y1, z0, z1) in enumerate(clip_specs):

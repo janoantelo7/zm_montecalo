@@ -30,6 +30,7 @@
 3. **Optimización y Colisiones:**
    * Reducir polígonos innecesarios heredados del simulador de conducción.
    * Desactivar la colisión por polígonos complejos en las pilas de neumáticos y usar `clip brushes` simples en Radiant para evitar que los zombis o el jugador se atasquen.
+   * *Implementado (Fase 1):* `tools/fase1/gen_fase1_clips.py` genera los clips de barreras, carpas y puente a partir de la geometría real. El **puente es transitable**: se sube por las rampas y también se puede pasar por debajo. El interior de las carpas de boxes es recorrible. Detalles en `docs/ESTADO_MAPA_RADIANT.md`.
 4. **Adaptación Visual (Degradación):**
    * En Blender o mediante *Vertex Paint* en Radiant, añadir grietas en el asfalto, agujeros, neumáticos desplazados y texturas desgastadas/sucias para romper el aspecto "limpio" del mod de *Assetto Corsa*.
 
@@ -43,6 +44,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 * **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
 * **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquina de *Quick Revive* (o *GobbleGum*).
 * **Salidas:** Dos rutas (hacia la Recta Principal o hacia la Zona de Curvas Técnicas).
+* **Estado actual (Fase 1, 2026-12-12):** de momento el spawn de jugadores está **junto al Bar** (decisión de Álvaro) y no en la Curva Sur. Se revisará al montar las zonas en la Fase 2. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md`.
 
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
@@ -80,6 +82,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 
 ## 5. Dirección de Arte, Iluminación y Audio
 * **Skybox:** Noche tormentosa con Luna de Sangre y relámpagos ocasionales en el horizonte.
+  * *Implementado (Fase 1):* cielo nativo `skybox_zm_factory` + SSI `zm_factory` (noche de Der Riese). Se eligió el del bosque de Infection, pero su modelo no viene en los Mod Tools. La Luna de Sangre irá con el banco de niebla 2 y los exploders (`RADIANT_CHECKLIST.md` §7–8).
 * **Iluminación (Radiant):**
   * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, cristales púrpuras, focos blancos de las torres de vigilancia).
 * **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el zumbido característico de los cristales de Éter Oscuro.
