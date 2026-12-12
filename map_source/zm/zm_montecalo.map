@@ -3,6 +3,7 @@ iwmap 4
 "000_Global" flags expanded  active
 "000_Global/00_Graybox_Ref" flags 
 "000_Global/02_Edificios" flags 
+"000_Global/03_Barreras" flags 
 "000_Global/No Comp" flags hidden ignore 
 "The Map" flags expanded 
 // entity 0
@@ -776,6 +777,123 @@ guid "{B2020007-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/02_Edificios"
 "classname" "misc_model"
 "model" "mc_bldg_box_east"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 45
+{
+guid "{B3030001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_plastic_curves"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 46
+{
+guid "{B3030002-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_plastic_blocks"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 47
+{
+guid "{B3030003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_plastic_chicane"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 48
+{
+guid "{B3030004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_fence_a"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 49
+{
+guid "{B3030005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_fence_b"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 50
+{
+guid "{B3030006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_fence_c"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 51
+{
+guid "{B3030007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_tyres_west"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 52
+{
+guid "{B3030008-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_tyres_east"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 53
+{
+guid "{B3030009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/03_Barreras"
+"classname" "misc_model"
+"model" "mc_barr_props_guardrails"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
