@@ -65,6 +65,7 @@
 #using scripts\zm\_zm_montecalo_sentry;
 #using scripts\zm\_zm_montecalo_overdrive;
 #using scripts\zm\_zm_montecalo_secrets;
+#using scripts\zm\_zm_montecalo_hud;
 #using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
 
@@ -103,6 +104,9 @@ function main()
 
 	// Secretos de exploracion (cancion secreta + radios de lore)
 	zm_montecalo_secrets::init();
+
+	// HUD del circuito (zona actual, cristales/PaP, Luna de Sangre, desafios y extraccion)
+	zm_montecalo_hud::init();
 
 	// Recompensa del Easter Egg: registra el gancho antes de lanzar el Easter Egg
 	zm_montecalo_eegg_reward::init();

@@ -6,6 +6,7 @@
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_spawner;
 #using scripts\zm\_zm_utility;
+#using scripts\zm\_zm_montecalo_hud;
 
 #insert scripts\shared\shared.gsh;
 
@@ -330,7 +331,12 @@ function private run_trial( e_trig, e_buyer )
 	IPrintLnBold( "Desafio: " + s_trial.str_name + " - " + s_trial.n_goal + " " + s_trial.str_desc + " en " + s_trial.n_time + "s" );
 	log( e_buyer.playername + " inicia '" + s_trial.str_id + "'" );
 
-	hud_trial = create_trial_hud();
+	b_use_hud = IS_TRUE( level.montecalo_hud_enabled );
+	hud_trial = undefined;
+	if ( !b_use_hud )
+	{
+		hud_trial = create_trial_hud();
+	}
 	n_end_time = GetTime() + ( s_trial.n_time * 1000 );
 	b_half_announced = false;
 	b_success = false;
@@ -352,7 +358,15 @@ function private run_trial( e_trig, e_buyer )
 		}
 
 		n_left_s = Int( ( n_left_ms + 999 ) / 1000 );   // redondeo hacia arriba
-		hud_trial SetText( s_trial.str_name + ": " + n_kills + "/" + s_trial.n_goal + "  -  " + n_left_s + "s" );
+		str_trial_line = s_trial.str_name + ": " + n_kills + "/" + s_trial.n_goal + "  -  " + n_left_s + "s";
+		if ( b_use_hud )
+		{
+			zm_montecalo_hud::update_trial_hud( str_trial_line );
+		}
+		else if ( isdefined( hud_trial ) )
+		{
+			hud_trial SetText( str_trial_line );
+		}
 
 		if ( !b_half_announced && ( n_kills * 2 ) >= s_trial.n_goal )
 		{
@@ -363,7 +377,14 @@ function private run_trial( e_trig, e_buyer )
 		wait( 0.25 );
 	}
 
-	hud_trial Destroy();
+	if ( b_use_hud )
+	{
+		zm_montecalo_hud::clear_trial_hud();
+	}
+	else if ( isdefined( hud_trial ) )
+	{
+		hud_trial Destroy();
+	}
 	level flag::clear( "trial_active" );
 	level.montecalo_trial_current = undefined;
 

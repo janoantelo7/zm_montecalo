@@ -26,6 +26,7 @@ scriptparsetree,scripts/zm/_zm_montecalo_craftables.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_sentry.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_overdrive.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_secrets.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_hud.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg_reward.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_fx.gsc

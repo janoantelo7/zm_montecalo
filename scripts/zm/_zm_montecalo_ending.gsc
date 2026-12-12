@@ -5,6 +5,7 @@
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
 #using scripts\zm\_zm_montecalo_fx;
+#using scripts\zm\_zm_montecalo_hud;
 
 #insert scripts\shared\shared.gsh;
 
@@ -148,12 +149,25 @@ function private run_extraction( e_trig, e_area, e_buyer )
 
 	level thread watch_downed_players( e_trig, e_area );
 
-	hud_timer = create_timer_hud();
+	b_use_hud = IS_TRUE( level.montecalo_hud_enabled );
+	hud_timer = undefined;
+	if ( b_use_hud )
+	{
+		zm_montecalo_hud::start_exfil_countdown( "EXTRACCION EN CURSO - VE A LA CARRETERA", EXFIL_HOLDOUT_TIME, false );
+	}
+	else
+	{
+		hud_timer = create_timer_hud();
+	}
+
 	n_remaining = EXFIL_HOLDOUT_TIME;
 
 	while ( n_remaining > 0 )
 	{
-		hud_timer SetText( "Extraccion: " + n_remaining + "s" );
+		if ( !b_use_hud && isdefined( hud_timer ) )
+		{
+			hud_timer SetText( "Extraccion: " + n_remaining + "s" );
+		}
 
 		if ( n_remaining == 60 || n_remaining == 30 || n_remaining == 10 )
 		{
@@ -166,15 +180,30 @@ function private run_extraction( e_trig, e_area, e_buyer )
 
 	IPrintLnBold( "El helicoptero ha aterrizado! Sube a bordo y revive a los caidos!" );
 
+	if ( b_use_hud )
+	{
+		zm_montecalo_hud::start_exfil_countdown( "HELICOPTERO ATERRIZADO - EMBARQUE", EXFIL_BOARDING_TIME, true );
+	}
+
 	n_boarding = EXFIL_BOARDING_TIME;
 	while ( n_boarding > 0 )
 	{
-		hud_timer SetText( "Embarque: " + n_boarding + "s" );
+		if ( !b_use_hud && isdefined( hud_timer ) )
+		{
+			hud_timer SetText( "Embarque: " + n_boarding + "s" );
+		}
 		wait( 1.0 );
 		n_boarding--;
 	}
 
-	hud_timer Destroy();
+	if ( b_use_hud )
+	{
+		zm_montecalo_hud::stop_exfil_countdown();
+	}
+	else if ( isdefined( hud_timer ) )
+	{
+		hud_timer Destroy();
+	}
 	level notify( "montecalo_exfil_holdout_done" );
 
 	return resolve_extraction( e_trig, e_area );

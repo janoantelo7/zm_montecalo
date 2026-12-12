@@ -1,4 +1,4 @@
-# Guía de Radiant para principiantes — `zm_moontecalo`
+# Guía de Radiant para principiantes — `zm_montecalo`
 
 Objetivo de esta guía: pasar de "nunca he abierto Radiant" a **probar en partida** las perks del GDD, la Zona 5 (carretera + helicóptero) y la extracción. Está pensada para seguirla en orden, con el PC delante.
 
@@ -17,12 +17,12 @@ Objetivo de esta guía: pasar de "nunca he abierto Radiant" a **probar en partid
    git fetch origin
    git checkout claude/project-thread-xscgth
    ```
-   ⚠️ **Suposición**: el repo está clonado directamente en `<BO3>\usermaps\zm_moontecalo\` (donde `<BO3>` es la carpeta de *Call of Duty Black Ops III* en Steam). Si lo tienes en otro sitio, copia `scripts\`, `zone_source\` y `sound\` a esa carpeta antes de compilar.
+   ⚠️ **Suposición**: el repo está clonado directamente en `<BO3>\usermaps\zm_montecalo\` (donde `<BO3>` es la carpeta de *Call of Duty Black Ops III* en Steam). Si lo tienes en otro sitio, copia `scripts\`, `zone_source\` y `sound\` a esa carpeta antes de compilar.
 
 2. **Hacer copia del mapa.** El archivo del mapa **no está en git**. Está en:
-   `<BO3>\map_source\zm\zm_moontecalo.map`
-   Cópialo a algo como `zm_moontecalo_backup_2026-12-12.map`. Si rompes algo en Radiant, vuelves a esta copia.
-   ⚠️ **Suposición**: creaste el mapa con el botón **Create New Map** del Launcher, plantilla de Zombies, con el nombre `zm_moontecalo`. Si es así, el mapa ya trae una sala de prueba con **todas las perks, Caja, Pack-a-Punch, interruptor de luz y una puerta**. Esta guía se aprovecha de eso: en vez de crear cosas desde cero, **movemos y duplicamos** lo que trae el template.
+   `<BO3>\map_source\zm\zm_montecalo.map`
+   Cópialo a algo como `zm_montecalo_backup_2026-12-12.map`. Si rompes algo en Radiant, vuelves a esta copia.
+   ⚠️ **Suposición**: creaste el mapa con el botón **Create New Map** del Launcher, plantilla de Zombies, con el nombre `zm_montecalo`. Si es así, el mapa ya trae una sala de prueba con **todas las perks, Caja, Pack-a-Punch, interruptor de luz y una puerta**. Esta guía se aprovecha de eso: en vez de crear cosas desde cero, **movemos y duplicamos** lo que trae el template.
 
 3. **Separador decimal de Windows en punto.** Si el *Link* falla con errores de sonido, revisa `.agents/skills/bo3-linker-troubleshooting/SKILL.md` (coma decimal de Windows en español).
 
@@ -31,7 +31,7 @@ Objetivo de esta guía: pasar de "nunca he abierto Radiant" a **probar en partid
 ## 1. Abrir el mapa en Radiant
 
 1. Abre el **Black Ops III Mod Tools Launcher** (en Steam: Herramientas → *Call of Duty: Black Ops III - Mod Tools* → Jugar).
-2. En la lista de la izquierda, selecciona **zm_moontecalo**.
+2. En la lista de la izquierda, selecciona **zm_montecalo**.
 3. Pulsa el botón de **Radiant** (icono arriba, o "Open in Radiant"). La primera vez tarda en cargar.
 
 ### Lo que vas a ver
@@ -73,7 +73,7 @@ Los scripts de esta rama cargan solo las 5 perks del GDD. Reparto:
 | Stamin-Up | `recta_meta_zone` | ⚠️ **Suposición mía**: el GDD no dice zona |
 | Double Tap 2 | `paddock_central_zone` | ⚠️ **Suposición mía**: el GDD no dice zona |
 
-Si prefieres otro reparto para Stamin-Up o Double Tap, dímelo: se cambia en una línea de `scripts/zm/_zm_moontecalo_perks.gsc`.
+Si prefieres otro reparto para Stamin-Up o Double Tap, dímelo: se cambia en una línea de `scripts/zm/_zm_montecalo_perks.gsc`.
 
 ### Pasos
 
@@ -141,7 +141,7 @@ El texto ("Pulsa F para Extracción...") y el precio los pone el script; no hay 
 ## 5. Compilar y probar
 
 1. Guarda en Radiant (**Ctrl + S**). Puedes dejarlo abierto.
-2. En el **Launcher**, con `zm_moontecalo` seleccionado, marca:
+2. En el **Launcher**, con `zm_montecalo` seleccionado, marca:
    - ✅ **Compile** (geometría del mapa — solo hace falta si has tocado algo en Radiant)
    - ✅ **Light** (luces — también solo si has tocado Radiant; para pruebas rápidas usa la calidad más baja que ofrezca)
    - ✅ **Link** (empaqueta scripts y zone — **siempre** que cambien scripts)
@@ -155,7 +155,7 @@ El texto ("Pulsa F para Extracción...") y el precio los pone el script; no hay 
 1. Arriba a la izquierda, al empezar, debe salir en verde: **`[Perks] Las 5 perks del GDD estan en su zona.`** Si sale algo en amarillo, te dice qué perk falta, cuál sobra o cuál está en otra zona.
 2. Abre la consola del juego con la tecla **º** (a la izquierda del 1) y escribe:
    - `/developer 1`
-   - `/set moontecalo_dev_points 50000` → te da puntos para comprar puertas y perks.
+   - `/set montecalo_dev_points 50000` → te da puntos para comprar puertas y perks.
 3. Activa la luz en el interruptor del Paddock, compra cada perk.
 4. Abre la puerta `enter_carretera_heli`, ve al helicóptero y usa el trigger: debe salir el mensaje de extracción y terminar la partida.
 
