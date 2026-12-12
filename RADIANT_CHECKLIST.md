@@ -68,7 +68,24 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 ---
 
-## 6. Rondas, Perros Infernales y Luna de Sangre (`_zm_montecalo_rounds.gsc`)
+## 6. Easter Egg (`_zm_montecalo_eegg.gsc`)
+
+Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_step_<N>_done`. Si falta una entidad, el Easter Egg se detiene con un log `[EEGG]` en consola y el mapa sigue funcionando.
+
+| Paso | Elemento | Tipo de Entidad | `targetname` | Propiedades | Detalles |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | Cristales de Éter Oscuro | `script_model` | `aether_crystal` | Ver sección 2 | Se completa con el flag `pap_unlocked` (al romper el último cristal). Nada nuevo que colocar. |
+| **2** | Interruptor de electricidad | Prefab `power_switch` | *(del prefab)* | — | Se completa con el flag `power_on`. Nada nuevo que colocar. |
+| **3** | Baliza 1 | `trigger_use` | `eegg_beacon` | `script_int` = `1` | **Nueva.** Hay que activarlas en orden 1 → 2 → 3; fuera de orden suena "sin dinero" y no pasa nada. Coloca un modelo (antena/baliza) junto a cada trigger. |
+| **3** | Baliza 2 | `trigger_use` | `eegg_beacon` | `script_int` = `2` | **Nueva.** |
+| **3** | Baliza 3 | `trigger_use` | `eegg_beacon` | `script_int` = `3` | **Nueva.** Si falta alguna (o su `script_int`), el Easter Egg se detiene en este paso. |
+| **4** | Área del helicóptero | `trigger_use` + (opcional) `trigger_multiple` | `heli_exfil_trigger` / `heli_exfil_zone` | Ver sección 5 | Reutiliza el área de la extracción. Empieza en la **siguiente** ronda: al terminarla debe haber ≥1 jugador vivo (no caído) en el área; si no, se repite. Sin `heli_exfil_trigger`, el Easter Egg se detiene. |
+
+**Flags:** `eegg_step_1_done` … `eegg_step_4_done`, `eegg_complete`. **Notifies:** `montecalo_eegg_beacon_activated`, `montecalo_eegg_beacons_done`, `montecalo_eegg_complete`. **Gancho de recompensa** (opcional): `level.montecalo_eegg_reward_func = &mi_modulo::recompensa;`.
+
+---
+
+## 7. Rondas, Perros Infernales y Luna de Sangre (`_zm_montecalo_rounds.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` / `script_noteworthy` | Detalles |
 | :--- | :--- | :--- | :--- |
@@ -93,7 +110,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 | :--- | :--- | :--- | :--- |
 | **Área de extracción** (opcional) | `trigger_multiple` / volumen | `heli_exfil_zone` | Define quién cuenta como "a bordo". Si no existe, se usa un radio de 700 u alrededor de `heli_exfil_trigger`. |
 
-## 7. FX de Cliente y Atmósfera (`_zm_montecalo_fx.gsc` / `.csc`)
+## 8. FX de Cliente y Atmósfera (`_zm_montecalo_fx.gsc` / `.csc`)
 
 No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant** (si no existen, no pasa nada).
 
@@ -109,7 +126,7 @@ No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant**
 
 **Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits). Mantener idénticos en `.gsc` y `.csc`.
 
-## 8. Mini-jefe de la Ronda 12 (`montecalo_miniboss_round`)
+## 9. Mini-jefe de la Ronda 12 (`montecalo_miniboss_round`)
 
 El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola vez) se emite `level notify("montecalo_miniboss_round", a_spawns)` y, si existe, se llama a `level.montecalo_miniboss_spawn_func( a_spawns )`.
 
@@ -119,7 +136,7 @@ El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola ve
 | **Spawner / prefab** | Sí requerirá un actor spawner o módulo propio (Panzer Soldat/Mangler no están en el template base); se decidirá al implementar el módulo. |
 | **Cómo enganchar** | `level.montecalo_miniboss_spawn_func = &mi_modulo::spawn_miniboss;` antes de la ronda 12. |
 
-## 9. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)
+## 10. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)
 
 Estas no las controla ningún script custom: basta con colocar el prefab estándar en la zona indicada.
 
@@ -138,11 +155,12 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 
 ---
 
-## 10. Resumen de Flags Globales del Nivel
+## 11. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
 - `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`: Desbloquean la adyacencia entre zonas.
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
 - `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
+- `eegg_step_1_done` … `eegg_step_4_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
 - `dog_round`: Flag de `_zm_ai_dogs`, activo durante las rondas de perros (lo usa la Luna de Sangre).

@@ -45,6 +45,31 @@ function init()
 	level thread setup_exfil_ending();
 }
 
+//*****************************************************************************
+// API publica (la usa _zm_montecalo_eegg.gsc para reutilizar el area)
+//*****************************************************************************
+
+// true si existe heli_exfil_trigger en el mapa (necesario para definir el area).
+function has_exfil_area()
+{
+	e_trig = GetEnt( "heli_exfil_trigger", "targetname" );
+	return isdefined( e_trig );
+}
+
+// true si el jugador esta dentro del area de extraccion (heli_exfil_zone o,
+// si no existe, radio EXFIL_FALLBACK_RADIUS alrededor de heli_exfil_trigger).
+function is_player_in_exfil_area( e_player )
+{
+	e_trig = GetEnt( "heli_exfil_trigger", "targetname" );
+	if ( !isdefined( e_trig ) )
+	{
+		return false;
+	}
+
+	e_area = GetEnt( "heli_exfil_zone", "targetname" );
+	return is_in_area( e_player, e_trig, e_area );
+}
+
 function private setup_exfil_ending()
 {
 	level flag::wait_till( "initial_blackscreen_passed" );
