@@ -26,7 +26,21 @@ Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link
 3. **Carpeta separada de Steam (`Call of Duty Black Ops III 455130`):**
    - Si el juego no arranca o no encuentra el mapa al pulsar **Run**, comprobar si Steam instaló los Mod Tools en `...\common\Call of Duty Black Ops III 455130` separado de `...\common\Call of Duty Black Ops III`. En ese caso, cerrar Steam, fusionar ambas carpetas y actualizar `"installdir"` en `steamapps/appmanifest_455130.acf`.
 
-## 3. Limpieza de Git tras compilar
+## 3. Juego en español (`Could not find zone 'es_<map>'`) y botón `Run` colgado
+- **Zona en español:** el Launcher enlaza solo inglés (`en_<map>`) por defecto. Si BO3 está en español, ejecutar manualmente:
+  ```powershell
+  & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\bin\linker_modtools.exe" -language spanish -modsource zm_montecalo
+  ```
+- **Mod Tools (`455130`) separado del juego base:** si `Run` en el Launcher se queda colgado buscando `BlackOps3.exe` en `Call of Duty Black Ops III 455130\`, copiar `usermaps\zm_montecalo\zone\*` a `E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\usermaps\zm_montecalo\zone\` y lanzar:
+  ```powershell
+  & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\BlackOps3.exe" +set fs_game zm_montecalo +devmap zm_montecalo
+  ```
+
+## 4. Cierre silencioso al cargar mapa / errores de Linker en XModels e imágenes
+- **`ERROR: mismatch Image Format 'compressed'` / `there is no techset for surface`:** provoca cierre silencioso al cargar el mapa. En `image.gdf` para texturas con canal alfa (`lit_alphatest`), usar `"compressionMethod" "compressed high color"` (nunca `"compressed"`).
+- **`Vertex normal is 0` / `bad static model`:** limpiar caras degeneradas (`dissolve_degenerate`, `calc_area() < 1e-4`), vértices huérfanos y ejecutar `bm.normal_update()` antes de exportar `.XMODEL_BIN`.
+
+## 5. Limpieza de Git tras compilar
 - Comprobar con `git status` que las carpetas generadas por el Linker (`zone_source/all/`, `zone_source/loc/`, `zone_source/english/`, `english/`, `sound/zone/`) estén ignoradas en `.gitignore` antes de hacer commit.
 
 ## 4. Error `Could not find zone 'es_zm_montecalo'` y arranque con carpeta `455130` separada

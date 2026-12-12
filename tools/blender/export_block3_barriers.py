@@ -218,7 +218,11 @@ def bake_evaluated_copy(obj_name, depsgraph):
     bm.from_mesh(eval_mesh)
     bm.transform(ev.matrix_world)
 
-    # Limpiar vertices huerfanos sin caras (ej. 27.5k verts sueltos en 1WALL28)
+    # Limpiar caras degeneradas/sin area y vertices huerfanos (evita "Vertex normal is 0" en Linker)
+    bmesh.ops.dissolve_degenerate(bm, dist=0.001, edges=bm.edges)
+    zero_faces = [f for f in bm.faces if f.calc_area() < 1e-4]
+    if zero_faces:
+        bmesh.ops.delete(bm, geom=zero_faces, context="FACES")
     loose_verts = [v for v in bm.verts if not v.link_faces]
     if loose_verts:
         bmesh.ops.delete(bm, geom=loose_verts, context="VERTS")
@@ -226,6 +230,7 @@ def bake_evaluated_copy(obj_name, depsgraph):
     # Corregir normales en objetos con escala negativa (ej. 1WALL28 det=-14.35)
     if ev.matrix_world.to_3x3().determinant() < 0.0:
         bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.normal_update()
 
     bm.to_mesh(new_mesh)
     bm.free()
@@ -346,7 +351,7 @@ def parse_existing_gdt_blocks(gdt_path):
 
 def build_image_block(asset_name, filename, has_alpha):
     rel_path = f"texture_assets\\\\zm_montecalo\\\\{filename}"
-    comp = "compressed" if has_alpha else "compressed no alpha"
+    comp = "compressed high color" if has_alpha else "compressed no alpha"
     return f'''\t"{asset_name}" ( "image.gdf" )
 \t{{
 \t\t"arabicUnsafe" "0"

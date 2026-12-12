@@ -59,7 +59,9 @@ function grant_reward()
 
 function private log( str_msg )
 {
+/#
 	PrintLn( EEGG_REWARD_LOG_PREFIX + str_msg );
+#/
 }
 
 //*****************************************************************************

@@ -116,7 +116,9 @@ function private run_steps()
 
 function private log( str_msg )
 {
+/#
 	PrintLn( EEGG_LOG_PREFIX + str_msg );
+#/
 }
 
 // Espera un flag de forma segura: si nadie lo ha creado, devuelve false.

@@ -17,6 +17,10 @@ Plantilla verificada de exportación (`00_test`): [export_block0_test.py](../../
 Plantilla modular con fusión GDT (`01_graybox`): [export_block1_graybox.py](../../../tools/blender/export_block1_graybox.py)  
 Plantilla edificios y carpas (`02_edificios`): [export_block2_buildings.py](../../../tools/blender/export_block2_buildings.py)  
 Plantilla barreras (`03_barreras`): [export_block3_barriers.py](../../../tools/blender/export_block3_barriers.py)  
+Generador automático de *Terrain Patches* y `clip`: [generate_playable_ground_and_clips.py](../../../tools/blender/generate_playable_ground_and_clips.py)  
+Catálogo de assets nativos BO3: [ASSETS_NATIVOS_BO3.md](../../../docs/ASSETS_NATIVOS_BO3.md)  
+Plantilla edificios y carpas (`02_edificios`): [export_block2_buildings.py](../../../tools/blender/export_block2_buildings.py)  
+Plantilla barreras (`03_barreras`): [export_block3_barriers.py](../../../tools/blender/export_block3_barriers.py)  
 Generador automático de suelo jugable y clips (`iwmap 4`): [generate_playable_ground_and_clips.py](../../../tools/blender/generate_playable_ground_and_clips.py)  
 Catálogo de assets nativos BO3 verificados: [ASSETS_NATIVOS_BO3.md](../../../docs/ASSETS_NATIVOS_BO3.md)
 

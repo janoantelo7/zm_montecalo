@@ -149,6 +149,6 @@ function private shake_local( n_local_client, n_scale, n_duration )
 	e_player = GetLocalPlayer( n_local_client );
 	if ( isdefined( e_player ) )
 	{
-		Earthquake( n_local_client, n_scale, n_duration, e_player.origin, 128 );
+		e_player Earthquake( n_scale, n_duration, e_player.origin, 128 );
 	}
 }
