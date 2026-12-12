@@ -60,6 +60,7 @@
 #using scripts\zm\_zm_montecalo_ending;
 #using scripts\zm\_zm_montecalo_rounds;
 #using scripts\zm\_zm_montecalo_perks;
+#using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
 
 //*****************************************************************************
@@ -88,6 +89,9 @@ function main()
 	zm_montecalo_traps::init();
 	zm_montecalo_ending::init();
 	zm_montecalo_perks::init();
+
+	// Recompensa del Easter Egg: registra el gancho antes de lanzar el Easter Egg
+	zm_montecalo_eegg_reward::init();
 
 	// Easter Egg: despues de los modulos cuyos flags usa (pap_unlocked, exfil)
 	zm_montecalo_eegg::init();
