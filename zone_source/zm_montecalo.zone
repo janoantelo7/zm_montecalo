@@ -18,6 +18,10 @@ scriptparsetree,scripts/zm/_zm_montecalo_crystals.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_power.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_traps.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_ending.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_rounds.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_perks.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_fx.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_fx.csc
 
 	
 	

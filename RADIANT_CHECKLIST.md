@@ -14,6 +14,7 @@ Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectad
 | **Curva Sur / Curvas Técnicas** | `info_volume` | `curva_sur_zone` | `player_volume` | Ruta oeste del circuito (muros de neumáticos / Juggernog). |
 | **Recta de Meta / Boxes** | `info_volume` | `recta_meta_zone` | `player_volume` | Ruta este paralela a la carretera (Speed Cola). |
 | **Paddock Central** | `info_volume` | `paddock_central_zone` | `player_volume` | Centro del circuito (Electricidad, Caja Misteriosa, Pack-a-Punch). |
+| **Carretera / Helicóptero (Zona 5)** | `info_volume` | `carretera_heli_zone` | `player_volume` | Fuera de la valla, junto al helicóptero estrellado. Contiene `heli_exfil_trigger`. |
 
 ### Puertas / Escombros Comprables (Debris / Doors)
 
@@ -26,8 +27,9 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 | `curva_sur_zone` ↔ `recta_meta_zone` | `trigger_use` (prefab puerta/debris) | `enter_curva_recta_link` |
 | `curva_sur_zone` ↔ `paddock_central_zone` | `trigger_use` (prefab puerta/debris) | `enter_paddock_from_curva` |
 | `recta_meta_zone` ↔ `paddock_central_zone` | `trigger_use` (prefab puerta/debris) | `enter_paddock_from_recta` |
+| `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` (prefab debris en la valla rota) | `enter_carretera_heli` |
 
-> **Nota:** Para cada zona nueva (`curva_sur_zone`, `recta_meta_zone`, `paddock_central_zone`), añade sus `script_struct` de spawn con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `zombie_spawner` (o `dog_location` si usas perros).
+> **Nota:** Para cada zona nueva (`curva_sur_zone`, `recta_meta_zone`, `paddock_central_zone`, `carretera_heli_zone`), añade sus `script_struct` de spawn con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `zombie_spawner` (o `dog_location` si usas perros).
 
 ---
 
@@ -35,7 +37,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida del cristal (por defecto `100`) | Al recibir daño de un jugador se destruyen, sueltan un Power-Up aleatorio o `+500` puntos. Al destruir todos, se activa el flag `pap_unlocked`. |
+| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por cristal ya roto), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% oleada de `+250` pts para todo el equipo. El último cristal siempre suelta Max Ammo. Al destruir todos, se activa `pap_unlocked`. |
 
 ---
 
@@ -62,13 +64,85 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
-| **Trigger de Extracción** | `trigger_use` | `heli_exfil_trigger` | Colocar junto al helicóptero estrellado. Requiere `power_on`. Coste: `25000` pts. Lanza `level notify("end_game")`. |
+| **Trigger de Extracción** | `trigger_use` | `heli_exfil_trigger` | Junto al helicóptero. Requiere `power_on`. Coste `25000`. Inicia aguante de 90 s + embarque de 15 s (ver flujo abajo). |
 
 ---
 
-## 6. Resumen de Flags Globales del Nivel
+## 6. Rondas, Perros Infernales y Luna de Sangre (`_zm_montecalo_rounds.gsc`)
+
+| Elemento | Tipo de Entidad | `targetname` / `script_noteworthy` | Detalles |
+| :--- | :--- | :--- | :--- |
+| **Spawner de perros** | `actor_spawner_zm_dog` (prefab de perro de los Mod Tools) | `script_noteworthy` = `zombie_dog_spawner` | Uno basta para todo el mapa. Sin él, las rondas de perros no generan perros. |
+| **Puntos de aparición de perros** | `script_struct` dentro del volumen de cada zona | `script_noteworthy` = `dog_location` | Colocar 2-4 por zona, enlazados al volumen igual que los spawners de zombis. |
+| **Niebla de Luna de Sangre** *(opcional)* | Exploder de Radiant (FX de niebla roja/verde) | Nombre del exploder: `fx_montecalo_blood_moon` | Se enciende al empezar una ronda de perros y se apaga al terminar. Si no existe, no pasa nada. |
+
+**Ajustes en código** (`#define` al inicio del script): puntos iniciales (`500`), activar/desactivar perros, cada cuántas rondas sale el aviso de ronda hito (`5`) y ronda del futuro mini-jefe (`12`).
+
+**Notifies disponibles para otros módulos:** `montecalo_blood_moon_start`, `montecalo_blood_moon_end` y `montecalo_miniboss_round`.
+
+**Comandos de desarrollo** (solo con `developer 1`, en la consola del juego):
+- `/set montecalo_dev_points 50000`: da puntos a todos los jugadores.
+- `/set montecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
+- `/set montecalo_dev_crystals 1`: activa `pap_unlocked`.
+
+---
+
+**Flujo de la extracción (Zona 5, ver sección 5):** aguante 90 s (contador en pantalla, los zombis siguen spawneando) → helicóptero aterriza 15 s (se puede revivir a caídos) → éxito si hay ≥1 jugador vivo (no caído) dentro del área; los caídos o ausentes se quedan atrás. Si nadie es extraíble, falla y el trigger se reabre a los 20 s (sin reembolso). Flags nuevos: `exfil_started`, `exfil_success`. Notify: `montecalo_exfil_holdout_done`.
+
+| Elemento | Tipo | targetname | Notas |
+| :--- | :--- | :--- | :--- |
+| **Área de extracción** (opcional) | `trigger_multiple` / volumen | `heli_exfil_zone` | Define quién cuenta como "a bordo". Si no existe, se usa un radio de 700 u alrededor de `heli_exfil_trigger`. |
+
+## 7. FX de Cliente y Atmósfera (`_zm_montecalo_fx.gsc` / `.csc`)
+
+No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant** (si no existen, no pasa nada).
+
+| Exploder (`script_exploder` / nombre) | Cuándo se dispara | Notas |
+| :--- | :--- | :--- |
+| `fx_montecalo_blood_moon` | Servidor, durante rondas de perros | Niebla/humo rojo-verde (ya existente). |
+| `fx_montecalo_lightning` | Cliente: relámpagos aleatorios (3-8 s en Luna de Sangre, 18-40 s normal) | Flash de luz + destello verde/púrpura en el horizonte. |
+| `fx_montecalo_crystal_break_<id>` | Al romper el cristal con `script_count` = `<id>` | Un exploder por cristal (p. ej. `_1`, `_2`, `_3`), en su posición. |
+| `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
+| `fx_montecalo_exfil_flares` | Durante el aguante de la extracción | Bengalas/humo junto al helicóptero. Se detiene al acabar o fallar. |
+
+**Banco de niebla:** definir un **segundo banco de niebla (banco 2)** en la configuración de niebla del mapa (rojiza, densa). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
+
+**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits). Mantener idénticos en `.gsc` y `.csc`.
+
+## 8. Mini-jefe de la Ronda 12 (`montecalo_miniboss_round`)
+
+El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola vez) se emite `level notify("montecalo_miniboss_round", a_spawns)` y, si existe, se llama a `level.montecalo_miniboss_spawn_func( a_spawns )`.
+
+| Requisito | Detalle |
+| :--- | :--- |
+| **Structs de spawn** (Radiant) | `script_struct` con `targetname` = `montecalo_miniboss_spawn`; 1-3 en la carretera / paddock con espacio libre y nav mesh. Opcionales de momento (el array puede llegar vacío). |
+| **Spawner / prefab** | Sí requerirá un actor spawner o módulo propio (Panzer Soldat/Mangler no están en el template base); se decidirá al implementar el módulo. |
+| **Cómo enganchar** | `level.montecalo_miniboss_spawn_func = &mi_modulo::spawn_miniboss;` antes de la ronda 12. |
+
+## 9. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)
+
+Estas no las controla ningún script custom: basta con colocar el prefab estándar en la zona indicada.
+
+| Elemento | Zona (GDD) | Prefab / entidad | Notas |
+| :--- | :--- | :--- | :--- |
+| **Spawns de jugador** (x4) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | Mínimo 4 para cooperativo. |
+| **Arma de pared inicial** (500 pts) | `start_zone` | Prefab de wallbuy (pistola/escopeta básica) | — |
+| **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | — |
+| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | Junto al muro de neumáticos izquierdo. |
+| **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | Prefab de wallbuy | — |
+| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | Junto al contenedor central. |
+| **Double Tap 2.0 / Stamin-Up** | A repartir | Prefabs `vending_doubletap2` / `vending_staminup` | Stamin-Up es clave para el training en las curvas. |
+| **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | Dentro de la caseta militar central. |
+| **Caja Misteriosa (inicial)** | `paddock_central_zone` | Prefab de la caja, `script_noteworthy` = `start_chest` | Ubicación inicial garantizada. Añadir más cajas en otras zonas para el Fire Sale. |
+| **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP en la plataforma elevada | Detrás de `pap_gate` (ver sección 3). |
+
+---
+
+## 10. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
-- `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`: Desbloquean la adyacencia entre zonas.
+- `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`: Desbloquean la adyacencia entre zonas.
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
-- `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal`.
+- `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
+- `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
+- `dog_round`: Flag de `_zm_ai_dogs`, activo durante las rondas de perros (lo usa la Luna de Sangre).

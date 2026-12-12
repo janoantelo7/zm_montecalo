@@ -4,16 +4,24 @@
 #using scripts\zm\_zm_powerups;
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
+#using scripts\zm\_zm_montecalo_fx;
 
 #insert scripts\shared\shared.gsh;
 
 #namespace zm_montecalo_crystals;
 
-#define CRYSTAL_DEFAULT_HP 100
-#define CRYSTAL_BONUS_POINTS 500
+#define CRYSTAL_DEFAULT_HP        100
+#define CRYSTAL_BASE_POINTS       500     // puntos para el jugador que lo rompe
+#define CRYSTAL_POINTS_PER_STEP   100     // extra por cada cristal ya destruido
+#define CRYSTAL_TEAM_POINTS       250     // puntos para cada jugador (recompensa "oleada")
+#define CRYSTAL_ROLL_POINTS       40      // % puntos propios
+#define CRYSTAL_ROLL_POWERUP      35      // % power-up (el resto: oleada de equipo)
 
 //*****************************************************************************
 // CRYSTALS - Cristales de Eter Oscuro destructibles
+//
+// Radiant: script_int = vida (def. 100), script_count = id 1..63 para el FX
+// de rotura (exploder "fx_montecalo_crystal_break_<id>").
 //*****************************************************************************
 
 function init()
@@ -22,6 +30,10 @@ function init()
 	{
 		level flag::init( "pap_unlocked" );
 	}
+
+	level.montecalo_crystals_total = 0;
+	level.montecalo_crystals_remaining = 0;
+	level.montecalo_crystals_destroyed = 0;
 
 	level thread watch_crystals();
 }
@@ -33,14 +45,25 @@ function private watch_crystals()
 	a_crystals = GetEntArray( "aether_crystal", "targetname" );
 	if ( !isdefined( a_crystals ) || a_crystals.size == 0 )
 	{
+		// Sin cristales colocados en Radiant (p.ej. blockout temprano) el PaP
+		// quedaria bloqueado para siempre: lo desbloqueamos directamente.
+		level flag::set( "pap_unlocked" );
 		return;
 	}
 
 	level.montecalo_crystals_total = a_crystals.size;
 	level.montecalo_crystals_remaining = a_crystals.size;
 
+	n_auto_id = 0;
 	foreach ( e_crystal in a_crystals )
 	{
+		n_auto_id++;
+		e_crystal.montecalo_fx_id = n_auto_id;
+		if ( isdefined( e_crystal.script_count ) && e_crystal.script_count > 0 )
+		{
+			e_crystal.montecalo_fx_id = e_crystal.script_count;
+		}
+
 		e_crystal thread crystal_think();
 	}
 }
@@ -54,6 +77,7 @@ function private crystal_think()
 		n_hp = self.script_int;
 	}
 
+	e_breaker = undefined;
 	while ( n_hp > 0 )
 	{
 		self waittill( "damage", n_damage, e_attacker, v_dir, v_point, str_mod );
@@ -63,38 +87,89 @@ function private crystal_think()
 			continue;
 		}
 
+		e_breaker = e_attacker;
 		n_hp -= n_damage;
 	}
 
 	v_origin = self.origin;
+	n_fx_id = self.montecalo_fx_id;
 	self PlaySound( "zmb_perks_packa_ready" );
 	self Delete();
 
-	grant_crystal_reward( e_attacker, v_origin );
-
+	// Contadores ANTES de las recompensas: GSC es cooperativo (un solo hilo a la
+	// vez) pero asi dos cristales rotos en el mismo frame no repiten progreso.
 	level.montecalo_crystals_remaining--;
-	n_destroyed = level.montecalo_crystals_total - level.montecalo_crystals_remaining;
+	level.montecalo_crystals_destroyed++;
+	n_destroyed = level.montecalo_crystals_destroyed;
+	b_last = ( level.montecalo_crystals_remaining <= 0 );
+
+	level thread zm_montecalo_fx::crystal_break( n_fx_id );
+	grant_crystal_reward( e_breaker, v_origin, n_destroyed, b_last );
 
 	IPrintLnBold( "Cristal de Eter Oscuro destruido (" + n_destroyed + "/" + level.montecalo_crystals_total + ")" );
 
-	if ( level.montecalo_crystals_remaining <= 0 )
+	if ( b_last )
 	{
 		level flag::set( "pap_unlocked" );
-		IPrintLnBold( "Energia del Eter canalizada: compuerta del Pack-a-Punch desbloqueada" );
+		if ( level flag::get( "power_on" ) )
+		{
+			IPrintLnBold( "Energia del Eter canalizada: compuerta del Pack-a-Punch desbloqueada" );
+		}
+		else
+		{
+			IPrintLnBold( "Energia del Eter canalizada: activa la electricidad para abrir el Pack-a-Punch" );
+		}
 	}
 }
 
-function private grant_crystal_reward( e_player, v_origin )
+//*****************************************************************************
+// RECOMPENSAS
+//   40% puntos para quien lo rompe (crecen con el progreso)
+//   35% power-up (full_ammo / double_points / insta_kill / carpenter; nuke raro)
+//   25% "oleada de Eter": puntos para todo el equipo
+//   Ultimo cristal: siempre suelta Max Ammo ademas de desbloquear el PaP.
+//*****************************************************************************
+
+function private grant_crystal_reward( e_player, v_origin, n_destroyed, b_last )
 {
-	// 50% de probabilidad de soltar un Power-Up, 50% puntos extra directos
-	if ( RandomInt( 100 ) < 50 )
+	if ( b_last )
 	{
-		a_powerups = array( "full_ammo", "double_points", "insta_kill", "nuke" );
-		str_drop = array::random( a_powerups );
-		level thread zm_powerups::specific_powerup_drop( str_drop, v_origin );
+		level thread zm_powerups::specific_powerup_drop( "full_ammo", v_origin );
+		return;
 	}
-	else if ( zm_utility::is_player_valid( e_player ) )
+
+	n_roll = RandomInt( 100 );
+
+	if ( n_roll < CRYSTAL_ROLL_POINTS )
 	{
-		e_player zm_score::add_to_player_score( CRYSTAL_BONUS_POINTS );
+		if ( isdefined( e_player ) && zm_utility::is_player_valid( e_player ) )
+		{
+			n_points = CRYSTAL_BASE_POINTS + ( CRYSTAL_POINTS_PER_STEP * ( n_destroyed - 1 ) );
+			e_player zm_score::add_to_player_score( n_points );
+			IPrintLnBold( "+" + n_points + " puntos del Eter" );
+		}
+		return;
 	}
+
+	if ( n_roll < ( CRYSTAL_ROLL_POINTS + CRYSTAL_ROLL_POWERUP ) )
+	{
+		level thread zm_powerups::specific_powerup_drop( pick_powerup(), v_origin );
+		return;
+	}
+
+	foreach ( e_other in GetPlayers() )
+	{
+		if ( zm_utility::is_player_valid( e_other ) )
+		{
+			e_other zm_score::add_to_player_score( CRYSTAL_TEAM_POINTS );
+		}
+	}
+	IPrintLnBold( "Oleada de Eter: +" + CRYSTAL_TEAM_POINTS + " puntos para todo el equipo" );
+}
+
+function private pick_powerup()
+{
+	// Pesos: full_ammo x3, double_points x3, insta_kill x2, carpenter x2, nuke x1
+	a_bag = array( "full_ammo", "full_ammo", "full_ammo", "double_points", "double_points", "double_points", "insta_kill", "insta_kill", "carpenter", "carpenter", "nuke" );
+	return array::random( a_bag );
 }

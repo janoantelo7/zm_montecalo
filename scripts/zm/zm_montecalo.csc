@@ -12,11 +12,10 @@
 #using scripts\zm\_load;
 #using scripts\zm\_zm_weapons;
 
-//Perks
+//Perks (solo las del GDD: Juggernog, Speed Cola, Quick Revive, Double Tap 2, Stamin-Up)
+// Deadshot y Mule Kick quitados: si el mapa conserva sus maquinas del template, borrarlas en Radiant.
 #using scripts\zm\_zm_pack_a_punch;
-#using scripts\zm\_zm_perk_additionalprimaryweapon;
 #using scripts\zm\_zm_perk_doubletap2;
-#using scripts\zm\_zm_perk_deadshot;
 #using scripts\zm\_zm_perk_juggernaut;
 #using scripts\zm\_zm_perk_quick_revive;
 #using scripts\zm\_zm_perk_sleight_of_hand;
@@ -35,6 +34,9 @@
 #using scripts\zm\_zm_trap_electric;
 
 #using scripts\zm\zm_usermap;
+
+// Modulo cliente de Montecalo (Luna de Sangre, relampagos, feedback)
+#using scripts\zm\_zm_montecalo_fx;
 
 function main()
 {

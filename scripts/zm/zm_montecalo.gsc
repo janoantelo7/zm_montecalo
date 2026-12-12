@@ -26,12 +26,11 @@
 
 #using scripts\shared\ai\zombie_utility;
 
-//Perks
+//Perks (solo las del GDD: Juggernog, Speed Cola, Quick Revive, Double Tap 2, Stamin-Up)
+// Deadshot y Mule Kick quitados: si el mapa conserva sus maquinas del template, borrarlas en Radiant.
 #using scripts\zm\_zm_pack_a_punch;
 #using scripts\zm\_zm_pack_a_punch_util;
-#using scripts\zm\_zm_perk_additionalprimaryweapon;
 #using scripts\zm\_zm_perk_doubletap2;
-#using scripts\zm\_zm_perk_deadshot;
 #using scripts\zm\_zm_perk_juggernaut;
 #using scripts\zm\_zm_perk_quick_revive;
 #using scripts\zm\_zm_perk_sleight_of_hand;
@@ -53,11 +52,14 @@
 #using scripts\zm\zm_usermap;
 
 // Modulos custom de Montecalo
+#using scripts\zm\_zm_montecalo_fx;
 #using scripts\zm\_zm_montecalo_zones;
 #using scripts\zm\_zm_montecalo_crystals;
 #using scripts\zm\_zm_montecalo_power;
 #using scripts\zm\_zm_montecalo_traps;
 #using scripts\zm\_zm_montecalo_ending;
+#using scripts\zm\_zm_montecalo_rounds;
+#using scripts\zm\_zm_montecalo_perks;
 
 //*****************************************************************************
 // MAIN
@@ -79,10 +81,12 @@ function main()
 	level.pathdist_type = PATHDIST_ORIGINAL;
 
 	// Inicializacion de modulos gameplay de Montecalo
+	zm_montecalo_rounds::init();
 	zm_montecalo_crystals::init();
 	zm_montecalo_power::init();
 	zm_montecalo_traps::init();
 	zm_montecalo_ending::init();
+	zm_montecalo_perks::init();
 }
 
 function custom_add_weapons()

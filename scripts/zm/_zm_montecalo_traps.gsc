@@ -2,6 +2,7 @@
 #using scripts\shared\util_shared;
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
+#using scripts\zm\_zm_montecalo_fx;
 
 #insert scripts\shared\shared.gsh;
 
@@ -90,6 +91,7 @@ function private chicane_trap_trigger_think( a_triggers, e_damage_trig )
 function private run_electric_trap( e_damage_trig, e_owner )
 {
 	n_end_time = GetTime() + ( TRAP_ACTIVE_TIME * 1000 );
+	zm_montecalo_fx::trap_state( true );
 
 	while ( GetTime() < n_end_time )
 	{
@@ -104,6 +106,8 @@ function private run_electric_trap( e_damage_trig, e_owner )
 
 		wait( 0.25 );
 	}
+
+	zm_montecalo_fx::trap_state( false );
 }
 
 function private set_trap_triggers_hint( a_triggers, str_hint )
