@@ -27,4 +27,10 @@ function zone_init()
 	// Acceso al Paddock Central desde ambos lados del circuito
 	zm_zonemgr::add_adjacent_zone( "curva_sur_zone", "paddock_central_zone", "enter_paddock_from_curva" );
 	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "paddock_central_zone", "enter_paddock_from_recta" );
+
+	// Zona 5 (GDD): Carretera Nacional y Helicoptero Estrellado, fuera de la valla.
+	// Se accede desde la Recta de Meta por la valla perimetral rota. Aqui esta
+	// el trigger de extraccion (heli_exfil_trigger) de _zm_moontecalo_ending.gsc,
+	// asi que necesita zona propia para que spawneen zombis mientras se extrae.
+	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "carretera_heli_zone", "enter_carretera_heli" );
 }
