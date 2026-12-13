@@ -40,8 +40,14 @@ function private spotlight_sweep_think()
 {
 	self endon( "death" );
 
+	// Barrido centrado en la orientacion que tiene el foco en Radiant:
+	// primero gira a un lado la mitad del arco y despues va y viene entre
+	// -45 y +45 grados (90 grados de arco en total).
 	n_sweep_angle = 90;
 	n_sweep_time = 3.5;
+
+	self RotateYaw( n_sweep_angle * -0.5, n_sweep_time * 0.5, 0.3, 0.3 );
+	self waittill( "rotatedone" );
 
 	while ( true )
 	{
@@ -69,6 +75,8 @@ function private watch_pap_gate()
 		e_gate thread open_pap_gate();
 	}
 
+	// Un solo sonido para toda la compuerta (antes sonaba una vez por pieza)
+	PlaySoundAtPosition( "zmb_perks_packa_ready", a_gates[0].origin );
 	IPrintLnBold( "Compuerta del Pack-a-Punch abierta!" );
 }
 
@@ -81,9 +89,13 @@ function private open_pap_gate()
 	}
 	n_time = 2.5;
 
-	self PlaySound( "zmb_perks_packa_ready" );
 	self MoveTo( self.origin + v_move, n_time, 0.5, 0.5 );
 	self waittill( "movedone" );
 
-	self ConnectPaths();
+	// Solo el clip (script_brushmodel con DYNAMICPATH) corta el NavMesh;
+	// las barreras visuales (script_model) se mueven sin mas.
+	if ( self.classname == "script_brushmodel" )
+	{
+		self ConnectPaths();
+	}
 }

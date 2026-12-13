@@ -93,7 +93,9 @@ function private crystal_think()
 
 	v_origin = self.origin;
 	n_fx_id = self.montecalo_fx_id;
-	self PlaySound( "zmb_perks_packa_ready" );
+	// El sonido va en la posicion y no en la entidad: si se reproduce en self,
+	// el Delete() de la linea siguiente lo corta antes de oirse.
+	PlaySoundAtPosition( "zmb_perks_packa_ready", v_origin );
 	self Delete();
 
 	// Contadores ANTES de las recompensas: GSC es cooperativo (un solo hilo a la

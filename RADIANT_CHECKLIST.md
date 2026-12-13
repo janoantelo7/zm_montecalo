@@ -44,6 +44,8 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | :--- | :--- | :--- | :--- | :--- |
 | **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por cristal ya roto), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% oleada de `+250` pts para todo el equipo. El último cristal siempre suelta Max Ammo. Al destruir todos, se activa `pap_unlocked`. |
 
+**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca 3 cristales (2 en `curva_sur_zone`, 1 en `recta_meta_zone`) pegados a barreras, con `script_count` 1, 2 y 3. Antes hay que rellenar `crystal_model` en `tools/fase3/fase3_1_config.json` con un xmodel nativo **que tenga colisión**: sin colisión las balas lo atraviesan y el cristal no se puede romper. Ver `docs/FASE3_1_GUIA.md`.
+
 ---
 
 ## 3. Electricidad, Focos y Pack-a-Punch (`_zm_montecalo_power.gsc`)
@@ -51,8 +53,12 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
 | **Interruptor de Electricidad** | Prefab estándar `power_switch` | *(del prefab)* | Activa el flag global `power_on` | Requerido para focos, trampa, compuerta PaP y extracción. |
-| **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Empiezan a rotar (`±90°` en Yaw) en bucle al activarse `power_on`. |
-| **Compuerta del Pack-a-Punch** | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Se abre automáticamente cuando están activos **ambos** flags: `power_on` y `pap_unlocked`. |
+| **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Al activarse `power_on` barren en bucle **90° de arco centrados** en la orientación que tienen en Radiant (de −45° a +45° en Yaw). Orienta el foco hacia el centro de lo que tiene que iluminar. Es solo el modelo: no lleva luz real (una luz de Radiant no gira con él). |
+| **Compuerta del Pack-a-Punch** | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Se abre automáticamente cuando están activos **ambos** flags: `power_on` y `pap_unlocked`. Pueden ser varias piezas con el mismo `targetname`: se mueven todas a la vez. Solo los `script_brushmodel` (con `DYNAMICPATH 1`) reconectan el NavMesh al abrirse. |
+
+**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` añade (capa `000_Global/07_Fase3_Mecanicas`):
+- Una **torre de vigilancia** de brushes (4 patas de madera, plataforma de chapa a 256 u., clip alrededor) en `curva_sur_zone`, con el foco `p7_zm_der_light_spot_housing` encima mirando a la pista.
+- La **compuerta del PaP**: anillo cuadrado de 160 u. alrededor del Pack-a-Punch con un `script_brushmodel` de clip (`DYNAMICPATH 1`) y 8 barreras `p7_barricade_concrete_modular_01`, todo con `script_vector 0 0 -136` (se hunde en el suelo al abrirse).
 
 ---
 
@@ -163,7 +169,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ En la lona de la carpa oeste (aún no hay caseta militar). |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
-| **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas. Falta `pap_gate` (sección 3). |
+| **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas. `pap_gate` preparado en `tools/fase3/gen_fase3_1.py` (sección 3), aún sin aplicar al `.map`. |
 | **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. |
 
 ---
