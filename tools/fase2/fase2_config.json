@@ -46,6 +46,8 @@
     {"name": "ar_standard", "zone": "curva_sur_zone", "target": [-1750, -2000], "prefab": "_prefabs/zm/zm_core/spawnable_weapon_ar_standard.map"}
   ],
   "reach": {"start_zone": [[2100, -1000], [1910, -1170], [1556, -1335]], "paddock_central_zone": [[478, -1348]]},
+  "debris_style": {"model": "p7_sandbag_stack_44_middle", "step": 56, "step_by_label": {"7": 9999}, "layers": 1, "layer_h": 41, "yaw_off": -90, "note": "sacos terreros (eleccion de Alvaro 2026-12-13); el modelo mide 28x61x43, lado largo en Y; puerta 7 (puente) una sola pila"},
+  "lighting": {"color": "1 0.78 0.5", "poles_road": 5, "poles_south": 4, "pole_spacing": 700, "pole_radius": 650, "pole_stops": 14, "spot_radius": 480, "spot_stops": 13, "fill_spacing": 900, "fill_height": 420, "fill_radius": 950, "fill_stops": 11, "fill_color": "0.72 0.8 1", "note": "la luz del Bar la lleva gen_bar_interior.py (Fase 2.5 de Jano); bar_stops aqui la sobreescribiria"},
   "bar_south_door": {"s0": 40, "s1": 104},
   "shotgun_wall_t": 0.57
 }
