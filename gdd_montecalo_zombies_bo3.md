@@ -66,6 +66,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 ### Zona 5: Carretera Nacional y Helicóptero Estrellado (Norte/Este - Opcional/Endgame)
 * **Ubicación:** Fuera de la valla del circuito, en la carretera adyacente.
 * **Uso:** Zona de **Extracción (Exfil)** estilo *Cold War* o escenario del paso final del Easter Egg, con un helicóptero en llamas y humo denso.
+* **Extracción (Fase 3.3, preparada 2026-12-13, sin aplicar al `.map`):** la radio del helicóptero estrellado (ensanche este de la carretera) pide el rescate con la luz encendida y 25 000 pts. Aguante de 90 s; en los últimos 10 s baja un helicóptero de rescate a una zona de aterrizaje marcada con sacos terreros y bengalas rojas, unas 700 u. al oeste del estrellado. 15 s de embarque y se salva quien esté vivo dentro de la zona. Los dos helicópteros son graybox de brushes porque las Mod Tools no traen ningún modelo de helicóptero; los definitivos irán por Blender. Detalle en `docs/FASE3_3_GUIA.md`.
 
 ### Puertas entre zonas (Fase 2, aprobado por Álvaro)
 Plano: `docs/img/fase2_zonas_final.png`.
