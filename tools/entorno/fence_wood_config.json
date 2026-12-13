@@ -1,0 +1,20 @@
+{
+  "_nota": "Valla de tablones de madera del perimetro (13-dic-2026, estilo aprobado por Alvaro en Blender sobre 1WALL2). Medidas en metros reales; el script las pasa a unidades de BO3 (x 39.37). Los postes salen de los postes metalicos de las vallas originales (mc_barr_fence_a/b/c en Documentos\\zm_montecalo_backups\\model_originals).",
+  "seed": 42,
+  "fences": [
+    {"source": "mc_barr_fence_a", "model": "mc_env_fence_wood_a", "note": "valla norte (1WALL2)"},
+    {"source": "mc_barr_fence_b", "model": "mc_env_fence_wood_b", "note": "valla oeste (1WALL3)"},
+    {"source": "mc_barr_fence_c", "model": "mc_env_fence_wood_c", "note": "valla sur (1WALL4), con las 3 ventanas"}
+  ],
+  "track_center": [450, -1250],
+  "max_bay_m": 6.0,
+  "boards": {"bottom_m": 0.10, "top_m": 1.40, "h_min_m": 0.15, "h_max_m": 0.20, "gap_min_m": 0.015, "gap_max_m": 0.05, "thick_m": 0.03, "offset_m": 0.10, "dark_ratio": 0.33},
+  "posts": {"size_m": 0.13, "top_min_m": 1.75, "top_max_m": 1.98, "lean_m": 0.04, "bury_m": 0.10},
+  "battens": {"width_m": 0.14, "thick_m": 0.03, "top_m": 1.42},
+  "z_brace": {"every": 2, "width_m": 0.15, "thick_m": 0.03, "low_m": 0.20, "high_m": 1.25},
+  "wire": {"strands_below_top_m": [0.08, 0.30], "size_m": 0.012, "sag_m": 0.06, "segments": 6},
+  "openings": {"use_fase2_breach_cuts": true, "extra_m": 0.0, "windows_prefix": "barricade_"},
+  "uv_tile_units": 64,
+  "materials": ["mc_mat_fence_wood", "mc_mat_fence_wood_dark", "mc_mat_fence_wire"],
+  "map_layer": "000_Global/03_Barreras"
+}

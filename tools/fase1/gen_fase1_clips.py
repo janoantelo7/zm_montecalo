@@ -62,6 +62,10 @@ MODELS = [
     ('mc_barr_fence_b', '03_barreras', None),
     ('mc_barr_fence_c', '03_barreras', None),
     ('mc_barr_props_guardrails', '03_barreras', None),
+    # Valla de madera (13-dic-2026, tools/entorno/gen_fence_wood.py): sustituye a la malla de mc_barr_fence_*
+    ('mc_env_fence_wood_a', '05_entorno', None),
+    ('mc_env_fence_wood_b', '05_entorno', None),
+    ('mc_env_fence_wood_c', '05_entorno', None),
 ]
 BRIDGE = {
     # bloqueado: rampas + pilar central con clip; se pasa solo por debajo
