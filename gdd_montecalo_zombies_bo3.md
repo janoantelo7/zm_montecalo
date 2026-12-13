@@ -90,6 +90,7 @@ Plano: `docs/img/fase2_zonas_final.png`.
 * **Cristales de Éter Oscuro (Mecánica Única):**
   * Dispersos en 5-6 puntos clave del circuito.
   * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).
+  * **Decisión (2026-12-13, Álvaro): 3 cristales** (2 en la Curva Sur y 1 en la Recta). Hay que romper los 3 y tener electricidad para que se abra la compuerta del PaP. Modelo provisional: roca nativa `p7_sin_rock_park_01_cluster_a`, porque las Mod Tools no traen ningún modelo de cristal; el definitivo está por elegir.
 * **Trampas del Mapa:**
   * *Barrera Eléctrica en la Recta:* Al activarse (1000 pts), electrifica un tramo estrecho de la pista entre los neumáticos.
   * *Implementado (Fase 3.2, Issue #16, pendiente de prueba):* la barrera está en la **chicane** (el pasillo en S del Paddock junto a la barrera de plástico, nada más cruzar la puerta 5 desde la Recta). Requiere electricidad, dura 25 s y luego 45 s de enfriamiento. Se compra en dos cajas eléctricas rojas, una en la Recta y otra a la salida norte de la chicane. Mientras está activa parpadean arcos eléctricos. Mata a todo zombi que pase, pero sin dar puntos, y a los jugadores solo les da calambrazos que no los tumban. Posiciones en `docs/FASE3_2_GUIA.md`.
