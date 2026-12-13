@@ -32,7 +32,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 | 6 | `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` `zombie_debris` (hueco en la valla norte) | `enter_carretera_heli` | 1500 | ✅ Fase 2 |
 | 7 | `start_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` (arriba de la rampa oeste del puente) | `enter_paddock_from_bridge` | 1500 | ✅ Fase 2 (nueva, decisión de Álvaro) |
 
-Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + modelos `p7_zm_der_barricade_wall_main` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
+Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + muro de sacos terreros `p7_sandbag_stack_44_middle` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
 
 > **Spawners y barricadas (Fase 2 + 2.5):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` (`script_string find_flesh` para interiores; `script_string start_south_barricades` para los 3 risers exteriores tras las 3 barricadas reparables `barricade_reciever_wood.map` en la valla sur de `start_zone`) o `dog_location` para perros (siempre interiores). Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
 
@@ -75,7 +75,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | **Helicóptero de rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el centro de los patines) | `heli_exfil_rescue` | Construido aparcado en el cielo (fuera del NavMesh). El script lo esconde, lo vuelve no sólido y lo baja a `heli_exfil_land` en los últimos 10 s del aguante. |
 | **Rotor del rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el eje del mástil) | `heli_exfil_rescue_rotor` | Se mueve con el cuerpo y gira 360° cada 0,5 s. |
 
-**Todo lo de esta sección lo coloca `tools/fase3/gen_fase3_3.py`** (capa `000_Global/09_Fase3_Extraccion`), junto con el helicóptero estrellado de brushes, una luz de fuego y marcadores `montecalo_fx_marker` para los FX. Pasos y pruebas en `docs/FASE3_3_GUIA.md`. **No hay ningún xmodel de helicóptero en las Mod Tools** (comprobado en `gdt.db`): los dos son graybox de brushes hasta que haya modelos de Blender.
+**Todo lo de esta sección lo coloca `tools/fase3/gen_fase3_3.py`** (capa `000_Global/11_Fase3_Extraccion`), junto con el helicóptero estrellado de brushes, una luz de fuego y marcadores `montecalo_fx_marker` para los FX. Pasos y pruebas en `docs/FASE3_3_GUIA.md`. **No hay ningún xmodel de helicóptero en las Mod Tools** (comprobado en `gdt.db`): los dos son graybox de brushes hasta que haya modelos de Blender.
 
 ---
 

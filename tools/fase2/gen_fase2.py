@@ -599,14 +599,21 @@ def main():
         out += ent([('classname', 'script_brushmodel'), ('DYNAMICPATH', '1'), ('script_noteworthy', 'clip'), ('targetname', name),
                     ('spawnflags', '1')],
                    [brush(oriented_box(A, B, 12, z0 - 16, z1 + 220), 'clip', layer=LAYER)])
-        n = max(1, int(math.ceil(L / DEBRIS_STEP)))
-        yaw = yaw_of(ux, uy)
-        for k in range(n):
+        st = CFG.get('debris_style', {})
+        model = st.get('model', DEBRIS_MODEL)
+        step = st.get('step_by_label', {}).get(label, st.get('step', DEBRIS_STEP))   # puente: una sola pila
+        layers = st.get('layers', 1); lh = st.get('layer_h', 0)
+        n = max(1, int(math.ceil(L / step)))
+        # el lado largo del modelo sigue la linea de la puerta: el frente mira a los dos lados
+        yaw = (yaw_of(ux, uy) + st.get('yaw_off', 0)) % 360
+        for (k, h) in [(k, h) for h in range(layers) for k in range(n)]:
             t = (k + .5) / n; px, py = A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t
-            pz = zbase_fn(px, py)
-            fly = '%s_fly_%d' % (name, k)
-            out += ent([('classname', 'script_model'), ('DYNAMICPATH', '1'), ('model', DEBRIS_MODEL),
-                        ('origin', '%s %s %s' % (fm(px), fm(py), fm(pz))), ('angles', '0 %s 0' % fm(yaw)),
+            if h % 2:   # fila de arriba un poco desplazada, como un muro de sacos
+                px += ux * step * 0.25; py += uy * step * 0.25
+            pz = zbase_fn(px, py) + h * lh
+            fly = '%s_fly_%d_%d' % (name, k, h)
+            out += ent([('classname', 'script_model'), ('DYNAMICPATH', '1'), ('model', model),
+                        ('origin', '%s %s %s' % (fm(px), fm(py), fm(pz))), ('angles', '0 %s 0' % fm((yaw + random.uniform(-4, 4)) % 360)),
                         ('targetname', name), ('target', fly), ('client_server', 'ServerSide'), ('modelscale', '1'),
                         ('shadow_casting', '1'), ('spawnflags', '1')])
             out += ent([('classname', 'script_struct'), ('targetname', fly),

@@ -25,7 +25,7 @@ Cuando Jano haga los modelos en Blender, se cambian (ver "Modelos de Blender" ab
 
 ## Qué coloca el generador
 
-Todo va en la capa nueva `000_Global/09_Fase3_Extraccion`, dentro de `carretera_heli_zone`.
+Todo va en la capa nueva `000_Global/11_Fase3_Extraccion`, dentro de `carretera_heli_zone`.
 
 | Qué | Dónde (propuesta) | Entidad |
 | :--- | :--- | :--- |
@@ -66,7 +66,7 @@ Se puede repetir las veces que haga falta. Lo he probado sobre el `.map` de `mai
 
 ## Revisar y retocar en Radiant
 
-1. Abre el `.map`. En la ventana de capas aparece `000_Global/09_Fase3_Extraccion`.
+1. Abre el `.map`. En la ventana de capas aparece `000_Global/11_Fase3_Extraccion`.
 2. Comprueba a ojo que el helicóptero estrellado queda apoyado en el suelo (está hundido 10 u. a propósito) y que la caja de la radio no flota.
 3. *(Opcional)* Pon encima de la caja la radio `p7_zm_der_radio_receiver` (Model Browser, misc_model). Si no, la caja ya marca el sitio.
 4. **FX.** Selecciona cada `montecalo_fx_marker`: su `script_noteworthy` dice qué efecto va ahí. Todos estos efectos los he comprobado en tu carpeta `share\raw\fx`:
