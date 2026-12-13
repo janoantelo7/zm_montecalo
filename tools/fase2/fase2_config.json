@@ -22,6 +22,11 @@
     {"kind": "seal", "label": "s2", "a": [1385, -1170], "b": [1270, -1260], "snap": false, "zones": [], "model": "p7_barricade_concrete_modular_01", "step": 96, "under_bridge": true},
     {"kind": "seal", "label": "s3", "a": [2735, -1268], "b": [2960, -1196], "snap": false, "zones": [], "model": "p7_barricade_concrete_modular_01", "step": 96, "note": "Fase 2.5: cierra el boquete abierto al este de la valla sur (Foto 2)"}
   ],
+  "window_fills": [
+    {"barricade": "barricade_south_1", "left": 130, "right": 92, "note": "Fase 2.7: tapa los huecos triangulares que deja cut_barriers.py; el derecho cae bajo el arco de meta"},
+    {"barricade": "barricade_south_2", "left": 140, "right": 82},
+    {"barricade": "barricade_south_3", "left": 150, "right": 72}
+  ],
   "mesh_lifts": [
     {"model": "mc_barr_props_guardrails", "x0": 1315, "x1": 1430, "y0": -1675, "y1": -1390, "z_min": 260, "dz": 36.0, "note": "Fase 2.5: sube +36 u la pantalla/arco de meta para pasar de pie comodamente"}
   ],
