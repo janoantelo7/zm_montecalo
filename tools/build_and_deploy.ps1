@@ -40,6 +40,7 @@ param(
     [switch]$SkipValidate,
     [ValidateSet("None", "FromBO3", "ToBO3")]
     [string]$SyncMap = "None",
+    [switch]$CompileMap,
     [switch]$UpdateGdt,
     [switch]$Link,
     [string[]]$Languages = @("english", "spanish"),
@@ -348,12 +349,19 @@ if ($SyncMap -eq "FromBO3") {
     Copy-Item -Path $Bo3MapPath -Destination $RepoMapPath -Force
     Write-Ok "Copiado $Bo3MapPath -> $RepoMapPath"
 } elseif ($SyncMap -eq "ToBO3") {
-    Write-Section "Sincronizando $MapName.map (Repo -> Raiz BO3)"
+    Write-Section "Sincronizando $MapName.map y model_export (Repo -> Raiz BO3)"
     if (-not (Test-Path $RepoMapPath)) {
         throw "No existe la copia versionada en repo: $RepoMapPath"
     }
     Copy-Item -Path $RepoMapPath -Destination $Bo3MapPath -Force
     Write-Ok "Copiado $RepoMapPath -> $Bo3MapPath"
+    $RepoModels = Join-Path $RepoRoot "model_export\$MapName"
+    $Bo3Models = Join-Path $ModToolsRoot "model_export\$MapName"
+    if (Test-PathSafe $RepoModels) {
+        if (-not (Test-PathSafe $Bo3Models)) { New-Item -ItemType Directory -Path $Bo3Models -Force | Out-Null }
+        Copy-Item -Path (Join-Path $RepoModels "*") -Destination $Bo3Models -Recurse -Force
+        Write-Ok "Sincronizado model_export\$MapName -> $Bo3Models"
+    }
 }
 
 # ---------------------------------------------------------------------------
@@ -372,6 +380,28 @@ if ($ValidateOnly) {
     Write-Host ""
     Write-Ok "Modo -ValidateOnly completado sin errores."
     exit 0
+}
+
+# ---------------------------------------------------------------------------
+# Compilar BSP + NavMesh con cod2map64.exe (si -CompileMap)
+# ---------------------------------------------------------------------------
+if ($CompileMap) {
+    Write-Section "Compilando BSP + NavMesh (cod2map64.exe)"
+    $BinDir = Join-Path $ModToolsRoot "bin"
+    $Cod2MapExe = Join-Path $BinDir "cod2map64.exe"
+    if (-not (Test-PathSafe $Cod2MapExe)) {
+        throw "No se encontro cod2map64.exe en $Cod2MapExe"
+    }
+    Push-Location $BinDir
+    try {
+        & $Cod2MapExe -platform pc -navmesh -navvolume -loadFrom "..\map_source\zm\$MapName.map" "..\share\raw\maps\zm\$MapName.d3dbsp"
+        if ($LASTEXITCODE -ne 0) {
+            throw "cod2map64.exe fallo con codigo $LASTEXITCODE"
+        }
+    } finally {
+        Pop-Location
+    }
+    Write-Ok "BSP y NavMesh compilados correctamente."
 }
 
 # Si no se paso ninguna accion de build/deploy/launch, mostrar ayuda breve
