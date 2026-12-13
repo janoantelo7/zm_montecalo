@@ -33,6 +33,13 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 - `cod2map64.exe` debe lanzarse con la carpeta `bin` como directorio de trabajo; si no, el NavMesh no carga sus ajustes y sale casi vacío.
 - No ejecutar `radiant_modtools.exe -ledSilent` de forma desatendida (muestra un diálogo modal *"Save?"* al terminar); entregar el comando al usuario indicando que pulse **No** al guardar.
 
+## Iluminación en Radiant (BO3 / SSI `zm_factory`)
+- **`culling_cutoff` / `culling_falloff`:** en BO3 son el **tamaño mínimo proyectado en pantalla (píxeles)**, no distancia en pulgadas. Valores altos (p. ej. `3000/3500`) apagan las luces lejanas y las encienden solo al acercarse, creando el efecto de «luz siguiendo al jugador». En luces exteriores y principales, **omitir ambas claves** (como en `zm_giant_light.map`).
+- **Calibración nocturna `zm_factory`:** usar siempre `falloffdistance "12"` y `bulbRadius "0.01"` (valores mayores aplanan la atenuación y queman reflejos en asfalto húmedo). Mantener `stops` en rango nocturno (`8.5` rellenos altos, `8.8–9.6` focos/interior, `10.5` farolas altas) y evitar solapar múltiples `PRIMARY_OMNI` sin sombras en un mismo punto.
+- **Bitmask oficial `spawnflags` y `PRIMARY_SPOT`:** `66` = OMNI+FALLOFF con sombras, `82` = OMNI+FALLOFF sin sombras, `68` = SPOT+FALLOFF con sombras, `84` = SPOT+FALLOFF sin sombras. En `PRIMARY_SPOT`, **omitir `"angles"`** apunta recto hacia abajo (`-Z`); `"angles" "90 0 0"` apunta en horizontal.
+- **Sincronización de `worldspawn` y `volume_sun`:** `zm_usermap.gsc` llama a `util::set_lighting_state( 1 )` (estado 2 → `ssi2`), así que `volume_sun` debe fijar `ssi` y `ssi1`..`ssi4` a `"zm_factory"`. En `worldspawn`, no dejar `"wsi" "default_day"` y mantener acotada la autoexposición nocturna (`evauto 1`, `evmin 2.5`, `evmax 3.5`, `evcmp 2.5`).
+- **Orden obligatorio antes de linkear:** `tools/build_and_deploy.ps1` **no** ejecuta `radiant_modtools.exe -ledSilent`. Tras cualquier cambio de luces, cielo o exposición, ejecutar primero `-ledSilent +low +localprobes` (pulsando **No** al guardar) para regenerar `.led` y la `reflection_probe`, y después `-Link`.
+
 ## Flujo de ramas
 - Antes de abrir un PR a `main`, hacer `git fetch` y fusionar `origin/main` en la rama; ante conflictos de scripts, conservar la versión más completa de `main` y aplicar encima el renombrado.
 - Los comandos git que escriben en `.git` (checkout, merge, commit, push, fetch) requieren bypass del sandbox.
