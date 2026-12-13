@@ -22,7 +22,15 @@
     {"kind": "seal", "label": "s2", "a": [1385, -1170], "b": [1270, -1260], "snap": false, "zones": [], "model": "p7_barricade_concrete_modular_01", "step": 96, "under_bridge": true},
     {"kind": "seal", "label": "s3", "a": [2735, -1268], "b": [2960, -1196], "snap": false, "zones": [], "model": "p7_barricade_concrete_modular_01", "step": 96, "note": "Fase 2.5: cierra el boquete abierto al este de la valla sur (Foto 2)"}
   ],
-  "window_fills": [
+  "strip_materials": {
+    "_nota": "Valla de madera (13-dic-2026): quita la malla y los postes metalicos; la valla nueva es tools/entorno/gen_fence_wood.py",
+    "mc_barr_fence_a": ["mc_mat_fence_mesh", "mc_mat_fence_poles"],
+    "mc_barr_fence_b": ["mc_mat_fence_mesh", "mc_mat_fence_poles"],
+    "mc_barr_fence_c": ["mc_mat_fence_mesh", "mc_mat_fence_poles"]
+  },
+  "window_fills": [],
+  "_window_fills_nota": "Vacio desde la valla de madera (13-dic-2026): la valla nueva llega hasta el marco de cada ventana. Valores antiguos en window_fills_old.",
+  "window_fills_old": [
     {"barricade": "barricade_south_1", "left": 130, "right": 92, "note": "Fase 2.7: tapa los huecos triangulares que deja cut_barriers.py; el derecho cae bajo el arco de meta"},
     {"barricade": "barricade_south_2", "left": 140, "right": 82},
     {"barricade": "barricade_south_3", "left": 150, "right": 72}

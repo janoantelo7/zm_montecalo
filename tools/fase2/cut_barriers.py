@@ -10,6 +10,10 @@ Como gen_fase1_clips.py genera los clips a partir de esos mismos XMODEL_BIN,
 despues de cortar hay que volver a ejecutar gen_fase1_clips.py y el hueco
 tampoco tendra clip (lo cierra el escombro comprable hasta que se compra).
 
+Valla de madera (13-dic-2026): `strip_materials` en fase2_config.json quita ademas todos
+los triangulos de esos materiales (la malla y los postes metalicos de mc_barr_fence_a/b/c),
+porque la valla la pone ahora tools/entorno/gen_fence_wood.py.
+
 Idempotente: siempre parte del modelo ORIGINAL, que se guarda la primera vez en
 Documentos\\zm_montecalo_backups\\model_originals\\. Escribe el resultado en la
 carpeta de BO3 (model_export) y en la copia del repo.
@@ -25,6 +29,8 @@ BO3 = os.path.abspath(os.path.join(REPO, '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
 from xbin_mesh import parse          # noqa: E402
 from xbin_dump import load, lz4_block  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
+from xbin_write import material_names  # noqa: E402
 
 FOLDER = '03_barreras'
 MODELS = ['mc_barr_tyres_west', 'mc_barr_tyres_east', 'mc_barr_plastic_curves', 'mc_barr_plastic_blocks',
@@ -101,7 +107,11 @@ def main():
             shutil.copy2(live, orig)
         v, t = parse(orig)
         drop = []
+        strip = set(cfg.get('strip_materials', {}).get(name, []))
+        strip_idx = set(i for i, mn in enumerate(material_names(load(orig))) if mn in strip) if strip else set()
         for k, (idx, o, m) in enumerate(t):
+            if m in strip_idx:
+                drop.append(k); continue
             P = [v[i] for i in idx]
             hit = False
             for lbl, ax, ay, ux, uy, L, d, only_models in rects:

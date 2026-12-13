@@ -39,6 +39,8 @@
 ## 3. Diseño de Nivel y Zonas (Layout)
 El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprables (*debris*) para controlar el flujo inicial:
 
+* **Valla perimetral (13-dic-2026):** todo el perímetro del circuito (norte, oeste y sur) es una **valla improvisada de tablones de madera envejecida** (tablones horizontales hasta ~1,40 m, postes de madera torcidos que sobresalen, refuerzos en Z y 2 hilos de espino), que encaja con las ventanas/barricadas de zombis de la valla sur. Sustituye a la malla metálica del modelo de *Assetto Corsa*; el muro bajo de hormigón con publicidad se mantiene. Generador: `tools/entorno/gen_fence_wood.py`.
+
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
 * **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
