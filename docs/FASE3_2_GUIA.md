@@ -8,7 +8,7 @@ En el dibujo: amarillo = volumen de la trampa, naranja = barrera de plástico de
 
 ## Qué coloca el generador
 
-Todo va en la capa nueva `000_Global/08_Fase3_Trampa_Trials`, así se puede ocultar o borrar de una vez.
+Todo va en la capa nueva `000_Global/10_Fase3_Trampa_Trials`, así se puede ocultar o borrar de una vez.
 
 ### Trampa eléctrica de la chicane
 
@@ -55,11 +55,11 @@ Sin ternarios y con los `PrintLn` dentro de `/# #/`, como pide `AGENTS.md`.
 
 ## Antes de empezar
 
-1. **Espera a que Jano fusione el PR #19** (luces y sacos terreros), porque también toca el `.map`. Nadie más debe tocar el `.map` mientras uno lo edita. He comprobado que el generador da el mismo resultado con el `.map` del PR #19.
+1. El PR #19 (luces y sacos terreros) ya está fusionado en `main` y esta rama lo incluye. Aun así, nadie más debe tocar el `.map` mientras uno lo edita. He comprobado el generador con el `.map` actual de `main`.
 2. Trae los cambios: `git pull` y copia el `.map` del repo a la carpeta de BO3, como siempre (ver `AGENTS.md`).
 3. Cierra Radiant y haz copia del `.map` en `Documentos\zm_montecalo_backups`.
 
-Se puede aplicar antes o después de la Fase 3.1 (Issue #15, `gen_fase3_1.py`): cada uno escribe su propio bloque y su propia capa. Lo he probado en los dos órdenes y repitiéndolos.
+Se puede aplicar antes o después de la Fase 3.1 (Issue #15, `gen_fase3_1.py`): cada uno escribe su propio bloque y su propia capa. La capa es la `10_` porque `main` ya usa `07_Iluminacion` y `08_Volumenes_Tecnicos`. Lo he probado en los dos órdenes y repitiéndolos.
 
 ## Aplicar al `.map`
 
@@ -80,7 +80,7 @@ Se puede repetir las veces que haga falta: borra lo que puso la vez anterior y l
 
 ## Revisar en Radiant
 
-1. Abre el `.map`. En la ventana de capas aparece `000_Global/08_Fase3_Trampa_Trials`.
+1. Abre el `.map`. En la ventana de capas aparece `000_Global/10_Fase3_Trampa_Trials`.
 2. Mira que las dos cajas rojas y el kiosco quedan de pie, pegados a la barrera y con la cara hacia la pista. Si alguno mira a la pared, gíralo en Radiant (tecla de rotación, 180°) o cambia su `angles`.
 3. Mira que los arcos eléctricos no quedan enterrados. Si se ven demasiado grandes o pequeños, cambia su `modelscale`, o `arc_z` en el config.
 4. *(Opcional)* Chispas reales: coloca un exploder con nombre `fx_montecalo_trap_active` en mitad de la chicane, con un FX de chispas eléctricas del Model/FX Browser. Si no lo pones, la trampa va igual (los arcos ya dan la señal visual).

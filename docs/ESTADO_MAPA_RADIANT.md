@@ -20,7 +20,9 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | `000_Global/04_Entorno_Nativo` | Árboles, setos y neumáticos nativos de muestra | a mano |
 | `000_Global/05_Interior_Bar` | Edificio del Bar hecho con brushes nativos + interior (barra, taburetes, mesas, nevera, 3 focos LED de techo + 2 focos de obra en el suelo) | `tools/bar_interior/gen_bar_interior.py` |
 | `000_Global/06_Fase2_Zonas` | Volúmenes de las 5 zonas, 3 sellos visuales (`s1`, `s2`, `s3`), 3 barricadas reparables en valla sur y 7 escombros | `tools/fase2/gen_fase2.py` |
-| `000_Global/08_Fase3_Trampa_Trials` *(preparado, aún no aplicado)* | Trampa eléctrica de la chicane (volumen, 2 paneles, 6 arcos) y terminal + zona de control de los Desafíos | `tools/fase3/gen_fase3_2.py` (Issue #16, `docs/FASE3_2_GUIA.md`) |
+| `000_Global/07_Iluminacion` | 5 farolas `p7_light_metal_circle_pole` solo fuera de la pista (carretera), 14 luces de foco sin modelo (carpas, Bar, puente) y 12 luces de relleno invisibles | `tools/fase2/gen_lighting.py` |
+| `000_Global/08_Volumenes_Tecnicos` | Brushes de `volume_sun`, `umbra_volume` y `volume_fpstool` | `tools/fase2/hide_helper_layers.py` |
+| `000_Global/10_Fase3_Trampa_Trials` *(preparado, aún no aplicado)* | Trampa eléctrica de la chicane (volumen, 2 paneles, 6 arcos) y terminal + zona de control de los Desafíos | `tools/fase3/gen_fase3_2.py` (Issue #16, `docs/FASE3_2_GUIA.md`) |
 | `000_Global/No Comp` (`hidden ignore`) | Actor `actor_zm_nuked_basic_01` del template (no se compila) | — |
 
 **El modelo `mc_bldg_bar` ya NO está en el `.map`** (sigue en el GDT): el Bar es ahora de brushes (capa 05). Su `XMODEL_BIN` está restaurado al original. Si se reexporta el Bar desde Blender, no volver a colocarlo encima de los brushes.
@@ -50,6 +52,8 @@ $py = "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe
 4. `& $py tools\fase1\gen_fase1_clips.py` → clips de barreras, carpas y puente (deja una vista previa en `tools/fase1/fase1_clips_preview.png`). Opciones: `--dry-run`, `--bridge walkable|blocked`.
 5. ~~`gen_fase1_base.py`~~ → **ya no se ejecuta**: era la colocación provisional de la Fase 1 y ahora se para sola si ve la Fase 2 en el `.map`.
 6. `& $py tools\fase2\gen_fase2.py` → puerta sur del Bar, comprobación de fugas entre zonas, volúmenes, sellos, 7 escombros, perks, PaP, cajas, wallbuys y spawners. Todo sale de `tools/fase2/fase2_config.json`. Opción `--dry-run`. Si detecta que dos zonas se tocan sin puerta, **no escribe nada** y deja el dibujo en `tools/fase2/fase2_zonas.png`.
+7. `& $py tools\fase2\gen_lighting.py` → farolas (solo fuera de la pista), luces de foco y luz de relleno invisible. Todo en `fase2_config.json` → `lighting`. No toca la luz del Bar (la lleva `gen_bar_interior.py`). Opción `--dry-run`.
+8. `& $py tools\fase2\hide_helper_layers.py` → oculta en Radiant (solo a la vista, se siguen compilando) las capas 01 (clips), 06 (zonas) y 08 (volúmenes técnicos), que tapan la cámara con brushes rojos "VOLUME". Con `--show` vuelven a verse. **Cerrar Radiant sin guardar antes.**
 
 7. *(Fase 3.2, preparado, aún no aplicado)* `& $py tools\fase3\gen_fase3_2.py` → trampa de la chicane y terminal de Desafíos. Todo sale de `tools/fase3/fase3_2_config.json`. Opción `--dry-run`. Se puede ejecutar antes o después de `gen_fase3_1.py` (Issue #15); no dependen el uno del otro.
 
@@ -70,6 +74,8 @@ Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entid
 **Por qué el cielo del bosque no:** `cp_mi_cairo_infection_bastogne_night` (Infection) está en `ssi.gdt`, pero su modelo `skybox_infection_bastogne_night` no viene en los Mod Tools y el Linker falla con `xmodel ... is missing`. Lo mismo pasa con `skybox_default_night`. El único cielo nocturno con modelo disponible es `skybox_zm_factory`.
 
 **Causa del parpadeo negro/amarillo del cielo (resuelta):** el mapa nunca llegó a iluminarse. El `reflection_probe` del template (caja de 144 u. en `4 4 132`) daba **`Invalid Setup`** al exportar la luz, el Light se cancelaba (`LED Export Canceled`) y el juego cargaba un BSP sin datos de luz. Con el probe en caja que cubre el circuito, el Light termina y genera `share/raw/maps/zm/zm_montecalo.led`.
+
+**Iluminación exterior (2026-12-13, versión funcional):** en la primera prueba el exterior era casi negro. Primero se pusieron 41 farolas, pero estorbaban en la pista y no pegaban con un circuito. **En las Mod Tools solo hay una farola de exterior con modelo** (`p7_light_metal_circle_pole`); las torres de focos y similares (`p7_light_working_led_flood`, `p7_truss_metal_128`, `p7_electric_powerline_tower_light`) salen vacías porque no traen el modelo. Ahora hay: 5 farolas solo fuera de la pista (carretera, 14 stops; la franja sur ya no lleva porque el sello `s3` la dejó fuera del área jugable); 14 luces de foco **sin modelo** (4 por carpa, 2 en la pared sur del Bar y 4 en las barandillas del puente, 13 stops; con el modelo de foco de Der Riese las piezas flotaban, así que `spot_models: false`); 12 luces omni invisibles a unas 420 u. sobre la pista (azuladas, 11 stops, radio 950). Todas sin sombras. Álvaro hará más adelante en Blender modelos mejores (torres de focos de circuito).
 
 **Niebla:** el banco 2 (Luna de Sangre) sigue pendiente de definir en la configuración de niebla (ver `RADIANT_CHECKLIST.md` §8). El cambio de cielo no lo toca.
 
@@ -100,7 +106,7 @@ Cada zona es **un** `info_volume` (`targetname` = zona, `script_noteworthy playe
 
 ### Escombros comprables (`zombie_debris`)
 
-Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script_flag`) + un `script_brushmodel` de clip (`script_noteworthy clip`, se borra al comprar) + barricadas de madera `p7_zm_der_barricade_wall_main` que salen volando hacia un `script_struct`.
+Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script_flag`) + un `script_brushmodel` de clip (`script_noteworthy clip`, se borra al comprar) + un muro de **sacos terreros** `p7_sandbag_stack_44_middle` (una fila que cubre todo el hueco, y **una sola pila en la puerta 7 del puente**; el lado largo sigue la puerta para que el frente se vea desde los dos lados; elección de Álvaro 2026-12-13) cuyas piezas salen volando hacia un `script_struct`. Estilo en `fase2_config.json` → `debris_style`.
 
 | # | Une | `script_flag` | Precio | Dónde |
 | :--- | :--- | :--- | :--- | :--- |
@@ -192,3 +198,10 @@ cd ..; .\BlackOps3.exe +set fs_game zm_montecalo +devmap zm_montecalo
 - Después de cambiar `ssi` o `skyboxmodel` hay que **volver a iluminar** antes de linkear: el `.led` guarda el cielo.
 - Conocido: el Linker avisa de `unable to load file 'sound/zone//zm_montecalo.*.alias.sz'`, pero escribe igualmente los `.ff`/`.xpak` (ver la skill `bo3-linker-troubleshooting`).
 - Aviso inofensivo: `Material 'jun_art_wood_plywood_dark03' is missing` sale del prefab estándar de la caja misteriosa.
+
+---
+
+## 8. Pendientes visuales (apuntados para otro día)
+
+- **Cartel vacío junto a la valla** (visto en Radiant el 2026-12-13): el marco del cartel está, pero falta la imagen que tenía en el mapa original de Blender. Revisar cuál es (`mc_bldg_cartel_cordon`, `mc_bldg_cartel_bar` o `mc_bldg_placa_montecalo`) y si se perdió su material o su textura al exportar. Álvaro dijo que no es para ahora.
+- **Modelos de luces de circuito** (torres de focos): Álvaro los hará en Blender; ahora la luz es funcional.

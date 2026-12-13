@@ -9,7 +9,7 @@ Requisitos: haber ejecutado antes la Fase 2 (usa las zonas de tools/fase2/zoneli
 y tener el .map CERRADO en Radiant. No depende de la Fase 3.1 (gen_fase3_1.py): se
 pueden ejecutar en cualquier orden.
 
-Que coloca (capa `000_Global/08_Fase3_Trampa_Trials`):
+Que coloca (capa `000_Global/10_Fase3_Trampa_Trials`):
   a) Trampa electrica de la chicane (-> _zm_montecalo_traps.gsc):
      - `trigger_multiple` `chicane_trap_damage`: el pasillo del Paddock pegado a la
        barrera de plastico de la chicane (mc_barr_plastic_chicane), desde la puerta 5
@@ -47,7 +47,7 @@ import gen_fase2 as G2                   # noqa: E402
 import xbin_mesh                         # noqa: E402
 
 CFG = json.load(open(os.path.join(HERE, 'fase3_2_config.json'), encoding='utf-8-sig'))
-LAYER = '000_Global/08_Fase3_Trampa_Trials'
+LAYER = '000_Global/10_Fase3_Trampa_Trials'
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_FASE3_2_ENTS ==='
 E_ENTS = '// === END_AUTO_MONTECALO_FASE3_2_ENTS ==='
 COL = 32.0          # ancho de las cajas de los volumenes
