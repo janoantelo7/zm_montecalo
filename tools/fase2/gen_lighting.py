@@ -42,16 +42,106 @@ def kvs(pairs):
     return [('layer', LAYER)] + pairs
 
 
-def light(name, x, y, z, color, radius, stops):
-    return kvs([('classname', 'light'), ('PRIMARY_NOSHADOWMAP', '1'), ('_color', color),
-                ('animmode', 'loop'), ('animscale', '1'), ('bulbRadius', '2'), ('culling_cutoff', '3000'),
-                ('culling_falloff', '3500'), ('def', 'white_light'), ('dirSpan', '100 100 100'), ('exploderFade', '1'),
-                ('name', name), ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))), ('radius', str(radius)),
-                ('shadowUpdate', 'Never'), ('stops', str(stops)), ('ENABLE_FALLOFF', '1'), ('PRIMARY_TYPE', 'PRIMARY_OMNI'),
-                ('client_server', 'ClientSide'), ('def_tile', '1 1'), ('excludeDedicated', 'Off'), ('falloffdistance', '64'),
-                ('far_edge', '0.95'), ('fov_outer', '90'), ('lightingstate1', '1'), ('lightingstate2', '1'),
-                ('lightingstate3', '1'), ('lightingstate4', '1'), ('penumbraRadius', '1.5'), ('roundness', '0.5'),
-                ('shadowmapScale', '1'), ('superellipse', '0.75 1 0.75 1'), ('volumetricSampleCount', '8'), ('spawnflags', '66')])
+def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, fov_outer=115, fov_inner=50):
+    # Bitmask oficial BO3 (verificado en zm_giant_light.map):
+    #   bit 1 (2)  = PRIMARY_OMNI
+    #   bit 2 (4)  = PRIMARY_SPOT
+    #   bit 4 (16) = PRIMARY_NOSHADOWMAP
+    #   bit 6 (64) = ENABLE_FALLOFF
+    # Sin culling_cutoff/culling_falloff (como las luces exteriores grandes de zm_giant)
+    # para evitar que las luces se apaguen a distancia y parezcan seguir al jugador.
+    # En PRIMARY_SPOT, omitir "angles" apunta recto hacia abajo (-Z).
+    light_type = 'PRIMARY_SPOT' if spot else 'PRIMARY_OMNI'
+    spawnflags = '84' if spot else '82'
+    pairs = [
+        ('classname', 'light'), ('PRIMARY_NOSHADOWMAP', '1'), ('_color', color),
+        ('animmode', 'loop'), ('animscale', '1'), ('bulbRadius', '0.01'),
+        ('def', 'white_light'), ('dirSpan', '100 100 100'), ('exploderFade', '1'),
+        ('name', name), ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))), ('radius', str(radius)),
+        ('shadowUpdate', 'Never'), ('stops', str(stops)), ('ENABLE_FALLOFF', '1'), ('PRIMARY_TYPE', light_type),
+        ('client_server', 'ClientSide'), ('def_tile', '1 1'), ('excludeDedicated', 'Off'),
+        ('falloffdistance', str(falloff_distance)), ('far_edge', '0.95'),
+        ('fov_outer', str(fov_outer)), ('fov_inner', str(fov_inner)),
+        ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
+        ('penumbraRadius', '1.5'), ('roundness', '0.5'), ('shadowmapScale', '1'),
+        ('superellipse', '0.75 1 0.75 1'), ('volumetricSampleCount', '1'), ('spawnflags', spawnflags),
+    ]
+    return kvs(pairs)
+
+
+def _sync_global_lighting(text):
+    """Asegura parametros nocturnos coherentes en worldspawn y volume_sun (ref. zm_giant.map).
+
+    - worldspawn: quita wsi=default_day y fija ventana de autoexposicion estable (evauto/evmin/evmax/evcmp).
+    - volume_sun: fija ssi1..ssi4 a zm_factory (zm_usermap.gsc llama set_lighting_state(1) -> ssi2).
+    """
+    lines = text.split('\n')
+
+    def patch_entity(target_class, updates, removals=()):
+        out = []
+        i = 0
+        n = len(lines)
+        while i < n:
+            if lines[i].strip() == '{':
+                # Buscar inicio de cabecera de entidad (hasta primer brush '{' o cierre '}')
+                j = i + 1
+                header_end = None
+                is_target = False
+                while j < n:
+                    s = lines[j].strip()
+                    if s == '{' or s == '}' or s.startswith('// brush'):
+                        header_end = j
+                        break
+                    if s == '"classname" "%s"' % target_class:
+                        is_target = True
+                    j += 1
+                if is_target and header_end is not None:
+                    seen = set()
+                    for k in range(i, header_end):
+                        m = re.match(r'^"([^"]+)"\s+"([^"]*)"$', lines[k].strip())
+                        if m:
+                            key = m.group(1)
+                            if key in removals:
+                                continue
+                            if key in updates:
+                                out.append('"%s" "%s"' % (key, updates[key]))
+                                seen.add(key)
+                                continue
+                        out.append(lines[k])
+                    for key, val in updates.items():
+                        if key not in seen:
+                            out.append('"%s" "%s"' % (key, val))
+                    i = header_end
+                    continue
+            out.append(lines[i])
+            i += 1
+        return out
+
+    lines = patch_entity(
+        'worldspawn',
+        {
+            'skyboxmodel': 'skybox_zm_factory',
+            'ssi': 'zm_factory',
+            'evauto': '1',
+            'evmin': '2.5',
+            'evmax': '3.5',
+            'evcmp': '2.5',
+            'secondsLerpToDarker': '1',
+            'secondsLerpToLighter': '1',
+        },
+        removals=('wsi',),
+    )
+    lines = patch_entity(
+        'volume_sun',
+        {
+            'ssi': 'zm_factory',
+            'ssi1': 'zm_factory',
+            'ssi2': 'zm_factory',
+            'ssi3': 'zm_factory',
+            'ssi4': 'zm_factory',
+        },
+    )
+    return '\n'.join(lines)
 
 
 def model(m, x, y, z, ang):
@@ -71,26 +161,31 @@ def main():
     if '"%s" flags' % LAYER not in text:
         text = text.replace('"000_Global/05_Interior_Bar" flags \n', '"000_Global/05_Interior_Bar" flags \n"%s" flags \n' % LAYER, 1)
 
-    # luces del Bar
+    # Sincroniza parametros globales nocturnos en worldspawn y volume_sun (ssi1..4 + autoexposicion estable)
+    text = _sync_global_lighting(text)
+
+    # luces del Bar (opcional si bar_stops esta en config)
     bar_stops = str(cfg.get('bar_stops', '')); nb = 0
-    L = text.split('\n'); in_bar = False
-    for k, l in enumerate(L):
-        if l.strip() == '{':
-            in_bar = False
-        elif l.startswith('"name" "bar_light_'):
-            in_bar = True; nb += 1
-        elif in_bar and bar_stops and l.startswith('"stops" '):
-            L[k] = '"stops" "%s"' % bar_stops; in_bar = False
-    text = '\n'.join(L)
-    print('[LUZ] luces del Bar a %s stops: %d' % (bar_stops, nb))
+    if bar_stops:
+        L = text.split('\n'); in_bar = False
+        for k, l in enumerate(L):
+            if l.strip() == '{':
+                in_bar = False
+            elif l.startswith('"name" "bar_light_'):
+                in_bar = True; nb += 1
+            elif in_bar and l.startswith('"stops" '):
+                L[k] = '"stops" "%s"' % bar_stops; in_bar = False
+        text = '\n'.join(L)
+        print('[LUZ] luces del Bar a %s stops: %d' % (bar_stops, nb))
 
     grid = ZL.Grid(text)
     rep, masks, blk, ok = ZL.analyse(grid)
-    warm = cfg.get('color', '1 0.78 0.5')
+    warm = cfg.get('color', '1 0.80 0.56')
+    fd = cfg.get('falloff_distance', 12)
     ents = []
     count = {'farolas': 0, 'focos': 0, 'relleno': 0}
 
-    # ---- 1) farolas solo por fuera
+    # ---- 1) farolas solo por fuera (PRIMARY_SPOT hacia abajo: haz de farola real sin quemar en 360)
     near = np.zeros_like(blk)
     for d in (3, 4):
         near |= np.roll(blk, d, 0) | np.roll(blk, -d, 0) | np.roll(blk, d, 1) | np.roll(blk, -d, 1)
@@ -111,39 +206,35 @@ def main():
             count['farolas'] += 1
             ents += F2.ent(model(POLE, x, y, gz, '0 %s 0' % F2.fm((face - 90) % 360)))
             ents += F2.ent(light('farola_%02d' % count['farolas'], hx, hy, gz + POLE_HEAD[1], warm,
-                                 cfg.get('pole_radius', 650), cfg.get('pole_stops', 14)))
+                                 cfg.get('pole_radius', 600), cfg.get('pole_stops', 10.5),
+                                 spot=True, falloff_distance=fd,
+                                 fov_outer=cfg.get('pole_fov_outer', 120), fov_inner=cfg.get('pole_fov_inner', 55)))
 
-    # ---- 2) focos de Der Riese
-    spots = []   # (nombre, punto en la pared, yaw hacia fuera, z)
+    # ---- 2) focos (PRIMARY_SPOT hacia abajo, sin apilar 4-6 omnidireccionales en el mismo punto)
+    spots = []   # (nombre, (lx, ly), z)
+    # Carpas: 2 focos por carpa (sur y norte) en lugar de 4 solapados por carpa
     for name, (x0, y0, x1, y1, zz) in TENTS.items():
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        spots += [(name + '_sur', (cx, y0), 270.0, zz), (name + '_norte', (cx, y1), 90.0, zz),
-                  (name + '_oeste', (x0, cy), 180.0, zz), (name + '_este', (x1, cy), 0.0, zz)]
+        spots += [(name + '_sur', (cx, y0 - 40), zz + 30),
+                  (name + '_norte', (cx, y1 + 40), zz + 30)]
+    # Fachada sur del Bar: 2 focos apuntando al suelo del spawn
     (ax, ay), (bx, by) = F2.BAR_SOUTH_FACE
     dx, dy = bx - ax, by - ay; Lw = math.hypot(dx, dy); nx, ny = dy / Lw, -dx / Lw
     for t in cfg.get('bar_spot_t', [0.32, 0.82]):
-        spots.append(('bar_sur_%d' % int(t * 100), (ax + dx * t, ay + dy * t), F2.yaw_of(nx, ny), F2.FLOOR_Z if hasattr(F2, 'FLOOR_Z') else 342))
+        spots.append(('bar_sur_%d' % int(t * 100), (ax + dx * t + nx * 60, ay + dy * t + ny * 60), 330))
+    # Puente: 2 focos centrados sobre el tablero (+85 u. sobre el suelo del puente) en vez de 4 en barandillas
     cx, cy, ang = F2.BRIDGE_AXIS
     ux, uy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     for u in cfg.get('bridge_spot_u', [-120, 160]):
-        for side in (-1, 1):
-            w = side * 42
-            px, py = cx + u * ux - w * uy, cy + u * uy + w * ux
-            spots.append(('puente_%d_%s' % (u, 'n' if side > 0 else 's'), (px, py), F2.yaw_of(-side * uy, side * ux), F2.BRIDGE_DECK_Z + 40))
-    for name, (wx, wy), yaw, zz in spots:
-        if name.startswith('bar_'):
-            zz = 342
-        r = math.radians(yaw)
-        ox, oy = wx + SPOT_BACK * math.cos(r), wy + SPOT_BACK * math.sin(r)
-        for part in (SPOT_PARTS if cfg.get('spot_models', False) else []):   # sin modelo: las piezas no encajaban y flotaban
-            pitch = cfg.get('spot_pitch', 35) if part.endswith('housing') else 0
-            ents += F2.ent(model(part, ox, oy, zz, '%s %s 0' % (pitch, F2.fm(yaw))))
-        # luz delante del foco, un poco por debajo
-        lx, ly = ox + 60 * math.cos(r), oy + 60 * math.sin(r)
+        spots.append(('puente_%d' % u, (cx + u * ux, cy + u * uy), F2.BRIDGE_DECK_Z + 85))
+    for name, (lx, ly), zz in spots:
         count['focos'] += 1
-        ents += F2.ent(light('foco_' + name, lx, ly, zz - 30, warm, cfg.get('spot_radius', 480), cfg.get('spot_stops', 13)))
+        ents += F2.ent(light('foco_' + name, lx, ly, zz, warm,
+                             cfg.get('spot_radius', 380), cfg.get('spot_stops', 8.8),
+                             spot=True, falloff_distance=fd,
+                             fov_outer=cfg.get('spot_fov_outer', 115), fov_inner=cfg.get('spot_fov_inner', 50)))
 
-    # ---- 3) relleno invisible sobre la pista
+    # ---- 3) relleno invisible sutil sobre la pista (luz lunar fria, sin culling)
     track = np.zeros_like(blk)
     for z in ('start_zone', 'recta_meta_zone', 'curva_sur_zone', 'paddock_central_zone'):
         track |= masks[z]
@@ -153,7 +244,8 @@ def main():
     for (x, y) in F2.farthest_points(cands, 99, [], cfg.get('fill_spacing', 900), (450, -1300)):
         count['relleno'] += 1
         ents += F2.ent(light('relleno_%02d' % count['relleno'], x, y, F2.zgr(grid, x, y) + cfg.get('fill_height', 420),
-                             cfg.get('fill_color', '0.72 0.8 1'), cfg.get('fill_radius', 950), cfg.get('fill_stops', 11)))
+                             cfg.get('fill_color', '0.62 0.76 1'), cfg.get('fill_radius', 850),
+                             cfg.get('fill_stops', 8.5), spot=False, falloff_distance=fd))
 
     ents = [('layer "%s"' % LAYER) if l == '"layer" "%s"' % LAYER else l for l in ents]
     while text.endswith('\n'):
