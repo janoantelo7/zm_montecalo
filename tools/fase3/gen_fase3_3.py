@@ -6,10 +6,10 @@ ejecutar las veces que haga falta: borra lo que genero la vez anterior y lo vuel
 a crear). Todo sale de `tools/fase3/fase3_3_config.json`. El Easter Egg NO se toca.
 
 Requisitos: haber ejecutado antes la Fase 2 (usa las zonas de tools/fase2/zonelib.py)
-y tener el .map CERRADO en Radiant. Es independiente de la Fase 3.1 (si existe su
-capa 07, la nueva capa se coloca detras).
+y tener el .map CERRADO en Radiant. Es independiente de las Fases 3.1 y 3.2 (si existen
+sus capas 07/08, la nueva capa se coloca detras); se pueden aplicar en cualquier orden.
 
-Que coloca (capa `000_Global/08_Fase3_Extraccion`, todo dentro de carretera_heli_zone):
+Que coloca (capa `000_Global/09_Fase3_Extraccion`, todo dentro de carretera_heli_zone):
   a) Helicoptero estrellado: graybox de brushes en el worldspawn (cabina, morro,
      cola partida, palas tiradas) con material quemado, y una luz naranja de fuego.
      Si en el config se pone `wreck.model`, coloca ese xmodel (misc_model) en su lugar.
@@ -41,7 +41,7 @@ import zonelib as ZL                     # noqa: E402
 import gen_fase2 as G2                   # noqa: E402
 
 CFG3 = json.load(open(os.path.join(HERE, 'fase3_3_config.json'), encoding='utf-8-sig'))
-LAYER = '000_Global/08_Fase3_Extraccion'
+LAYER = '000_Global/09_Fase3_Extraccion'
 B_WORLD = '// === BEGIN_AUTO_MONTECALO_FASE3_3_WORLD ==='
 E_WORLD = '// === END_AUTO_MONTECALO_FASE3_3_WORLD ==='
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_FASE3_3_ENTS ==='
@@ -146,8 +146,12 @@ def main():
     text = re.sub(re.escape(B_WORLD) + r'.*?' + re.escape(E_WORLD) + r'\n', '', text, flags=re.S)
     text = re.sub(re.escape(B_ENTS) + r'.*?' + re.escape(E_ENTS) + r'\n?', '', text, flags=re.S)
     if '"%s" flags' % LAYER not in text:
-        prev = '000_Global/07_Fase3_Mecanicas'
-        if ('"%s" flags' % prev) not in text:
+        prev = None
+        for cand in ('000_Global/08_Fase3_Trampa_Trials', '000_Global/07_Fase3_Mecanicas', '000_Global/06_Fase2_Zonas'):
+            if ('"%s" flags' % cand) in text:
+                prev = cand
+                break
+        if prev is None:
             prev = '000_Global/06_Fase2_Zonas'
         text, n = re.subn(r'^("%s" flags[^\n]*\n)' % re.escape(prev), r'\1"%s" flags \n' % LAYER, text, count=1, flags=re.M)
         if n != 1:

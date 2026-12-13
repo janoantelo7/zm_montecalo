@@ -25,7 +25,7 @@ Cuando Jano haga los modelos en Blender, se cambian (ver "Modelos de Blender" ab
 
 ## Qué coloca el generador
 
-Todo va en la capa nueva `000_Global/08_Fase3_Extraccion`, dentro de `carretera_heli_zone`.
+Todo va en la capa nueva `000_Global/09_Fase3_Extraccion`, dentro de `carretera_heli_zone`.
 
 | Qué | Dónde (propuesta) | Entidad |
 | :--- | :--- | :--- |
@@ -41,7 +41,7 @@ Las posiciones son una propuesta. Para moverlas, cambia `target` (o `yaw`) en `t
 
 ## Antes de empezar
 
-1. **Espera a que Jano fusione el PR #19** (luces y sacos terreros), porque también toca el `.map`. Nadie más debe tocar el `.map` mientras uno lo edita. Da igual si la Fase 3.1 (cristales) se aplica antes o después: cada generador borra y rehace solo lo suyo.
+1. **Espera a que Jano fusione el PR #19** (luces y sacos terreros), porque también toca el `.map`. Nadie más debe tocar el `.map` mientras uno lo edita. Da igual si las Fases 3.1 (cristales) y 3.2 (trampa y Trials) se aplican antes o después: cada generador borra y rehace solo lo suyo.
 2. Trae los cambios: `git pull` y copia el `.map` del repo a la carpeta de BO3, como siempre (ver `AGENTS.md`).
 3. Cierra Radiant y haz copia del `.map` en `Documentos\zm_montecalo_backups`.
 
@@ -66,7 +66,7 @@ Se puede repetir las veces que haga falta. Lo he probado sobre el `.map` de `mai
 
 ## Revisar y retocar en Radiant
 
-1. Abre el `.map`. En la ventana de capas aparece `000_Global/08_Fase3_Extraccion`.
+1. Abre el `.map`. En la ventana de capas aparece `000_Global/09_Fase3_Extraccion`.
 2. Comprueba a ojo que el helicóptero estrellado queda apoyado en el suelo (está hundido 10 u. a propósito) y que la caja de la radio no flota.
 3. *(Opcional)* Pon encima de la caja la radio `p7_zm_der_radio_receiver` (Model Browser, misc_model). Si no, la caja ya marca el sitio.
 4. **FX.** Selecciona cada `montecalo_fx_marker`: su `script_noteworthy` dice qué efecto va ahí. Todos estos efectos los he comprobado en tu carpeta `share\raw\fx`:
@@ -111,12 +111,12 @@ Si algo falla, la consola sin errores de script es lo primero que hay que mirar.
 
 ## Modelos de Blender (cuando toque)
 
-Para que no se vea graybox, Jano puede modelar dos piezas (identidad del mapa, así que van por Blender según `AGENTS.md`):
+El estrellado ya está en la lista de modelos de Blender del kartódromo (`docs/MODELOS_BLENDER_KARTODROMO.md`, rama de esa lista) como `mc_mech_heli_crashed`, asignado a Jano. Respuesta a la nota de esa lista: **no hay ningún `veh_t7_*` nativo que sirva**, así que hay que modelarlo. Ojo: esa lista proponía ponerlo en (600, 250), pero ahí no hay suelo jugable (el suelo acaba en y = -128); el sitio bueno es el de esta guía. Haría falta añadir a la lista el de rescate:
 
 | Modelo | Medidas aprox. (u. de Radiant) | Notas |
 | :--- | :--- | :--- |
-| `mc_prop_heli_crashed` | 500 de largo, 100 de ancho, 200 de alto; palas aparte | Con colisión (las balas y los zombis no deben atravesarlo). Origen en el centro de la cabina, a ras de suelo. |
-| `mc_prop_heli_rescue` | Igual, intacto, con patines | Sin colisión. El rotor, modelo aparte (`mc_prop_heli_rescue_rotor`, 520 de diámetro), con el origen en el eje del mástil, para que gire. |
+| `mc_mech_heli_crashed` | ~600 × 140 × 160, rotor ~480 (como dice la lista) | Colisión None + clips a mano. Origen en el centro de la cabina, a ras de suelo. |
+| `mc_mech_heli_rescue` *(nuevo)* | Igual, intacto, con patines | Sin colisión. Origen en el centro de los patines, a ras de suelo. El rotor, modelo aparte (`mc_mech_heli_rescue_rotor`), con el origen en el eje del mástil, para que gire. |
 
 Con el estrellado basta con poner su nombre en `wreck.model` del config y repetir el generador. Para el de rescate habrá que cambiar los `script_brushmodel` por `script_model`, que es un cambio pequeño en el generador cuando exista el modelo.
 

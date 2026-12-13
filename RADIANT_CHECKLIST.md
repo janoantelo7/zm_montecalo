@@ -75,7 +75,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | **Helicóptero de rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el centro de los patines) | `heli_exfil_rescue` | Construido aparcado en el cielo (fuera del NavMesh). El script lo esconde, lo vuelve no sólido y lo baja a `heli_exfil_land` en los últimos 10 s del aguante. |
 | **Rotor del rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el eje del mástil) | `heli_exfil_rescue_rotor` | Se mueve con el cuerpo y gira 360° cada 0,5 s. |
 
-**Todo lo de esta sección lo coloca `tools/fase3/gen_fase3_3.py`** (capa `000_Global/08_Fase3_Extraccion`), junto con el helicóptero estrellado de brushes, una luz de fuego y marcadores `montecalo_fx_marker` para los FX. Pasos y pruebas en `docs/FASE3_3_GUIA.md`. **No hay ningún xmodel de helicóptero en las Mod Tools** (comprobado en `gdt.db`): los dos son graybox de brushes hasta que haya modelos de Blender.
+**Todo lo de esta sección lo coloca `tools/fase3/gen_fase3_3.py`** (capa `000_Global/09_Fase3_Extraccion`), junto con el helicóptero estrellado de brushes, una luz de fuego y marcadores `montecalo_fx_marker` para los FX. Pasos y pruebas en `docs/FASE3_3_GUIA.md`. **No hay ningún xmodel de helicóptero en las Mod Tools** (comprobado en `gdt.db`): los dos son graybox de brushes hasta que haya modelos de Blender.
 
 ---
 

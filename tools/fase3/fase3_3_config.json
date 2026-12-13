@@ -1,6 +1,6 @@
 {
   "_nota": "Fase 3.3 (Issue #17, SOLO la extraccion en helicoptero; el Easter Egg no se toca). La lee gen_fase3_3.py. Coordenadas en unidades de Radiant (x, y); el script busca el sitio libre mas cercano dentro de carretera_heli_zone.",
-  "_modelos_nota": "Las Mod Tools de Alvaro NO traen ningun xmodel de helicoptero (comprobado en gdtdb/gdt.db el 13-dic: ni heli, ni vtol, ni rotor). Por eso los dos helicopteros salen como graybox de brushes. Cuando Jano exporte los modelos de Blender, pon sus nombres en wreck.model / rescue.model y el script colocara el modelo en lugar de los brushes del restrellado (el de rescate seguira siendo script_brushmodel hasta que se adapte el script).",
+  "_modelos_nota": "Las Mod Tools de Alvaro NO traen ningun xmodel de helicoptero (comprobado en gdtdb/gdt.db el 13-dic: ni heli, ni vtol, ni rotor). Por eso los dos helicopteros salen como graybox de brushes. Cuando Jano exporte mc_mech_heli_crashed desde Blender, pon su nombre en wreck.model y el script colocara el modelo en lugar de los brushes. El de rescate seguira siendo script_brushmodel hasta que se adapte el generador.",
   "zone": "carretera_heli_zone",
   "wreck": {
     "target": [2560, -560],

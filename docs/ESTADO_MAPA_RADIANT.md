@@ -18,7 +18,7 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | `000_Global/04_Entorno_Nativo` | Árboles, setos y neumáticos nativos de muestra | a mano |
 | `000_Global/05_Interior_Bar` | Edificio del Bar hecho con brushes nativos + interior (barra, taburetes, mesas, nevera, 3 focos LED de techo + 2 focos de obra en el suelo) | `tools/bar_interior/gen_bar_interior.py` |
 | `000_Global/06_Fase2_Zonas` | Volúmenes de las 5 zonas, 3 sellos visuales (`s1`, `s2`, `s3`), 3 barricadas reparables en valla sur y 7 escombros | `tools/fase2/gen_fase2.py` |
-| `000_Global/08_Fase3_Extraccion` *(cuando se ejecute `gen_fase3_3.py`)* | Helicóptero estrellado de brushes + luz de fuego, radio `heli_exfil_trigger`, zona de aterrizaje (`heli_exfil_land` + `heli_exfil_zone` + 4 sacos), helicóptero de rescate `heli_exfil_rescue`/`_rotor` aparcado en el cielo y marcadores `montecalo_fx_marker` | `tools/fase3/gen_fase3_3.py` |
+| `000_Global/09_Fase3_Extraccion` *(cuando se ejecute `gen_fase3_3.py`)* | Helicóptero estrellado de brushes + luz de fuego, radio `heli_exfil_trigger`, zona de aterrizaje (`heli_exfil_land` + `heli_exfil_zone` + 4 sacos), helicóptero de rescate `heli_exfil_rescue`/`_rotor` aparcado en el cielo y marcadores `montecalo_fx_marker` | `tools/fase3/gen_fase3_3.py` |
 | `000_Global/No Comp` (`hidden ignore`) | Actor `actor_zm_nuked_basic_01` del template (no se compila) | — |
 
 **El modelo `mc_bldg_bar` ya NO está en el `.map`** (sigue en el GDT): el Bar es ahora de brushes (capa 05). Su `XMODEL_BIN` está restaurado al original. Si se reexporta el Bar desde Blender, no volver a colocarlo encima de los brushes.
