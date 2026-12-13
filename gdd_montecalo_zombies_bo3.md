@@ -89,7 +89,7 @@ Plano: `docs/img/fase2_zonas_final.png`.
 * **Cristales de Éter Oscuro (Mecánica Única):**
   * Dispersos en 5-6 puntos clave del circuito.
   * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).
-  * **Estado (Fase 3.1, 2026-12-13):** el script exige romper **todos** los cristales colocados para abrir la compuerta del PaP (y además tener electricidad). La propuesta del generador coloca **3** (2 en la Curva Sur, 1 en la Recta); para llegar a 5-6 basta con añadir entradas en `tools/fase3/fase3_1_config.json`. Lo deciden Álvaro y Jano.
+  * **Decisión (2026-12-13, Álvaro): 3 cristales** (2 en la Curva Sur y 1 en la Recta). Hay que romper los 3 y tener electricidad para que se abra la compuerta del PaP. Modelo provisional: roca nativa `p7_sin_rock_park_01_cluster_a`, porque las Mod Tools no traen ningún modelo de cristal; el definitivo está por elegir.
 * **Trampas del Mapa:**
   * *Barrera Eléctrica en la Recta:* Al activarse (1000 pts), electrifica un tramo estrecho de la pista entre los neumáticos.
 * **Enemigos:** Zombis estándar, Perros Infernales (*Hellhounds*) en rondas especiales (con niebla roja/verde intensificada) y opcionalmente un mini-jefe (Panzer Soldat o Mangler) a partir de la ronda 12.

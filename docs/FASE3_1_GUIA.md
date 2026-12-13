@@ -15,6 +15,8 @@ Todo va en la capa nueva `000_Global/07_Fase3_Mecanicas`, así se puede ocultar 
 | Foco | Encima de la torre, mirando a la pista | `script_model` `p7_zm_der_light_spot_housing`, `targetname watchtower_spotlight` |
 | Compuerta del PaP | Anillo de 160 × 160 u. alrededor del Pack-a-Punch | `script_brushmodel` de clip (`DYNAMICPATH 1`) + 8 barreras de hormigón, todo `targetname pap_gate`, `script_vector 0 0 -136` |
 
+**Número de cristales: 3** (decidido por Álvaro el 13-dic).
+
 Cómo funciona en partida:
 1. Al romper los 3 cristales se activa `pap_unlocked`. El último cristal siempre suelta Max Ammo.
 2. Cuando hay electricidad (`power_on`), el foco empieza a barrer 90° de arco a izquierda y derecha de donde mira.
@@ -26,7 +28,7 @@ Las posiciones son una propuesta. Para moverlas, cambia `target` en `tools/fase3
 
 1. **Espera a que Jano fusione el PR #19** (luces y sacos terreros), porque también toca el `.map`. Nadie más debe tocar el `.map` mientras uno lo edita.
 2. Trae los cambios: `git pull` en `main` (o en la rama de esta fase) y copia el `.map` del repo a la carpeta de BO3, como siempre (ver `AGENTS.md`).
-3. **Elige el modelo del cristal.** En Radiant: abre el *Model Browser*, busca `crystal` y elige uno púrpura o azul. Tiene que tener **colisión**: si no, las balas lo atraviesan y no se puede romper. Escribe su nombre en `tools/fase3/fase3_1_config.json`, en `"crystal_model": ""`. Sin esto el script se para y avisa.
+3. **Modelo del cristal (provisional):** el config ya trae `p7_sin_rock_park_01_cluster_a`, una roca nativa con colisión propia. He comprobado en las Mod Tools de Álvaro que existe y que tiene colisión. Las Mod Tools **no traen ningún modelo de cristal**: solo la textura del cristal del meteorito de Der Eisendrache (`mtl_p7_zm_ctl_meteor_crystal_c`), sin modelo. El definitivo se elegirá más adelante; una opción es modelarlo en Blender con esa textura. Si la roca se ve demasiado grande, se puede bajar con `modelscale` en Radiant.
 4. Cierra Radiant y haz copia del `.map` en `Documentos\zm_montecalo_backups`.
 
 ## Aplicar al `.map`
@@ -70,5 +72,5 @@ Lo de siempre (ver `docs/ESTADO_MAPA_RADIANT.md` §7): **compilar el mapa con Na
 
 ## Pendiente de decidir
 
-- **Número de cristales:** el GDD habla de 5 o 6 repartidos por el circuito, pero el script exige romperlos **todos**. La propuesta pone 3. Para poner más, añade entradas en `crystals` del config.
+- **Modelo definitivo del cristal:** ahora es una roca provisional (ver arriba).
 - **Luz real del foco:** ahora gira solo el modelo. Una luz de Radiant no gira con él. Haría falta un FX de haz de luz unido al foco, que se puede añadir más adelante por script.

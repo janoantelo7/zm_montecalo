@@ -49,7 +49,7 @@ $py = "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe
 5. ~~`gen_fase1_base.py`~~ → **ya no se ejecuta**: era la colocación provisional de la Fase 1 y ahora se para sola si ve la Fase 2 en el `.map`.
 6. `& $py tools\fase2\gen_fase2.py` → puerta sur del Bar, comprobación de fugas entre zonas, volúmenes, sellos, 7 escombros, perks, PaP, cajas, wallbuys y spawners. Todo sale de `tools/fase2/fase2_config.json`. Opción `--dry-run`. Si detecta que dos zonas se tocan sin puerta, **no escribe nada** y deja el dibujo en `tools/fase2/fase2_zonas.png`.
 
-7. *(Fase 3.1, preparado, **aún no aplicado** al `.map`)* `& $py tools\fase3\gen_fase3_1.py` → 3 cristales de Éter, torre de vigilancia con foco y compuerta del PaP. Todo sale de `tools/fase3/fase3_1_config.json` (hay que rellenar antes `crystal_model`). Opción `--dry-run`. Deja el dibujo en `tools/fase3/fase3_1_preview.png`. Pasos completos en `docs/FASE3_1_GUIA.md`.
+7. *(Fase 3.1, preparado, **aún no aplicado** al `.map`)* `& $py tools\fase3\gen_fase3_1.py` → 3 cristales de Éter, torre de vigilancia con foco y compuerta del PaP. Todo sale de `tools/fase3/fase3_1_config.json` (cristal provisional: roca `p7_sin_rock_park_01_cluster_a`). Opción `--dry-run`. Deja el dibujo en `tools/fase3/fase3_1_preview.png`. Pasos completos en `docs/FASE3_1_GUIA.md`.
 
 Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entidades que identifica por `guid`, así que se pueden repetir sin duplicar nada. Antes de tocar el `.map`, copia de seguridad en `Documentos\zm_montecalo_backups`.
 

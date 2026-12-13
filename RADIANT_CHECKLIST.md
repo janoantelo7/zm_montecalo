@@ -44,7 +44,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | :--- | :--- | :--- | :--- | :--- |
 | **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por cristal ya roto), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% oleada de `+250` pts para todo el equipo. El último cristal siempre suelta Max Ammo. Al destruir todos, se activa `pap_unlocked`. |
 
-**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca 3 cristales (2 en `curva_sur_zone`, 1 en `recta_meta_zone`) pegados a barreras, con `script_count` 1, 2 y 3. Antes hay que rellenar `crystal_model` en `tools/fase3/fase3_1_config.json` con un xmodel nativo **que tenga colisión**: sin colisión las balas lo atraviesan y el cristal no se puede romper. Ver `docs/FASE3_1_GUIA.md`.
+**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca 3 cristales (2 en `curva_sur_zone`, 1 en `recta_meta_zone`) pegados a barreras, con `script_count` 1, 2 y 3. Modelo provisional: `p7_sin_rock_park_01_cluster_a` (roca nativa con colisión; las Mod Tools no traen ningún xmodel de cristal). Se cambia en `crystal_model` de `tools/fase3/fase3_1_config.json`, y el modelo nuevo tiene que tener **colisión**: sin ella las balas lo atraviesan y el cristal no se puede romper. Ver `docs/FASE3_1_GUIA.md`.
 
 ---
 
