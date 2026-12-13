@@ -526,8 +526,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--no-map', action='store_true')
+    ap.add_argument('--only-textures', action='store_true',
+                    help='genera solo las texturas .tif en texture_assets sin tocar modelos, GDT ni .map')
     ap.add_argument('--obj', help='carpeta donde dejar .obj de vista previa (metros)')
     a = ap.parse_args()
+    if a.only_textures:
+        texs = make_textures(a.dry_run)
+        print('[TEX] %s' % ', '.join(t + '.tif' for t in texs))
+        if a.dry_run:
+            print('dry-run: no escribo nada')
+        return
     cfg = json.load(open(os.path.join(HERE, 'fence_wood_config.json'), encoding='utf-8-sig'))
     ops = openings(cfg)
     mats = cfg['materials']

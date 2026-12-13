@@ -2,9 +2,7 @@
 
 Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD / `RADIANT_CHECKLIST.md` si afecta a ellos), para que los dos sepamos qué hay en el `.map` sin tener que abrir Radiant.
 
-Última actualización: 2026-12-13 (Fix Issue #22, rama `fix/issue-22-lighting`: corrección de sobreexposición nocturna y luces que seguían al jugador — eliminado `culling_cutoff 3000/3500`, `falloffdistance 64→12`, `bulbRadius 2→0.01`, `stops` recalibrados a `zm_factory`/`zm_giant`, `spawnflags` BO3 correctos, `ssi1..4 = zm_factory` en `volume_sun` y autoexposición acotada en `worldspawn`).
-
-> **Preparado sin aplicar (rama `claude/project-thread-8gk4wo`):** Fase 3.2, trampa de la chicane y Desafíos (`tools/fase3/gen_fase3_2.py`, `docs/FASE3_2_GUIA.md`). Cuando se aplique al `.map`, quitar las marcas *(preparado, aún no aplicado)* de §1 y §2.
+Última actualización: 2026-12-13 (rama `feat/fase3-2-3-build-textures`: aplicadas Fase 3.2 — trampa eléctrica de la chicane y terminal de Desafíos — y Fase 3.3 — extracción en helicóptero — al `.map`, e integrada la regeneración automática de texturas `.tif` y el orden `-UpdateGdt` → `-CompileMap` en `tools/build_and_deploy.ps1`).
 
 ---
 
@@ -23,7 +21,8 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | `000_Global/07_Iluminacion` | 5 farolas `p7_light_metal_circle_pole` (`PRIMARY_SPOT` hacia abajo, carretera), 8 focos `PRIMARY_SPOT` sin modelo (2 por carpa, 2 en fachada sur del Bar, 2 centrados sobre el puente) y 12 luces de relleno lunares `PRIMARY_OMNI` | `tools/fase2/gen_lighting.py` |
 | `000_Global/08_Volumenes_Tecnicos` | Brushes de `volume_sun`, `umbra_volume` y `volume_fpstool` | `tools/fase2/hide_helper_layers.py` |
 | `000_Global/09_Fase3_Mecanicas` *(aplicado el 13-dic)* | 3 cristales `aether_crystal`, torre de vigilancia (brushes en el worldspawn) con foco `watchtower_spotlight` y compuerta `pap_gate` (clip + 8 barreras) | `tools/fase3/gen_fase3_1.py` |
-| `000_Global/11_Fase3_Extraccion` *(cuando se ejecute `gen_fase3_3.py`)* | Helicóptero estrellado de brushes + luz de fuego, radio `heli_exfil_trigger`, zona de aterrizaje (`heli_exfil_land` + `heli_exfil_zone` + 4 sacos), helicóptero de rescate `heli_exfil_rescue`/`_rotor` aparcado en el cielo y marcadores `montecalo_fx_marker` | `tools/fase3/gen_fase3_3.py` |
+| `000_Global/10_Fase3_Trampa_Trials` *(aplicado el 13-dic)* | Trampa eléctrica de la chicane (`chicane_trap_damage`, 2 paneles `chicane_trap_trigger`, 6 arcos `chicane_trap_arc`) + terminal de Desafíos (`montecalo_trial_terminal`) y zona "Control de curva" (`montecalo_trial_zone`) | `tools/fase3/gen_fase3_2.py` |
+| `000_Global/11_Fase3_Extraccion` *(aplicado el 13-dic)* | Helicóptero estrellado de brushes + luz de fuego `heli_wreck_fire_light`, radio `heli_exfil_trigger`, zona de aterrizaje (`heli_exfil_land` + `heli_exfil_zone` + 4 sacos), helicóptero de rescate `heli_exfil_rescue`/`_rotor` aparcado en el cielo y marcadores `montecalo_fx_marker` | `tools/fase3/gen_fase3_3.py` |
 | `000_Global/No Comp` (`hidden ignore`) | Actor `actor_zm_nuked_basic_01` del template (no se compila) | — |
 
 **El modelo `mc_bldg_bar` ya NO está en el `.map`** (sigue en el GDT): el Bar es ahora de brushes (capa 05). Su `XMODEL_BIN` está restaurado al original. Si se reexporta el Bar desde Blender, no volver a colocarlo encima de los brushes.
@@ -59,8 +58,8 @@ $py = "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe
 8. `& $py tools\fase2\hide_helper_layers.py` → oculta en Radiant (solo a la vista, se siguen compilando) las capas 01 (clips), 06 (zonas) y 08 (volúmenes técnicos), que tapan la cámara con brushes rojos "VOLUME". Con `--show` vuelven a verse. **Cerrar Radiant sin guardar antes.**
 
 7. *(Fase 3.1, **aplicado al `.map` el 13-dic**, compilado, iluminado y linkeado; falta probar en partida)* `& $py tools\fase3\gen_fase3_1.py` → 3 cristales de Éter, torre de vigilancia con foco y compuerta del PaP. Todo sale de `tools/fase3/fase3_1_config.json` (cristal provisional: roca `p7_sin_rock_park_01_cluster_a`). Opción `--dry-run`. Deja el dibujo en `tools/fase3/fase3_1_preview.png`. Pasos completos en `docs/FASE3_1_GUIA.md`.
-8. *(Fase 3.2, preparado, aún no aplicado)* `& $py tools\fase3\gen_fase3_2.py` → trampa de la chicane y terminal de Desafíos. Todo sale de `tools/fase3/fase3_2_config.json`. Opción `--dry-run`. Se puede ejecutar antes o después de `gen_fase3_1.py` (Issue #15); no dependen el uno del otro.
-9. *(Fase 3.3, preparado, **aún no aplicado** al `.map`)* `& $py tools\fase3\gen_fase3_3.py` → extracción en helicóptero en `carretera_heli_zone`: helicóptero estrellado (graybox), radio de la extracción, zona de aterrizaje y helicóptero de rescate. Todo sale de `tools/fase3/fase3_3_config.json`. Opción `--dry-run`. Deja el dibujo en `tools/fase3/fase3_3_preview.png`. Pasos completos en `docs/FASE3_3_GUIA.md`. Independiente de la Fase 3.1 (se pueden aplicar en cualquier orden).
+8. *(Fase 3.2, **aplicado al `.map` el 13-dic**, compilado; falta iluminar, linkear y probar en partida)* `& $py tools\fase3\gen_fase3_2.py` → trampa de la chicane y terminal de Desafíos. Todo sale de `tools/fase3/fase3_2_config.json`. Opción `--dry-run`. Se puede ejecutar antes o después de `gen_fase3_1.py` (Issue #15); no dependen el uno del otro.
+9. *(Fase 3.3, **aplicado al `.map` el 13-dic**, compilado; falta iluminar, linkear y probar en partida)* `& $py tools\fase3\gen_fase3_3.py` → extracción en helicóptero en `carretera_heli_zone`: helicóptero estrellado (graybox), radio de la extracción, zona de aterrizaje y helicóptero de rescate. Todo sale de `tools/fase3/fase3_3_config.json`. Opción `--dry-run`. Deja el dibujo en `tools/fase3/fase3_3_preview.png`. Pasos completos en `docs/FASE3_3_GUIA.md`. Independiente de la Fase 3.1 (se pueden aplicar en cualquier orden).
 
 Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entidades que identifica por `guid`, así que se pueden repetir sin duplicar nada. Antes de tocar el `.map`, copia de seguridad en `Documentos\zm_montecalo_backups`.
 
