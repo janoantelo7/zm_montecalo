@@ -464,7 +464,9 @@ XM_BLOCK = '''\t"{name}" ( "xmodel.gdf" )
 
 
 def update_gdt(models, mats):
-    text = open(GDT, encoding='utf-8').read()
+    raw = open(GDT, encoding='utf-8', newline='').read()
+    nl = '\r\n' if '\r\n' in raw else '\n'          # respeta los finales de linea del GDT
+    text = raw.replace('\r\n', '\n')
     blocks = [(m.group(2), m.group(1)) for m in re.finditer(r'(\t"([^"]+)"\s*\(\s*"[^"]+"\s*\)\s*\{.*?\n\t\})', text, re.S)]
     new = {}
     surf = {'mc_mat_fence_wood': 'wood', 'mc_mat_fence_wood_dark': 'wood', 'mc_mat_fence_wire': 'metal'}
@@ -482,7 +484,7 @@ def update_gdt(models, mats):
     for name, blk in new.items():
         if name not in seen:
             out.append(blk)
-    with open(GDT, 'w', encoding='utf-8', newline='\r\n') as fh:
+    with open(GDT, 'w', encoding='utf-8', newline=nl) as fh:
         fh.write('{\n' + '\n'.join(out) + '\n}\n')
     return len(out)
 
