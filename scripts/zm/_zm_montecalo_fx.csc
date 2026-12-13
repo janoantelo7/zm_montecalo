@@ -24,6 +24,7 @@
 #define montecalo_EXP_LIGHTNING       "fx_montecalo_lightning"
 #define montecalo_EXP_TRAP            "fx_montecalo_trap_active"
 #define montecalo_EXP_EXFIL           "fx_montecalo_exfil_flares"
+#define montecalo_EXP_EXFIL_LANDING   "fx_montecalo_exfil_landing"
 #define montecalo_EXP_CRYSTAL_PREFIX  "fx_montecalo_crystal_break_"
 
 function autoexec __init__sytem__()
@@ -126,17 +127,26 @@ function cb_trap_active( n_local_client, n_old, n_new, b_new_ent, b_initial_snap
 
 function cb_exfil_state( n_local_client, n_old, n_new, b_new_ent, b_initial_snap, str_field, b_was_timejump )
 {
+	// 0 reposo, 1 aguante, 2 exito, 3 helicoptero de rescate posado
 	if ( n_new == 1 )
 	{
 		exploder::exploder( montecalo_EXP_EXFIL );
 	}
+	else if ( n_new == 3 )
+	{
+		exploder::exploder( montecalo_EXP_EXFIL );
+		exploder::exploder( montecalo_EXP_EXFIL_LANDING );
+		shake_local( n_local_client, 0.2, 2.0 );
+	}
 	else if ( n_new == 2 )
 	{
+		exploder::stop_exploder( montecalo_EXP_EXFIL_LANDING );
 		shake_local( n_local_client, 0.4, 3.0 );
 	}
 	else
 	{
 		exploder::stop_exploder( montecalo_EXP_EXFIL );
+		exploder::stop_exploder( montecalo_EXP_EXFIL_LANDING );
 	}
 }
 

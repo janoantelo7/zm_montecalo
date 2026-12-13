@@ -69,7 +69,13 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
-| **Trigger de Extracción** | `trigger_use` | `heli_exfil_trigger` | Junto al helicóptero. Requiere `power_on`. Coste `25000`. Inicia aguante de 90 s + embarque de 15 s (ver flujo abajo). |
+| **Trigger de Extracción** (radio) | `trigger_use` | `heli_exfil_trigger` | Junto a la puerta del helicóptero estrellado. Requiere `power_on`. Coste `25000`. Inicia aguante de 90 s + embarque de 15 s (ver flujo abajo). |
+| **Área de extracción / aterrizaje** | `trigger_multiple` | `heli_exfil_zone` | Quién cuenta como "a bordo" (y el área del paso 4 del Easter Egg). Si no existe, radio de 700 u. alrededor de `heli_exfil_trigger`. |
+| **Punto de aterrizaje** *(Fase 3.3)* | `script_struct` | `heli_exfil_land` | Donde apoyan los patines del helicóptero de rescate. Sin él, el helicóptero de rescate no aparece (la extracción funciona igual). |
+| **Helicóptero de rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el centro de los patines) | `heli_exfil_rescue` | Construido aparcado en el cielo (fuera del NavMesh). El script lo esconde, lo vuelve no sólido y lo baja a `heli_exfil_land` en los últimos 10 s del aguante. |
+| **Rotor del rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el eje del mástil) | `heli_exfil_rescue_rotor` | Se mueve con el cuerpo y gira 360° cada 0,5 s. |
+
+**Todo lo de esta sección lo coloca `tools/fase3/gen_fase3_3.py`** (capa `000_Global/08_Fase3_Extraccion`), junto con el helicóptero estrellado de brushes, una luz de fuego y marcadores `montecalo_fx_marker` para los FX. Pasos y pruebas en `docs/FASE3_3_GUIA.md`. **No hay ningún xmodel de helicóptero en las Mod Tools** (comprobado en `gdt.db`): los dos son graybox de brushes hasta que haya modelos de Blender.
 
 ---
 
@@ -107,14 +113,11 @@ Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_s
 - `/set montecalo_dev_points 50000`: da puntos a todos los jugadores.
 - `/set montecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
 - `/set montecalo_dev_crystals 1`: activa `pap_unlocked`.
+- `/set montecalo_dev_exfil_fast 1`: el aguante de la extracción dura 20 s en vez de 90 (lo lee `_zm_montecalo_ending.gsc` al pagar).
 
 ---
 
-**Flujo de la extracción (Zona 5, ver sección 5):** aguante 90 s (contador en pantalla, los zombis siguen spawneando) → helicóptero aterriza 15 s (se puede revivir a caídos) → éxito si hay ≥1 jugador vivo (no caído) dentro del área; los caídos o ausentes se quedan atrás. Si nadie es extraíble, falla y el trigger se reabre a los 20 s (sin reembolso). Flags nuevos: `exfil_started`, `exfil_success`. Notify: `montecalo_exfil_holdout_done`.
-
-| Elemento | Tipo | targetname | Notas |
-| :--- | :--- | :--- | :--- |
-| **Área de extracción** (opcional) | `trigger_multiple` / volumen | `heli_exfil_zone` | Define quién cuenta como "a bordo". Si no existe, se usa un radio de 700 u alrededor de `heli_exfil_trigger`. |
+**Flujo de la extracción (Zona 5, ver sección 5):** aguante 90 s (contador en pantalla, los zombis siguen spawneando; en los últimos 10 s baja el helicóptero de rescate si existe) → helicóptero aterriza 15 s (se puede revivir a caídos) → éxito si hay ≥1 jugador vivo (no caído) dentro del área; los caídos o ausentes se quedan atrás. Si nadie es extraíble, falla y el trigger se reabre a los 20 s (sin reembolso). Si sale bien, el helicóptero despega (6 s) antes del fin de partida; si falla, se va vacío y se esconde. Flags nuevos: `exfil_started`, `exfil_success`. Notifies: `montecalo_exfil_holdout_done`, `montecalo_exfil_rotor_stop`. El área (`heli_exfil_zone`) está en la tabla de la sección 5.
 
 ## 8. FX de Cliente y Atmósfera (`_zm_montecalo_fx.gsc` / `.csc`)
 
@@ -126,13 +129,14 @@ No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant**
 | `fx_montecalo_lightning` | Cliente: relámpagos aleatorios (3-8 s en Luna de Sangre, 18-40 s normal) | Flash de luz + destello verde/púrpura en el horizonte. |
 | `fx_montecalo_crystal_break_<id>` | Al romper el cristal con `script_count` = `<id>` | Un exploder por cristal (p. ej. `_1`, `_2`, `_3`), en su posición. |
 | `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
-| `fx_montecalo_exfil_flares` | Durante el aguante de la extracción | Bengalas/humo junto al helicóptero. Se detiene al acabar o fallar. |
+| `fx_montecalo_exfil_flares` | Durante el aguante y el embarque de la extracción | Bengalas en las 4 esquinas de la zona de aterrizaje (`light/fx_light_flashing_red_factory_zmb`). Se detiene si falla. |
+| `fx_montecalo_exfil_landing` | Cuando el helicóptero de rescate se posa (estado 3) | Polvo del rotor en el centro del aterrizaje (`dirt/fx_dust_swirl_debris_500`). Se detiene al despegar o fallar. |
 
 **Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
 
 **Banco de niebla:** definir un **segundo banco de niebla (banco 2)** en la configuración de niebla del mapa (rojiza, densa). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
 
-**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits). Mantener idénticos en `.gsc` y `.csc`.
+**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado). Mantener idénticos en `.gsc` y `.csc`.
 
 ## 9. Mini-jefe de la Ronda 12 (`montecalo_miniboss_round`)
 
