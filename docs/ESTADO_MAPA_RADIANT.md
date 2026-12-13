@@ -4,6 +4,8 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 
 Última actualización: 2026-12-13 (Fase 2.5, rama `feat/fase2-5-fixes`: iluminación nocturna del Bar con focos de obra, despeje del puente, pantalla de meta y sellos visuales `s1`/`s2`/`s3`, 3 barricadas reparables en la valla sur y sincronización de `03_barreras`).
 
+> **Preparado sin aplicar (rama `claude/project-thread-8gk4wo`):** Fase 3.2, trampa de la chicane y Desafíos (`tools/fase3/gen_fase3_2.py`, `docs/FASE3_2_GUIA.md`). Cuando se aplique al `.map`, quitar las marcas *(preparado, aún no aplicado)* de §1 y §2.
+
 ---
 
 ## 1. Capas del `.map`
@@ -18,6 +20,7 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | `000_Global/04_Entorno_Nativo` | Árboles, setos y neumáticos nativos de muestra | a mano |
 | `000_Global/05_Interior_Bar` | Edificio del Bar hecho con brushes nativos + interior (barra, taburetes, mesas, nevera, 3 focos LED de techo + 2 focos de obra en el suelo) | `tools/bar_interior/gen_bar_interior.py` |
 | `000_Global/06_Fase2_Zonas` | Volúmenes de las 5 zonas, 3 sellos visuales (`s1`, `s2`, `s3`), 3 barricadas reparables en valla sur y 7 escombros | `tools/fase2/gen_fase2.py` |
+| `000_Global/08_Fase3_Trampa_Trials` *(preparado, aún no aplicado)* | Trampa eléctrica de la chicane (volumen, 2 paneles, 6 arcos) y terminal + zona de control de los Desafíos | `tools/fase3/gen_fase3_2.py` (Issue #16, `docs/FASE3_2_GUIA.md`) |
 | `000_Global/No Comp` (`hidden ignore`) | Actor `actor_zm_nuked_basic_01` del template (no se compila) | — |
 
 **El modelo `mc_bldg_bar` ya NO está en el `.map`** (sigue en el GDT): el Bar es ahora de brushes (capa 05). Su `XMODEL_BIN` está restaurado al original. Si se reexporta el Bar desde Blender, no volver a colocarlo encima de los brushes.
@@ -47,6 +50,8 @@ $py = "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe
 4. `& $py tools\fase1\gen_fase1_clips.py` → clips de barreras, carpas y puente (deja una vista previa en `tools/fase1/fase1_clips_preview.png`). Opciones: `--dry-run`, `--bridge walkable|blocked`.
 5. ~~`gen_fase1_base.py`~~ → **ya no se ejecuta**: era la colocación provisional de la Fase 1 y ahora se para sola si ve la Fase 2 en el `.map`.
 6. `& $py tools\fase2\gen_fase2.py` → puerta sur del Bar, comprobación de fugas entre zonas, volúmenes, sellos, 7 escombros, perks, PaP, cajas, wallbuys y spawners. Todo sale de `tools/fase2/fase2_config.json`. Opción `--dry-run`. Si detecta que dos zonas se tocan sin puerta, **no escribe nada** y deja el dibujo en `tools/fase2/fase2_zonas.png`.
+
+7. *(Fase 3.2, preparado, aún no aplicado)* `& $py tools\fase3\gen_fase3_2.py` → trampa de la chicane y terminal de Desafíos. Todo sale de `tools/fase3/fase3_2_config.json`. Opción `--dry-run`. Se puede ejecutar antes o después de `gen_fase3_1.py` (Issue #15); no dependen el uno del otro.
 
 Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entidades que identifica por `guid`, así que se pueden repetir sin duplicar nada. Antes de tocar el `.map`, copia de seguridad en `Documentos\zm_montecalo_backups`.
 
