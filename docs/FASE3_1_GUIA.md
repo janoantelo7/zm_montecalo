@@ -4,7 +4,7 @@ Guía paso a paso para Álvaro (aplicar en Radiant y compilar) y Jano (probar en
 
 ## Qué coloca el generador
 
-Todo va en la capa nueva `000_Global/07_Fase3_Mecanicas`, así se puede ocultar o borrar de una vez.
+Todo va en la capa nueva `000_Global/09_Fase3_Mecanicas`, así se puede ocultar o borrar de una vez.
 
 | Qué | Dónde (propuesta) | Entidad |
 | :--- | :--- | :--- |
@@ -52,7 +52,7 @@ Se puede repetir las veces que haga falta: borra lo que puso la vez anterior y l
 
 ## Revisar en Radiant
 
-1. Abre el `.map`. En la ventana de capas aparece `000_Global/07_Fase3_Mecanicas`.
+1. Abre el `.map`. En la ventana de capas aparece `000_Global/09_Fase3_Mecanicas`.
 2. Comprueba a ojo que los cristales no quedan enterrados ni flotando. Si hace falta, sube o baja `z_off` del cristal en el config y vuelve a ejecutar el script.
 3. Comprueba que el foco queda encima de la torre y mira hacia la pista.
 4. *(Opcional)* Efecto al romper cada cristal: coloca un exploder de Radiant en la posición de cada cristal, con nombre `fx_montecalo_crystal_break_1`, `_2` y `_3`. Si no lo pones, no pasa nada.

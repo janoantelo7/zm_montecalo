@@ -8,7 +8,7 @@ a crear). Todo sale de `tools/fase3/fase3_1_config.json`.
 Requisitos: haber ejecutado antes la Fase 2 (usa las zonas de tools/fase2/zonelib.py)
 y tener el .map CERRADO en Radiant.
 
-Que coloca (capa `000_Global/07_Fase3_Mecanicas`):
+Que coloca (capa `000_Global/09_Fase3_Mecanicas`):
   a) Cristales de Eter Oscuro: `script_model` con `targetname aether_crystal`,
      `script_int` (vida) y `script_count` (id del exploder de rotura). Pegados a una
      barrera, dentro de la zona pedida. -> _zm_montecalo_crystals.gsc
@@ -39,7 +39,7 @@ import zonelib as ZL                     # noqa: E402
 import gen_fase2 as G2                   # noqa: E402
 
 CFG3 = json.load(open(os.path.join(HERE, 'fase3_1_config.json'), encoding='utf-8-sig'))
-LAYER = '000_Global/07_Fase3_Mecanicas'
+LAYER = '000_Global/09_Fase3_Mecanicas'
 B_WORLD = '// === BEGIN_AUTO_MONTECALO_FASE3_1_WORLD ==='
 E_WORLD = '// === END_AUTO_MONTECALO_FASE3_1_WORLD ==='
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_FASE3_1_ENTS ==='

@@ -32,7 +32,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 | 6 | `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` `zombie_debris` (hueco en la valla norte) | `enter_carretera_heli` | 1500 | ✅ Fase 2 |
 | 7 | `start_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` (arriba de la rampa oeste del puente) | `enter_paddock_from_bridge` | 1500 | ✅ Fase 2 (nueva, decisión de Álvaro) |
 
-Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + modelos `p7_zm_der_barricade_wall_main` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
+Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + muro de sacos terreros `p7_sandbag_stack_44_middle` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
 
 > **Spawners y barricadas (Fase 2 + 2.5):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` (`script_string find_flesh` para interiores; `script_string start_south_barricades` para los 3 risers exteriores tras las 3 barricadas reparables `barricade_reciever_wood.map` en la valla sur de `start_zone`) o `dog_location` para perros (siempre interiores). Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
 
@@ -56,7 +56,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Al activarse `power_on` barren en bucle **90° de arco centrados** en la orientación que tienen en Radiant (de −45° a +45° en Yaw). Orienta el foco hacia el centro de lo que tiene que iluminar. Es solo el modelo: no lleva luz real (una luz de Radiant no gira con él). |
 | **Compuerta del Pack-a-Punch** | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Se abre automáticamente cuando están activos **ambos** flags: `power_on` y `pap_unlocked`. Pueden ser varias piezas con el mismo `targetname`: se mueven todas a la vez. Solo los `script_brushmodel` (con `DYNAMICPATH 1`) reconectan el NavMesh al abrirse. |
 
-**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` añade (capa `000_Global/07_Fase3_Mecanicas`):
+**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` añade (capa `000_Global/09_Fase3_Mecanicas`):
 - Una **torre de vigilancia** de brushes (4 patas de madera, plataforma de chapa a 256 u., clip alrededor) en `curva_sur_zone`, con el foco `p7_zm_der_light_spot_housing` encima mirando a la pista.
 - La **compuerta del PaP**: anillo cuadrado de 160 u. alrededor del Pack-a-Punch con un `script_brushmodel` de clip (`DYNAMICPATH 1`) y 8 barreras `p7_barricade_concrete_modular_01`, todo con `script_vector 0 0 -136` (se hunde en el suelo al abrirse).
 
