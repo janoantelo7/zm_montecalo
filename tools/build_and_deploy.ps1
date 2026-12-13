@@ -14,8 +14,11 @@
          - Detecta duplicados simultaneos entre <BO3_ROOT>\source_data\ y usermaps\zm_montecalo\source_data\.
          - Detecta valores prohibidos ("BulletCollisionLOD" "LOD0" o "compressionMethod" "compressed").
       4. Opcionalmente sincroniza zm_montecalo.map entre repo y <BO3_ROOT>\map_source\zm\ (-SyncMap).
-      5. Opcionalmente actualiza gdtdb (-UpdateGdt), enlaza en ingles y espanol (-Link),
-         copia zone\ a la carpeta real del juego (-Deploy) y lanza BlackOps3.exe (-Launch).
+      5. Regenera automaticamente texturas .tif faltantes en texture_assets\zm_montecalo\
+         (p. ej. tools/entorno/gen_fence_wood.py --only-textures) antes de enlazar.
+      6. Opcionalmente actualiza gdtdb (-UpdateGdt), compila BSP+NavMesh (-CompileMap),
+         enlaza en ingles y espanol (-Link), copia zone\ a la carpeta real del juego (-Deploy)
+         y lanza BlackOps3.exe (-Launch).
 
 .EXAMPLE
     .\tools\build_and_deploy.ps1 -ValidateOnly
@@ -91,11 +94,27 @@ $RepoGdtPath = Join-Path $RepoRoot "source_data\${MapName}_assets.gdt"
 $Bo3GdtPath = Join-Path $ModToolsRoot "source_data\${MapName}_assets.gdt"
 $ZoneFilePath = Join-Path $RepoRoot "zone_source\$MapName.zone"
 $ScriptsDir = Join-Path $RepoRoot "scripts\zm"
+$TextureAssetsDir = Join-Path $ModToolsRoot "texture_assets\$MapName"
 $LinkerExe = Join-Path $ModToolsRoot "bin\linker_modtools.exe"
 $GdtDbExe = Join-Path $ModToolsRoot "gdtdb\gdtdb.exe"
 $SourceZoneDir = Join-Path $RepoRoot "zone"
 $TargetZoneDir = Join-Path $GameRoot "usermaps\$MapName\zone"
 $GameExe = Join-Path $GameRoot "BlackOps3.exe"
+
+# Registro de generadores procedurales de texturas .tif (ver AGENTS.md).
+# Si un generador deja de usarse, eliminar tanto el script como su entrada aqui.
+$TextureGenerators = @(
+    @{
+        Name    = "Valla de madera (gen_fence_wood.py)"
+        Script  = "tools\entorno\gen_fence_wood.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_fence_wood_c.tif",
+            "mc_img_fence_wood_dark_c.tif",
+            "mc_img_fence_wire_c.tif"
+        )
+    }
+)
 
 function Write-Section {
     param([string]$Title)
@@ -131,6 +150,73 @@ function Get-NormalizedTextHash {
         return ([System.BitConverter]::ToString($hashBytes) -replace "-", "")
     } finally {
         $sha.Dispose()
+    }
+}
+
+function Invoke-PythonWithNumpy {
+    param(
+        [string]$ScriptPath,
+        [string[]]$ScriptArgs = @()
+    )
+    $uvCmd = Get-Command uv -ErrorAction SilentlyContinue
+    if ($null -ne $uvCmd) {
+        & $uvCmd.Source run --with numpy python $ScriptPath @ScriptArgs
+        return $LASTEXITCODE
+    }
+    $blenderPy = Get-ChildItem "C:\Program Files\Blender Foundation\*\*\python\bin\python.exe" -ErrorAction SilentlyContinue |
+        Sort-Object FullName -Descending | Select-Object -First 1
+    if ($null -ne $blenderPy) {
+        & $blenderPy.FullName $ScriptPath @ScriptArgs
+        return $LASTEXITCODE
+    }
+    $pyCmd = Get-Command python -ErrorAction SilentlyContinue
+    if ($null -ne $pyCmd) {
+        & $pyCmd.Source $ScriptPath @ScriptArgs
+        return $LASTEXITCODE
+    }
+    throw "No se encontro 'uv', Python de Blender ni 'python' para ejecutar $ScriptPath"
+}
+
+function Ensure-GeneratedTextures {
+    param([switch]$CheckOnly)
+    foreach ($gen in $TextureGenerators) {
+        $missing = @()
+        foreach ($texFile in $gen.Outputs) {
+            $fullTex = Join-Path $TextureAssetsDir $texFile
+            if (-not (Test-PathSafe $fullTex)) {
+                $missing += $texFile
+            }
+        }
+        if ($missing.Count -eq 0) {
+            if ($CheckOnly -or $SkipValidate) {
+                Write-Ok "Texturas generadas presentes: $($gen.Name)"
+            }
+            continue
+        }
+        if ($CheckOnly) {
+            Write-Warn "Faltan texturas de $($gen.Name) en ${TextureAssetsDir}: $($missing -join ', ') (se regeneraran al compilar/enlazar)."
+            continue
+        }
+        Write-Section "Regenerando texturas faltantes: $($gen.Name)"
+        Write-Host "Faltan en ${TextureAssetsDir}: $($missing -join ', ')" -ForegroundColor Yellow
+        $scriptFull = Join-Path $RepoRoot $gen.Script
+        if (-not (Test-PathSafe $scriptFull)) {
+            throw "No se encuentra el script generador de texturas: $scriptFull"
+        }
+        $code = Invoke-PythonWithNumpy -ScriptPath $scriptFull -ScriptArgs $gen.Args
+        if ($code -ne 0) {
+            throw "El generador de texturas '$($gen.Script)' fallo con codigo $code"
+        }
+        $stillMissing = @()
+        foreach ($texFile in $gen.Outputs) {
+            if (-not (Test-PathSafe (Join-Path $TextureAssetsDir $texFile))) {
+                $stillMissing += $texFile
+            }
+        }
+        if ($stillMissing.Count -gt 0) {
+            throw "Tras ejecutar '$($gen.Script)' siguen faltando texturas: $($stillMissing -join ', ')"
+        }
+        Write-Ok "Texturas regeneradas correctamente: $($gen.Name)"
     }
 }
 
@@ -335,6 +421,9 @@ function Invoke-ProjectValidation {
         }
     }
 
+    # 1.5 Comprobacion informativa de texturas procedurales (.tif)
+    Ensure-GeneratedTextures -CheckOnly
+
     return $ErrorsFound
 }
 
@@ -382,6 +471,36 @@ if ($ValidateOnly) {
     exit 0
 }
 
+# Si no se paso ninguna accion de build/deploy/launch, mostrar ayuda breve
+if (-not ($CompileMap -or $UpdateGdt -or $Link -or $Deploy -or $Launch)) {
+    Write-Host ""
+    Write-Host "Validacion completada. Para compilar/desplegar, usa por ejemplo:" -ForegroundColor Cyan
+    Write-Host "  .\tools\build_and_deploy.ps1 -UpdateGdt -CompileMap -Link -Deploy -Launch" -ForegroundColor White
+    exit 0
+}
+
+# ---------------------------------------------------------------------------
+# Regenerar texturas procedurales .tif faltantes antes de GDTDB / Link
+# ---------------------------------------------------------------------------
+if ($UpdateGdt -or $CompileMap -or $Link) {
+    Ensure-GeneratedTextures
+}
+
+# ---------------------------------------------------------------------------
+# Actualizar GDTDB (siempre antes de CompileMap para que cod2map vea xmodels nuevos)
+# ---------------------------------------------------------------------------
+if ($UpdateGdt) {
+    Write-Section "2. Actualizando GDTDB (gdtdb.exe /update)"
+    if (-not (Test-Path $GdtDbExe)) {
+        throw "No se encuentra gdtdb.exe en: $GdtDbExe"
+    }
+    & $GdtDbExe /update
+    if ($LASTEXITCODE -ne 0) {
+        throw "gdtdb.exe /update fallo con codigo $LASTEXITCODE"
+    }
+    Write-Ok "GDTDB actualizado correctamente."
+}
+
 # ---------------------------------------------------------------------------
 # Compilar BSP + NavMesh con cod2map64.exe (si -CompileMap)
 # ---------------------------------------------------------------------------
@@ -402,29 +521,6 @@ if ($CompileMap) {
         Pop-Location
     }
     Write-Ok "BSP y NavMesh compilados correctamente."
-}
-
-# Si no se paso ninguna accion de build/deploy/launch, mostrar ayuda breve
-if (-not ($UpdateGdt -or $Link -or $Deploy -or $Launch)) {
-    Write-Host ""
-    Write-Host "Validacion completada. Para compilar/desplegar, usa por ejemplo:" -ForegroundColor Cyan
-    Write-Host "  .\tools\build_and_deploy.ps1 -UpdateGdt -Link -Deploy -Launch" -ForegroundColor White
-    exit 0
-}
-
-# ---------------------------------------------------------------------------
-# Actualizar GDTDB
-# ---------------------------------------------------------------------------
-if ($UpdateGdt) {
-    Write-Section "2. Actualizando GDTDB (gdtdb.exe /update)"
-    if (-not (Test-Path $GdtDbExe)) {
-        throw "No se encuentra gdtdb.exe en: $GdtDbExe"
-    }
-    & $GdtDbExe /update
-    if ($LASTEXITCODE -ne 0) {
-        throw "gdtdb.exe /update fallo con codigo $LASTEXITCODE"
-    }
-    Write-Ok "GDTDB actualizado correctamente."
 }
 
 # ---------------------------------------------------------------------------
