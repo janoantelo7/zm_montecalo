@@ -26,10 +26,12 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 ## Archivos fuera del repo (Radiant / GDT / modelos)
 - Copia de trabajo (la que usan Radiant y el Linker), en la raíz de BO3: `map_source/zm/zm_montecalo.map`, `source_data/zm_montecalo_assets.gdt`, `model_export/zm_montecalo/`.
 - La copia versionada está en el repo con las mismas rutas relativas. Antes de commitear, copiar de la raíz de BO3 al repo; tras un pull, copiar del repo a la raíz de BO3.
+- Tras modificar `.XMODEL_BIN` (por ejemplo con `cut_barriers.py`), sincronizar `model_export/zm_montecalo/` hacia `BO3_ROOT` y restaurar desde `HEAD` los modelos sin cambios reales para no ensuciar el diff.
 - Nunca borrar ni mover los originales de la raíz de BO3.
 - Nadie más toca el .map mientras uno lo edita (sus conflictos no se pueden resolver).
 - **Cada cambio de diseño del mapa actualiza la documentación** en el mismo commit: `docs/ESTADO_MAPA_RADIANT.md` (estado real del `.map`) y, si aplica, el GDD y `RADIANT_CHECKLIST.md`.
 - `cod2map64.exe` debe lanzarse con la carpeta `bin` como directorio de trabajo; si no, el NavMesh no carga sus ajustes y sale casi vacío.
+- No ejecutar `radiant_modtools.exe -ledSilent` de forma desatendida (muestra un diálogo modal *"Save?"* al terminar); entregar el comando al usuario indicando que pulse **No** al guardar.
 
 ## Flujo de ramas
 - Antes de abrir un PR a `main`, hacer `git fetch` y fusionar `origin/main` en la rama; ante conflictos de scripts, conservar la versión más completa de `main` y aplicar encima el renombrado.

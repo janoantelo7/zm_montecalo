@@ -57,3 +57,8 @@ Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link
 - **Cierre silencioso al entrar al mapa (`there is no techset for surface N` en el log del Linker):** revisar que ninguna textura con alfa use `"compressionMethod" "compressed"` en el GDT (usar `"compressed high color"`) y que ningún `.XMODEL_BIN` tenga `Vertex normal is 0`.
 - **`Dev only calls must be wrapped in a devblock /#...#/`:** envolver cualquier `PrintLn(...)` en `/# ... #/`.
 - **`Unresolved external ... with 5 parameters` en `.csc`:** sustituir `Earthquake( localClient, scale, dur, pos, rad )` por `GetLocalPlayer( localClient ) Earthquake( scale, dur, pos, rad )`.
+
+## 6. Fase 2.5: Linker 3000, modelos nativos e iluminación
+- **`linker_modtools.exe` código `3000`:** significa *"linked with warnings"* (no fatal; los `.ff` y `.XMODEL_BIN` se generan correctamente). `tools/build_and_deploy.ps1` ya lo trata como aviso.
+- **Modelos nativos verificados en `cod2map64` + Linker:** usar `p7_barricade_concrete_modular_01`, `p7_light_metal_recessed_led` y `p7_zm_der_light_spot_base_plate`/`_frame`/`_housing`. Evitar `p7_barricade_metal_gate_01` y `p7_light_working_led_flood_01` (fallan en `cod2map64`).
+- **Iluminación bajo `ssi = zm_factory` (`stops`):** en interiores con paredes claras (`core_plaster_light`), mantener `PRIMARY_SPOT` en `9.8–10.5` y `PRIMARY_OMNI` en `10.8–11.0` (valores `>= 12.4` sobreexponen la escena).
