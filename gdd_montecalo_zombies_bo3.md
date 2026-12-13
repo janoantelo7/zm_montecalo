@@ -66,6 +66,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 ### Zona 5: Carretera Nacional y Helicóptero Estrellado (Norte/Este - Opcional/Endgame)
 * **Ubicación:** Fuera de la valla del circuito, en la carretera adyacente.
 * **Uso:** Zona de **Extracción (Exfil)** estilo *Cold War* o escenario del paso final del Easter Egg, con un helicóptero en llamas y humo denso.
+* **Extracción (Fase 3.3, preparada 2026-12-13, sin aplicar al `.map`):** la radio del helicóptero estrellado (ensanche este de la carretera) pide el rescate con la luz encendida y 25 000 pts. Aguante de 90 s; en los últimos 10 s baja un helicóptero de rescate a una zona de aterrizaje marcada con sacos terreros y bengalas rojas, unas 700 u. al oeste del estrellado. 15 s de embarque y se salva quien esté vivo dentro de la zona. Los dos helicópteros son graybox de brushes porque las Mod Tools no traen ningún modelo de helicóptero; los definitivos irán por Blender. Detalle en `docs/FASE3_3_GUIA.md`.
 
 ### Puertas entre zonas (Fase 2, aprobado por Álvaro)
 Plano: `docs/img/fase2_zonas_final.png`.
@@ -92,6 +93,8 @@ Plano: `docs/img/fase2_zonas_final.png`.
   * **Decisión (2026-12-13, Álvaro): 3 cristales** (2 en la Curva Sur y 1 en la Recta). Hay que romper los 3 y tener electricidad para que se abra la compuerta del PaP. Modelo provisional: roca nativa `p7_sin_rock_park_01_cluster_a`, porque las Mod Tools no traen ningún modelo de cristal; el definitivo está por elegir.
 * **Trampas del Mapa:**
   * *Barrera Eléctrica en la Recta:* Al activarse (1000 pts), electrifica un tramo estrecho de la pista entre los neumáticos.
+  * *Implementado (Fase 3.2, Issue #16, pendiente de prueba):* la barrera está en la **chicane** (el pasillo en S del Paddock junto a la barrera de plástico, nada más cruzar la puerta 5 desde la Recta). Requiere electricidad, dura 25 s y luego 45 s de enfriamiento. Se compra en dos cajas eléctricas rojas, una en la Recta y otra a la salida norte de la chicane. Mientras está activa parpadean arcos eléctricos. Mata a todo zombi que pase, pero sin dar puntos, y a los jugadores solo les da calambrazos que no los tumban. Posiciones en `docs/FASE3_2_GUIA.md`.
+* **Desafíos del Circuito (Trials):** terminal de cronometraje (kiosco) en la Recta Principal. 500 pts por reto aleatorio (Tiro limpio, Cuerpo a cuerpo, Control de curva en la curva de la Juggernog, Vuelta rápida). Recompensa en puntos para todo el equipo y un power-up. Sin electricidad. *(Fase 3.2, pendiente de prueba.)*
 * **Enemigos:** Zombis estándar, Perros Infernales (*Hellhounds*) en rondas especiales (con niebla roja/verde intensificada) y opcionalmente un mini-jefe (Panzer Soldat o Mangler) a partir de la ronda 12.
 
 ---

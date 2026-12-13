@@ -28,3 +28,14 @@ Usar sobre *Brushes* y *Terrain Patches* calcados encima de `000_Global/00_Grayb
 - **Paddock / zona Bar:** `t7_concrete_floor_sealed_01_warm`, `t7_concrete_floor_sealed_01_warm_drk`
 - **Césped interior:** `t7_grass_lawn_medium_small_green`, `t7_grass_lawn_medium_small_green_vibrant`, `t7_grass_crab_low_sparse_green`
 - **Tierra / taludes:** `t7_dirt_grassy_forest_ground`, `t7_dirt_rocky_01_blend`
+
+## 4. Mecánicas (Fase 3.2, verificados en `gdt.db` el 2026-12-13)
+
+| Uso en Montecalo | Modelo nativo BO3 | Notas |
+| :--- | :--- | :--- |
+| Panel de la trampa eléctrica | `p7_electrical_box_tall_red` | Caja eléctrica alta roja, colisión propia (*Custom*) |
+| Terminal de Desafíos (Trials) | `p7_cai_sign_inteactive_kiosk` | Kiosco interactivo, colisión propia. Ojo: el nombre real lleva la errata `inteactive` |
+| Alternativa al terminal | `p7_zm_der2_teleporter_control_panel` | Panel del teletransporte de Der Riese, colisión propia |
+| Arcos eléctricos de la trampa | `p7_fxp_electric_arc_03` / `p7_fxp_electric_arc_04` | Modelos de FX **sin colisión** (`_01` y `_02` sí tienen colisión LOD5: no usarlos en el pasillo) |
+
+Para comprobar si un modelo existe y tiene colisión: buscar `<carpeta>\<modelo>_col.XMODEL_BIN` seguido de `Custom` en `gdtdb\gdt.db` (con `strings`; `sqlite3` no lo abre).
