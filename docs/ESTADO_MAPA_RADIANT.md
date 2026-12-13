@@ -2,7 +2,7 @@
 
 Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD / `RADIANT_CHECKLIST.md` si afecta a ellos), para que los dos sepamos qué hay en el `.map` sin tener que abrir Radiant.
 
-Última actualización: 2026-12-13 (Fase 2.5, rama `feat/fase2-5-fixes`: iluminación nocturna del Bar con focos de obra, despeje del puente, pantalla de meta y sellos visuales `s1`/`s2`/`s3`, 3 barricadas reparables en la valla sur y sincronización de `03_barreras`).
+Última actualización: 2026-12-13 (Fix Issue #22, rama `fix/issue-22-lighting`: corrección de sobreexposición nocturna y luces que seguían al jugador — eliminado `culling_cutoff 3000/3500`, `falloffdistance 64→12`, `bulbRadius 2→0.01`, `stops` recalibrados a `zm_factory`/`zm_giant`, `spawnflags` BO3 correctos, `ssi1..4 = zm_factory` en `volume_sun` y autoexposición acotada en `worldspawn`).
 
 > **Preparado sin aplicar (rama `claude/project-thread-8gk4wo`):** Fase 3.2, trampa de la chicane y Desafíos (`tools/fase3/gen_fase3_2.py`, `docs/FASE3_2_GUIA.md`). Cuando se aplique al `.map`, quitar las marcas *(preparado, aún no aplicado)* de §1 y §2.
 
@@ -20,7 +20,7 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | `000_Global/04_Entorno_Nativo` | Árboles, setos y neumáticos nativos de muestra | a mano |
 | `000_Global/05_Interior_Bar` | Edificio del Bar hecho con brushes nativos + interior (barra, taburetes, mesas, nevera, 3 focos LED de techo + 2 focos de obra en el suelo) | `tools/bar_interior/gen_bar_interior.py` |
 | `000_Global/06_Fase2_Zonas` | Volúmenes de las 5 zonas, 3 sellos visuales (`s1`, `s2`, `s3`), 3 barricadas reparables en valla sur y 7 escombros | `tools/fase2/gen_fase2.py` |
-| `000_Global/07_Iluminacion` | 5 farolas `p7_light_metal_circle_pole` solo fuera de la pista (carretera), 14 luces de foco sin modelo (carpas, Bar, puente) y 12 luces de relleno invisibles | `tools/fase2/gen_lighting.py` |
+| `000_Global/07_Iluminacion` | 5 farolas `p7_light_metal_circle_pole` (`PRIMARY_SPOT` hacia abajo, carretera), 8 focos `PRIMARY_SPOT` sin modelo (2 por carpa, 2 en fachada sur del Bar, 2 centrados sobre el puente) y 12 luces de relleno lunares `PRIMARY_OMNI` | `tools/fase2/gen_lighting.py` |
 | `000_Global/08_Volumenes_Tecnicos` | Brushes de `volume_sun`, `umbra_volume` y `volume_fpstool` | `tools/fase2/hide_helper_layers.py` |
 | `000_Global/11_Fase3_Extraccion` *(cuando se ejecute `gen_fase3_3.py`)* | Helicóptero estrellado de brushes + luz de fuego, radio `heli_exfil_trigger`, zona de aterrizaje (`heli_exfil_land` + `heli_exfil_zone` + 4 sacos), helicóptero de rescate `heli_exfil_rescue`/`_rotor` aparcado en el cielo y marcadores `montecalo_fx_marker` | `tools/fase3/gen_fase3_3.py` |
 | `000_Global/No Comp` (`hidden ignore`) | Actor `actor_zm_nuked_basic_01` del template (no se compila) | — |
@@ -33,7 +33,7 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 - **Puerta sur (Fase 2, decisión de Álvaro "abre el bar"):** hueco de 64 u. en la pared sur, a 40–104 u. de la esquina suroeste (junto a los spawns), con dintel a suelo+96. Además se abrió un hueco de unas 110 u. en el guardarrail que encerraba el Bar por el sur (`(1866,-1350)–(1975,-1322)`), porque el Bar y su explanada estaban rodeados de guardarraíles y la rampa este del puente. El Bar forma parte de `start_zone`.
 - Cristalera de 6 paños (`com_glass_clear` + `glass_clip`) en la fachada oeste, 9 u. hacia dentro para quedar detrás del cartel.
 - Eje del edificio girado −11,85°. Cara exterior de la pared sur: de `(1839.8, -1130.7)` a `(2355.5, -1238.8)`.
-- **Iluminación nocturna (Fase 2.5):** 3 focos `PRIMARY_SPOT` en el techo por debajo de las vigas (`stops` 9.8–10.5, luminarias `p7_light_metal_recessed_led`) + **2 focos de obra en el suelo** (`p7_zm_der_light_spot_base_plate`/`frame`/`housing` con `PRIMARY_OMNI` a `stops` 10.8–11.0) en las esquinas este y noroeste para aclarar las zonas oscuras sin quemar las paredes bajo `zm_factory`.
+- **Iluminación nocturna (calibrada Issue #22):** 3 focos `PRIMARY_SPOT` en el techo por debajo de las vigas (`stops` 9.2–9.6, `falloffdistance 12`, `spawnflags 68`, orientados hacia abajo omitiendo `angles`, luminarias `p7_light_metal_recessed_led`) + **2 focos de obra en el suelo** (`p7_zm_der_light_spot_base_plate`/`frame`/`housing` con `PRIMARY_OMNI` a `stops` 8.8–9.0, `falloffdistance 12`, `spawnflags 66`), sin `culling_cutoff`.
 - Sin reflection probe propio (lo cubre el probe general, ver §3).
 
 ---
@@ -66,8 +66,8 @@ Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entid
 
 | Elemento | Valor |
 | :--- | :--- |
-| `worldspawn` `skyboxmodel` | `skybox_zm_factory` |
-| `worldspawn` / `volume_sun` `ssi` (y `ssi1`) | `zm_factory` (noche de Der Riese) |
+| `worldspawn` `skyboxmodel` / exposición | `skybox_zm_factory`, `ssi zm_factory` (sin `wsi default_day`), `evauto 1`, `evmin 2.5`, `evmax 3.5`, `evcmp 2.5`, `secondsLerpToDarker/Lighter 1` |
+| `volume_sun` `ssi` | `ssi` y `ssi1`..`ssi4` = `zm_factory` (imprescindible porque `zm_usermap.gsc` llama a `util::set_lighting_state(1)` → `ssi2`) |
 | Caja de cielo | 6 brushes `sky` en `-2400..3300, -2800..900, -256..1200` |
 | `volume_sun`, `umbra_volume`, `volume_fpstool` | `-2250..3150, -2650..750, -128..1024` (el volumen gigante de `start_zone` se quitó en la Fase 2) |
 | `reflection_probe` | **uno solo**, en caja (`box 1`): origen `450 -1300 300`, `size_min 2600 1250 450`, `size_max 2600 1250 600` (cubre `-2150..3050, -2550..-50, -150..900`), `in_play_space 0` |
@@ -76,7 +76,7 @@ Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entid
 
 **Causa del parpadeo negro/amarillo del cielo (resuelta):** el mapa nunca llegó a iluminarse. El `reflection_probe` del template (caja de 144 u. en `4 4 132`) daba **`Invalid Setup`** al exportar la luz, el Light se cancelaba (`LED Export Canceled`) y el juego cargaba un BSP sin datos de luz. Con el probe en caja que cubre el circuito, el Light termina y genera `share/raw/maps/zm/zm_montecalo.led`.
 
-**Iluminación exterior (2026-12-13, versión funcional):** en la primera prueba el exterior era casi negro. Primero se pusieron 41 farolas, pero estorbaban en la pista y no pegaban con un circuito. **En las Mod Tools solo hay una farola de exterior con modelo** (`p7_light_metal_circle_pole`); las torres de focos y similares (`p7_light_working_led_flood`, `p7_truss_metal_128`, `p7_electric_powerline_tower_light`) salen vacías porque no traen el modelo. Ahora hay: 5 farolas solo fuera de la pista (carretera, 14 stops; la franja sur ya no lleva porque el sello `s3` la dejó fuera del área jugable); 14 luces de foco **sin modelo** (4 por carpa, 2 en la pared sur del Bar y 4 en las barandillas del puente, 13 stops; con el modelo de foco de Der Riese las piezas flotaban, así que `spot_models: false`); 12 luces omni invisibles a unas 420 u. sobre la pista (azuladas, 11 stops, radio 950). Todas sin sombras. Álvaro hará más adelante en Blender modelos mejores (torres de focos de circuito).
+**Iluminación exterior (2026-12-13, fix Issue #22 calibrado a `zm_giant` / `zm_factory`):** **En las Mod Tools solo hay una farola de exterior con modelo** (`p7_light_metal_circle_pole`). La versión anterior tenía `culling_cutoff 3000 / culling_falloff 3500` (en BO3 es tamaño mínimo en píxeles en pantalla, no distancia en pulgadas: apagaba todas las luces lejanas y las encendía al acercarse, simulando una luz siguiendo al jugador), `falloffdistance 64` (en vez de `12`), `bulbRadius 2` (en vez de `0.01`), `spawnflags 66` en vez de `82`/`84`, y `stops` 11–14 solapados 6–8 veces en puente y carpas. Ahora `gen_lighting.py` (con `fase2_config.json`) genera: 5 farolas `PRIMARY_SPOT` hacia abajo en carretera (`10.5 stops`, radio `600`, `fov 120/55`), 8 focos `PRIMARY_SPOT` hacia abajo sin modelo (2 por carpa, 2 en pared sur del Bar y 2 centrados sobre el puente a `+85 u.`, `8.8 stops`, radio `380`, `fov 115/50`) y 12 luces `PRIMARY_OMNI` de relleno lunar frío a `+420 u.` (`8.5 stops`, radio `850`, color `0.62 0.76 1`). Todas con `falloffdistance 12`, `bulbRadius 0.01`, sin `culling_cutoff`/`culling_falloff`, sin sombras (`spawnflags 84` para SPOT / `82` para OMNI) y con `worldspawn`/`volume_sun` sincronizados automáticamente. Álvaro hará más adelante en Blender modelos mejores (torres de focos de circuito).
 
 **Niebla:** el banco 2 (Luna de Sangre) sigue pendiente de definir en la configuración de niebla (ver `RADIANT_CHECKLIST.md` §8). El cambio de cielo no lo toca.
 

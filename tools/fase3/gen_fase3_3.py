@@ -231,15 +231,15 @@ def main():
         rep.append('helicoptero estrellado (graybox) -> (%s, %s), rumbo %s grados' % (fm(wx), fm(wy), fm(wyaw)))
     # luz de fuego encima de la cabina
     new += ent([('classname', 'light'), ('PRIMARY_NOSHADOWMAP', '0'), ('_color', W['light_color']),
-                ('animmode', 'loop'), ('animscale', '1'), ('bulbRadius', '0.01'), ('culling_cutoff', '400'),
-                ('culling_falloff', '500'), ('def', 'white_light'), ('dirSpan', '100 100 100'), ('exploderFade', '1'),
+                ('animmode', 'loop'), ('animscale', '1'), ('bulbRadius', '0.01'),
+                ('def', 'white_light'), ('dirSpan', '100 100 100'), ('exploderFade', '1'),
                 ('name', 'heli_wreck_fire_light'), ('origin', '%s %s %s' % (fm(wx), fm(wy), fm(wz + 260))),
-                ('radius', str(W['light_radius'])), ('shadowUpdate', 'Never'), ('stops', '11'), ('ENABLE_FALLOFF', '1'),
+                ('radius', str(W['light_radius'])), ('shadowUpdate', 'Never'), ('stops', '9.5'), ('ENABLE_FALLOFF', '1'),
                 ('PRIMARY_TYPE', 'PRIMARY_SPOT'), ('client_server', 'ClientSide'), ('def_tile', '1 1'),
-                ('excludeDedicated', 'Off'), ('falloffdistance', '24'), ('far_edge', '0.95'), ('fov_outer', '150'),
-                ('fov_inner', '60'), ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'),
+                ('excludeDedicated', 'Off'), ('falloffdistance', '12'), ('far_edge', '0.95'), ('fov_outer', '120'),
+                ('fov_inner', '55'), ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'),
                 ('lightingstate4', '1'), ('penumbraRadius', '2.5'), ('roundness', '0.5'), ('shadowmapScale', '1'),
-                ('superellipse', '0.75 1 0.75 1'), ('volumetricSampleCount', '8'), ('spawnflags', '66'), ('angles', '90 0 0')])
+                ('superellipse', '0.75 1 0.75 1'), ('volumetricSampleCount', '1'), ('spawnflags', '68')])
     for (fu, fv, fz, fx) in ((0, 0, 150, 'fire/fx_fire_vehicle_sector'), (-20, 0, 180, 'smoke/fx_smk_plume_4000_slow_black'),
                              (-260, 40, 20, 'fire/fx_fire_ground_rubble_50x50'), (120, 0, 60, 'smoke/fx_smk_vehicle_sector')):
         mx, my = to_world(wx, wy, wyaw, fu, fv)
