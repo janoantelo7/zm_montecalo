@@ -4,6 +4,8 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 
 Última actualización: 2026-12-13 (Fase 2.5, rama `feat/fase2-5-fixes`: iluminación nocturna del Bar con focos de obra, despeje del puente, pantalla de meta y sellos visuales `s1`/`s2`/`s3`, 3 barricadas reparables en la valla sur y sincronización de `03_barreras`).
 
+> **Preparado sin aplicar (rama `claude/project-thread-8gk4wo`):** Fase 3.2, trampa de la chicane y Desafíos (`tools/fase3/gen_fase3_2.py`, `docs/FASE3_2_GUIA.md`). Cuando se aplique al `.map`, quitar las marcas *(preparado, aún no aplicado)* de §1 y §2.
+
 ---
 
 ## 1. Capas del `.map`
@@ -53,6 +55,7 @@ $py = "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe
 7. `& $py tools\fase2\gen_lighting.py` → farolas (solo fuera de la pista), luces de foco y luz de relleno invisible. Todo en `fase2_config.json` → `lighting`. No toca la luz del Bar (la lleva `gen_bar_interior.py`). Opción `--dry-run`.
 8. `& $py tools\fase2\hide_helper_layers.py` → oculta en Radiant (solo a la vista, se siguen compilando) las capas 01 (clips), 06 (zonas) y 08 (volúmenes técnicos), que tapan la cámara con brushes rojos "VOLUME". Con `--show` vuelven a verse. **Cerrar Radiant sin guardar antes.**
 
+7. *(Fase 3.2, preparado, aún no aplicado)* `& $py tools\fase3\gen_fase3_2.py` → trampa de la chicane y terminal de Desafíos. Todo sale de `tools/fase3/fase3_2_config.json`. Opción `--dry-run`. Se puede ejecutar antes o después de `gen_fase3_1.py` (Issue #15); no dependen el uno del otro.
 8. *(Fase 3.3, preparado, **aún no aplicado** al `.map`)* `& $py tools\fase3\gen_fase3_3.py` → extracción en helicóptero en `carretera_heli_zone`: helicóptero estrellado (graybox), radio de la extracción, zona de aterrizaje y helicóptero de rescate. Todo sale de `tools/fase3/fase3_3_config.json`. Opción `--dry-run`. Deja el dibujo en `tools/fase3/fase3_3_preview.png`. Pasos completos en `docs/FASE3_3_GUIA.md`. Independiente de la Fase 3.1 (se pueden aplicar en cualquier orden).
 
 Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entidades que identifica por `guid`, así que se pueden repetir sin duplicar nada. Antes de tocar el `.map`, copia de seguridad en `Documentos\zm_montecalo_backups`.

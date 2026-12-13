@@ -99,7 +99,14 @@ function private build_trial_pool()
 	if ( isdefined( a_zones ) && a_zones.size > 0 )
 	{
 		level.montecalo_trial_zones = a_zones;
-		add_trial( "zone", "Control de curva", "bajas dentro de la zona marcada", TRIAL_ZONE_GOAL, TRIAL_ZONE_TIME, &filter_zone );
+
+		// script_string del trigger = nombre del sitio que se ve en pantalla
+		str_where = "la zona marcada";
+		if ( isdefined( a_zones[0].script_string ) && a_zones[0].script_string != "" )
+		{
+			str_where = a_zones[0].script_string;
+		}
+		add_trial( "zone", "Control de curva", "bajas desde " + str_where, TRIAL_ZONE_GOAL, TRIAL_ZONE_TIME, &filter_zone );
 	}
 	else
 	{

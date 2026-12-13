@@ -58,10 +58,15 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)
 
+> **Fase 3.2 (Issue #16):** todo esto lo coloca `tools/fase3/gen_fase3_2.py` en la capa `000_Global/10_Fase3_Trampa_Trials`. Guía: `docs/FASE3_2_GUIA.md`.
+
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
-| **Botón / Panel de compra** | `trigger_use` | `chicane_trap_trigger` | Se pueden colocar varios (uno a cada lado). Coste: `1000` pts. Requiere `power_on`. |
-| **Volumen de daño** | `trigger_multiple` (o `info_volume` / `trigger_radius`) | `chicane_trap_damage` | Debe cubrir el tramo de la chicane. Electrocuta a los zombis durante `25s` y tiene `45s` de enfriamiento. |
+| **Botón / Panel de compra** | `trigger_use` | `chicane_trap_trigger` | Se pueden colocar varios (uno a cada lado). Coste: `1000` pts. Requiere `power_on`. El generador pone 2, cada uno junto a una caja eléctrica roja nativa (`misc_model` `p7_electrical_box_tall_red`): **A** en la Recta junto a la puerta 5 y **B** a la salida norte de la chicane. |
+| **Volumen de daño** | `trigger_multiple` (o `info_volume` / `trigger_radius`) | `chicane_trap_damage` | Uno solo. Cubre el pasillo en S del Paddock pegado a la barrera de plástico de la chicane, desde la puerta 5 (≈ `x -676..-60`, `y -1556..-772`). Mata a los zombis que lo tocan durante `25s`; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos** (como las trampas de Treyarch). A los jugadores dentro les da calambrazos de `15` de vida cada segundo que **nunca los tumban**. |
+| **Arcos eléctricos** (opcional) | `script_model` | `chicane_trap_arc` | Modelos FX nativos sin colisión (`p7_fxp_electric_arc_03` / `_04`). El script los esconde al empezar y los hace parpadear solo mientras la trampa está activa. Sin ellos la trampa funciona igual. |
+
+**Notifies:** `montecalo_chicane_trap_on` (con el jugador que la compró), `montecalo_chicane_trap_off`. Sin trigger o sin volumen, la trampa no existe (log `[Traps]` en modo desarrollador).
 
 ---
 
@@ -174,10 +179,12 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 
 ## 11. Desafíos del Circuito / Trials (`_zm_montecalo_trials.gsc`)
 
+> **Fase 3.2 (Issue #16):** `tools/fase3/gen_fase3_2.py` coloca el terminal (kiosco nativo `p7_cai_sign_inteactive_kiosk` + `trigger_use`) en la Recta (≈ `-412, -476`) y una zona de control en la curva de la Juggernog (Curva Sur oeste, radio 300 u. alrededor de `-1700, -1650`). Guía: `docs/FASE3_2_GUIA.md`.
+
 | Elemento | Tipo de Entidad | `targetname` | Obligatorio | Detalles |
 | :--- | :--- | :--- | :--- | :--- |
 | **Terminal de desafíos** | `trigger_use` | `montecalo_trial_terminal` | Sí (sin él, los desafíos no existen; solo hay un log `[Trials]`) | Uno solo en todo el mapa. Coste `500` pts. Inicia un reto aleatorio (nunca el mismo dos veces seguidas); al completarlo se recoge aquí la recompensa. Cooldown de `30` s tras recoger la recompensa o fallar. Colócalo junto a un modelo de panel/ordenador (p. ej. en boxes o en el Paddock). No necesita electricidad. |
-| **Zona de control** | `trigger_multiple` | `montecalo_trial_zone` | No | Puede haber varias (p. ej. una curva técnica y el Paddock). Para el reto "Control de curva" cuenta la baja si el **jugador que la hace** está dentro de alguna. Sin ninguna, ese reto se quita del pool. |
+| **Zona de control** | `trigger_multiple` | `montecalo_trial_zone` | No | Puede haber varias (p. ej. una curva técnica y el Paddock). Para el reto "Control de curva" cuenta la baja si el **jugador que la hace** está dentro de alguna. Sin ninguna, ese reto se quita del pool. `script_string` (opcional) = nombre del sitio que sale en el aviso del reto (p. ej. `la curva de la Juggernog`); se usa el de la primera zona. |
 
 **Retos** (bajas de todo el equipo; objetivo y tiempo ajustables con `#define`):
 
