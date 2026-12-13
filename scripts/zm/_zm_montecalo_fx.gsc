@@ -15,7 +15,7 @@
 //   world  montecalo_blood_moon   1 bit  -> 1 durante la Luna de Sangre
 //   world  montecalo_crystal_hit  6 bits -> id del cristal roto (1..63)
 //   world  montecalo_trap_active  1 bit  -> 1 mientras la trampa esta activa
-//   world  montecalo_exfil_state  2 bits -> 0 reposo, 1 aguante, 2 exito
+//   world  montecalo_exfil_state  2 bits -> 0 reposo, 1 aguante, 2 exito, 3 helicoptero posado
 //*****************************************************************************
 
 function autoexec __init__sytem__()
@@ -72,7 +72,7 @@ function trap_state( b_active )
 	}
 }
 
-// 0 = reposo, 1 = aguante en curso, 2 = extraccion con exito
+// 0 = reposo, 1 = aguante en curso, 2 = extraccion con exito, 3 = helicoptero de rescate posado
 function exfil_state( n_state )
 {
 	level clientfield::set( "montecalo_exfil_state", n_state );
