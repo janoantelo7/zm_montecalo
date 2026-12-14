@@ -11,6 +11,7 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 - Antes de dar por terminado un cambio en `.gsc` o `.csc`, comprobar que no exista ningún `? :` en `scripts/zm/`.
 
 ## Integración de Scripts y Radiant
+- **Diseño clásico estilo Kino der Toten:** mantener las mecánicas principales (como la apertura del Pack-a-Punch o el acceso a perks) simples y ligadas directamente a la electricidad (`power_on`), reservando mecánicas multipaso (como los Cristales de Éter) para recompensas opcionales o pasos del Easter Egg.
 - Todo nuevo módulo `.gsc` o `.csc` añadido en `scripts/zm/` debe registrarse con `scriptparsetree,scripts/zm/<archivo>` en `zone_source/zm_montecalo.zone`.
 - Las inicializaciones en `scripts/zm/zm_montecalo.gsc` deben respetar el orden de carga de Treyarch respecto a `zm_usermap::main()` y `zm_zonemgr::manage_zones()`.
 - Cuando se añada o modifique algún `targetname`, `script_flag` o tipo de entidad requerido en Radiant, actualizar `RADIANT_CHECKLIST.md`.
