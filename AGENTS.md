@@ -18,6 +18,7 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 - **Assets custom vs. nativos de BO3:** Reservar las exportaciones de Blender (`MONTECALO.blend`) para el graybox del trazado y los elementos identificativos del circuito real de Montecalo (`https://maps.app.goo.gl/W8uqh5Huys8PSYg16`: Bar, carteles, puente, boxes/carpas). Para props genéricos estéticos (árboles, vegetación, neumáticos, farolas, mobiliario), usar siempre modelos y materiales nativos de BO3 Radiant.
 - **Consistencia de nombre del mapa:** El nombre de la carpeta en `usermaps/<mapa>` debe coincidir exactamente con `zone_source/<mapa>.zone`, `scripts/zm/<mapa>.gsc/.csc`, `sound/zoneconfig/<mapa>.szc` y `map_source/zm/<mapa>.map`. No renombrar la carpeta sin planificar el renombrado de esos archivos (nota: la carpeta actual es `zm_montecalo` mientras los archivos base siguen como `zm_montecalo` hasta unificarlo).
 - **Generadores de texturas en `build_and_deploy.ps1`:** Siempre que se cree un script generador de texturas `.tif` (p. ej. `tools/entorno/gen_fence_wood.py`), debe integrarse en `tools/build_and_deploy.ps1` para que compruebe si faltan los `.tif` en `texture_assets/zm_montecalo/` y los regenere automáticamente antes de enlazar. Si un generador de texturas deja de usarse, eliminar tanto el script como su llamada en `tools/build_and_deploy.ps1`.
+- **Cascada tras regenerar `01_Suelo_Jugable`:** cualquier cambio en los Terrain Patches (`generate_playable_ground_and_clips.py`) obliga a re-ejecutar `gen_fase2.py`, `gen_lighting.py`, `gen_fase3_1.py`, `gen_fase3_2.py`, `gen_fase3_3.py` y `hide_helper_layers.py` antes de sincronizar y compilar (`-CompileMap`), para reasentar escombros, zonas, luces y mecánicas sobre las nuevas cotas `Z`.
 
 ## Git y Artefactos de Compilación
 - Nunca hacer `git add` ni subir artefactos generados por el Linker o compilador (`zone/`, `zone_source/all/`, `zone_source/loc/`, `zone_source/english/`, `english/`, `*.ff`, `*.xpak`, `*.ipak`, `*.sabl`, `*.sabs`, `*.d3dbsp`, `share/`) ni assets pesados sin procesar (`*.blend*`, `*.fbx`, `*.psd`, `*.wav`, etc.).
@@ -44,5 +45,5 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 
 ## Flujo de ramas
 - Antes de abrir un PR a `main`, hacer `git fetch` y fusionar `origin/main` en la rama; ante conflictos de scripts, conservar la versión más completa de `main` y aplicar encima el renombrado.
-- Los comandos git que escriben en `.git` (checkout, merge, commit, push, fetch) requieren bypass del sandbox.
+- Los comandos git que escriben en `.git` (`checkout`, `merge`, `commit`, `push`, `fetch`), `gh` CLI, `blender.exe` y los scripts que escriben en `BO3_ROOT` requieren `BypassSandbox: true`.
 - Comprobar `git branch --show-current` antes de trabajar: la rama puede haber cambiado.
