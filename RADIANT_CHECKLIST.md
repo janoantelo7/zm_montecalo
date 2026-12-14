@@ -42,7 +42,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por cristal ya roto), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% oleada de `+250` pts para todo el equipo. El último cristal siempre suelta Max Ammo. Al destruir todos, se activa `pap_unlocked`. |
+| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por cristal ya roto), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% oleada de `+250` pts para todo el equipo. El último cristal siempre suelta Max Ammo. Al destruir todos, se activa `crystals_destroyed` (paso 1 del Easter Egg). |
 
 **Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca 3 cristales (2 en `curva_sur_zone`, 1 en `recta_meta_zone`) pegados a barreras, con `script_count` 1, 2 y 3. Modelo provisional: `p7_sin_rock_park_01_cluster_a` (roca nativa con colisión; las Mod Tools no traen ningún xmodel de cristal). Se cambia en `crystal_model` de `tools/fase3/fase3_1_config.json`, y el modelo nuevo tiene que tener **colisión**: sin ella las balas lo atraviesan y el cristal no se puede romper. Ver `docs/FASE3_1_GUIA.md`.
 
@@ -54,7 +54,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | :--- | :--- | :--- | :--- | :--- |
 | **Interruptor de Electricidad** | Prefab estándar `power_switch` | *(del prefab)* | Activa el flag global `power_on` | Requerido para focos, trampa, compuerta PaP y extracción. |
 | **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Al activarse `power_on` barren en bucle **90° de arco centrados** en la orientación que tienen en Radiant (de −45° a +45° en Yaw). Orienta el foco hacia el centro de lo que tiene que iluminar. Es solo el modelo: no lleva luz real (una luz de Radiant no gira con él). |
-| **Compuerta del Pack-a-Punch** | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Se abre automáticamente cuando están activos **ambos** flags: `power_on` y `pap_unlocked`. Pueden ser varias piezas con el mismo `targetname`: se mueven todas a la vez. Solo los `script_brushmodel` (con `DYNAMICPATH 1`) reconectan el NavMesh al abrirse. |
+| **Compuerta del Pack-a-Punch** | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Se abre automáticamente al activar `power_on` (estilo clásico). Pueden ser varias piezas con el mismo `targetname`: se mueven todas a la vez. Solo los `script_brushmodel` (con `DYNAMICPATH 1`) reconectan el NavMesh al abrirse. |
 
 **Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` añade (capa `000_Global/09_Fase3_Mecanicas`):
 - Una **torre de vigilancia** de brushes (4 patas de madera, plataforma de chapa a 256 u., clip alrededor) en `curva_sur_zone`, con el foco `p7_zm_der_light_spot_housing` encima mirando a la pista.
@@ -96,7 +96,7 @@ Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_s
 
 | Paso | Elemento | Tipo de Entidad | `targetname` | Propiedades | Detalles |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | Cristales de Éter Oscuro | `script_model` | `aether_crystal` | Ver sección 2 | Se completa con el flag `pap_unlocked` (al romper el último cristal). Nada nuevo que colocar. |
+| **1** | Cristales de Éter Oscuro | `script_model` | `aether_crystal` | Ver sección 2 | Se completa con el flag `crystals_destroyed` (al romper el último cristal). Nada nuevo que colocar. |
 | **2** | Interruptor de electricidad | Prefab `power_switch` | *(del prefab)* | — | Se completa con el flag `power_on`. Nada nuevo que colocar. |
 | **3** | Baliza 1 | `trigger_use` | `eegg_beacon` | `script_int` = `1` | **Nueva.** Hay que activarlas en orden 1 → 2 → 3; fuera de orden suena "sin dinero" y no pasa nada. Coloca un modelo (antena/baliza) junto a cada trigger. |
 | **3** | Baliza 2 | `trigger_use` | `eegg_beacon` | `script_int` = `2` | **Nueva.** |
@@ -123,7 +123,7 @@ Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_s
 **Comandos de desarrollo** (solo con `developer 1`, en la consola del juego):
 - `/set montecalo_dev_points 50000`: da puntos a todos los jugadores.
 - `/set montecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
-- `/set montecalo_dev_crystals 1`: activa `pap_unlocked`.
+- `/set montecalo_dev_crystals 1`: activa `crystals_destroyed`.
 - `/set montecalo_dev_exfil_fast 1`: el aguante de la extracción dura 20 s en vez de 90 (lo lee `_zm_montecalo_ending.gsc` al pagar).
 
 ---

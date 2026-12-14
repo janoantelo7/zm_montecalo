@@ -26,9 +26,9 @@
 
 function init()
 {
-	if ( !level flag::exists( "pap_unlocked" ) )
+	if ( !level flag::exists( "crystals_destroyed" ) )
 	{
-		level flag::init( "pap_unlocked" );
+		level flag::init( "crystals_destroyed" );
 	}
 
 	level.montecalo_crystals_total = 0;
@@ -45,9 +45,9 @@ function private watch_crystals()
 	a_crystals = GetEntArray( "aether_crystal", "targetname" );
 	if ( !isdefined( a_crystals ) || a_crystals.size == 0 )
 	{
-		// Sin cristales colocados en Radiant (p.ej. blockout temprano) el PaP
-		// quedaria bloqueado para siempre: lo desbloqueamos directamente.
-		level flag::set( "pap_unlocked" );
+		// Sin cristales colocados en Radiant (p.ej. blockout temprano) el paso
+		// del Easter Egg quedaria bloqueado: lo marcamos como completado.
+		level flag::set( "crystals_destroyed" );
 		return;
 	}
 
@@ -112,15 +112,8 @@ function private crystal_think()
 
 	if ( b_last )
 	{
-		level flag::set( "pap_unlocked" );
-		if ( level flag::get( "power_on" ) )
-		{
-			IPrintLnBold( "Energia del Eter canalizada: compuerta del Pack-a-Punch desbloqueada" );
-		}
-		else
-		{
-			IPrintLnBold( "Energia del Eter canalizada: activa la electricidad para abrir el Pack-a-Punch" );
-		}
+		level flag::set( "crystals_destroyed" );
+		IPrintLnBold( "Todos los cristales de Eter Oscuro destruidos!" );
 	}
 }
 
@@ -129,7 +122,7 @@ function private crystal_think()
 //   40% puntos para quien lo rompe (crecen con el progreso)
 //   35% power-up (full_ammo / double_points / insta_kill / carpenter; nuke raro)
 //   25% "oleada de Eter": puntos para todo el equipo
-//   Ultimo cristal: siempre suelta Max Ammo ademas de desbloquear el PaP.
+//   Ultimo cristal: siempre suelta Max Ammo y completa el paso de cristales del EE.
 //*****************************************************************************
 
 function private grant_crystal_reward( e_player, v_origin, n_destroyed, b_last )

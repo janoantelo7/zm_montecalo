@@ -111,7 +111,7 @@ function main()
 	// Recompensa del Easter Egg: registra el gancho antes de lanzar el Easter Egg
 	zm_montecalo_eegg_reward::init();
 
-	// Easter Egg: despues de los modulos cuyos flags usa (pap_unlocked, exfil)
+	// Easter Egg: despues de los modulos cuyos flags usa (crystals_destroyed, exfil)
 	zm_montecalo_eegg::init();
 }
 

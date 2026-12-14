@@ -327,7 +327,7 @@ function private cleanup_server_hud_on_end()
 	stop_exfil_countdown();
 }
 
-// --- 1) Cristales de Eter Oscuro (X/Y) + Electricidad / Pack-a-Punch ---------
+// --- 1) Electricidad / Pack-a-Punch ------------------------------------------
 
 function private objective_hud_think()
 {
@@ -337,63 +337,24 @@ function private objective_hud_think()
 
 	while ( isdefined( level.montecalo_hud_objective ) )
 	{
-		n_total = 0;
-		if ( isdefined( level.montecalo_crystals_total ) )
-		{
-			n_total = level.montecalo_crystals_total;
-		}
-
-		n_destroyed = 0;
-		if ( isdefined( level.montecalo_crystals_destroyed ) )
-		{
-			n_destroyed = level.montecalo_crystals_destroyed;
-		}
-
 		b_power = false;
 		if ( level flag::exists( "power_on" ) && level flag::get( "power_on" ) )
 		{
 			b_power = true;
 		}
 
-		b_pap = false;
-		if ( level flag::exists( "pap_unlocked" ) && level flag::get( "pap_unlocked" ) )
-		{
-			b_pap = true;
-		}
-
 		str_text = "";
 		v_color = ( 0.85, 0.85, 0.85 );
 
-		if ( n_total > 0 )
+		if ( b_power )
 		{
-			if ( !b_pap )
-			{
-				str_text = "Cristales de Eter: " + n_destroyed + "/" + n_total;
-				v_color = ( 0.80, 0.48, 1.0 );
-			}
-			else if ( !b_power )
-			{
-				str_text = "Cristales: " + n_total + "/" + n_total + " - Activa la Electricidad";
-				v_color = ( 1.0, 0.78, 0.25 );
-			}
-			else
-			{
-				str_text = "Pack-a-Punch disponible";
-				v_color = ( 0.22, 0.92, 0.72 );
-			}
+			str_text = "Pack-a-Punch disponible";
+			v_color = ( 0.22, 0.92, 0.72 );
 		}
 		else
 		{
-			if ( b_power )
-			{
-				str_text = "Electricidad: Activa";
-				v_color = ( 0.22, 0.92, 0.72 );
-			}
-			else
-			{
-				str_text = "Electricidad: Desactivada";
-				v_color = ( 0.90, 0.68, 0.28 );
-			}
+			str_text = "Electricidad: Desactivada";
+			v_color = ( 0.90, 0.68, 0.28 );
 		}
 
 		if ( str_text != str_last )

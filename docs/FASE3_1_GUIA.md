@@ -18,9 +18,9 @@ Todo va en la capa nueva `000_Global/09_Fase3_Mecanicas`, así se puede ocultar 
 **Número de cristales: 3** (decidido por Álvaro el 13-dic).
 
 Cómo funciona en partida:
-1. Al romper los 3 cristales se activa `pap_unlocked`. El último cristal siempre suelta Max Ammo.
+1. Al romper los 3 cristales se activa `crystals_destroyed` (Paso 1 del Easter Egg). El último cristal siempre suelta Max Ammo.
 2. Cuando hay electricidad (`power_on`), el foco empieza a barrer 90° de arco a izquierda y derecha de donde mira.
-3. Con `power_on` **y** `pap_unlocked`, la compuerta se hunde 136 u. en el suelo en 2,5 s y los zombis ya pueden pasar.
+3. Con `power_on`, la compuerta del Pack-a-Punch se hunde 136 u. en el suelo en 2,5 s y los zombis ya pueden pasar (no requiere romper los cristales).
 
 Las posiciones son una propuesta. Para moverlas, cambia `target` en `tools/fase3/fase3_1_config.json` y vuelve a ejecutar el script: busca solo el sitio libre más cercano dentro de la zona.
 
@@ -65,10 +65,9 @@ Lo de siempre (ver `docs/ESTADO_MAPA_RADIANT.md` §7): **compilar el mapa con Na
 
 - [ ] Disparar y acuchillar cada cristal: se rompe con un sonido, sale el mensaje `(n/3)` y una recompensa.
 - [ ] El tercer cristal suelta Max Ammo y avisa de que falta la electricidad (o de que la compuerta ya se abre).
-- [ ] Antes de eso, el PaP no se alcanza a través del anillo. **Ojo**: comprobar que no se puede usar el PaP desde fuera del anillo; si se puede, subir `"half"`.
-- [ ] Al encender la luz, el foco barre de lado a lado.
-- [ ] Con luz y los 3 cristales rotos, la compuerta baja, y los zombis y los jugadores pasan sin quedarse atascados.
-- [ ] Atajo de prueba: `/set montecalo_dev_crystals 1` activa `pap_unlocked` sin romper cristales.
+- [ ] Antes de activar la electricidad, el PaP no se alcanza a través del anillo. **Ojo**: comprobar que no se puede usar el PaP desde fuera del anillo; si se puede, subir `"half"`.
+- [ ] Al encender la luz, el foco barre de lado a lado y la compuerta del PaP baja (los zombis y los jugadores pasan sin quedarse atascados).
+- [ ] Atajo de prueba: `/set montecalo_dev_crystals 1` activa `crystals_destroyed` sin romper cristales.
 
 ## Pendiente de decidir
 

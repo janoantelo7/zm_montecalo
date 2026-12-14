@@ -12,11 +12,6 @@
 
 function init()
 {
-	if ( !level flag::exists( "pap_unlocked" ) )
-	{
-		level flag::init( "pap_unlocked" );
-	}
-
 	level thread watch_power_events();
 	level thread watch_pap_gate();
 }
@@ -61,8 +56,8 @@ function private spotlight_sweep_think()
 
 function private watch_pap_gate()
 {
-	// La compuerta del Pack-a-Punch requiere electricidad y todos los cristales destruidos
-	level flag::wait_till_all( array( "power_on", "pap_unlocked" ) );
+	// La compuerta del Pack-a-Punch se abre al activar la electricidad (estilo clasico)
+	level flag::wait_till( "power_on" );
 
 	a_gates = GetEntArray( "pap_gate", "targetname" );
 	if ( !isdefined( a_gates ) || a_gates.size == 0 )

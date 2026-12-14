@@ -27,7 +27,7 @@
 //     (log en consola) pero el mapa sigue funcionando con normalidad.
 //
 // Pasos actuales:
-//   1. Destruir todos los cristales de Eter Oscuro (flag "pap_unlocked").
+//   1. Destruir todos los cristales de Eter Oscuro (flag "crystals_destroyed").
 //   2. Activar la electricidad (flag "power_on").
 //   3. Activar las 3 balizas (trigger_use "eegg_beacon", script_int 1..3, en orden).
 //   4. Sobrevivir 1 ronda completa con alguien junto al helicoptero
@@ -136,13 +136,13 @@ function private wait_for_flag( str_flag )
 
 //*****************************************************************************
 // PASO 1 - Cristales de Eter Oscuro (_zm_montecalo_crystals.gsc)
-// "pap_unlocked" se activa al romper el ultimo cristal (o directamente si el
+// "crystals_destroyed" se activa al romper el ultimo cristal (o directamente si el
 // mapa no tiene cristales colocados).
 //*****************************************************************************
 
 function private step_destroy_crystals()
 {
-	return wait_for_flag( "pap_unlocked" );
+	return wait_for_flag( "crystals_destroyed" );
 }
 
 //*****************************************************************************

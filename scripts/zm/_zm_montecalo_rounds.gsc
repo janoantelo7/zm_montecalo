@@ -177,7 +177,7 @@ function private trigger_miniboss_hook()
 //                                       los modulos Montecalo: focos, trampa,
 //                                       compuerta PaP, extraccion; las perks
 //                                       siguen necesitando el interruptor real)
-//   /set montecalo_dev_crystals 1   -> desbloquea el PaP (pap_unlocked)
+//   /set montecalo_dev_crystals 1   -> completa los cristales del EE (crystals_destroyed)
 //*****************************************************************************
 
 /#
@@ -210,9 +210,9 @@ function private dev_commands_think()
 		if ( GetDvarInt( "montecalo_dev_crystals" ) > 0 )
 		{
 			SetDvar( "montecalo_dev_crystals", "0" );
-			if ( level flag::exists( "pap_unlocked" ) )
+			if ( level flag::exists( "crystals_destroyed" ) )
 			{
-				level flag::set( "pap_unlocked" );
+				level flag::set( "crystals_destroyed" );
 			}
 		}
 
