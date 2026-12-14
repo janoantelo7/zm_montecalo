@@ -2,7 +2,7 @@
 
 Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD / `RADIANT_CHECKLIST.md` si afecta a ellos), para que los dos sepamos qué hay en el `.map` sin tener que abrir Radiant.
 
-Última actualización: 2026-12-13 (rama `feat/fase3-2-3-build-textures`: aplicadas Fase 3.2 — trampa eléctrica de la chicane y terminal de Desafíos — y Fase 3.3 — extracción en helicóptero — al `.map`, e integrada la regeneración automática de texturas `.tif` y el orden `-UpdateGdt` → `-CompileMap` en `tools/build_and_deploy.ps1`).
+Última actualización: 2026-12-14 (rama `fix/issue-27-ground-terrain`, Issue #27): regenerado `000_Global/01_Suelo_Jugable` a 128 Terrain Patches 17×17 (malla global 257×129, paso ~19.5×18.0 u., `UV_SCALE = 8.0`) muestreando solo pista/pit/pianos con inpainting armónico y suavizado laplaciano acotado (eliminando los saltos hacia `1GRASS1` y los dientes de sierra), y reasentados los generadores Fase 2 y Fase 3 sobre el nuevo suelo.
 
 ---
 
@@ -11,7 +11,7 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | Capa | Contenido | Cómo se genera |
 | :--- | :--- | :--- |
 | `000_Global/00_Graybox_Ref` (`hidden ignore`) | 5 XModels graybox del Bloque 1 (solo referencia, no se compilan) | `tools/blender/export_block1_graybox.py` |
-| `000_Global/01_Suelo_Jugable` | 32 Terrain Patches 9×9 (25 asfalto + 7 césped), `X -2048..2944`, `Y -2432..-128` | `tools/blender/generate_playable_ground_and_clips.py` |
+| `000_Global/01_Suelo_Jugable` | 128 Terrain Patches 17×17 (91 asfalto + 37 césped; malla 257×129 de ~19.5×18.0 u., `UV_SCALE = 8.0`, inpainting armónico sin caídas a `1GRASS1` y suavizado acotado), `X -2048..2944`, `Y -2432..-128` | `tools/blender/generate_playable_ground_and_clips.py` |
 | `000_Global/01_Colisiones_Clip` | 5 clips base (4 muros perimetrales + cartel del cordón) **+ 3840 clips de alta precisión (Fase 1 + 2.5 + valla de madera)** | base: `generate_playable_ground_and_clips.py`; Fase 1/2.5: `tools/fase1/gen_fase1_clips.py` |
 | `000_Global/02_Edificios` | `mc_bldg_cartel_bar`, `mc_bldg_cartel_cordon`, `mc_bldg_placa_montecalo`, `mc_bldg_bridge`, `mc_bldg_box_west`, `mc_bldg_box_east` | `export_block2_buildings.py` |
 | `000_Global/03_Barreras` | 9 XModels de barreras (`BulletCollisionLOD None`: la colisión la dan los clips; recortados en puertas 3/6, Bar y 3 barricadas sur). **Desde el 13-dic, `mc_barr_fence_a/b/c` ya no tienen malla ni postes metálicos** (solo muro de hormigón y publicidad) + 3 XModels de **valla de tablones de madera** `mc_env_fence_wood_a/b/c` (norte, oeste, sur) | `export_block3_barriers.py` + `tools/fase2/cut_barriers.py`; valla: `tools/entorno/gen_fence_wood.py` |
