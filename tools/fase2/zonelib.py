@@ -26,7 +26,7 @@ MAP_PATH = os.path.join(BO3, 'map_source', 'zm', 'zm_montecalo.map')
 CFG = json.load(open(os.path.join(HERE, 'fase2_config.json'), encoding='utf-8-sig'))
 
 C = 8.0
-X0, X1, Y0, Y1 = -2048, 2944, -2432, -128
+X0, X1, Y0, Y1 = -2672, 2944, -2432, 448
 NX = int((X1 - X0) / C); NY = int((Y1 - Y0) / C)
 XS = X0 + (np.arange(NX) + .5) * C; YS = Y0 + (np.arange(NY) + .5) * C
 GX, GY = np.meshgrid(XS, YS)

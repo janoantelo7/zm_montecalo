@@ -4,7 +4,7 @@
   "zone": "carretera_heli_zone",
   "wreck": {
     "target": [2560, -560],
-    "yaw": 200,
+    "yaw": 170,
     "clear": 150,
     "material": "metal_charred",
     "trim": "t7_metal_black_trim_01",

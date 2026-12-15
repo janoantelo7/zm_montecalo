@@ -36,9 +36,9 @@ LAYER = '000_Global/01_Colisiones_Clip'
 BEGIN = '// === BEGIN_AUTO_MONTECALO_FASE1_CLIPS ==='
 END = '// === END_AUTO_MONTECALO_FASE1_CLIPS ==='
 
-# Area jugable = interior de los muros clip perimetrales
-PLAY_X = (-2048.0, 2944.0)
-PLAY_Y = (-2432.0, -128.0)
+# Area jugable = interior de los muros clip perimetrales (incluye carretera perimetral Zona 5)
+PLAY_X = (-2672.0, 2944.0)
+PLAY_Y = (-2432.0, 448.0)
 
 CELL = 8.0          # resolucion de la planta
 FILL = 0.78         # relleno minimo del rectangulo orientado (Fase 2.5: evita muros invisibles en esquinas/curvas)

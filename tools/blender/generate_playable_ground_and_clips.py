@@ -26,6 +26,7 @@ Uso desde PowerShell:
 
 import os
 import re
+import sys
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -35,17 +36,21 @@ WORKSPACE_DIR = os.path.abspath(os.path.join(os.path.dirname(BLEND_PATH), "..", 
 BO3_ROOT = os.path.abspath(os.path.join(WORKSPACE_DIR, "..", ".."))
 MAP_PATH = os.path.join(BO3_ROOT, "map_source", "zm", "zm_montecalo.map")
 
-# Area jugable del circuito (cubre 1ROAD0..5, 1PIT0, BAR, BOX, puente y curvas)
-X_MIN, X_MAX = -2048.0, 2944.0
-Y_MIN, Y_MAX = -2432.0, -128.0
-TILES_X = 16
-TILES_Y = 8
+sys.path.insert(0, os.path.join(WORKSPACE_DIR, "tools", "entorno"))
+import north_road_geom as NRG  # noqa: E402
+
+# Area jugable del circuito + carretera perimetral norte-oeste (Zona 5)
+# Mantiene paso exacto de 312x288 u./parche (+2 tiles al oeste, +2 tiles al norte)
+X_MIN, X_MAX = -2672.0, 2944.0
+Y_MIN, Y_MAX = -2432.0, 448.0
+TILES_X = 18
+TILES_Y = 10
 PATCH_VERTS = 17  # 17x17 vertices por parche (16x16 quads)
 Z_OFFSET = 0.5    # +0.5 u. sobre el graybox para evitar z-fighting al previsualizar
 UV_SCALE = 8.0    # Densidad UV estandar de BO3 (texels/unidad)
 
 # Parametros de inpainting armonico (SOR) y suavizado laplaciano acotado
-SOR_ITERS = 1000
+SOR_ITERS = 1200
 SOR_OMEGA = 1.85
 SMOOTH_ITERS = 2
 SMOOTH_ALPHA = 0.35
@@ -53,6 +58,7 @@ ROAD_CLAMP = 1.5
 
 MAT_ASPHALT = "t7_asphalt_damaged_dark_wet_nw"
 MAT_GRASS = "t7_grass_lawn_medium_small_green"
+MAT_FOREST = "t7_dirt_grassy_forest_ground"
 
 # Solo pista, pitlane y pianos (excluye 1GRASS*, TERRAPLEN_RECTA y Terrain para evitar caidas y n-gons)
 ROAD_OBJECTS = [
@@ -219,6 +225,23 @@ def generate_blocks():
             z_next,
         )
 
+    # Proyectar malla sobre la carretera norte-oeste (Zona 5) para talud arbolado y materiales
+    road_pts, _rtang, road_out_n, road_s = NRG.sample_centerline(32)
+    gx_m, gy_m = np.meshgrid(xs, ys)
+    signed_d, abs_d, nearest_s = NRG.project_grid_to_road(gx_m, gy_m, road_pts, road_out_n, road_s)
+
+    # Elevar suavemente el talud boscoso exterior SOLO fuera del clip de la carretera (d > BANK_START_OFF)
+    # y fuera de la pista interior (~fixed). En el extremo sur-oeste (Y < -1250), atenuar hacia 0.
+    end_fade = np.clip((gy_m - (-1450.0)) / 300.0, 0.0, 1.0)
+    bank_t = np.clip((signed_d - NRG.BANK_START_OFF) / NRG.BANK_RAMP_W, 0.0, 1.0)
+    bank_smooth = bank_t * bank_t * (3.0 - 2.0 * bank_t)
+    # Solo aplicar talud en el flanco exterior de la carretera (signed_d > BANK_START_OFF, sin corte brusco)
+    bank_mask = (~fixed) & (signed_d > NRG.BANK_START_OFF)
+    z_fill = z_fill + np.where(bank_mask, NRG.BANK_MAX_H * bank_smooth * end_fade, 0.0)
+
+    road_corridor = (~fixed) & (abs_d <= NRG.ROAD_HALF_W) & (nearest_s <= road_s[-1] - 10.0)
+    forest_bank = bank_mask & (signed_d > NRG.BANK_START_OFF + 20.0)
+
     dx_step = float(np.max(np.abs(np.diff(z_fill, axis=1))))
     dy_step = float(np.max(np.abs(np.diff(z_fill, axis=0))))
     zp = np.pad(z_fill, 1, mode="edge")
@@ -234,6 +257,7 @@ def generate_blocks():
     patch_idx = 0
     asphalt_tiles = 0
     grass_tiles = 0
+    forest_tiles = 0
 
     for ty_i in range(TILES_Y):
         y0 = Y_MIN + ty_i * tile_h
@@ -246,6 +270,8 @@ def generate_blocks():
 
             grid_z = {}
             road_hits = 0
+            north_road_hits = 0
+            forest_hits = 0
             for col in range(PATCH_VERTS):
                 iy = iy_top - col
                 for row in range(PATCH_VERTS):
@@ -253,11 +279,18 @@ def generate_blocks():
                     grid_z[(col, row)] = float(z_fill[iy, ix])
                     if fixed[iy, ix]:
                         road_hits += 1
+                    if road_corridor[iy, ix]:
+                        north_road_hits += 1
+                    if forest_bank[iy, ix]:
+                        forest_hits += 1
 
-            # Si al menos ~17% del parche (50/289 vertices) toca pista/pit/piano, asignar asfalto
-            if road_hits >= 50:
+            # Si toca pista/pit/piano o la carretera perimetral norte-oeste, asignar asfalto
+            if road_hits >= 50 or north_road_hits >= 40:
                 mat = MAT_ASPHALT
                 asphalt_tiles += 1
+            elif forest_hits >= 90:
+                mat = MAT_FOREST
+                forest_tiles += 1
             else:
                 mat = MAT_GRASS
                 grass_tiles += 1
@@ -267,7 +300,7 @@ def generate_blocks():
 
     print(
         f"[GROUND] Generados {patch_idx} Terrain Patches {PATCH_VERTS}x{PATCH_VERTS} "
-        f"({asphalt_tiles} asfalto, {grass_tiles} cesped)"
+        f"({asphalt_tiles} asfalto, {grass_tiles} cesped, {forest_tiles} bosque)"
     )
     print(
         f"[GROUND] Malla {NX}x{NY}: residual_inpaint={max_residual:.4f}u | "
@@ -326,6 +359,33 @@ def inject_into_map(generated_text):
         if close_ent0 == -1:
             raise RuntimeError("No se encontro el cierre '}' de entity 0")
         text = text[:close_ent0] + generated_text + "\n" + text[close_ent0:]
+
+    # Asegurar que el skybox, los volumenes tecnicos y la reflection_probe cubran X_MIN=-2672..2944, Y=-2432..448
+    # Skybox oeste: -2464 / -2400 -> -3164 / -3100 (solo en cabecera antes del terreno)
+    hdr_end = text.find(BEGIN_MARKER)
+    if hdr_end != -1:
+        hdr = text[:hdr_end]
+        hdr = hdr.replace("( -2464 ", "( -3164 ").replace("( -2400 ", "( -3100 ")
+        text = hdr + text[hdr_end:]
+    # Volumenes tecnicos (volume_sun, umbra_volume, volume_fpstool): cara oeste -2250 -> -2950
+    for vol_tex in ("sun_volume", "umbra_volume", "volume_fpstool"):
+        text = re.sub(
+            rf"([^\n]*-2250[^\n]*{vol_tex}[^\n]*)",
+            lambda m: m.group(1).replace("-2250", "-2950"),
+            text,
+        )
+    # reflection_probe: ampliar caja para incluir la carretera norte-oeste
+    probe_pat = re.compile(
+        r'(\{[^\}]*guid "\{DFF2674E-2853-4ED2-BECD-BEEEC244455E\}"[^\}]*\})',
+        re.DOTALL,
+    )
+    def _expand_probe(m):
+        blk = m.group(1)
+        blk = re.sub(r'"origin" "[^"]+"', '"origin" "150 -1000 300"', blk)
+        blk = re.sub(r'"size_min" "[^"]+"', '"size_min" "2950 1550 450"', blk)
+        blk = re.sub(r'"size_max" "[^"]+"', '"size_max" "2950 1550 600"', blk)
+        return blk
+    text = probe_pat.sub(_expand_probe, text, count=1)
 
     with open(MAP_PATH, "w", encoding="utf-8", newline="\r\n") as fh:
         fh.write(text)

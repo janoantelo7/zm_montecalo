@@ -96,9 +96,9 @@ INTERMISSION_B = ((2750, -450, 500), (700, -1150, 220))    # camara -> mira al p
 
 # Un unico reflection_probe en caja (box=1, como exige Radiant) que cubre todo el circuito.
 # El del template (caja de 144 u en 4,4,132) daba 'Invalid Setup' y abortaba la iluminacion.
-PROBE_ORIGIN = (450, -1300, 300)
-PROBE_SIZE_MIN = (2600, 1250, 450)   # hacia -X, -Y, -Z desde el origen
-PROBE_SIZE_MAX = (2600, 1250, 600)   # hacia +X, +Y, +Z
+PROBE_ORIGIN = (150, -1000, 300)
+PROBE_SIZE_MIN = (2950, 1550, 450)   # hacia -X, -Y, -Z desde el origen
+PROBE_SIZE_MAX = (2950, 1550, 600)   # hacia +X, +Y, +Z
 PROBES = []                          # probes extra (x, y) si hicieran falta
 PROBE_HEIGHT = 128
 

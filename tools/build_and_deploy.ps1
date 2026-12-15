@@ -132,6 +132,15 @@ $TextureGenerators = @(
             "mc_img_farola_led_on_c.tif",
             "mc_img_farola_led_off_c.tif"
         )
+    },
+    @{
+        Name    = "Troncos carretera oeste (gen_north_road.py)"
+        Script  = "tools\entorno\gen_north_road.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_log_bark_c.tif",
+            "mc_img_log_end_c.tif"
+        )
     }
 )
 
