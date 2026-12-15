@@ -4,9 +4,12 @@ Sigue obligatoriamente todas las reglas técnicas y de flujo del proyecto defini
 
 @AGENTS.md
 
+## Lectura rápida al iniciar un hilo
+- **Empieza siempre por:** `@ESTADO.md` (resumen corto del estado actual; evita leer los documentos largos salvo que la tarea lo requiera).
+
 ## Skills y guías técnicas disponibles en el repositorio
 Cuando trabajes en alguna de estas áreas, consulta el archivo correspondiente antes de realizar cambios:
 - **Iluminación nocturna en Radiant (BO3 / `zm_factory`):** `.agents/skills/bo3-radiant-lighting/SKILL.md`
 - **Exportación Blender → BO3 Mod Tools:** `.agents/skills/blender-to-bo3/SKILL.md`
 - **Errores de Linker / GSC / sonido (`snd_convert`):** `.agents/skills/bo3-linker-troubleshooting/SKILL.md`
-- **Estado vivo del `.map`:** `docs/ESTADO_MAPA_RADIANT.md`
+- **Detalle completo del `.map`:** `docs/ESTADO_MAPA_RADIANT.md`

@@ -4,6 +4,8 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 
 # Reglas del Proyecto `zm_montecalo` (BO3 Mod Tools)
 
+> **Contexto rápido:** al iniciar un hilo nuevo, lee primero `ESTADO.md` (y actualízalo al terminar cambios importantes **manteniéndolo siempre en ≤40 líneas**: sustituye lo obsoleto en vez de acumular histórico). No abras `map_source/zm/zm_montecalo.map` entero ni leas `docs/ESTADO_MAPA_RADIANT.md`, `RADIANT_CHECKLIST.md` o el GDD completos salvo que la tarea lo requiera.
+
 ## Compilador GSC / CSC (Treyarch T7)
 - **Prohibido el operador ternario (`? :`)** en archivos `.gsc` y `.csc`: el compilador de BO3 no lo soporta y falla con `syntax error, unexpected TOKEN_CONDITIONAL`. Usar siempre bloques `if / else` estándar.
 - **Llamadas *dev-only* siempre en `/# ... #/`:** funciones como `PrintLn(...)` en `.gsc`/`.csc` deben ir envueltas en bloques `/# ... #/`; fuera de ellos el juego aborta al cargar con `Dev only calls must be wrapped in a devblock /#...#/`.
