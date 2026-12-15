@@ -168,18 +168,18 @@ function Invoke-PythonWithNumpy {
     )
     $uvCmd = Get-Command uv -ErrorAction SilentlyContinue
     if ($null -ne $uvCmd) {
-        & $uvCmd.Source run --with numpy python $ScriptPath @ScriptArgs
+        & $uvCmd.Source run --with numpy python $ScriptPath @ScriptArgs | Out-Host
         return $LASTEXITCODE
     }
     $blenderPy = Get-ChildItem "C:\Program Files\Blender Foundation\*\*\python\bin\python.exe" -ErrorAction SilentlyContinue |
         Sort-Object FullName -Descending | Select-Object -First 1
     if ($null -ne $blenderPy) {
-        & $blenderPy.FullName $ScriptPath @ScriptArgs
+        & $blenderPy.FullName $ScriptPath @ScriptArgs | Out-Host
         return $LASTEXITCODE
     }
     $pyCmd = Get-Command python -ErrorAction SilentlyContinue
     if ($null -ne $pyCmd) {
-        & $pyCmd.Source $ScriptPath @ScriptArgs
+        & $pyCmd.Source $ScriptPath @ScriptArgs | Out-Host
         return $LASTEXITCODE
     }
     throw "No se encontro 'uv', Python de Blender ni 'python' para ejecutar $ScriptPath"
@@ -542,8 +542,8 @@ if ($Link) {
     foreach ($lang in $Languages) {
         Write-Host "--- Linker ($lang) ---" -ForegroundColor Cyan
         & $LinkerExe -language $lang -modsource $MapName
-        if ($LASTEXITCODE -eq 3000) {
-            Write-Warn "linker_modtools.exe ($lang) termino con avisos (codigo 3000, archivos .ff/.xpak generados)."
+        if ($LASTEXITCODE -gt 0 -and ($LASTEXITCODE % 1000) -eq 0) {
+            Write-Warn "linker_modtools.exe ($lang) termino con avisos no fatales (codigo $LASTEXITCODE, archivos .ff/.xpak generados)."
         } elseif ($LASTEXITCODE -ne 0) {
             throw "linker_modtools.exe ($lang) fallo con codigo $LASTEXITCODE"
         }

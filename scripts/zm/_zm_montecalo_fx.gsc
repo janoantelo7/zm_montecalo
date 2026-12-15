@@ -1,8 +1,14 @@
+#using scripts\codescripts\struct;
 #using scripts\shared\clientfield_shared;
 #using scripts\shared\system_shared;
+#using scripts\shared\util_shared;
 
 #insert scripts\shared\shared.gsh;
 #insert scripts\shared\version.gsh;
+
+#precache( "fx", "smoke/fx_smk_line_25_black" );
+#precache( "fx", "fire/fx_fire_barrel_30x30" );
+#precache( "fx", "fire/fx_fire_barrel_embers_30x30" );
 
 #namespace zm_montecalo_fx;
 
@@ -20,7 +26,7 @@
 
 function autoexec __init__sytem__()
 {
-	system::register( "zm_montecalo_fx", &__init__, undefined, undefined );
+	system::register( "zm_montecalo_fx", &__init__, &__main__, undefined );
 }
 
 function __init__()
@@ -30,7 +36,43 @@ function __init__()
 	clientfield::register( "world", "montecalo_trap_active", VERSION_SHIP, 1, "int" );
 	clientfield::register( "world", "montecalo_exfil_state", VERSION_SHIP, 2, "int" );
 
+	level._effect[ "kart_engine_smoke" ]  = "smoke/fx_smk_line_25_black";
+	level._effect[ "kart_engine_fire" ]   = "fire/fx_fire_barrel_30x30";
+	level._effect[ "kart_engine_embers" ] = "fire/fx_fire_barrel_embers_30x30";
+
 	level thread watch_blood_moon();
+}
+
+function __main__()
+{
+	level thread spawn_kart_engine_fx();
+}
+
+function private spawn_kart_engine_fx()
+{
+	util::wait_network_frame();
+
+	a_structs = struct::get_array( "kart_engine_fx", "targetname" );
+	if ( !isdefined( a_structs ) || a_structs.size == 0 )
+	{
+		return;
+	}
+
+	foreach ( s_fx in a_structs )
+	{
+		e_anchor = Spawn( "script_model", s_fx.origin );
+		if ( !isdefined( e_anchor ) )
+		{
+			continue;
+		}
+		e_anchor SetModel( "tag_origin" );
+		PlayFXOnTag( level._effect[ "kart_engine_smoke" ], e_anchor, "tag_origin" );
+		if ( isdefined( s_fx.script_string ) && s_fx.script_string == "fire" )
+		{
+			PlayFXOnTag( level._effect[ "kart_engine_fire" ], e_anchor, "tag_origin" );
+			PlayFXOnTag( level._effect[ "kart_engine_embers" ], e_anchor, "tag_origin" );
+		}
+	}
 }
 
 function private watch_blood_moon()

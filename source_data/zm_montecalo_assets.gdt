@@ -2430,4 +2430,30 @@
 		"template" "material.template"
 		"usage" "interior wall"
 	}
+	"mc_env_infield_grass" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_infield_grass.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "t7_grass_lawn_medium_small_green_vibrant\r\n"
+		"noCastShadow" "1"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_infield_concrete" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_infield_concrete.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "t7_concrete_bare_weathered_01\r\n"
+		"noCastShadow" "1"
+		"scale" "1"
+		"type" "rigid"
+	}
 }
