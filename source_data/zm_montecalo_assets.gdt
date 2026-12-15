@@ -2388,4 +2388,46 @@
 		"scale" "1"
 		"type" "rigid"
 	}
+	"mc_img_bar_mural_c" ( "image.gdf" )
+	{
+		"arabicUnsafe" "0"
+		"baseImage" "texture_assets\\zm_montecalo\\mc_img_bar_mural_c.tif"
+		"clampU" "0"
+		"clampV" "0"
+		"colorSRGB" "0"
+		"compressionMethod" "compressed no alpha"
+		"coreSemantic" "sRGB3chAlpha"
+		"doNotResize" "0"
+		"forceStreaming" "0"
+		"fromAlpha" "0"
+		"germanUnsafe" "0"
+		"glossVarianceScale" "1"
+		"himipStreaming" "0"
+		"imageType" "Texture"
+		"japaneseUnsafe" "0"
+		"legallyApproved" "0"
+		"matureContent" "0"
+		"mipBase" "1/1"
+		"mipMask" ""
+		"mipMode" "Average"
+		"mipNorm" "0"
+		"noMipMaps" "0"
+		"noPicMip" "0"
+		"premulAlpha" "0"
+		"semantic" "diffuseMap"
+		"streamable" "1"
+		"textureAtlasColumnCount" "1"
+		"textureAtlasRowCount" "1"
+		"type" "image"
+	}
+	"mc_mat_bar_mural" ( "material.gdf" )
+	{
+		"colorMap" "mc_img_bar_mural_c"
+		"glossSurfaceType" "<custom>"
+		"materialCategory" "Geometry"
+		"materialType" "lit"
+		"surfaceType" "plaster"
+		"template" "material.template"
+		"usage" "interior wall"
+	}
 }
