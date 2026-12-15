@@ -10,7 +10,8 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 
 | Capa | Contenido | Cómo se genera |
 | :--- | :--- | :--- |
-| `000_Global/00_Graybox_Ref` (`hidden ignore`) | 5 XModels graybox del Bloque 1 (solo referencia, no se compilan) | `tools/blender/export_block1_graybox.py` |
+| `000_Global/00_Graybox_Ref` (`hidden ignore`) | 4 XModels graybox del Bloque 1 (carretera, hierba, terreno: solo referencia, no se compilan) | `tools/blender/export_block1_graybox.py` |
+| `000_Global/01_Pianos` *(15-dic)* | `mc_graybox_kerbs`: pianos azul/blanco del circuito (texturas `Retocado.png` / `Piano.dds` del Blender original). Antes estaba en `00_Graybox_Ref` y no se compilaba. `origin 0 0 2.5` para quedar sobre los Terrain Patches (sin colisión, se pisa el terreno) | `tools/entorno/place_kerbs.py` |
 | `000_Global/01_Suelo_Jugable` | 128 Terrain Patches 17×17 (91 asfalto + 37 césped; malla 257×129 de ~19.5×18.0 u., `UV_SCALE = 8.0`, inpainting armónico sin caídas a `1GRASS1` y suavizado acotado), `X -2048..2944`, `Y -2432..-128` | `tools/blender/generate_playable_ground_and_clips.py` |
 | `000_Global/01_Colisiones_Clip` | 5 clips base (4 muros perimetrales + cartel del cordón) **+ 3840 clips de alta precisión (Fase 1 + 2.5 + valla de madera)** | base: `generate_playable_ground_and_clips.py`; Fase 1/2.5: `tools/fase1/gen_fase1_clips.py` |
 | `000_Global/02_Edificios` | `mc_bldg_cartel_bar`, `mc_bldg_cartel_cordon`, `mc_bldg_placa_montecalo`, `mc_bldg_bridge`, `mc_bldg_box_west`, `mc_bldg_box_east` | `export_block2_buildings.py` |
