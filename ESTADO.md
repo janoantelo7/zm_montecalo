@@ -1,13 +1,13 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-15 (último commit en `main`: `7698d67`).
+> **Actualizado:** 2026-12-15 (rama activa: `feat/infield-surfaces-and-karts`, base `main`: `f86bfa2`).
 
 ## Qué está hecho y en `main`
 - **Terreno y clips (`01_Suelo_Jugable`, `01_Colisiones_Clip`):** 128 Terrain Patches 17×17 suavizados (Issue #27) + 3840 clips de precisión.
-- **Bar (`05_Interior_Bar`):** brushes nativos, puerta sur abierta, spawns dentro. **Rediseño 15-dic (rama `claude/project-thread-hsepqi`, sin compilar):** barra en L al fondo con encimera roja y chapa, mural damero `mc_mat_bar_mural` + 2 TVs, mesas junto a la cristalera, luces recolocadas.
-- **Pianos (`01_Pianos`, 15-dic, rama `claude/project-thread-hsepqi`):** `mc_graybox_kerbs` azul/blanco ya se compila (`tools/entorno/place_kerbs.py`, +2.5 u. sobre el suelo).
-- **Cartel Vimianzo (`mc_bldg_cartel_cordon`, 15-dic):** lona repuesta en el XMODEL_BIN (`tools/entorno/fix_cartel_cordon.py`).
+- **Bar (`05_Interior_Bar`):** rediseño real (PR #29: barra en L, mural `mc_mat_bar_mural` con logo oficial, 2 TVs, mesas, luces recolocadas).
+- **Pianos (`01_Pianos`) y Cartel Vimianzo:** `mc_graybox_kerbs` visible (`place_kerbs.py`) y lona repuesta en `mc_bldg_cartel_cordon` (PR #29).
+- **Césped, hormigón interior, karts y escalera Puerta 3 (`01_Infield`, `04_Entorno_Nativo`, rama `feat/infield-surfaces-and-karts`):** `place_infield_surfaces.py` (césped + hormigón con subdivisión adaptativa, corte recto Zona 2 y remate SW + 5 `mc_prop_kart_destroyed` con FX de humo/fuego en el motor en `_zm_montecalo_fx.gsc`), pianos a `+3.5 u.` (`place_kerbs.py`), y escalera metálica en Puerta 3 (`place_door3_stairs.py`, `debris_3` al pie). Compilado y desplegado.
 - **Barreras y valla de madera (`03_Barreras`):** `mc_env_fence_wood_a/b/c` con texturas autogeneradas en `build_and_deploy.ps1`.
 - **Fase 2 (`06_Fase2_Zonas`, `07_Iluminacion`):** 5 zonas, 7 escombros, 3 barricadas sur, perks, PaP (desbloqueado solo con electricidad, estilo Kino `34d62d1`), farolas y focos.
 - **Fase 3 aplicada al `.map` (`09`, `10`, `11`):** Cristales de Éter + torre + compuerta PaP (`gen_fase3_1.py`), trampa chicane + terminal Trials (`gen_fase3_2.py`), extracción en helicóptero (`gen_fase3_3.py`).

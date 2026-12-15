@@ -34,7 +34,7 @@ B_MARK = '// === BEGIN_AUTO_MONTECALO_KERBS ==='
 E_MARK = '// === END_AUTO_MONTECALO_KERBS ==='
 GUID = '{C479FC20-F5AF-11F1-9084-50BBB5EE4073}'   # el del misc_model original
 PREVIEW = os.path.join(HERE, 'kerbs_preview.png')
-CLEARANCE = 0.6      # u. minimas por encima del suelo para el 99 % de los vertices
+CLEARANCE = 1.6      # u. minimas por encima del suelo para el 99 % de los vertices (por encima del infield +0.85/+0.95)
 PCT = 1.0            # percentil de (piano - suelo) que se sube hasta CLEARANCE
 
 
