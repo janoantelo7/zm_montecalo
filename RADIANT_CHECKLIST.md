@@ -265,6 +265,14 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 ---
 
+## 14b. FX de Motores de Karts Destruidos (`_zm_montecalo_fx.gsc`)
+
+| Elemento | Tipo de Entidad | `targetname` | `script_string` | Detalles |
+| :--- | :--- | :--- | :--- | :--- |
+| **Emisor motor de kart** (x5, generado por `place_infield_surfaces.py`) | `script_struct` | `kart_engine_fx` | `"smoke"` o `"fire"` | Reproduce `smoke/fx_smk_line_25_black` en todos los structs y, si `script_string == "fire"`, añade `fire/fx_fire_barrel_30x30` + `fire/fx_fire_barrel_embers_30x30` sobre el bloque motor. |
+
+---
+
 ## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).

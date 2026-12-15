@@ -11,6 +11,11 @@ gfx_map,maps/zm/zm_montecalo.d3dbsp
 // Audio
 sound,zm_montecalo
 
+// FX ambiente (humo y fuego en motores de karts destruidos)
+fx,smoke/fx_smk_line_25_black
+fx,fire/fx_fire_barrel_30x30
+fx,fire/fx_fire_barrel_embers_30x30
+
 scriptparsetree,scripts/zm/zm_montecalo.gsc
 scriptparsetree,scripts/zm/zm_montecalo.csc
 scriptparsetree,scripts/zm/_zm_montecalo_zones.gsc
