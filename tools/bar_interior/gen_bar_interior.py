@@ -353,15 +353,22 @@ def ent_model(model, s, t, zz, yaw_off=0.0, scale=1.0, pitch=0.0, roll=0.0):
     ]
 
 
-def ent_light(name, s, t, zz, color="0.72 0.96 0.90", radius=220, stops=9.5, spot=True, fov_outer=115, fov_inner=45):
+def ent_light(name, s, t, zz, color="0.88 0.92 0.96", radius=220, stops=9.3, spot=True, fov_outer=115, fov_inner=48, shadows=True):
     x, y = W2(s, t)
     light_type = "PRIMARY_SPOT" if spot else "PRIMARY_OMNI"
-    # Bitmask oficial BO3 (zm_giant_light.map): 68 = SPOT+FALLOFF, 66 = OMNI+FALLOFF.
+    # Bitmask oficial BO3 (zm_giant_light.map):
+    #   con sombras:  68 = SPOT+FALLOFF, 66 = OMNI+FALLOFF
+    #   sin sombras:  84 = SPOT+FALLOFF+NOSHADOWMAP, 82 = OMNI+FALLOFF+NOSHADOWMAP
     # Sin culling_cutoff/culling_falloff para evitar apagados/encendidos al acercarse al Bar.
     # En PRIMARY_SPOT, omitir "angles" apunta hacia abajo (-Z).
-    spawnflags = "68" if spot else "66"
+    if shadows:
+        spawnflags = "68" if spot else "66"
+        noshadow = "0"
+    else:
+        spawnflags = "84" if spot else "82"
+        noshadow = "1"
     out = [
-        f'layer "{LAYER}"', '"classname" "light"', '"PRIMARY_NOSHADOWMAP" "0"', f'"_color" "{color}"',
+        f'layer "{LAYER}"', '"classname" "light"', f'"PRIMARY_NOSHADOWMAP" "{noshadow}"', f'"_color" "{color}"',
         '"animmode" "loop"', '"animscale" "1"', '"bulbRadius" "0.01"',
         '"def" "white_light"', '"dirSpan" "100 100 100"', '"exploderFade" "1"',
         f'"name" "{name}"', f'"origin" "{fmt(x)} {fmt(y)} {fmt(zz)}"', f'"radius" "{radius}"',
@@ -409,6 +416,9 @@ def entities():
     for s in range(int(SHELF_S0) + 8, int(SHELF_S1) - 6, 14):
         ents.append(ent_model(liquor[(k + 2) % 5], s, SHELF_T1 - 6, z + 62, yaw_off=(k * 41) % 360)); k += 1
     for s in range(int(SHELF_S0) + 14, int(SHELF_S1) - 6, 20):
+        # Deja libre el centro de balda_2 (s ~ 415) para el farol de tormenta
+        if abs(s - 415) < 12:
+            continue
         ents.append(ent_model(liquor[(k + 1) % 5], s, SHELF_T1 - 6, z + 84, yaw_off=(k * 29) % 360)); k += 1
     # Unas cuantas botellas mas en el mueble bajo del fondo
     for t in range(40, 120, 16):
@@ -441,30 +451,31 @@ def entities():
     ents.append(ent_model("p7_debris_trash_paper_04", 150, 110, z + 0.5, yaw_off=200))
     # Papelera en la esquina de la cristalera (esquina SO, al oeste de la puerta sur), como en el bar real
     ents.append(ent_model("p7_trashcan_metal_modern_paper", 22, 16, z, yaw_off=0))
-    # Iluminacion nocturna (calibrada a zm_factory + falloffdistance=12, ref. zm_giant_light.map):
-    # 3 focos LED PRIMARY_SPOT en el techo (apuntando hacia abajo, spawnflags=68) +
-    # 2 focos de obra en el suelo (PRIMARY_OMNI, spawnflags=66) sin culling_cutoff.
+    # Iluminacion nocturna interior (calibrada a zm_factory + falloffdistance=12, ref. zm_giant_light.map):
+    # - 3 focos LED empotrados en el techo (`p7_light_metal_recessed_led` + PRIMARY_SPOT hacia abajo, spawnflags=68)
+    # - 1 farol de tormenta (`p7_zm_der2_light_hurricane_lamp`) en la repisa superior de las bebidas detras de la barra
+    #   con luz calida PRIMARY_OMNI sin sombras (spawnflags=82) para que la jaula del farol no proyecte sombras duras.
+    # (Se quitan los antiguos focos de obra en el suelo cuyo soporte proyectaba sombra negra sobre la pared.)
     lights = (
-        ("bar_light_barra", 430, 180, "0.96 0.80 0.56", 215, 9.4),     # sobre el tramo principal de la barra
-        ("bar_light_centro", 250, 190, "0.72 0.96 0.90", 255, 9.6),    # centro del local (spawns)
-        ("bar_light_entrada", -30, 165, "0.70 0.94 0.90", 200, 9.2),   # mesas de la cristalera
+        ("bar_light_barra",   430, 180, "1.0 0.84 0.62", 240, 9.3, 115, 48),   # calida sobre la barra en L y mural
+        ("bar_light_centro",  235, 190, "0.88 0.92 0.96", 270, 9.3, 120, 52),  # neutra sobre el centro/spawns
+        ("bar_light_entrada", -20, 165, "0.84 0.90 0.96", 230, 9.0, 115, 48),  # tenue sobre las mesas de la cristalera
     )
-    for name, ls, lt, col, rad, stops in lights:
+    for name, ls, lt, col, rad, stops, fovo, fovi in lights:
         ents.append(ent_model("p7_light_metal_recessed_led", ls, lt, CEIL_Z - 1, yaw_off=0))
-        ents.append(ent_light(name, ls, lt, CEIL_Z - 14, color=col, radius=rad, stops=stops, spot=True,
-                              fov_outer=110 if name != "bar_light_centro" else 115,
-                              fov_inner=45 if name != "bar_light_centro" else 50))
-    # Focos de obra en el suelo (conjunto nativo de The Giant: base + soporte + carcasa), pegados a las paredes
-    for wl_name, ws, wt, wyaw, wcol, wrad, wstops in (
-        ("bar_worklight_este", 230, 350, 250, "1.0 0.90 0.72", 260, 9.0),    # pared norte, alumbra el centro
-        ("bar_worklight_oeste", 190, 26, 120, "0.86 0.96 1.0", 250, 8.8),    # pared sur, alumbra las mesas
-    ):
-        ents.append(ent_model("p7_zm_der_light_spot_base_plate", ws, wt, z, yaw_off=wyaw))
-        ents.append(ent_model("p7_zm_der_light_spot_frame", ws, wt, z + 4, yaw_off=wyaw))
-        ents.append(ent_model("p7_zm_der_light_spot_housing", ws, wt, z + 22, yaw_off=wyaw, pitch=-20))
-        rad = math.radians(wyaw)
-        ents.append(ent_light(wl_name, ws + math.cos(rad) * 20, wt + math.sin(rad) * 20, z + 30,
-                              color=wcol, radius=wrad, stops=wstops, spot=False))
+        ents.append(ent_light(name, ls, lt, CEIL_Z - 12, color=col, radius=rad, stops=stops, spot=True,
+                              fov_outer=fovo, fov_inner=fovi, shadows=True))
+    # Farol de tormenta en la repisa de las bebidas (balda_2 de la estanteria norte, detras de la barra)
+    hl_s, hl_t, hl_z = 415.0, SHELF_T1 - 6.5, z + 84.0
+    ents.append(ent_model("p7_zm_der2_light_hurricane_lamp", hl_s, hl_t, hl_z, yaw_off=270, scale=0.78))
+    ents.append(ent_light("bar_light_hurricane", hl_s, hl_t - 7.5, hl_z + 10.0,
+                          color="1.0 0.76 0.42", radius=200, stops=8.8, spot=False, shadows=False))
+    # Foco LED de pared en el muro norte oscuro (entre la esquina NO y la estanteria de bebidas)
+    nw_s, nw_t, nw_z = 135.0, 370.8, z + 114.0
+    ents.append(ent_model("mc_env_foco_led_on", nw_s, nw_t, nw_z, yaw_off=270))
+    ents.append(ent_light("bar_light_pared_norte", nw_s, nw_t - 18.0, nw_z - 4.0,
+                          color="0.90 0.92 0.96", radius=250, stops=9.0, spot=True,
+                          fov_outer=120, fov_inner=55, shadows=False))
     # Sin reflection probe propio: un probe sin brushes da 'Multi-face probe has an unclosed shape' al iluminar.
     return ents
 

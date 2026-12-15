@@ -1,24 +1,26 @@
 """
-gen_lighting.py  (iluminacion exterior "funcional", decision de Alvaro 2026-12-13)
+gen_lighting.py  (iluminacion exterior 100% fisica inspirada en Karting Montecalo)
 ==================================================================================
-En las Mod Tools solo hay UNA farola de exterior con modelo (`p7_light_metal_circle_pole`);
-las demas luces son pequenas (focos y lamparas de Der Riese, paneles LED...). Por eso:
+Coloca las farolas reales del circuito (generadas por `tools/entorno/gen_farolas.py`)
+y luminarias LED fisicas montadas sobre edificios/estructuras para que CADA punto de luz
+salga de un foco real con panel LED emisivo (`lit_emissive`), sin luces flotantes:
 
-  1. Farolas redondas: pocas (max. `poles_max`) y SOLO fuera de la pista
-     (carretera / zona del helicoptero y franja sur detras de la valla).
-  2. Focos de Der Riese (`p7_zm_der_light_spot_*`) colgados de las carpas, la pared sur
-     del Bar y las barandillas del puente, cada uno con una luz omni calida.
-  3. Luz de relleno invisible (sin modelo) a ~400 u. sobre la pista, repartida por las
-     5 zonas, fria y suave, para que de noche se vea por donde se anda.
+  1. Postes perimetrales (`cfg['poles']`): `mc_env_farola_on` (con panel LED emisivo +
+     `PRIMARY_SPOT` justo debajo del foco) y `mc_env_farola_off` (cristal oscuro apagado,
+     sin luz) para crear zonas de penumbra y contraste entre curvas.
+  2. Focos fisicos montados (`PRIMARY_SPOT` justo delante del panel LED):
+     - Fachada sur del Bar y aleros de las carpas: `mc_env_foco_led_on` anclado a ras.
+     - Barandilla norte del puente peatonal: `mc_env_foco_puente_on`.
+  3. Sin rellenos invisibles flotantes por defecto (`fill_enabled: false`).
 
-Ademas baja las luces del Bar a `bar_stops` (con 17 salia quemado).
-Todas las luces son sin sombras (PRIMARY_NOSHADOWMAP 1) para no pasar el limite de
-luces primarias. Bloque idempotente BEGIN/END_AUTO_MONTECALO_LIGHTS al final del .map.
-Ajustes en `fase2_config.json` -> "lighting". Los modelos bonitos (torres de focos)
-se haran en Blender mas adelante.
+Calibracion validada para SSI `zm_factory` (skill `bo3-radiant-lighting`):
+  - `falloffdistance "12"`, `bulbRadius "0.01"`, sin `culling_cutoff` ni `culling_falloff`.
+  - Sin sombras (`PRIMARY_NOSHADOWMAP 1`, spawnflags 84 SPOT / 82 OMNI).
+  - Sincroniza `worldspawn` y `volume_sun` (`ssi` y `ssi1..4` = `zm_factory`, autoexposicion acotada).
+  - Bloque idempotente BEGIN/END_AUTO_MONTECALO_LIGHTS al final del .map.
 
-Uso (despues de gen_fase2.py):
-  & "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe" tools\\fase2\\gen_lighting.py [--dry-run]
+Uso (despues de gen_farolas.py y gen_fase2.py):
+  uv run --offline --with numpy python tools\\fase2\\gen_lighting.py [--dry-run] [--map RUTA]
 """
 import os, sys, re, math, argparse
 import numpy as np
@@ -31,11 +33,23 @@ import gen_fase2 as F2                # noqa: E402
 B = '// === BEGIN_AUTO_MONTECALO_LIGHTS ==='
 E = '// === END_AUTO_MONTECALO_LIGHTS ==='
 LAYER = '000_Global/07_Iluminacion'
-POLE = 'p7_light_metal_circle_pole'
-POLE_HEAD = (40.0, 352.0)          # brazo +Y del modelo, altura de la cabeza
-SPOT_PARTS = ['p7_zm_der_light_spot_base_plate', 'p7_zm_der_light_spot_frame', 'p7_zm_der_light_spot_housing']
-SPOT_BACK = 29.0                   # la placa del foco esta a -29 u. en X: distancia a la pared
-TENTS = {'carpa_oeste': (70, -1150, 487, -870, 260), 'carpa_este': (422, -1231, 886, -913, 280)}  # bbox + z del foco
+
+# Offsets locales (en coordenadas del modelo, donde +X apunta en direccion `face`)
+POLE_ON_DEFAULT = 'mc_env_farola_on'
+POLE_OFF_DEFAULT = 'mc_env_farola_off'
+WALL_SPOT_DEFAULT = 'mc_env_foco_led_on'
+BRIDGE_SPOT_DEFAULT = 'mc_env_foco_puente_on'
+
+FAROLA_LIGHT_LOCAL = (56.0, 0.0, 331.0)       # justo debajo del panel LED de mc_env_farola_on
+WALL_LIGHT_LOCAL = (18.0, 0.0, -4.0)          # justo delante/debajo del panel LED de mc_env_foco_led_on
+BRIDGE_LIGHT_LOCAL = (22.0, 0.0, 58.0)        # justo debajo del panel LED de mc_env_foco_puente_on
+
+
+def local_to_world(ox, oy, oz, yaw_deg, local_xyz):
+    rad = math.radians(yaw_deg)
+    ca, sa = math.cos(rad), math.sin(rad)
+    lx, ly, lz = local_xyz
+    return (ox + lx * ca - ly * sa, oy + lx * sa + ly * ca, oz + lz)
 
 
 def kvs(pairs):
@@ -151,9 +165,13 @@ def model(m, x, y, z, ang):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--map', dest='map_path', default=ZL.MAP_PATH,
+                    help='Ruta al .map a actualizar (por defecto BO3_ROOT/map_source/zm/zm_montecalo.map)')
+    a = ap.parse_args()
     cfg = ZL.CFG.get('lighting', {})
-    with open(ZL.MAP_PATH, 'r', encoding='utf-8', newline='') as fh:
+    with open(a.map_path, 'r', encoding='utf-8', newline='') as fh:
         raw = fh.read()
     nl = '\r\n' if '\r\n' in raw else '\n'
     text = raw.replace('\r\n', '\n')
@@ -180,82 +198,128 @@ def main():
 
     grid = ZL.Grid(text)
     rep, masks, blk, ok = ZL.analyse(grid)
-    warm = cfg.get('color', '1 0.80 0.56')
+    pole_color = cfg.get('pole_color', cfg.get('color', '0.82 0.90 1'))
+    spot_color = cfg.get('spot_color', cfg.get('color', '0.80 0.88 0.96'))
+    bar_spot_color = cfg.get('bar_spot_color', spot_color)
     fd = cfg.get('falloff_distance', 12)
     ents = []
-    count = {'farolas': 0, 'focos': 0, 'relleno': 0}
+    count = {'farolas_on': 0, 'farolas_off': 0, 'focos': 0, 'relleno': 0}
 
-    # ---- 1) farolas solo por fuera (PRIMARY_SPOT hacia abajo: haz de farola real sin quemar en 360)
-    near = np.zeros_like(blk)
-    for d in (3, 4):
-        near |= np.roll(blk, d, 0) | np.roll(blk, -d, 0) | np.roll(blk, d, 1) | np.roll(blk, -d, 1)
-    outside = []
-    m = masks['carretera_heli_zone']
-    outside.append((m, cfg.get('poles_road', 5), ZL.CFG['seeds']['carretera_heli_zone']))
-    south = masks['start_zone'] & (ZL.GY < cfg.get('south_strip_y', -2200))
-    outside.append((south, cfg.get('poles_south', 4), (1000, -2400)))
-    for msk, nmax, seed in outside:
-        okc = F2.free_spots(grid, msk, 20) & near
-        js, is_ = np.nonzero(okc)
-        cands = np.stack([ZL.X0 + (is_ + .5) * ZL.C, ZL.Y0 + (js + .5) * ZL.C], 1)
-        avoid = [((c['a'][0] + c['b'][0]) / 2, (c['a'][1] + c['b'][1]) / 2, 250) for c in ZL.CFG['cuts']]
-        for (x, y) in F2.farthest_points(cands, nmax, avoid, cfg.get('pole_spacing', 700), seed):
-            face = F2.away_from_wall(grid, x, y) or 0.0
-            gz = F2.zgr(grid, x, y)
-            hx = x + POLE_HEAD[0] * math.cos(math.radians(face)); hy = y + POLE_HEAD[0] * math.sin(math.radians(face))
-            count['farolas'] += 1
-            ents += F2.ent(model(POLE, x, y, gz, '0 %s 0' % F2.fm((face - 90) % 360)))
-            ents += F2.ent(light('farola_%02d' % count['farolas'], hx, hy, gz + POLE_HEAD[1], warm,
-                                 cfg.get('pole_radius', 600), cfg.get('pole_stops', 10.5),
+    # ---- 1) farolas perimetrales reales del circuito (mc_env_farola_on / mc_env_farola_off)
+    # Local +X apunta hacia delante -> angles "0 <face> 0".
+    pole_model_on = cfg.get('pole_model_on', POLE_ON_DEFAULT)
+    pole_model_off = cfg.get('pole_model_off', POLE_OFF_DEFAULT)
+    wall_spot_model = cfg.get('wall_spot_model', WALL_SPOT_DEFAULT)
+    bridge_spot_model = cfg.get('bridge_spot_model', BRIDGE_SPOT_DEFAULT)
+
+    for p in cfg.get('poles', []):
+        x, y = float(p['xy'][0]), float(p['xy'][1])
+        face = float(p.get('face', F2.away_from_wall(grid, x, y) or 0.0)) % 360.0
+        gz_raw = grid.ground.z(x, y)
+        if gz_raw is None:
+            print('[WARN] poste %s (%.0f, %.0f) fuera de los Terrain Patches; usando z=0' % (p.get('name', '?'), x, y))
+            gz = 0.0
+        else:
+            gz = float(gz_raw)
+        active = bool(p.get('active', True))
+        mname = pole_model_on if active else pole_model_off
+        ents += F2.ent(model(mname, x, y, gz, '0 %s 0' % F2.fm(face)))
+        if active:
+            lx, ly, lz = local_to_world(x, y, gz, face, FAROLA_LIGHT_LOCAL)
+            count['farolas_on'] += 1
+            pname = p.get('name') or ('%02d' % count['farolas_on'])
+            ents += F2.ent(light('farola_%s' % pname, lx, ly, lz,
+                                 p.get('color', pole_color),
+                                 p.get('radius', cfg.get('pole_radius', 680)),
+                                 p.get('stops', cfg.get('pole_stops', 9.9)),
                                  spot=True, falloff_distance=fd,
-                                 fov_outer=cfg.get('pole_fov_outer', 120), fov_inner=cfg.get('pole_fov_inner', 55)))
+                                 fov_outer=p.get('fov_outer', cfg.get('pole_fov_outer', 114)),
+                                 fov_inner=p.get('fov_inner', cfg.get('pole_fov_inner', 45))))
+        else:
+            count['farolas_off'] += 1
 
-    # ---- 2) focos (PRIMARY_SPOT hacia abajo, sin apilar 4-6 omnidireccionales en el mismo punto)
-    spots = []   # (nombre, (lx, ly), z)
-    # Carpas: 2 focos por carpa (sur y norte) en lugar de 4 solapados por carpa
-    for name, (x0, y0, x1, y1, zz) in TENTS.items():
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        spots += [(name + '_sur', (cx, y0 - 40), zz + 30),
-                  (name + '_norte', (cx, y1 + 40), zz + 30)]
-    # Fachada sur del Bar: 2 focos apuntando al suelo del spawn
+    # ---- 2) focos fisicos montados en Bar, carpas y puente (cada luz sale de un modelo LED emisivo)
+    base_rad = cfg.get('spot_radius', 380)
+    base_stops = cfg.get('spot_stops', 8.6)
+    base_fov_o = cfg.get('spot_fov_outer', 112)
+    base_fov_i = cfg.get('spot_fov_inner', 46)
+
+    def add_mounted_spot(name, mx, my, mz, yaw_deg, mname, light_local, col, rad, st, fovo, fovi):
+        yaw = yaw_deg % 360.0
+        ents.extend(F2.ent(model(mname, mx, my, mz, '0 %s 0' % F2.fm(yaw))))
+        lx, ly, lz = local_to_world(mx, my, mz, yaw, light_local)
+        count['focos'] += 1
+        ents.extend(F2.ent(light('foco_' + name, lx, ly, lz, col, rad, st,
+                                 spot=True, falloff_distance=fd, fov_outer=fovo, fov_inner=fovi)))
+
+    # 2a) Paddock / Carpas: anclados a ras del alero real de mc_bldg_box_west/east
+    for sp in cfg.get('paddock_spots', []):
+        mx, my, mz = [float(v) for v in sp['xyz']]
+        yaw = float(sp.get('face', 270.0))
+        add_mounted_spot(
+            sp['name'], mx, my, mz, yaw, wall_spot_model, WALL_LIGHT_LOCAL,
+            sp.get('color', spot_color),
+            sp.get('radius', base_rad),
+            sp.get('stops', base_stops),
+            sp.get('fov_outer', base_fov_o),
+            sp.get('fov_inner', base_fov_i),
+        )
+
+    # 2b) Fachada sur del Bar / Terraza: anclados a ras de BAR_SOUTH_FACE
     (ax, ay), (bx, by) = F2.BAR_SOUTH_FACE
     dx, dy = bx - ax, by - ay; Lw = math.hypot(dx, dy); nx, ny = dy / Lw, -dx / Lw
-    for t in cfg.get('bar_spot_t', [0.32, 0.82]):
-        spots.append(('bar_sur_%d' % int(t * 100), (ax + dx * t + nx * 60, ay + dy * t + ny * 60), 330))
-    # Puente: 2 focos centrados sobre el tablero (+85 u. sobre el suelo del puente) en vez de 4 en barandillas
+    bar_face = F2.yaw_of(nx, ny)
+    bar_z = float(cfg.get('bar_spot_z', 338.0))
+    bar_rad = cfg.get('bar_spot_radius', base_rad)
+    bar_st = cfg.get('bar_spot_stops', 8.7)
+    for t in cfg.get('bar_spot_t', [0.32, 0.78]):
+        mx = ax + dx * t + nx * 0.5
+        my = ay + dy * t + ny * 0.5
+        add_mounted_spot(
+            'bar_sur_%d' % int(t * 100), mx, my, bar_z, bar_face, wall_spot_model, WALL_LIGHT_LOCAL,
+            bar_spot_color, bar_rad, bar_st, base_fov_o, base_fov_i,
+        )
+
+    # 2c) Puente peatonal: postes compactos anclados a la barandilla norte mirando a la pasarela
     cx, cy, ang = F2.BRIDGE_AXIS
     ux, uy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    for u in cfg.get('bridge_spot_u', [-120, 160]):
-        spots.append(('puente_%d' % u, (cx + u * ux, cy + u * uy), F2.BRIDGE_DECK_Z + 85))
-    for name, (lx, ly), zz in spots:
-        count['focos'] += 1
-        ents += F2.ent(light('foco_' + name, lx, ly, zz, warm,
-                             cfg.get('spot_radius', 380), cfg.get('spot_stops', 8.8),
-                             spot=True, falloff_distance=fd,
-                             fov_outer=cfg.get('spot_fov_outer', 115), fov_inner=cfg.get('spot_fov_inner', 50)))
+    vx, vy = -uy, ux   # +v apunta hacia la barandilla norte
+    br_face = (ang - 90.0) % 360.0   # apunta hacia -v (hacia el centro de la pasarela)
+    br_rad = cfg.get('bridge_spot_radius', 350)
+    br_st = cfg.get('bridge_spot_stops', 8.5)
+    br_fov_o = cfg.get('bridge_spot_fov_outer', 108)
+    br_fov_i = cfg.get('bridge_spot_fov_inner', 44)
+    for bs in cfg.get('bridge_spots', []):
+        u = float(bs['u']); v_off = float(bs.get('v', 34.5)); rz = float(bs.get('rail_z', 325.0))
+        mx = cx + u * ux + v_off * vx
+        my = cy + u * uy + v_off * vy
+        add_mounted_spot(
+            bs['name'], mx, my, rz, br_face, bridge_spot_model, BRIDGE_LIGHT_LOCAL,
+            spot_color, br_rad, br_st, br_fov_o, br_fov_i,
+        )
 
-    # ---- 3) relleno invisible sutil sobre la pista (luz lunar fria, sin culling)
-    track = np.zeros_like(blk)
-    for z in ('start_zone', 'recta_meta_zone', 'curva_sur_zone', 'paddock_central_zone'):
-        track |= masks[z]
-    track &= ~(ZL.GY < cfg.get('south_strip_y', -2200))
-    js, is_ = np.nonzero(track)
-    cands = np.stack([ZL.X0 + (is_ + .5) * ZL.C, ZL.Y0 + (js + .5) * ZL.C], 1)
-    for (x, y) in F2.farthest_points(cands, 99, [], cfg.get('fill_spacing', 900), (450, -1300)):
-        count['relleno'] += 1
-        ents += F2.ent(light('relleno_%02d' % count['relleno'], x, y, F2.zgr(grid, x, y) + cfg.get('fill_height', 420),
-                             cfg.get('fill_color', '0.62 0.76 1'), cfg.get('fill_radius', 850),
-                             cfg.get('fill_stops', 8.5), spot=False, falloff_distance=fd))
+    # ---- 3) relleno lunar ambiental (desactivado por defecto: toda la luz sale de focos fisicos)
+    if cfg.get('fill_enabled', False):
+        track = np.zeros_like(blk)
+        for z in ('start_zone', 'recta_meta_zone', 'curva_sur_zone', 'paddock_central_zone'):
+            track |= masks[z]
+        js, is_ = np.nonzero(track)
+        cands = np.stack([ZL.X0 + (is_ + .5) * ZL.C, ZL.Y0 + (js + .5) * ZL.C], 1)
+        for (x, y) in F2.farthest_points(cands, 99, [], cfg.get('fill_spacing', 1350), (450, -1300)):
+            count['relleno'] += 1
+            ents += F2.ent(light('relleno_%02d' % count['relleno'], x, y, F2.zgr(grid, x, y) + cfg.get('fill_height', 460),
+                                 cfg.get('fill_color', '0.50 0.64 0.88'), cfg.get('fill_radius', 900),
+                                 cfg.get('fill_stops', 7.6), spot=False, falloff_distance=fd))
 
     ents = [('layer "%s"' % LAYER) if l == '"layer" "%s"' % LAYER else l for l in ents]
     while text.endswith('\n'):
         text = text[:-1]
     text = text + '\n' + '\n'.join([B] + ents + [E]) + '\n'
-    print('[LUZ] %(farolas)d farolas, %(focos)d focos de Der Riese, %(relleno)d luces de relleno' % count)
+    print('[LUZ] %(farolas_on)d farolas activas, %(farolas_off)d postes apagados, %(focos)d focos dirigidos, %(relleno)d rellenos lunares' % count)
     if not a.dry_run:
-        with open(ZL.MAP_PATH, 'w', encoding='utf-8', newline='') as fh:
+        with open(a.map_path, 'w', encoding='utf-8', newline='') as fh:
             fh.write(text.replace('\n', nl))
-        print('[MAP] actualizado')
+        print('[MAP] actualizado: %s' % a.map_path)
 
 
 if __name__ == '__main__':

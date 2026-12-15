@@ -121,6 +121,17 @@ $TextureGenerators = @(
         Outputs = @(
             "mc_img_bar_mural_c.tif"
         )
+    },
+    @{
+        Name    = "Farolas y focos LED (gen_farolas.py)"
+        Script  = "tools\entorno\gen_farolas.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_farola_steel_c.tif",
+            "mc_img_farola_housing_c.tif",
+            "mc_img_farola_led_on_c.tif",
+            "mc_img_farola_led_off_c.tif"
+        )
     }
 )
 
