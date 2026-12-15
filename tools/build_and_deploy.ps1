@@ -15,7 +15,7 @@
          - Detecta valores prohibidos ("BulletCollisionLOD" "LOD0" o "compressionMethod" "compressed").
       4. Opcionalmente sincroniza zm_montecalo.map entre repo y <BO3_ROOT>\map_source\zm\ (-SyncMap).
       5. Regenera automaticamente texturas .tif faltantes en texture_assets\zm_montecalo\
-         (p. ej. tools/entorno/gen_fence_wood.py --only-textures) antes de enlazar.
+         (tools/entorno/gen_fence_wood.py --only-textures, tools/bar_interior/gen_bar_textures.py) antes de enlazar.
       6. Opcionalmente actualiza gdtdb (-UpdateGdt), compila BSP+NavMesh (-CompileMap),
          enlaza en ingles y espanol (-Link), copia zone\ a la carpeta real del juego (-Deploy)
          y lanza BlackOps3.exe (-Launch).
@@ -112,6 +112,14 @@ $TextureGenerators = @(
             "mc_img_fence_wood_c.tif",
             "mc_img_fence_wood_dark_c.tif",
             "mc_img_fence_wire_c.tif"
+        )
+    },
+    @{
+        Name    = "Mural del Bar (gen_bar_textures.py)"
+        Script  = "tools\bar_interior\gen_bar_textures.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_bar_mural_c.tif"
         )
     }
 )

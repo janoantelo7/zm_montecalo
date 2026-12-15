@@ -85412,7 +85412,7 @@ layer "000_Global/01_Suelo_Jugable"
 // === BEGIN_BAR_INTERIOR ===
 // bar_brush (pared_sur_puerta_a)
 {
- guid "{611DAE53-A5CC-4974-BC64-E086E7E70AA4}"
+ guid "{291AA0E9-D5F0-4F9E-A1ED-400E2A86BE38}"
  layer "000_Global/05_Interior_Bar"
  ( 1839.783 -1130.655 200 ) ( 1883.153 -1139.746 200 ) ( 1884.794 -1131.916 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1839.783 -1130.655 364 ) ( 1884.794 -1131.916 364 ) ( 1883.153 -1139.746 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85423,7 +85423,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (pared_sur_puerta_b)
 {
- guid "{E6F53F3A-401A-4306-A2C4-8DBFE90246E5}"
+ guid "{5E9D5B73-C281-4443-B1F1-1F167D48B920}"
  layer "000_Global/05_Interior_Bar"
  ( 1945.792 -1152.875 200 ) ( 2355.548 -1238.762 200 ) ( 2349.4 -1229.3 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1945.792 -1152.875 364 ) ( 2349.4 -1229.3 364 ) ( 2355.548 -1238.762 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85434,7 +85434,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (dintel_puerta_sur)
 {
- guid "{5DFE7E80-A310-4212-A0E0-A5FAB92EFA09}"
+ guid "{1414B15E-103B-454A-AB56-9EE22C0FA502}"
  layer "000_Global/05_Interior_Bar"
  ( 1883.153 -1139.746 318 ) ( 1945.792 -1152.875 318 ) ( 1947.433 -1145.046 318 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1883.153 -1139.746 364 ) ( 1947.433 -1145.046 364 ) ( 1945.792 -1152.875 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85445,7 +85445,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (umbral_puerta_sur)
 {
- guid "{49420038-C61E-4D48-93F7-7A1B3F372F79}"
+ guid "{1FE908D3-678A-4F2A-AD90-139C5CEB44D5}"
  layer "000_Global/05_Interior_Bar"
  ( 1883.153 -1139.746 200 ) ( 1945.792 -1152.875 200 ) ( 1947.433 -1145.046 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1883.153 -1139.746 222 ) ( 1947.433 -1145.046 222 ) ( 1945.792 -1152.875 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85456,7 +85456,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (zocalo_sur_a)
 {
- guid "{E7E2001A-E068-44A3-BEDB-02A00F55F89B}"
+ guid "{8644E7EB-731A-4955-9843-1C7727244203}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1845.645 -1123.71 222 ) ( 1884.794 -1131.916 222 ) ( 1885.102 -1130.448 222 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85468,7 +85468,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (zocalo_sur_b)
 {
- guid "{632ABF9A-7316-4A4F-B882-F77F2C10ED85}"
+ guid "{2B344AC9-AFB4-42F9-9CDA-A2070F9356EC}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1947.433 -1145.046 222 ) ( 2349.4 -1229.3 222 ) ( 2349.708 -1227.832 222 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85480,18 +85480,18 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (pared_este)
 {
- guid "{60DA505A-283C-4BA7-8A38-AB35B7FCBFE2}"
+ guid "{7D24E985-F7C7-47FD-8F77-464308AAC4FA}"
  layer "000_Global/05_Interior_Bar"
  ( 2355.548 -1238.762 200 ) ( 2436.912 -860.42 200 ) ( 2427.4 -866.6 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 2355.548 -1238.762 364 ) ( 2427.4 -866.6 364 ) ( 2436.912 -860.42 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 2355.548 -1238.762 200 ) ( 2355.548 -1238.762 364 ) ( 2436.912 -860.42 200 ) t7_metal_corrugated_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 2436.912 -860.42 200 ) ( 2436.912 -860.42 364 ) ( 2427.4 -866.6 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2427.4 -866.6 200 ) ( 2427.4 -866.6 364 ) ( 2349.4 -1229.3 200 ) core_plaster_light 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2427.4 -866.6 200 ) ( 2427.4 -866.6 364 ) ( 2349.4 -1229.3 200 ) mc_mat_bar_mural 372 144 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 2349.4 -1229.3 200 ) ( 2349.4 -1229.3 364 ) ( 2355.548 -1238.762 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (zocalo_este)
 {
- guid "{A3AAABE9-F81E-4B88-957E-26CC3ABEE7B6}"
+ guid "{7DC91D01-3A19-4440-8944-B3E7E1D865D5}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 2349.4 -1229.3 222 ) ( 2427.4 -866.6 222 ) ( 2425.934 -866.285 222 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85503,7 +85503,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (pared_norte)
 {
- guid "{D070EF60-1E5B-4070-9F91-2AE8499CF27E}"
+ guid "{FEEC7058-609E-4668-973E-A6DE45CBEE92}"
  layer "000_Global/05_Interior_Bar"
  ( 2436.912 -860.42 200 ) ( 1915.383 -751.132 200 ) ( 1914.4 -759.1 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 2436.912 -860.42 364 ) ( 1914.4 -759.1 364 ) ( 1915.383 -751.132 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85514,7 +85514,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (zocalo_norte)
 {
- guid "{2FD9AC9D-9F76-476F-A975-7E49CF544C99}"
+ guid "{E924C975-0C47-4B4B-A31F-E5187D123014}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 2427.4 -866.6 222 ) ( 1914.4 -759.1 222 ) ( 1914.092 -760.568 222 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85526,7 +85526,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (pared_puerta_a)
 {
- guid "{4D0A0B38-71DA-4FD2-B663-8F3F6C9B44A2}"
+ guid "{14CC47D5-C2CF-4489-9D0A-9C84AF3CB50F}"
  layer "000_Global/05_Interior_Bar"
  ( 1915.383 -751.132 200 ) ( 1763.911 -745.224 200 ) ( 1763.599 -753.218 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1915.383 -751.132 364 ) ( 1763.599 -753.218 364 ) ( 1763.911 -745.224 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85537,7 +85537,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (pared_puerta_b)
 {
- guid "{375F3811-CC9B-4172-AA7E-F55289BC9696}"
+ guid "{6150510C-7EAA-4566-BEFE-9C838FC6146E}"
  layer "000_Global/05_Interior_Bar"
  ( 1700.111 -742.735 200 ) ( 1686.687 -742.211 200 ) ( 1698.625 -750.683 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1700.111 -742.735 364 ) ( 1698.625 -750.683 364 ) ( 1686.687 -742.211 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85548,7 +85548,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (dintel_puerta)
 {
- guid "{79EF68F0-2A9C-436B-B4A7-873CB5FC9AFB}"
+ guid "{C22EBB21-548B-4248-8DE4-11A90208F5DD}"
  layer "000_Global/05_Interior_Bar"
  ( 1763.911 -745.224 318 ) ( 1700.111 -742.735 318 ) ( 1699.799 -750.729 318 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1763.911 -745.224 364 ) ( 1699.799 -750.729 364 ) ( 1700.111 -742.735 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85559,7 +85559,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (zocalo_puerta_a)
 {
- guid "{E4E82F89-464B-4BB1-ADC3-5C16FD6F573C}"
+ guid "{6F49E777-3BDC-4B03-B72E-E17BDF5113D7}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1914.4 -759.1 222 ) ( 1763.599 -753.218 222 ) ( 1763.541 -754.717 222 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85571,7 +85571,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (zocalo_puerta_b)
 {
- guid "{52C1DA36-A7E0-4317-AF45-C40DFA56F42A}"
+ guid "{9B6AEA87-67CC-4874-A243-900884F757DE}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1699.799 -750.729 222 ) ( 1698.625 -750.683 222 ) ( 1698.566 -752.182 222 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85583,7 +85583,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (umbral_puerta)
 {
- guid "{88B2839A-9731-48C9-AC11-992F224F59C8}"
+ guid "{A7FBFF6E-4E72-456D-A779-59D021DEDD16}"
  layer "000_Global/05_Interior_Bar"
  ( 1763.911 -745.224 200 ) ( 1700.111 -742.735 200 ) ( 1699.799 -750.729 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1763.911 -745.224 222 ) ( 1699.799 -750.729 222 ) ( 1700.111 -742.735 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85594,7 +85594,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_murete)
 {
- guid "{D91CBEB4-A0D7-4DE9-A98F-C971175337D0}"
+ guid "{F6CE495F-951E-4788-900C-0FDABC904FD0}"
  layer "000_Global/05_Interior_Bar"
  ( 1686.687 -742.211 200 ) ( 1839.783 -1130.655 200 ) ( 1845.645 -1123.71 200 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1686.687 -742.211 256 ) ( 1845.645 -1123.71 256 ) ( 1839.783 -1130.655 256 ) t7_metal_black_trim_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85605,7 +85605,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_franja_sup)
 {
- guid "{02760B7F-C457-42F2-9A1B-D4ED7EB99799}"
+ guid "{6386FC9F-6EDD-4ECF-9E1A-82C2F3273433}"
  layer "000_Global/05_Interior_Bar"
  ( 1686.687 -742.211 332 ) ( 1839.783 -1130.655 332 ) ( 1845.645 -1123.71 332 ) t7_metal_black_trim_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1686.687 -742.211 364 ) ( 1845.645 -1123.71 364 ) ( 1839.783 -1130.655 364 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85616,7 +85616,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_poste_a)
 {
- guid "{F7D51038-7247-422F-8752-F1B04483402E}"
+ guid "{7FFA421A-9A86-4466-9620-A68BEA33D31A}"
  layer "000_Global/05_Interior_Bar"
  ( 1686.687 -742.211 256 ) ( 1693.382 -759.199 256 ) ( 1700.825 -756.265 256 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1686.687 -742.211 332 ) ( 1700.825 -756.265 332 ) ( 1693.382 -759.199 332 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85627,7 +85627,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_poste_b)
 {
- guid "{0C0B335F-35F3-4315-AC5A-3BEEAAEB58F2}"
+ guid "{B611057F-397C-4AD2-A15F-06D082E99F7C}"
  layer "000_Global/05_Interior_Bar"
  ( 1836.002 -1121.062 256 ) ( 1839.783 -1130.655 256 ) ( 1845.645 -1123.71 256 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1836.002 -1121.062 332 ) ( 1845.645 -1123.71 332 ) ( 1839.783 -1130.655 332 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85638,7 +85638,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_montante_1)
 {
- guid "{F55A5036-925E-44F0-A6F2-1C21AD6D1377}"
+ guid "{A66A7486-065E-4D79-9F3A-166E14C81BCB}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1715.601 -814.209 256 ) ( 1716.701 -817 256 ) ( 1723.213 -814.433 256 ) t7_metal_black_trim_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85650,7 +85650,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_montante_2)
 {
- guid "{2BD96915-8C83-4305-AD27-5DBD651C0C5F}"
+ guid "{2CF7DB52-3A8E-4CD0-9924-EBA3BBBC64EE}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1740.104 -876.38 256 ) ( 1741.204 -879.171 256 ) ( 1747.716 -876.604 256 ) t7_metal_black_trim_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85662,7 +85662,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_montante_3)
 {
- guid "{6B6F9C67-6B11-4382-9CB7-DDAD15B3FB1E}"
+ guid "{AC6D8AC2-1628-48BA-B23A-F0BA0FEB0E24}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1764.607 -938.551 256 ) ( 1765.707 -941.342 256 ) ( 1772.22 -938.776 256 ) t7_metal_black_trim_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85674,7 +85674,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_montante_4)
 {
- guid "{5DD76B39-ABDE-4DE0-8127-D9766381CCEF}"
+ guid "{A081C758-750A-4081-8411-D9453F7A0772}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1789.111 -1000.722 256 ) ( 1790.211 -1003.514 256 ) ( 1796.723 -1000.947 256 ) t7_metal_black_trim_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85686,7 +85686,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_montante_5)
 {
- guid "{5600C7D9-99EF-4061-BA68-FAC3F5AB2EAE}"
+ guid "{99613CBE-CF68-491C-94B6-2DDEA8770A8C}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1813.614 -1062.894 256 ) ( 1814.714 -1065.685 256 ) ( 1821.226 -1063.118 256 ) t7_metal_black_trim_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85698,7 +85698,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_vidrio)
 {
- guid "{323EC034-67AE-416E-8488-A5EC79CDDE00}"
+ guid "{7B58ED50-9C27-454F-B9D7-7CB53D04FFD4}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1696.638 -757.915 256 ) ( 1839.258 -1119.778 256 ) ( 1840.189 -1119.412 256 ) com_glass_clear 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85710,7 +85710,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_clip)
 {
- guid "{5F02926A-0C8B-4BE4-A22C-EE0CB2C37CD9}"
+ guid "{C8652FCC-FBD3-45D4-AAD9-AC1FF7B06CC1}"
  layer "000_Global/05_Interior_Bar"
  ( 1696.173 -758.099 256 ) ( 1838.793 -1119.962 256 ) ( 1840.654 -1119.228 256 ) glass_clip 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1696.173 -758.099 332 ) ( 1840.654 -1119.228 332 ) ( 1838.793 -1119.962 332 ) glass_clip 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85721,7 +85721,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (cristalera_alfeizar)
 {
- guid "{3FC25A66-817D-41DE-B50D-308C90EA6194}"
+ guid "{D90A8C84-A98B-4C14-9C35-4BAA5DE5ED8E}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1698.625 -750.683 254 ) ( 1845.645 -1123.71 254 ) ( 1851.227 -1121.51 254 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85733,7 +85733,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (zocalo_cristalera)
 {
- guid "{0AD4C1B5-0452-4460-85BF-E73A26090B92}"
+ guid "{EFC007F4-C103-4495-911B-DD07A585C535}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1698.625 -750.683 222 ) ( 1845.645 -1123.71 222 ) ( 1847.04 -1123.16 222 ) caulk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85745,7 +85745,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (tejado)
 {
- guid "{121E02AD-0418-48D7-AE81-68F1890E6C32}"
+ guid "{CBE7207A-BA88-4CA5-805E-DA180D7EB541}"
  layer "000_Global/05_Interior_Bar"
  ( 1829.525 -1142.81 364 ) ( 2366.307 -1255.322 364 ) ( 2453.558 -849.604 364 ) t7_metal_aged_ceiling_01 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1829.525 -1142.81 372 ) ( 2453.558 -849.604 372 ) ( 2366.307 -1255.322 372 ) t7_metal_corrugated_rust 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85757,55 +85757,55 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // bar_brush (viga_0)
 {
- guid "{B0EBC601-2584-4455-B35C-8EDE2B5A9717}"
+ guid "{97B27243-197B-4981-A5A2-686A30E496A9}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 1889.909 -1132.988 356 ) ( 1897.739 -1134.629 356 ) ( 1973.848 -771.52 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1889.909 -1132.988 364 ) ( 1973.848 -771.52 364 ) ( 1897.739 -1134.629 364 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1889.909 -1132.988 356 ) ( 1889.909 -1132.988 364 ) ( 1897.739 -1134.629 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1897.739 -1134.629 356 ) ( 1897.739 -1134.629 364 ) ( 1973.848 -771.52 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1973.848 -771.52 356 ) ( 1973.848 -771.52 364 ) ( 1966.019 -769.879 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1966.019 -769.879 356 ) ( 1966.019 -769.879 364 ) ( 1889.909 -1132.988 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1889.909 -1132.988 356 ) ( 1897.739 -1134.629 356 ) ( 1973.848 -771.52 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1889.909 -1132.988 364 ) ( 1973.848 -771.52 364 ) ( 1897.739 -1134.629 364 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1889.909 -1132.988 356 ) ( 1889.909 -1132.988 364 ) ( 1897.739 -1134.629 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1897.739 -1134.629 356 ) ( 1897.739 -1134.629 364 ) ( 1973.848 -771.52 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1973.848 -771.52 356 ) ( 1973.848 -771.52 364 ) ( 1966.019 -769.879 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1966.019 -769.879 356 ) ( 1966.019 -769.879 364 ) ( 1889.909 -1132.988 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (viga_1)
 {
- guid "{558E5CCB-CC42-41F1-A6ED-9AB1F1F108CA}"
+ guid "{3B224605-E8DE-41CD-A29F-6BE4B276706F}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2017.144 -1159.657 356 ) ( 2024.974 -1161.299 356 ) ( 2101.083 -798.189 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2017.144 -1159.657 364 ) ( 2101.083 -798.189 364 ) ( 2024.974 -1161.299 364 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2017.144 -1159.657 356 ) ( 2017.144 -1159.657 364 ) ( 2024.974 -1161.299 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2024.974 -1161.299 356 ) ( 2024.974 -1161.299 364 ) ( 2101.083 -798.189 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2101.083 -798.189 356 ) ( 2101.083 -798.189 364 ) ( 2093.254 -796.548 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2093.254 -796.548 356 ) ( 2093.254 -796.548 364 ) ( 2017.144 -1159.657 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2017.144 -1159.657 356 ) ( 2024.974 -1161.299 356 ) ( 2101.083 -798.189 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2017.144 -1159.657 364 ) ( 2101.083 -798.189 364 ) ( 2024.974 -1161.299 364 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2017.144 -1159.657 356 ) ( 2017.144 -1159.657 364 ) ( 2024.974 -1161.299 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2024.974 -1161.299 356 ) ( 2024.974 -1161.299 364 ) ( 2101.083 -798.189 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2101.083 -798.189 356 ) ( 2101.083 -798.189 364 ) ( 2093.254 -796.548 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2093.254 -796.548 356 ) ( 2093.254 -796.548 364 ) ( 2017.144 -1159.657 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (viga_2)
 {
- guid "{CF13D073-38EF-4A55-AFFA-023F41052121}"
+ guid "{F07BB2CE-FC69-4974-B7E0-4B33CCC281A4}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2144.379 -1186.327 356 ) ( 2152.209 -1187.968 356 ) ( 2228.319 -824.858 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2144.379 -1186.327 364 ) ( 2228.319 -824.858 364 ) ( 2152.209 -1187.968 364 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2144.379 -1186.327 356 ) ( 2144.379 -1186.327 364 ) ( 2152.209 -1187.968 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2152.209 -1187.968 356 ) ( 2152.209 -1187.968 364 ) ( 2228.319 -824.858 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2228.319 -824.858 356 ) ( 2228.319 -824.858 364 ) ( 2220.489 -823.217 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2220.489 -823.217 356 ) ( 2220.489 -823.217 364 ) ( 2144.379 -1186.327 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2144.379 -1186.327 356 ) ( 2152.209 -1187.968 356 ) ( 2228.319 -824.858 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2144.379 -1186.327 364 ) ( 2228.319 -824.858 364 ) ( 2152.209 -1187.968 364 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2144.379 -1186.327 356 ) ( 2144.379 -1186.327 364 ) ( 2152.209 -1187.968 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2152.209 -1187.968 356 ) ( 2152.209 -1187.968 364 ) ( 2228.319 -824.858 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2228.319 -824.858 356 ) ( 2228.319 -824.858 364 ) ( 2220.489 -823.217 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2220.489 -823.217 356 ) ( 2220.489 -823.217 364 ) ( 2144.379 -1186.327 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (viga_3)
 {
- guid "{0FD12D58-8F9E-4598-ACA7-AC1145DD91D7}"
+ guid "{97BA9934-D6F4-4FC3-A241-DFC3028933EA}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2271.614 -1212.996 356 ) ( 2279.444 -1214.637 356 ) ( 2355.554 -851.528 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2271.614 -1212.996 364 ) ( 2355.554 -851.528 364 ) ( 2279.444 -1214.637 364 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2271.614 -1212.996 356 ) ( 2271.614 -1212.996 364 ) ( 2279.444 -1214.637 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2279.444 -1214.637 356 ) ( 2279.444 -1214.637 364 ) ( 2355.554 -851.528 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2355.554 -851.528 356 ) ( 2355.554 -851.528 364 ) ( 2347.724 -849.886 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2347.724 -849.886 356 ) ( 2347.724 -849.886 364 ) ( 2271.614 -1212.996 356 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2232.465 -1204.79 356 ) ( 2240.295 -1206.431 356 ) ( 2316.404 -843.322 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2232.465 -1204.79 364 ) ( 2316.404 -843.322 364 ) ( 2240.295 -1206.431 364 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2232.465 -1204.79 356 ) ( 2232.465 -1204.79 364 ) ( 2240.295 -1206.431 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2240.295 -1206.431 356 ) ( 2240.295 -1206.431 364 ) ( 2316.404 -843.322 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2316.404 -843.322 356 ) ( 2316.404 -843.322 364 ) ( 2308.574 -841.681 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2308.574 -841.681 356 ) ( 2308.574 -841.681 364 ) ( 2232.465 -1204.79 356 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (suelo)
 {
- guid "{FA380E8D-594C-4451-8115-C757C87CEDFB}"
+ guid "{B10774A5-9FB2-421F-89DF-5242C4FF63AF}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
  ( 1845.645 -1123.71 208 ) ( 2349.4 -1229.3 208 ) ( 2427.4 -866.6 208 ) t7_concrete_floor_sealed_01_warm_drk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -85816,233 +85816,365 @@ layer "000_Global/01_Suelo_Jugable"
  ( 1914.4 -759.1 208 ) ( 1914.4 -759.1 222 ) ( 1698.625 -750.683 208 ) t7_concrete_floor_sealed_01_warm_drk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1698.625 -750.683 208 ) ( 1698.625 -750.683 222 ) ( 1845.645 -1123.71 208 ) t7_concrete_floor_sealed_01_warm_drk 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
-// bar_brush (barra_cuerpo)
+// bar_brush (suelo_chapa_barra)
 {
- guid "{6AF816FE-CB5A-4F55-BC2C-D3D08BA30487}"
+ guid "{9C4FE7E5-D7DC-47F0-A1D7-5EA0BEB93BB9}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 1994.629 -1091.591 222 ) ( 2307.823 -1157.238 222 ) ( 2312.336 -1135.706 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1994.629 -1091.591 262 ) ( 2312.336 -1135.706 262 ) ( 2307.823 -1157.238 262 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1994.629 -1091.591 222 ) ( 1994.629 -1091.591 262 ) ( 2307.823 -1157.238 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2307.823 -1157.238 222 ) ( 2307.823 -1157.238 262 ) ( 2312.336 -1135.706 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2312.336 -1135.706 222 ) ( 2312.336 -1135.706 262 ) ( 1999.142 -1070.059 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1999.142 -1070.059 222 ) ( 1999.142 -1070.059 262 ) ( 1994.629 -1091.591 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2213.172 -1170.094 222 ) ( 2264.066 -1180.762 222 ) ( 2313.712 -943.909 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2213.172 -1170.094 222.5 ) ( 2313.712 -943.909 222.5 ) ( 2264.066 -1180.762 222.5 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2213.172 -1170.094 222 ) ( 2213.172 -1170.094 222.5 ) ( 2264.066 -1180.762 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2264.066 -1180.762 222 ) ( 2264.066 -1180.762 222.5 ) ( 2313.712 -943.909 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2313.712 -943.909 222 ) ( 2313.712 -943.909 222.5 ) ( 2262.818 -933.241 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2262.818 -933.241 222 ) ( 2262.818 -933.241 222.5 ) ( 2213.172 -1170.094 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (suelo_chapa_brazo)
+{
+ guid "{93226E8B-4B64-485E-986A-CDD2B39C4910}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2205.265 -964.09 222 ) ( 2254.202 -974.348 222 ) ( 2262.818 -933.241 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2205.265 -964.09 222.5 ) ( 2262.818 -933.241 222.5 ) ( 2254.202 -974.348 222.5 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2205.265 -964.09 222 ) ( 2205.265 -964.09 222.5 ) ( 2254.202 -974.348 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2254.202 -974.348 222 ) ( 2254.202 -974.348 222.5 ) ( 2262.818 -933.241 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2262.818 -933.241 222 ) ( 2262.818 -933.241 222.5 ) ( 2213.881 -922.984 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2213.881 -922.984 222 ) ( 2213.881 -922.984 222.5 ) ( 2205.265 -964.09 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (suelo_chapa_camarero)
+{
+ guid "{23CE1553-2332-46AD-B721-FD98450749FA}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2286.137 -1211.953 222 ) ( 2328.222 -1220.774 222 ) ( 2398.178 -887.027 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2286.137 -1211.953 222.5 ) ( 2398.178 -887.027 222.5 ) ( 2328.222 -1220.774 222.5 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2286.137 -1211.953 222 ) ( 2286.137 -1211.953 222.5 ) ( 2328.222 -1220.774 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2328.222 -1220.774 222 ) ( 2328.222 -1220.774 222.5 ) ( 2398.178 -887.027 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2398.178 -887.027 222 ) ( 2398.178 -887.027 222.5 ) ( 2356.092 -878.205 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2356.092 -878.205 222 ) ( 2356.092 -878.205 222.5 ) ( 2286.137 -1211.953 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (barra_cuerpo)
+{
+ guid "{074F3384-782B-4D33-AF2A-1E153D04C9E3}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2274.136 -1152.22 222 ) ( 2293.71 -1156.323 222 ) ( 2342.125 -925.343 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2274.136 -1152.22 262 ) ( 2342.125 -925.343 262 ) ( 2293.71 -1156.323 262 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2274.136 -1152.22 222 ) ( 2274.136 -1152.22 262 ) ( 2293.71 -1156.323 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2293.71 -1156.323 222 ) ( 2293.71 -1156.323 262 ) ( 2342.125 -925.343 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2342.125 -925.343 222 ) ( 2342.125 -925.343 262 ) ( 2322.55 -921.24 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2322.55 -921.24 222 ) ( 2322.55 -921.24 262 ) ( 2274.136 -1152.22 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (barra_brazo_cuerpo)
+{
+ guid "{35333301-F7CE-4190-8A1C-AE99954960BD}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2228.404 -921.941 222 ) ( 2318.447 -940.814 222 ) ( 2322.55 -921.24 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2228.404 -921.941 262 ) ( 2322.55 -921.24 262 ) ( 2318.447 -940.814 262 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2228.404 -921.941 222 ) ( 2228.404 -921.941 262 ) ( 2318.447 -940.814 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2318.447 -940.814 222 ) ( 2318.447 -940.814 262 ) ( 2322.55 -921.24 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2322.55 -921.24 222 ) ( 2322.55 -921.24 262 ) ( 2232.507 -902.366 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2232.507 -902.366 222 ) ( 2232.507 -902.366 262 ) ( 2228.404 -921.941 222 ) t7_metal_diamond_plate_worn 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (barra_encimera)
 {
- guid "{ED141E96-51D2-4AA9-BCD4-B7ACA96404C2}"
+ guid "{DE44D6CB-FA4D-4087-8A93-DD22E12C17BA}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 1989.893 -1094.685 262 ) ( 2310.917 -1161.973 262 ) ( 2317.892 -1128.697 262 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1989.893 -1094.685 265 ) ( 2317.892 -1128.697 265 ) ( 2310.917 -1161.973 265 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1989.893 -1094.685 262 ) ( 1989.893 -1094.685 265 ) ( 2310.917 -1161.973 262 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2310.917 -1161.973 262 ) ( 2310.917 -1161.973 265 ) ( 2317.892 -1128.697 262 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2317.892 -1128.697 262 ) ( 2317.892 -1128.697 265 ) ( 1996.868 -1061.408 262 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1996.868 -1061.408 262 ) ( 1996.868 -1061.408 265 ) ( 1989.893 -1094.685 262 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2269.4 -1155.315 262 ) ( 2296.805 -1161.059 262 ) ( 2346.86 -922.248 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2269.4 -1155.315 265 ) ( 2346.86 -922.248 265 ) ( 2296.805 -1161.059 265 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2269.4 -1155.315 262 ) ( 2269.4 -1155.315 265 ) ( 2296.805 -1161.059 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2296.805 -1161.059 262 ) ( 2296.805 -1161.059 265 ) ( 2346.86 -922.248 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2346.86 -922.248 262 ) ( 2346.86 -922.248 265 ) ( 2319.456 -916.504 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2319.456 -916.504 262 ) ( 2319.456 -916.504 265 ) ( 2269.4 -1155.315 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (barra_brazo_encimera)
+{
+ guid "{C5C3E04F-F027-4C74-9382-C41A77A3B6EB}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2223.669 -925.035 262 ) ( 2313.712 -943.909 262 ) ( 2319.456 -916.504 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2223.669 -925.035 265 ) ( 2319.456 -916.504 265 ) ( 2313.712 -943.909 265 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2223.669 -925.035 262 ) ( 2223.669 -925.035 265 ) ( 2313.712 -943.909 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2313.712 -943.909 262 ) ( 2313.712 -943.909 265 ) ( 2319.456 -916.504 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2319.456 -916.504 262 ) ( 2319.456 -916.504 265 ) ( 2229.413 -897.631 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2229.413 -897.631 262 ) ( 2229.413 -897.631 265 ) ( 2223.669 -925.035 262 ) t7_acrylic_red_flake 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (barra_reposapies)
 {
- guid "{9F27E8A9-47B2-44F8-9EE8-254FE4EE16FA}"
+ guid "{FA70AACA-5BFB-405E-BD20-5569EDB0A922}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 1999.142 -1070.059 226 ) ( 2312.336 -1135.706 226 ) ( 2312.746 -1133.748 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1999.142 -1070.059 228 ) ( 2312.746 -1133.748 228 ) ( 2312.336 -1135.706 228 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1999.142 -1070.059 226 ) ( 1999.142 -1070.059 228 ) ( 2312.336 -1135.706 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2312.336 -1135.706 226 ) ( 2312.336 -1135.706 228 ) ( 2312.746 -1133.748 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2312.746 -1133.748 226 ) ( 2312.746 -1133.748 228 ) ( 1999.552 -1068.101 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1999.552 -1068.101 226 ) ( 1999.552 -1068.101 228 ) ( 1999.142 -1070.059 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2271.199 -1151.605 226 ) ( 2273.157 -1152.015 226 ) ( 2316.853 -943.545 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2271.199 -1151.605 228 ) ( 2316.853 -943.545 228 ) ( 2273.157 -1152.015 228 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2271.199 -1151.605 226 ) ( 2271.199 -1151.605 228 ) ( 2273.157 -1152.015 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2273.157 -1152.015 226 ) ( 2273.157 -1152.015 228 ) ( 2316.853 -943.545 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2316.853 -943.545 226 ) ( 2316.853 -943.545 228 ) ( 2314.896 -943.135 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2314.896 -943.135 226 ) ( 2314.896 -943.135 228 ) ( 2271.199 -1151.605 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (barra_brazo_reposapies)
+{
+ guid "{55C97B2F-77D7-4E52-BF6B-479403827B88}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2227.789 -924.877 226 ) ( 2314.896 -943.135 226 ) ( 2315.306 -941.178 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2227.789 -924.877 228 ) ( 2315.306 -941.178 228 ) ( 2314.896 -943.135 228 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2227.789 -924.877 226 ) ( 2227.789 -924.877 228 ) ( 2314.896 -943.135 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2314.896 -943.135 226 ) ( 2314.896 -943.135 228 ) ( 2315.306 -941.178 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2315.306 -941.178 226 ) ( 2315.306 -941.178 228 ) ( 2228.199 -922.92 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2228.199 -922.92 226 ) ( 2228.199 -922.92 228 ) ( 2227.789 -924.877 226 ) t7_metal_bare_chrome_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mueble_trasero)
 {
- guid "{B753AE22-CF0D-4549-B816-10FEFEC9D6C3}"
+ guid "{D4264E32-553B-4810-837E-FB730CBE2654}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2002.305 -1152.46 222 ) ( 2276.35 -1209.901 222 ) ( 2280.453 -1190.327 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 258 ) ( 2280.453 -1190.327 258 ) ( 2276.35 -1209.901 258 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 222 ) ( 2002.305 -1152.46 258 ) ( 2276.35 -1209.901 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2276.35 -1209.901 222 ) ( 2276.35 -1209.901 258 ) ( 2280.453 -1190.327 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2280.453 -1190.327 222 ) ( 2280.453 -1190.327 258 ) ( 2006.408 -1132.885 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2006.408 -1132.885 222 ) ( 2006.408 -1132.885 258 ) ( 2002.305 -1152.46 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2332.325 -1201.2 222 ) ( 2351.9 -1205.302 222 ) ( 2412.213 -917.555 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2332.325 -1201.2 258 ) ( 2412.213 -917.555 258 ) ( 2351.9 -1205.302 258 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2332.325 -1201.2 222 ) ( 2332.325 -1201.2 258 ) ( 2351.9 -1205.302 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2351.9 -1205.302 222 ) ( 2351.9 -1205.302 258 ) ( 2412.213 -917.555 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2412.213 -917.555 222 ) ( 2412.213 -917.555 258 ) ( 2392.639 -913.453 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2392.639 -913.453 222 ) ( 2392.639 -913.453 258 ) ( 2332.325 -1201.2 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mueble_trasero_tapa)
 {
- guid "{81E5610B-90D5-4BC0-A0BD-1906FFEC6833}"
+ guid "{77B8F518-F39F-42AF-8DB9-2E9D39732FCB}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2000.142 -1153.029 258 ) ( 2278.102 -1211.29 258 ) ( 2282.82 -1188.78 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2000.142 -1153.029 260 ) ( 2282.82 -1188.78 260 ) ( 2278.102 -1211.29 260 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2000.142 -1153.029 258 ) ( 2000.142 -1153.029 260 ) ( 2278.102 -1211.29 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2278.102 -1211.29 258 ) ( 2278.102 -1211.29 260 ) ( 2282.82 -1188.78 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2282.82 -1188.78 258 ) ( 2282.82 -1188.78 260 ) ( 2004.861 -1130.518 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2004.861 -1130.518 258 ) ( 2004.861 -1130.518 260 ) ( 2000.142 -1153.029 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2329.958 -1202.747 258 ) ( 2351.49 -1207.26 258 ) ( 2412.623 -915.598 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2329.958 -1202.747 260 ) ( 2412.623 -915.598 260 ) ( 2351.49 -1207.26 260 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2329.958 -1202.747 258 ) ( 2329.958 -1202.747 260 ) ( 2351.49 -1207.26 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2351.49 -1207.26 258 ) ( 2351.49 -1207.26 260 ) ( 2412.623 -915.598 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2412.623 -915.598 258 ) ( 2412.623 -915.598 260 ) ( 2391.091 -911.085 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2391.091 -911.085 258 ) ( 2391.091 -911.085 260 ) ( 2329.958 -1202.747 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (estanteria_mueble)
+{
+ guid "{C254D06B-F191-408B-A1FC-F0A8E81CF41A}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2244.359 -850.699 222 ) ( 2381.381 -879.419 222 ) ( 2385.484 -859.845 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2244.359 -850.699 258 ) ( 2385.484 -859.845 258 ) ( 2381.381 -879.419 258 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2244.359 -850.699 222 ) ( 2244.359 -850.699 258 ) ( 2381.381 -879.419 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2381.381 -879.419 222 ) ( 2381.381 -879.419 258 ) ( 2385.484 -859.845 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2385.484 -859.845 222 ) ( 2385.484 -859.845 258 ) ( 2248.462 -831.124 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2248.462 -831.124 222 ) ( 2248.462 -831.124 258 ) ( 2244.359 -850.699 222 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (estanteria_tapa)
+{
+ guid "{18B9E9E0-ADC2-482F-A010-9F62BBD2CF9F}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2241.991 -852.246 258 ) ( 2382.928 -881.787 258 ) ( 2387.441 -860.255 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2241.991 -852.246 260 ) ( 2387.441 -860.255 260 ) ( 2382.928 -881.787 260 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2241.991 -852.246 258 ) ( 2241.991 -852.246 260 ) ( 2382.928 -881.787 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2382.928 -881.787 258 ) ( 2382.928 -881.787 260 ) ( 2387.441 -860.255 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2387.441 -860.255 258 ) ( 2387.441 -860.255 260 ) ( 2246.504 -830.714 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246.504 -830.714 258 ) ( 2246.504 -830.714 260 ) ( 2241.991 -852.246 258 ) t7_metal_bare_stainless_steel_brushed 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (balda_1)
 {
- guid "{2DA2CC85-DD53-40A8-86D8-F3943FC91801}"
+ guid "{F9522C67-E4A6-4156-B6DD-D07F8AF12378}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2002.305 -1152.46 282 ) ( 2276.35 -1209.901 282 ) ( 2278.811 -1198.157 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 284 ) ( 2278.811 -1198.157 284 ) ( 2276.35 -1209.901 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 282 ) ( 2002.305 -1152.46 284 ) ( 2276.35 -1209.901 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2276.35 -1209.901 282 ) ( 2276.35 -1209.901 284 ) ( 2278.811 -1198.157 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2278.811 -1198.157 282 ) ( 2278.811 -1198.157 284 ) ( 2004.767 -1140.715 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2004.767 -1140.715 282 ) ( 2004.767 -1140.715 284 ) ( 2002.305 -1152.46 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 282 ) ( 2383.022 -871.589 282 ) ( 2385.484 -859.845 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 284 ) ( 2385.484 -859.845 284 ) ( 2383.022 -871.589 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 282 ) ( 2246 -842.869 284 ) ( 2383.022 -871.589 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2383.022 -871.589 282 ) ( 2383.022 -871.589 284 ) ( 2385.484 -859.845 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2385.484 -859.845 282 ) ( 2385.484 -859.845 284 ) ( 2248.462 -831.124 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2248.462 -831.124 282 ) ( 2248.462 -831.124 284 ) ( 2246 -842.869 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (balda_2)
 {
- guid "{D7A281C5-2BB6-452D-B7C7-4DA302A7680D}"
+ guid "{A59B0A09-AB41-4E4A-B52B-3AAD16AB5664}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2002.305 -1152.46 304 ) ( 2276.35 -1209.901 304 ) ( 2278.811 -1198.157 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 306 ) ( 2278.811 -1198.157 306 ) ( 2276.35 -1209.901 306 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 304 ) ( 2002.305 -1152.46 306 ) ( 2276.35 -1209.901 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2276.35 -1209.901 304 ) ( 2276.35 -1209.901 306 ) ( 2278.811 -1198.157 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2278.811 -1198.157 304 ) ( 2278.811 -1198.157 306 ) ( 2004.767 -1140.715 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2004.767 -1140.715 304 ) ( 2004.767 -1140.715 306 ) ( 2002.305 -1152.46 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 304 ) ( 2383.022 -871.589 304 ) ( 2385.484 -859.845 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 306 ) ( 2385.484 -859.845 306 ) ( 2383.022 -871.589 306 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 304 ) ( 2246 -842.869 306 ) ( 2383.022 -871.589 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2383.022 -871.589 304 ) ( 2383.022 -871.589 306 ) ( 2385.484 -859.845 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2385.484 -859.845 304 ) ( 2385.484 -859.845 306 ) ( 2248.462 -831.124 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2248.462 -831.124 304 ) ( 2248.462 -831.124 306 ) ( 2246 -842.869 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
-// bar_brush (balda_soporte_170)
+// bar_brush (balda_soporte_a_345)
 {
- guid "{57495EBF-12DA-40EB-9C00-85FF3C578AF1}"
+ guid "{9D94A0FD-A823-49B6-8999-46DA4397F5BB}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2002.305 -1152.46 260 ) ( 2004.262 -1152.87 260 ) ( 2006.724 -1141.126 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 306 ) ( 2006.724 -1141.126 306 ) ( 2004.262 -1152.87 306 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2002.305 -1152.46 260 ) ( 2002.305 -1152.46 306 ) ( 2004.262 -1152.87 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2004.262 -1152.87 260 ) ( 2004.262 -1152.87 306 ) ( 2006.724 -1141.126 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2006.724 -1141.126 260 ) ( 2006.724 -1141.126 306 ) ( 2004.767 -1140.715 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2004.767 -1140.715 260 ) ( 2004.767 -1140.715 306 ) ( 2002.305 -1152.46 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 260 ) ( 2247.957 -843.279 260 ) ( 2250.419 -831.534 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 282 ) ( 2250.419 -831.534 282 ) ( 2247.957 -843.279 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 260 ) ( 2246 -842.869 282 ) ( 2247.957 -843.279 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2247.957 -843.279 260 ) ( 2247.957 -843.279 282 ) ( 2250.419 -831.534 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2250.419 -831.534 260 ) ( 2250.419 -831.534 282 ) ( 2248.462 -831.124 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2248.462 -831.124 260 ) ( 2248.462 -831.124 282 ) ( 2246 -842.869 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
-// bar_brush (balda_soporte_310)
+// bar_brush (balda_soporte_b_345)
 {
- guid "{D33B71B5-076F-4834-8D25-A5D4AB34EAE0}"
+ guid "{4AA472FC-818E-4173-A16E-3A59D4C49B40}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2139.327 -1181.181 260 ) ( 2141.285 -1181.591 260 ) ( 2143.746 -1169.846 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2139.327 -1181.181 306 ) ( 2143.746 -1169.846 306 ) ( 2141.285 -1181.591 306 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2139.327 -1181.181 260 ) ( 2139.327 -1181.181 306 ) ( 2141.285 -1181.591 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2141.285 -1181.591 260 ) ( 2141.285 -1181.591 306 ) ( 2143.746 -1169.846 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2143.746 -1169.846 260 ) ( 2143.746 -1169.846 306 ) ( 2141.789 -1169.436 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2141.789 -1169.436 260 ) ( 2141.789 -1169.436 306 ) ( 2139.327 -1181.181 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 284 ) ( 2247.957 -843.279 284 ) ( 2250.419 -831.534 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 304 ) ( 2250.419 -831.534 304 ) ( 2247.957 -843.279 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2246 -842.869 284 ) ( 2246 -842.869 304 ) ( 2247.957 -843.279 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2247.957 -843.279 284 ) ( 2247.957 -843.279 304 ) ( 2250.419 -831.534 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2250.419 -831.534 284 ) ( 2250.419 -831.534 304 ) ( 2248.462 -831.124 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2248.462 -831.124 284 ) ( 2248.462 -831.124 304 ) ( 2246 -842.869 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
-// bar_brush (balda_soporte_448)
+// bar_brush (balda_soporte_a_414)
 {
- guid "{E80FADF2-BDF2-433D-89F9-BAEB2E5F67EC}"
+ guid "{2445995F-F257-405D-8539-AA194CA23B6B}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2274.392 -1209.491 260 ) ( 2276.35 -1209.901 260 ) ( 2278.811 -1198.157 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2274.392 -1209.491 306 ) ( 2278.811 -1198.157 306 ) ( 2276.35 -1209.901 306 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2274.392 -1209.491 260 ) ( 2274.392 -1209.491 306 ) ( 2276.35 -1209.901 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2276.35 -1209.901 260 ) ( 2276.35 -1209.901 306 ) ( 2278.811 -1198.157 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2278.811 -1198.157 260 ) ( 2278.811 -1198.157 306 ) ( 2276.854 -1197.746 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2276.854 -1197.746 260 ) ( 2276.854 -1197.746 306 ) ( 2274.392 -1209.491 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2313.532 -857.024 260 ) ( 2315.49 -857.434 260 ) ( 2317.951 -845.689 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2313.532 -857.024 282 ) ( 2317.951 -845.689 282 ) ( 2315.49 -857.434 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2313.532 -857.024 260 ) ( 2313.532 -857.024 282 ) ( 2315.49 -857.434 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2315.49 -857.434 260 ) ( 2315.49 -857.434 282 ) ( 2317.951 -845.689 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2317.951 -845.689 260 ) ( 2317.951 -845.689 282 ) ( 2315.994 -845.279 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2315.994 -845.279 260 ) ( 2315.994 -845.279 282 ) ( 2313.532 -857.024 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (balda_soporte_b_414)
+{
+ guid "{E689D591-2FD1-4EF7-BA26-B3F2E3808B69}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2313.532 -857.024 284 ) ( 2315.49 -857.434 284 ) ( 2317.951 -845.689 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2313.532 -857.024 304 ) ( 2317.951 -845.689 304 ) ( 2315.49 -857.434 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2313.532 -857.024 284 ) ( 2313.532 -857.024 304 ) ( 2315.49 -857.434 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2315.49 -857.434 284 ) ( 2315.49 -857.434 304 ) ( 2317.951 -845.689 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2317.951 -845.689 284 ) ( 2317.951 -845.689 304 ) ( 2315.994 -845.279 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2315.994 -845.279 284 ) ( 2315.994 -845.279 304 ) ( 2313.532 -857.024 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (balda_soporte_a_483)
+{
+ guid "{7CEAA7AD-6889-46E7-BA14-88CCF4304F9B}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2381.065 -871.179 260 ) ( 2383.022 -871.589 260 ) ( 2385.484 -859.845 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2381.065 -871.179 282 ) ( 2385.484 -859.845 282 ) ( 2383.022 -871.589 282 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2381.065 -871.179 260 ) ( 2381.065 -871.179 282 ) ( 2383.022 -871.589 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2383.022 -871.589 260 ) ( 2383.022 -871.589 282 ) ( 2385.484 -859.845 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2385.484 -859.845 260 ) ( 2385.484 -859.845 282 ) ( 2383.526 -859.434 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2383.526 -859.434 260 ) ( 2383.526 -859.434 282 ) ( 2381.065 -871.179 260 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// bar_brush (balda_soporte_b_483)
+{
+ guid "{7054B6DE-5985-4F8F-8001-6AFBFC9B8CA4}"
+ layer "000_Global/05_Interior_Bar"
+  contents detail;
+ ( 2381.065 -871.179 284 ) ( 2383.022 -871.589 284 ) ( 2385.484 -859.845 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2381.065 -871.179 304 ) ( 2385.484 -859.845 304 ) ( 2383.022 -871.589 304 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2381.065 -871.179 284 ) ( 2381.065 -871.179 304 ) ( 2383.022 -871.589 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2383.022 -871.589 284 ) ( 2383.022 -871.589 304 ) ( 2385.484 -859.845 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2385.484 -859.845 284 ) ( 2385.484 -859.845 304 ) ( 2383.526 -859.434 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2383.526 -859.434 284 ) ( 2383.526 -859.434 304 ) ( 2381.065 -871.179 284 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_0_tablero)
 {
- guid "{42808FF0-E0AC-4DC0-A09A-F4930AAD9F0A}"
+ guid "{0B0003C7-91CF-4188-B7D9-D1B584E5215C}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 1976.84 -893.733 251 ) ( 2012.075 -901.119 251 ) ( 2019.46 -865.884 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1976.84 -893.733 253 ) ( 2019.46 -865.884 253 ) ( 2012.075 -901.119 253 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1976.84 -893.733 251 ) ( 1976.84 -893.733 253 ) ( 2012.075 -901.119 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2012.075 -901.119 251 ) ( 2012.075 -901.119 253 ) ( 2019.46 -865.884 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2019.46 -865.884 251 ) ( 2019.46 -865.884 253 ) ( 1984.226 -858.499 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1984.226 -858.499 251 ) ( 1984.226 -858.499 253 ) ( 1976.84 -893.733 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1876.483 -1038.264 251 ) ( 1861.816 -1001.05 251 ) ( 1833.905 -1012.05 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1876.483 -1038.264 253 ) ( 1833.905 -1012.05 253 ) ( 1861.816 -1001.05 253 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1876.483 -1038.264 251 ) ( 1876.483 -1038.264 253 ) ( 1861.816 -1001.05 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1861.816 -1001.05 251 ) ( 1861.816 -1001.05 253 ) ( 1833.905 -1012.05 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1833.905 -1012.05 251 ) ( 1833.905 -1012.05 253 ) ( 1848.572 -1049.264 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1848.572 -1049.264 251 ) ( 1848.572 -1049.264 253 ) ( 1876.483 -1038.264 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_0_pata)
 {
- guid "{561C3754-E807-4D3F-823A-85761F91B656}"
+ guid "{BB247C3D-BD53-4EC1-A6CC-D151B6F3E576}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 1995.782 -881.356 223 ) ( 1999.697 -882.177 223 ) ( 2000.518 -878.262 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1995.782 -881.356 251 ) ( 2000.518 -878.262 251 ) ( 1999.697 -882.177 251 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1995.782 -881.356 223 ) ( 1995.782 -881.356 251 ) ( 1999.697 -882.177 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1999.697 -882.177 223 ) ( 1999.697 -882.177 251 ) ( 2000.518 -878.262 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2000.518 -878.262 223 ) ( 2000.518 -878.262 251 ) ( 1996.603 -877.441 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1996.603 -877.441 223 ) ( 1996.603 -877.441 251 ) ( 1995.782 -881.356 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1857.788 -1026.284 223 ) ( 1856.321 -1022.563 223 ) ( 1852.6 -1024.029 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1857.788 -1026.284 251 ) ( 1852.6 -1024.029 251 ) ( 1856.321 -1022.563 251 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1857.788 -1026.284 223 ) ( 1857.788 -1026.284 251 ) ( 1856.321 -1022.563 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1856.321 -1022.563 223 ) ( 1856.321 -1022.563 251 ) ( 1852.6 -1024.029 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1852.6 -1024.029 223 ) ( 1852.6 -1024.029 251 ) ( 1854.067 -1027.751 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1854.067 -1027.751 223 ) ( 1854.067 -1027.751 251 ) ( 1857.788 -1026.284 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_0_base)
 {
- guid "{408CD3F4-1306-461C-9B04-5BBE8E295900}"
+ guid "{B131592D-E976-449A-8EF8-0A09864719BF}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 1986.311 -887.545 222 ) ( 2005.886 -891.648 222 ) ( 2009.989 -872.073 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1986.311 -887.545 223 ) ( 2009.989 -872.073 223 ) ( 2005.886 -891.648 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1986.311 -887.545 222 ) ( 1986.311 -887.545 223 ) ( 2005.886 -891.648 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2005.886 -891.648 222 ) ( 2005.886 -891.648 223 ) ( 2009.989 -872.073 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2009.989 -872.073 222 ) ( 2009.989 -872.073 223 ) ( 1990.414 -867.97 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1990.414 -867.97 222 ) ( 1990.414 -867.97 223 ) ( 1986.311 -887.545 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1868.164 -1030.793 222 ) ( 1860.831 -1012.187 222 ) ( 1842.224 -1019.52 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1868.164 -1030.793 223 ) ( 1842.224 -1019.52 223 ) ( 1860.831 -1012.187 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1868.164 -1030.793 222 ) ( 1868.164 -1030.793 223 ) ( 1860.831 -1012.187 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1860.831 -1012.187 222 ) ( 1860.831 -1012.187 223 ) ( 1842.224 -1019.52 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1842.224 -1019.52 222 ) ( 1842.224 -1019.52 223 ) ( 1849.557 -1038.127 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1849.557 -1038.127 222 ) ( 1849.557 -1038.127 223 ) ( 1868.164 -1030.793 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_1_tablero)
 {
- guid "{F1CBBC6E-3005-4BDD-B150-7C94DBC729D5}"
+ guid "{C2CEB5F8-DE79-45EC-840D-DD8BBA7BBAE0}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2136.515 -911.876 251 ) ( 2171.749 -919.261 251 ) ( 2179.134 -884.027 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2136.515 -911.876 253 ) ( 2179.134 -884.027 253 ) ( 2171.749 -919.261 253 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2136.515 -911.876 251 ) ( 2136.515 -911.876 253 ) ( 2171.749 -919.261 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2171.749 -919.261 251 ) ( 2171.749 -919.261 253 ) ( 2179.134 -884.027 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2179.134 -884.027 251 ) ( 2179.134 -884.027 253 ) ( 2143.9 -876.642 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2143.9 -876.642 251 ) ( 2143.9 -876.642 253 ) ( 2136.515 -911.876 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1851.491 -974.855 251 ) ( 1836.824 -937.641 251 ) ( 1808.914 -948.642 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1851.491 -974.855 253 ) ( 1808.914 -948.642 253 ) ( 1836.824 -937.641 253 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1851.491 -974.855 251 ) ( 1851.491 -974.855 253 ) ( 1836.824 -937.641 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1836.824 -937.641 251 ) ( 1836.824 -937.641 253 ) ( 1808.914 -948.642 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1808.914 -948.642 251 ) ( 1808.914 -948.642 253 ) ( 1823.581 -985.855 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1823.581 -985.855 251 ) ( 1823.581 -985.855 253 ) ( 1851.491 -974.855 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_1_pata)
 {
- guid "{2E66ADDA-0653-4904-940F-9EB4E91F5DAB}"
+ guid "{300C4409-9B24-41FF-89FC-1D78CF1CBAF8}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2155.457 -899.499 223 ) ( 2159.372 -900.319 223 ) ( 2160.192 -896.404 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2155.457 -899.499 251 ) ( 2160.192 -896.404 251 ) ( 2159.372 -900.319 251 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2155.457 -899.499 223 ) ( 2155.457 -899.499 251 ) ( 2159.372 -900.319 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2159.372 -900.319 223 ) ( 2159.372 -900.319 251 ) ( 2160.192 -896.404 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2160.192 -896.404 223 ) ( 2160.192 -896.404 251 ) ( 2156.277 -895.584 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2156.277 -895.584 223 ) ( 2156.277 -895.584 251 ) ( 2155.457 -899.499 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1832.797 -962.876 223 ) ( 1831.33 -959.154 223 ) ( 1827.609 -960.621 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1832.797 -962.876 251 ) ( 1827.609 -960.621 251 ) ( 1831.33 -959.154 251 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1832.797 -962.876 223 ) ( 1832.797 -962.876 251 ) ( 1831.33 -959.154 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1831.33 -959.154 223 ) ( 1831.33 -959.154 251 ) ( 1827.609 -960.621 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1827.609 -960.621 223 ) ( 1827.609 -960.621 251 ) ( 1829.075 -964.342 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1829.075 -964.342 223 ) ( 1829.075 -964.342 251 ) ( 1832.797 -962.876 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_1_base)
 {
- guid "{8E4E24A2-2458-49CA-AE48-5CDAA36EB7DA}"
+ guid "{139F0B2C-715B-4EE9-8EFE-139F4BD8BBBB}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2145.986 -905.687 222 ) ( 2165.56 -909.79 222 ) ( 2169.663 -890.216 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2145.986 -905.687 223 ) ( 2169.663 -890.216 223 ) ( 2165.56 -909.79 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2145.986 -905.687 222 ) ( 2145.986 -905.687 223 ) ( 2165.56 -909.79 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2165.56 -909.79 222 ) ( 2165.56 -909.79 223 ) ( 2169.663 -890.216 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2169.663 -890.216 222 ) ( 2169.663 -890.216 223 ) ( 2150.089 -886.113 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2150.089 -886.113 222 ) ( 2150.089 -886.113 223 ) ( 2145.986 -905.687 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1843.173 -967.385 222 ) ( 1835.839 -948.778 222 ) ( 1817.232 -956.112 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1843.173 -967.385 223 ) ( 1817.232 -956.112 223 ) ( 1835.839 -948.778 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1843.173 -967.385 222 ) ( 1843.173 -967.385 223 ) ( 1835.839 -948.778 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1835.839 -948.778 222 ) ( 1835.839 -948.778 223 ) ( 1817.232 -956.112 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1817.232 -956.112 222 ) ( 1817.232 -956.112 223 ) ( 1824.566 -974.719 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1824.566 -974.719 222 ) ( 1824.566 -974.719 223 ) ( 1843.173 -967.385 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_2_tablero)
 {
- guid "{AFE3368C-6A51-474E-BB2C-7817AA4B5C82}"
+ guid "{26190F1D-FC02-473F-B455-DBCB68537E81}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2293.112 -944.699 251 ) ( 2328.346 -952.085 251 ) ( 2335.731 -916.85 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2293.112 -944.699 253 ) ( 2335.731 -916.85 253 ) ( 2328.346 -952.085 253 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2293.112 -944.699 251 ) ( 2293.112 -944.699 253 ) ( 2328.346 -952.085 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2328.346 -952.085 251 ) ( 2328.346 -952.085 253 ) ( 2335.731 -916.85 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2335.731 -916.85 251 ) ( 2335.731 -916.85 253 ) ( 2300.497 -909.465 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2300.497 -909.465 251 ) ( 2300.497 -909.465 253 ) ( 2293.112 -944.699 251 ) core_wood_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1826.5 -911.446 251 ) ( 1811.833 -874.233 251 ) ( 1783.922 -885.233 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1826.5 -911.446 253 ) ( 1783.922 -885.233 253 ) ( 1811.833 -874.233 253 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1826.5 -911.446 251 ) ( 1826.5 -911.446 253 ) ( 1811.833 -874.233 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1811.833 -874.233 251 ) ( 1811.833 -874.233 253 ) ( 1783.922 -885.233 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1783.922 -885.233 251 ) ( 1783.922 -885.233 253 ) ( 1798.59 -922.447 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1798.59 -922.447 251 ) ( 1798.59 -922.447 253 ) ( 1826.5 -911.446 251 ) t7_metal_painted_clean_white 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_2_pata)
 {
- guid "{74537B23-67B8-40BD-BCF5-8DA4581262FF}"
+ guid "{ED23FF30-94FF-4AD9-86CC-2805BE637AE3}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2312.054 -932.322 223 ) ( 2315.969 -933.143 223 ) ( 2316.789 -929.228 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2312.054 -932.322 251 ) ( 2316.789 -929.228 251 ) ( 2315.969 -933.143 251 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2312.054 -932.322 223 ) ( 2312.054 -932.322 251 ) ( 2315.969 -933.143 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2315.969 -933.143 223 ) ( 2315.969 -933.143 251 ) ( 2316.789 -929.228 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2316.789 -929.228 223 ) ( 2316.789 -929.228 251 ) ( 2312.874 -928.407 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2312.874 -928.407 223 ) ( 2312.874 -928.407 251 ) ( 2312.054 -932.322 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1807.805 -899.467 223 ) ( 1806.338 -895.746 223 ) ( 1802.617 -897.212 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1807.805 -899.467 251 ) ( 1802.617 -897.212 251 ) ( 1806.338 -895.746 251 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1807.805 -899.467 223 ) ( 1807.805 -899.467 251 ) ( 1806.338 -895.746 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1806.338 -895.746 223 ) ( 1806.338 -895.746 251 ) ( 1802.617 -897.212 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1802.617 -897.212 223 ) ( 1802.617 -897.212 251 ) ( 1804.084 -900.934 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1804.084 -900.934 223 ) ( 1804.084 -900.934 251 ) ( 1807.805 -899.467 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // bar_brush (mesa_2_base)
 {
- guid "{F4D1F4D9-32FC-4A56-9868-6525673DFBA3}"
+ guid "{63846990-AB52-4739-8AD4-F3808B6A06A3}"
  layer "000_Global/05_Interior_Bar"
   contents detail;
- ( 2302.583 -938.511 222 ) ( 2322.157 -942.614 222 ) ( 2326.26 -923.039 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2302.583 -938.511 223 ) ( 2326.26 -923.039 223 ) ( 2322.157 -942.614 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2302.583 -938.511 222 ) ( 2302.583 -938.511 223 ) ( 2322.157 -942.614 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2322.157 -942.614 222 ) ( 2322.157 -942.614 223 ) ( 2326.26 -923.039 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2326.26 -923.039 222 ) ( 2326.26 -923.039 223 ) ( 2306.686 -918.936 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2306.686 -918.936 222 ) ( 2306.686 -918.936 223 ) ( 2302.583 -938.511 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1818.181 -903.976 222 ) ( 1810.848 -885.369 222 ) ( 1792.241 -892.703 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1818.181 -903.976 223 ) ( 1792.241 -892.703 223 ) ( 1810.848 -885.369 223 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1818.181 -903.976 222 ) ( 1818.181 -903.976 223 ) ( 1810.848 -885.369 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1810.848 -885.369 222 ) ( 1810.848 -885.369 223 ) ( 1792.241 -892.703 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1792.241 -892.703 222 ) ( 1792.241 -892.703 223 ) ( 1799.574 -911.31 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1799.574 -911.31 222 ) ( 1799.574 -911.31 223 ) ( 1818.181 -903.976 222 ) t7_metal_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // === END_BAR_INTERIOR ===
 // === BEGIN_AUTO_MONTECALO_WINDOW_FILL ===
@@ -87106,1383 +87238,6 @@ layer "000_Global/04_Entorno_Nativo"
 "modelscale" "1"
 "static" "1"
 }
-// === BEGIN_BAR_INTERIOR_ENTITIES ===
-// entity 61
-{
-guid "{0A17E69A-3EED-47B3-8237-B8D469430131}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_barstool_modern_02_red"
-"origin" "2033.428 -1052.724 222"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 62
-{
-guid "{91394524-62E5-444D-9247-76CBBEFC2AC3}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_barstool_modern_02_red"
-"origin" "2082.364 -1062.981 222"
-"angles" "0 25.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 63
-{
-guid "{3D56E13E-5557-42D5-B7A3-58E0C0776B49}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_barstool_modern_02_red"
-"origin" "2131.301 -1073.238 222"
-"angles" "0 62.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 64
-{
-guid "{419A02CD-6D98-4324-A238-51A670156509}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_barstool_modern_02_red"
-"origin" "2180.237 -1083.496 222"
-"angles" "0 9.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 65
-{
-guid "{EDC6AE9E-AB52-4DA3-891E-513EBDD3B289}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_barstool_modern_02_red"
-"origin" "2229.174 -1093.753 222"
-"angles" "0 46.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 66
-{
-guid "{73326F69-F623-419F-9286-24597B7A987E}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_barstool_modern_02_red"
-"origin" "2278.11 -1104.01 222"
-"angles" "0 353.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 67
-{
-guid "{2E5F49B1-5D89-4783-95B9-B2414BCE2998}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2020.016 -1145.955 260"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 68
-{
-guid "{454E02F6-3314-4361-82C6-AEC81543651C}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2037.633 -1149.648 260"
-"angles" "0 41.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 69
-{
-guid "{3F5338D8-F51D-455A-807A-7AA0AB26312B}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2055.25 -1153.34 260"
-"angles" "0 94.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 70
-{
-guid "{87580374-909A-481E-994E-DC6F377A1709}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2072.868 -1157.033 260"
-"angles" "0 147.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 71
-{
-guid "{46BB6074-0DDA-4CAB-90A0-B1EF3D930574}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2090.485 -1160.726 260"
-"angles" "0 200.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 72
-{
-guid "{3A755AAB-B505-4B6A-A405-7B689302C072}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2108.102 -1164.418 260"
-"angles" "0 253.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 73
-{
-guid "{FECE3D29-FC51-4773-BA00-59CE20720B34}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2125.719 -1168.111 260"
-"angles" "0 306.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 74
-{
-guid "{714797C5-12C5-42C2-8448-6B7244D804CA}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2143.336 -1171.804 260"
-"angles" "0 359.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 75
-{
-guid "{4200C8C6-0DB4-47AE-B40F-8A9FB4602DBB}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2160.953 -1175.496 260"
-"angles" "0 52.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 76
-{
-guid "{3A71EE2F-8E96-4D09-BBC0-7A732CB952AE}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2178.57 -1179.189 260"
-"angles" "0 105.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 77
-{
-guid "{DF9C4C1F-1E98-47C8-BEA2-0AF4A1BC3256}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2196.188 -1182.882 260"
-"angles" "0 158.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 78
-{
-guid "{6440E2BD-1210-43B3-9375-F81E0491218B}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2213.805 -1186.574 260"
-"angles" "0 211.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 79
-{
-guid "{1A0FEC23-0DD2-46DD-B733-D49C43AAEE5A}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2231.422 -1190.267 260"
-"angles" "0 264.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 80
-{
-guid "{E4F3E801-0F21-4A6E-9FC1-F468C4E5CB67}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2249.039 -1193.96 260"
-"angles" "0 317.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 81
-{
-guid "{45FDF53A-401F-4038-A4CC-A2EE8FC26628}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2266.656 -1197.652 260"
-"angles" "0 10.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 82
-{
-guid "{EB9DBDAB-8F6A-4CB0-8725-84AC2064B388}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2017.238 -1149.46 284"
-"angles" "0 243.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 83
-{
-guid "{E09CC13A-9598-4051-A777-649C93FF65A1}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2032.898 -1152.742 284"
-"angles" "0 284.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 84
-{
-guid "{1357D588-F34E-465A-9CA6-60DCE5C2676E}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2048.557 -1156.024 284"
-"angles" "0 325.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 85
-{
-guid "{CF8614A2-1E65-445A-A5A0-29F9914F0157}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2064.217 -1159.307 284"
-"angles" "0 6.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 86
-{
-guid "{17821E2F-EF52-4B0F-A6E3-D2E002CCAFD2}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2079.877 -1162.589 284"
-"angles" "0 47.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 87
-{
-guid "{E54BFDE3-EA63-464D-9C0F-AD5E4471934C}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2095.536 -1165.872 284"
-"angles" "0 88.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 88
-{
-guid "{EF95B4B3-13B9-4B5B-B530-7A8E7410CC06}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2111.196 -1169.154 284"
-"angles" "0 129.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 89
-{
-guid "{B9D98E74-8ADD-4942-BB5D-058F2D91D926}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2126.856 -1172.436 284"
-"angles" "0 170.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 90
-{
-guid "{EC85F08C-5E0C-4634-AB6F-C1CA2781B9A0}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2142.516 -1175.719 284"
-"angles" "0 211.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 91
-{
-guid "{649BCF1C-3642-484C-9D93-421E392D514D}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2158.175 -1179.001 284"
-"angles" "0 252.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 92
-{
-guid "{02AD3BA0-49F4-4BEC-8339-3C50AC9BD185}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2173.835 -1182.283 284"
-"angles" "0 293.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 93
-{
-guid "{5A77AB75-4244-4049-997C-8EE9F321ED9B}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2189.495 -1185.566 284"
-"angles" "0 334.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 94
-{
-guid "{2945F725-7C48-4C13-B8EB-9BF400AEC6CB}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2205.154 -1188.848 284"
-"angles" "0 15.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 95
-{
-guid "{B49DE3B2-F6D3-4BFA-9D92-31C8587E18AC}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2220.814 -1192.13 284"
-"angles" "0 56.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 96
-{
-guid "{336E224E-BAE6-4102-955E-48226996A154}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2236.474 -1195.413 284"
-"angles" "0 97.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 97
-{
-guid "{1DBE9027-7F85-438F-A489-C26BB4640E4F}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2252.133 -1198.695 284"
-"angles" "0 138.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 98
-{
-guid "{FD1CB85A-73B9-4711-91BB-AA42F774CCCD}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2025.068 -1151.101 306"
-"angles" "0 167.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 99
-{
-guid "{2C6DA5FF-9924-4716-ACF3-D68CBAFC940E}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2046.6 -1155.614 306"
-"angles" "0 196.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 100
-{
-guid "{5875690A-B639-40E7-A38C-3DC7C7364E7A}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2068.132 -1160.127 306"
-"angles" "0 225.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 101
-{
-guid "{4602505B-23C5-4604-800A-1A51D9D548A5}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2089.664 -1164.641 306"
-"angles" "0 254.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 102
-{
-guid "{6E45B566-7394-4604-B344-A9F6684CAE3B}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2111.196 -1169.154 306"
-"angles" "0 283.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 103
-{
-guid "{2602B8FB-2216-436F-BB02-F42AC2447C76}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2132.728 -1173.667 306"
-"angles" "0 312.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 104
-{
-guid "{1ECF5854-8BFC-4AC6-ADC9-7C89073EE09E}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2154.26 -1178.18 306"
-"angles" "0 341.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 105
-{
-guid "{FC79DBE8-1960-4152-8AA1-DF753FEA665D}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_wine_01"
-"origin" "2175.792 -1182.694 306"
-"angles" "0 10.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 106
-{
-guid "{7B3F85C4-134D-4642-803D-77B0EE8C4766}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_01"
-"origin" "2197.325 -1187.207 306"
-"angles" "0 39.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 107
-{
-guid "{95A6284F-9F17-4F25-B51C-342405996141}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_02"
-"origin" "2218.857 -1191.72 306"
-"angles" "0 68.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 108
-{
-guid "{9031B463-D06B-4AC0-A1DF-6CF177D2FE38}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_03"
-"origin" "2240.389 -1196.233 306"
-"angles" "0 97.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 109
-{
-guid "{92EE403A-4E20-4A0B-8EE7-5459F60B10F3}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bottle_glass_liquor_04"
-"origin" "2261.921 -1200.747 306"
-"angles" "0 126.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 110
-{
-guid "{976935A9-5E4E-4849-9E3C-88489376D937}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p6_bar_beer_glass"
-"origin" "2046.027 -1090.103 265"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 111
-{
-guid "{E9CF16BC-3A06-4786-A21F-074F352DE290}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p6_bar_beer_glass"
-"origin" "2106.708 -1102.822 265"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 112
-{
-guid "{4354B4E2-7819-4F63-A966-67F2A153DC5A}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p6_bar_beer_glass"
-"origin" "2178.156 -1117.798 265"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 113
-{
-guid "{099C0020-000A-4704-86D2-72FE00433402}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p6_bar_beer_glass"
-"origin" "2251.561 -1133.184 265"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 114
-{
-guid "{D8820BA0-0144-4871-ABD2-0CD2C36E8B24}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bartop_glass_wine"
-"origin" "2076.526 -1100.583 265"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 115
-{
-guid "{E0FC9B90-5C1A-47D7-BD93-F84C9D430A51}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_bartop_glass_wine"
-"origin" "2213.548 -1129.304 265"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 116
-{
-guid "{22E8C556-C43B-48C1-AA24-96A5C20FB243}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_zm_der_radio_receiver"
-"origin" "2295.193 -1144.373 265"
-"angles" "0 78.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 117
-{
-guid "{E8192C53-0745-48B9-9167-18BD699E63A9}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_cai_fridge_metal_plant"
-"origin" "2327.021 -1202.131 222"
-"angles" "0 78.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 118
-{
-guid "{FCF0211D-9F2B-4B4B-B04D-64E26F170709}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_chair_wood_fancy_01"
-"origin" "1968.788 -873.654 222"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 119
-{
-guid "{C3FBB4F5-AF53-4607-9066-B9E92C1DF352}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_chair_wood_fancy_01"
-"origin" "2027.512 -885.963 222"
-"angles" "0 168.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 120
-{
-guid "{EB82BDF7-FE04-4F97-80A6-13DC9AAEE6B6}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_chair_wood_fancy_01"
-"origin" "2128.462 -891.797 222"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 121
-{
-guid "{A791F82D-0609-4718-8014-CE3339F73727}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_chair_wood_fancy_01"
-"origin" "2187.186 -904.106 222"
-"angles" "0 168.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 122
-{
-guid "{443EC656-9701-4AD9-8CEE-DCBDF6D85A74}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_chair_wood_fancy_01"
-"origin" "2285.059 -924.621 222"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 123
-{
-guid "{2B8D8A6F-6F5A-47B1-AF4D-85BDA0B784DC}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_chair_wood_fancy_01"
-"origin" "2343.783 -936.929 222"
-"angles" "0 168.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 124
-{
-guid "{44548058-9F68-4220-BC52-65A759AF6C21}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_debris_glass_shards_01"
-"origin" "2108.503 -1035.764 222.5"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 125
-{
-guid "{AE3AB11F-D7A9-435E-B6B3-43F6A2EFEBF8}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_debris_glass_shards_03"
-"origin" "2247.227 -1007.625 222.5"
-"angles" "0 58.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 126
-{
-guid "{2B152A02-1112-448B-A197-F3DBE033AD9C}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_debris_trash_cup_red_02"
-"origin" "2182.442 -1014.48 222.5"
-"angles" "0 8.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 127
-{
-guid "{E2763CB0-503C-41F9-8260-153DF25E1144}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_debris_trash_cup_coffee_02"
-"origin" "2025.811 -942.824 222.5"
-"angles" "0 118.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 128
-{
-guid "{4F524C96-A525-405A-9759-7D34B11D3C48}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_debris_trash_paper_02"
-"origin" "2103.438 -840.574 222.5"
-"angles" "0 33.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 129
-{
-guid "{CE504E31-7A39-4ED5-B8B1-EBEE1C570BA1}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_debris_trash_paper_04"
-"origin" "1930.75 -957.637 222.5"
-"angles" "0 188.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 130
-{
-guid "{4D7910F5-CAD6-42BF-BEDE-4B60BFA8BB2F}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_trashcan_metal_modern_paper"
-"origin" "1796.72 -817.153 222"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 131
-{
-guid "{59E29A42-014C-4490-B580-27F0787F6E32}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_light_metal_recessed_led"
-"origin" "2145.516 -956.675 363"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 132
-{
-guid "{13ACEC8F-5AF2-4613-B860-92DC382C0BC6}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_light_metal_recessed_led"
-"origin" "2152.457 -1118.542 363"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 133
-{
-guid "{EB89C349-E1D1-4B98-B89A-086080A433F7}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_light_metal_recessed_led"
-"origin" "1948.038 -997.022 363"
-"angles" "0 348.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 134
-{
-guid "{C52629E6-8328-483E-95A7-7399FBCCBBB0}"
-layer "000_Global/05_Interior_Bar"
-"classname" "light"
-"PRIMARY_NOSHADOWMAP" "0"
-"_color" "0.72 0.96 0.90"
-"animmode" "loop"
-"animscale" "1"
-"bulbRadius" "0.01"
-"def" "white_light"
-"dirSpan" "100 100 100"
-"exploderFade" "1"
-"name" "bar_light_centro"
-"origin" "2145.516 -956.675 350"
-"radius" "255"
-"shadowUpdate" "Never"
-"stops" "9.6"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_TYPE" "PRIMARY_SPOT"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.95"
-"fov_outer" "115"
-"fov_inner" "50"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"penumbraRadius" "2.5"
-"roundness" "0.5"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "1"
-"spawnflags" "68"
-}
-// entity 135
-{
-guid "{5CBE6BEE-BA7D-495E-AA44-FB7D98EFBB21}"
-layer "000_Global/05_Interior_Bar"
-"classname" "light"
-"PRIMARY_NOSHADOWMAP" "0"
-"_color" "0.96 0.80 0.56"
-"animmode" "loop"
-"animscale" "1"
-"bulbRadius" "0.01"
-"def" "white_light"
-"dirSpan" "100 100 100"
-"exploderFade" "1"
-"name" "bar_light_barra"
-"origin" "2152.457 -1118.542 350"
-"radius" "215"
-"shadowUpdate" "Never"
-"stops" "9.4"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_TYPE" "PRIMARY_SPOT"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.95"
-"fov_outer" "110"
-"fov_inner" "45"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"penumbraRadius" "2.5"
-"roundness" "0.5"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "1"
-"spawnflags" "68"
-}
-// entity 136
-{
-guid "{98753B12-2157-4D52-A535-C1FDF8894358}"
-layer "000_Global/05_Interior_Bar"
-"classname" "light"
-"PRIMARY_NOSHADOWMAP" "0"
-"_color" "0.70 0.94 0.90"
-"animmode" "loop"
-"animscale" "1"
-"bulbRadius" "0.01"
-"def" "white_light"
-"dirSpan" "100 100 100"
-"exploderFade" "1"
-"name" "bar_light_entrada"
-"origin" "1948.038 -997.022 350"
-"radius" "200"
-"shadowUpdate" "Never"
-"stops" "9.2"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_TYPE" "PRIMARY_SPOT"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.95"
-"fov_outer" "110"
-"fov_inner" "45"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"penumbraRadius" "2.5"
-"roundness" "0.5"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "1"
-"spawnflags" "68"
-}
-// entity 137
-{
-guid "{2B326488-1E3D-431F-B239-D26538D9B37B}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_zm_der_light_spot_base_plate"
-"origin" "2327.051 -943.639 222"
-"angles" "0 213.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 138
-{
-guid "{7A1B63E4-534E-433B-95BF-39B9AB7BD64F}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_zm_der_light_spot_frame"
-"origin" "2327.051 -943.639 226"
-"angles" "0 213.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 139
-{
-guid "{BDFCEF5E-4B61-490D-B345-C74DD439E41C}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_zm_der_light_spot_housing"
-"origin" "2327.051 -943.639 244"
-"angles" "-20 213.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 140
-{
-guid "{A6181205-0124-4DC0-9B6D-F51F9163759C}"
-layer "000_Global/05_Interior_Bar"
-"classname" "light"
-"PRIMARY_NOSHADOWMAP" "0"
-"_color" "1.0 0.90 0.72"
-"animmode" "loop"
-"animscale" "1"
-"bulbRadius" "0.01"
-"def" "white_light"
-"dirSpan" "100 100 100"
-"exploderFade" "1"
-"name" "bar_worklight_este"
-"origin" "2310.308 -954.58 252"
-"radius" "260"
-"shadowUpdate" "Never"
-"stops" "9.0"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_TYPE" "PRIMARY_OMNI"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.95"
-"fov_outer" "115"
-"fov_inner" "45"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"penumbraRadius" "2.5"
-"roundness" "0.5"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "1"
-"spawnflags" "66"
-}
-// entity 141
-{
-guid "{0098320F-45C3-4291-966D-D345124F183D}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_zm_der_light_spot_base_plate"
-"origin" "1847.238 -868.611 222"
-"angles" "0 318.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 142
-{
-guid "{A2721F00-20EC-48C0-B3D7-CFE6D1B02CC5}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_zm_der_light_spot_frame"
-"origin" "1847.238 -868.611 226"
-"angles" "0 318.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 143
-{
-guid "{5547EB1D-62FD-45F9-B133-891F612AAB00}"
-layer "000_Global/05_Interior_Bar"
-"classname" "misc_model"
-"model" "p7_zm_der_light_spot_housing"
-"origin" "1847.238 -868.611 244"
-"angles" "-20 318.162 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-// entity 144
-{
-guid "{5004C23B-5441-4D2D-9E17-876108FE8C0A}"
-layer "000_Global/05_Interior_Bar"
-"classname" "light"
-"PRIMARY_NOSHADOWMAP" "0"
-"_color" "0.86 0.96 1.0"
-"animmode" "loop"
-"animscale" "1"
-"bulbRadius" "0.01"
-"def" "white_light"
-"dirSpan" "100 100 100"
-"exploderFade" "1"
-"name" "bar_worklight_oeste"
-"origin" "1862.138 -881.952 252"
-"radius" "250"
-"shadowUpdate" "Never"
-"stops" "8.8"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_TYPE" "PRIMARY_OMNI"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.95"
-"fov_outer" "115"
-"fov_inner" "45"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"penumbraRadius" "2.5"
-"roundness" "0.5"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "1"
-"spawnflags" "66"
-}
-// === END_BAR_INTERIOR_ENTITIES ===
 // === BEGIN_AUTO_MONTECALO_FENCE_WOOD ===
 // fence_wood mc_env_fence_wood_a
 {
@@ -94953,3 +93708,1230 @@ layer "000_Global/11_Fase3_Extraccion"
 }
 }
 // === END_AUTO_MONTECALO_FASE3_3_ENTS ===
+// === BEGIN_BAR_INTERIOR_ENTITIES ===
+// entity 61
+{
+guid "{496CFAB1-B203-48CF-9F27-056896D00A34}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_barstool_modern_02_red"
+"origin" "2257.732 -1123.239 222"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 62
+{
+guid "{8F2FD579-7F2F-42F8-AD87-9E6F47822875}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_barstool_modern_02_red"
+"origin" "2266.964 -1079.196 222"
+"angles" "0 25.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 63
+{
+guid "{14DD8E1E-9FE0-4AA8-BEC5-D4704EB67561}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_barstool_modern_02_red"
+"origin" "2276.195 -1035.153 222"
+"angles" "0 62.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 64
+{
+guid "{57F76763-E8D2-4459-B36C-CEF6009A494F}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_barstool_modern_02_red"
+"origin" "2285.427 -991.11 222"
+"angles" "0 9.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 65
+{
+guid "{7701AFD6-1480-414F-A045-04F4F14D64B7}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_barstool_modern_02_red"
+"origin" "2234.247 -947.687 222"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 66
+{
+guid "{ADC17E40-E94F-4B3F-88C5-9EEF44883ED7}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_barstool_modern_02_red"
+"origin" "2270.46 -955.277 222"
+"angles" "0 41.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 67
+{
+guid "{CB9BDBF5-5AA4-40AA-AA3B-579117BD4DBE}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_01"
+"origin" "2256.608 -841.005 260"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 68
+{
+guid "{E8FEC33C-A223-4BCE-9C1B-F29E8B6C9AB1}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_02"
+"origin" "2272.267 -844.288 260"
+"angles" "0 41.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 69
+{
+guid "{3CF36310-46E0-43F0-BFC3-BAEE95DE4459}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_03"
+"origin" "2287.927 -847.57 260"
+"angles" "0 94.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 70
+{
+guid "{DE37E13A-9A72-4CEF-960A-15B920DCF04B}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_04"
+"origin" "2303.587 -850.852 260"
+"angles" "0 147.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 71
+{
+guid "{FCD0BC54-C8A9-4CAE-AAC8-ACD5A0EE895A}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_wine_01"
+"origin" "2319.246 -854.135 260"
+"angles" "0 200.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 72
+{
+guid "{C4E086E5-287D-4B3D-AC16-0BA5E75BCA4E}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_01"
+"origin" "2334.906 -857.417 260"
+"angles" "0 253.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 73
+{
+guid "{E75717C8-9E77-410D-B2B3-C2BD8A5561B1}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_02"
+"origin" "2350.566 -860.699 260"
+"angles" "0 306.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 74
+{
+guid "{51FDBF60-9C76-4334-9010-84B0A1ADFF34}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_03"
+"origin" "2366.226 -863.982 260"
+"angles" "0 359.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 75
+{
+guid "{CC52EDAB-2C2A-45C6-8A1C-54B494854FC3}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_01"
+"origin" "2255.061 -838.638 284"
+"angles" "0 316.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 76
+{
+guid "{62A39A41-E722-447C-A2FB-E4301BC3F4E5}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_02"
+"origin" "2268.763 -841.51 284"
+"angles" "0 357.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 77
+{
+guid "{01F97AAA-259C-4CF6-914B-31B40BBC8FDE}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_03"
+"origin" "2282.465 -844.382 284"
+"angles" "0 38.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 78
+{
+guid "{05C06959-5A54-4DD6-9A5D-781BEB20A9C9}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_04"
+"origin" "2296.167 -847.254 284"
+"angles" "0 79.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 79
+{
+guid "{B2B05CF3-5D09-49A3-AA21-A0652EC8C729}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_wine_01"
+"origin" "2309.869 -850.126 284"
+"angles" "0 120.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 80
+{
+guid "{6466B547-37D2-4F35-931B-187D75EDD3BA}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_01"
+"origin" "2323.572 -852.998 284"
+"angles" "0 161.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 81
+{
+guid "{76210A9A-5E6C-4BE0-AF17-9F7A1DAB0624}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_02"
+"origin" "2337.274 -855.87 284"
+"angles" "0 202.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 82
+{
+guid "{7777E57E-4DE8-4D68-A081-8B788AF06D9C}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_03"
+"origin" "2350.976 -858.742 284"
+"angles" "0 243.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 83
+{
+guid "{96762177-2A98-409E-AA6B-2CCA2D41B5B6}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_04"
+"origin" "2364.678 -861.614 284"
+"angles" "0 284.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 84
+{
+guid "{0AB37E07-3632-4716-A540-C80F93B26043}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_04"
+"origin" "2260.933 -839.868 306"
+"angles" "0 121.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 85
+{
+guid "{8135B4AD-D579-4902-81D6-AB24C5E35A78}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_wine_01"
+"origin" "2280.508 -843.971 306"
+"angles" "0 150.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 86
+{
+guid "{33356589-C87B-4C9A-979F-0465AF40E151}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_01"
+"origin" "2300.082 -848.074 306"
+"angles" "0 179.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 87
+{
+guid "{D9BE7C2D-75E1-4040-969D-4201EBB03438}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_02"
+"origin" "2319.657 -852.177 306"
+"angles" "0 208.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 88
+{
+guid "{50F376A3-A04B-4A5D-B441-BAF1A48A87F7}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_03"
+"origin" "2339.231 -856.28 306"
+"angles" "0 237.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 89
+{
+guid "{586FB9E4-E6B7-4236-B7AD-9D362BEFEF6B}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_04"
+"origin" "2358.806 -860.383 306"
+"angles" "0 266.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 90
+{
+guid "{26021D22-16A6-42C0-A97D-D8A7DC74EF35}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_04"
+"origin" "2347.352 -1188.002 260"
+"angles" "0 89.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 91
+{
+guid "{B3924B13-DAE8-4E7C-8422-56B08D02BDF7}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_wine_01"
+"origin" "2350.635 -1172.342 260"
+"angles" "0 156.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 92
+{
+guid "{3E5DA8AB-684F-4E4A-86A2-DB81DA81CD97}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_01"
+"origin" "2353.917 -1156.682 260"
+"angles" "0 223.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 93
+{
+guid "{AA478816-9F71-4FBF-BCC8-B363E48B216F}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_02"
+"origin" "2357.199 -1141.022 260"
+"angles" "0 290.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 94
+{
+guid "{C2B2C6D6-1132-47F0-86C1-DB2743AADAB3}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bottle_glass_liquor_03"
+"origin" "2360.482 -1125.363 260"
+"angles" "0 357.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 95
+{
+guid "{438F5750-B790-4657-ADA8-1B138E23CCAF}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p6_bar_beer_glass"
+"origin" "2286.256 -1113.892 265"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 96
+{
+guid "{F40BBE03-9420-460E-BA44-12B0B0DCEC79}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p6_bar_beer_glass"
+"origin" "2298.565 -1055.168 265"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 97
+{
+guid "{B6B2CC9F-EF42-405F-A363-DB93B833E0E5}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p6_bar_beer_glass"
+"origin" "2309.848 -1001.338 265"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 98
+{
+guid "{6939A56E-00F5-4C01-98F2-B4979B90648F}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p6_bar_beer_glass"
+"origin" "2319.49 -955.337 265"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 99
+{
+guid "{1421C7DA-A045-4AE4-84CD-B37E0A0B2036}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bartop_glass_wine"
+"origin" "2255.082 -921.402 265"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 100
+{
+guid "{B9480F65-21A3-4B48-AF64-265EBCDB0055}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_bartop_glass_wine"
+"origin" "2294.231 -929.608 265"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 101
+{
+guid "{80760FD8-493D-4DCA-9926-5365EAB211F7}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p6_bar_beer_glass"
+"origin" "2366.004 -1079.521 260"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 102
+{
+guid "{6607864A-700E-4738-A68B-AD240F73BA63}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p6_bar_beer_glass"
+"origin" "2369.286 -1063.861 260"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 103
+{
+guid "{1692FDC6-3944-4DB4-BE62-D1A6D692F3F9}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p6_bar_beer_glass"
+"origin" "2372.568 -1048.201 260"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 104
+{
+guid "{DFD1646B-17F4-48A0-93D8-18CF443D154B}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_zm_der_radio_receiver"
+"origin" "2393.652 -952.491 260"
+"angles" "0 168.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 105
+{
+guid "{E5DA6789-E610-4345-A40D-FDE8D06A831B}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_cai_fridge_metal_plant"
+"origin" "2404.097 -883.159 222"
+"angles" "0 168.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 106
+{
+guid "{AE3F6A01-15C1-4033-A7CD-CC3B9AB11F9A}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_consumer_grade_monitor_wall_medium"
+"origin" "2358.259 -1174.962 314"
+"angles" "0 168.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 107
+{
+guid "{B0551EC9-9F3D-49A1-8F99-F1A788F3D792}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_consumer_grade_monitor_wall_medium"
+"origin" "2408.521 -935.173 314"
+"angles" "0 168.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 108
+{
+guid "{3856F0AF-F4EC-4B26-8AEE-8558AC06D0FD}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_chair_wood_fancy_01"
+"origin" "1887.871 -1026.251 222"
+"angles" "0 201.511 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 109
+{
+guid "{12E8F904-24BF-4E69-A352-A65C03870C53}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_chair_wood_fancy_01"
+"origin" "1878.338 -1002.062 222"
+"angles" "0 201.511 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 110
+{
+guid "{B0DB6FBD-17B2-4BC9-814B-6A45AFEBF542}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_chair_wood_fancy_01"
+"origin" "1862.88 -962.842 222"
+"angles" "0 201.511 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 111
+{
+guid "{351B879B-E1EF-41BC-8C52-CA819D6DE3B9}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_chair_wood_fancy_01"
+"origin" "1853.346 -938.653 222"
+"angles" "0 201.511 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 112
+{
+guid "{EF993956-4994-444F-B758-69B5E38A7252}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_chair_wood_fancy_01"
+"origin" "1837.888 -899.434 222"
+"angles" "0 201.511 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 113
+{
+guid "{6F8689BA-3394-4ACA-A775-DDD301887052}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_chair_wood_fancy_01"
+"origin" "1828.355 -875.245 222"
+"angles" "0 201.511 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 114
+{
+guid "{34543B04-7DA7-4E0A-AD9C-88F8667C3D56}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_debris_glass_shards_01"
+"origin" "2252.471 -1055.723 222.5"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 115
+{
+guid "{D6F6BB60-07F0-4133-A7A6-CA3A0A4224EC}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_debris_glass_shards_03"
+"origin" "2049.608 -829.291 222.5"
+"angles" "0 58.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 116
+{
+guid "{B0E6E124-BA62-4739-AF31-6E7DC1AE6D45}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_debris_trash_cup_red_02"
+"origin" "2281.747 -964.795 222.5"
+"angles" "0 8.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 117
+{
+guid "{07B659E3-C14A-441D-B845-4C090B687F94}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_debris_trash_cup_coffee_02"
+"origin" "1921.433 -904.598 222.5"
+"angles" "0 118.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 118
+{
+guid "{317155F7-E243-4680-8FC4-47565F2F98B1}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_debris_trash_paper_02"
+"origin" "2160.346 -837.176 222.5"
+"angles" "0 33.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 119
+{
+guid "{BA615C4C-2EBE-46C4-8319-F443B9FB0AEB}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_debris_trash_paper_04"
+"origin" "2004.476 -1044.612 222.5"
+"angles" "0 188.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 120
+{
+guid "{4554E145-DF15-4BF6-B7D7-2CD9A5749B47}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_trashcan_metal_modern_paper"
+"origin" "1859.914 -1110.354 222"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 121
+{
+guid "{0DCB3F0C-5DF3-4158-B54C-F32FD961087A}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_light_metal_recessed_led"
+"origin" "2292.881 -1033.542 363"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 122
+{
+guid "{DFDD56DB-C8A3-484C-A73E-4ABE213F5916}"
+layer "000_Global/05_Interior_Bar"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "0.96 0.80 0.56"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "bar_light_barra"
+"origin" "2292.881 -1033.542 350"
+"radius" "215"
+"shadowUpdate" "Never"
+"stops" "9.4"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.95"
+"fov_outer" "110"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.5"
+"roundness" "0.5"
+"shadowmapScale" "1"
+"superellipse" "0.75 1 0.75 1"
+"volumetricSampleCount" "1"
+"spawnflags" "68"
+}
+// entity 123
+{
+guid "{65DE3A2F-5E53-4C10-8400-6D7E9DFB947A}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_light_metal_recessed_led"
+"origin" "2118.761 -986.828 363"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 124
+{
+guid "{F3AAB920-BF44-48AE-B7EC-D6D50BBE32C3}"
+layer "000_Global/05_Interior_Bar"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "0.72 0.96 0.90"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "bar_light_centro"
+"origin" "2118.761 -986.828 350"
+"radius" "255"
+"shadowUpdate" "Never"
+"stops" "9.6"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.95"
+"fov_outer" "115"
+"fov_inner" "50"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.5"
+"roundness" "0.5"
+"shadowmapScale" "1"
+"superellipse" "0.75 1 0.75 1"
+"volumetricSampleCount" "1"
+"spawnflags" "68"
+}
+// entity 125
+{
+guid "{BAEDEBE9-F27F-42FD-964B-13557FE6E0EB}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_light_metal_recessed_led"
+"origin" "1839.587 -953.855 363"
+"angles" "0 348.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 126
+{
+guid "{73E0FCA0-A8C2-4774-B2AF-62DC65855700}"
+layer "000_Global/05_Interior_Bar"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "0.70 0.94 0.90"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "bar_light_entrada"
+"origin" "1839.587 -953.855 350"
+"radius" "200"
+"shadowUpdate" "Never"
+"stops" "9.2"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.95"
+"fov_outer" "110"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.5"
+"roundness" "0.5"
+"shadowmapScale" "1"
+"superellipse" "0.75 1 0.75 1"
+"volumetricSampleCount" "1"
+"spawnflags" "68"
+}
+// entity 127
+{
+guid "{BB053D37-A544-4EBC-A289-EF60CB2DBF31}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_zm_der_light_spot_base_plate"
+"origin" "2132.01 -826.128 222"
+"angles" "0 238.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 128
+{
+guid "{610E443D-456D-4537-9438-5D9A6871BE4F}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_zm_der_light_spot_frame"
+"origin" "2132.01 -826.128 226"
+"angles" "0 238.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 129
+{
+guid "{4EAC9E82-9F3C-41C9-8995-8CE844BEF15B}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_zm_der_light_spot_housing"
+"origin" "2132.01 -826.128 244"
+"angles" "-20 238.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 130
+{
+guid "{2DB8020F-0F09-4917-ABD5-ED624C48F2DB}"
+layer "000_Global/05_Interior_Bar"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "1.0 0.90 0.72"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "bar_worklight_este"
+"origin" "2121.459 -843.119 252"
+"radius" "260"
+"shadowUpdate" "Never"
+"stops" "9.0"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_OMNI"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.95"
+"fov_outer" "115"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.5"
+"roundness" "0.5"
+"shadowmapScale" "1"
+"superellipse" "0.75 1 0.75 1"
+"volumetricSampleCount" "1"
+"spawnflags" "66"
+}
+// entity 131
+{
+guid "{3565741E-A6B7-411E-BA75-DAAC38BD6EBF}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_zm_der_light_spot_base_plate"
+"origin" "2026.393 -1135.031 222"
+"angles" "0 108.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 132
+{
+guid "{12CF0007-795A-4CB3-A768-B725B335C7E5}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_zm_der_light_spot_frame"
+"origin" "2026.393 -1135.031 226"
+"angles" "0 108.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 133
+{
+guid "{0163C4BF-1DA7-4B05-AFC1-29E3610AD998}"
+layer "000_Global/05_Interior_Bar"
+"classname" "misc_model"
+"model" "p7_zm_der_light_spot_housing"
+"origin" "2026.393 -1135.031 244"
+"angles" "-20 108.162 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// entity 134
+{
+guid "{37E2F308-DB27-4565-93EA-DDD113F78FEE}"
+layer "000_Global/05_Interior_Bar"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "0.86 0.96 1.0"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "bar_worklight_oeste"
+"origin" "2020.159 -1116.027 252"
+"radius" "250"
+"shadowUpdate" "Never"
+"stops" "8.8"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_OMNI"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.95"
+"fov_outer" "115"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.5"
+"roundness" "0.5"
+"shadowmapScale" "1"
+"superellipse" "0.75 1 0.75 1"
+"volumetricSampleCount" "1"
+"spawnflags" "66"
+}
+// === END_BAR_INTERIOR_ENTITIES ===
