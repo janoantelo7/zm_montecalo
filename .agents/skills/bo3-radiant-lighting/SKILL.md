@@ -20,11 +20,10 @@ En `source_data/ssi.gdt`, `zm_factory` define luz lunar a `stops = -2` y autoexp
 
 | Grupo | Archivo | Tipo | `stops` | `radius` | `falloffdistance` | `bulbRadius` | `spawnflags` | `angles` | `culling_*` |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Farolas carretera (5) | `gen_lighting.py` | `PRIMARY_SPOT` | `10.5` | `600` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
-| Focos carpas / Bar sur / puente (8) | `gen_lighting.py` | `PRIMARY_SPOT` | `8.8` | `380` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
-| Rellenos lunares pista (12) | `gen_lighting.py` | `PRIMARY_OMNI` | `8.5` | `850` | `12` | `0.01` | `82` | — | *(omitir)* |
-| Techo Bar (3 LEDs) | `gen_bar_interior.py` | `PRIMARY_SPOT` | `9.2–9.6` | `200–255` | `12` | `0.01` | `68` | *(omitir = `-Z`)* | *(omitir)* |
-| Focos de obra Bar (2) | `gen_bar_interior.py` | `PRIMARY_OMNI` | `8.8–9.0` | `250–260` | `12` | `0.01` | `66` | — | *(omitir)* |
+| Farolas circuito (`mc_env_farola_on`, 8 activas + 6 `off`) | `gen_lighting.py` | `PRIMARY_SPOT` | `9.9` | `680` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
+| Focos pared/alero/puente (`mc_env_foco_led_on`, `mc_env_foco_puente_on`) | `gen_lighting.py` | `PRIMARY_SPOT` | `8.5–8.7` | `350–380` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
+| Techo Bar (`p7_light_metal_recessed_led`, 3) + muro norte (`mc_env_foco_led_on`) | `gen_bar_interior.py` | `PRIMARY_SPOT` | `9.0–9.3` | `230–270` | `12` | `0.01` | `68` / `84` | *(omitir = `-Z`)* | *(omitir)* |
+| Farol repisa Bar (`p7_zm_der2_light_hurricane_lamp`) | `gen_bar_interior.py` | `PRIMARY_OMNI` | `8.8` | `200` | `12` | `0.01` | `82` | — | *(omitir)* |
 
 ### Bitmask oficial de `spawnflags` en BO3
 - `bit 1 (2)` = `PRIMARY_OMNI`
@@ -40,9 +39,10 @@ En `source_data/ssi.gdt`, `zm_factory` define luz lunar a `stops = -2` y autoexp
    - Evitar apilar más de 2–3 luces en un mismo punto y preferir `PRIMARY_SPOT` hacia abajo frente a `PRIMARY_OMNI` 360° en focos y farolas.
    - Re-hornear siempre la `reflection_probe` (`-ledSilent +low +localprobes`) tras bajar luces: una probe horneada con luces quemadas seguirá reflejando blanco sobre el asfalto húmedo.
 3. **Los cambios de iluminación no se ven in-game tras usar `build_and_deploy.ps1`:** el script compila BSP y ejecuta el Linker, pero **no** ejecuta `radiant_modtools.exe -ledSilent`.
+4. **Sombras negras duras o luces «saliendo de la nada»:** no usar rellenos invisibles flotantes (`fill_enabled: false`); toda luz debe ir emparejada con una luminaria física con material emisivo (`mc_env_farola_on`, `mc_env_foco_led_on`, `mc_env_foco_puente_on`). Si un modelo tiene pivote desplazado (`p7_zm_der_light_spot_housing`, `X=18..43`) o jaula (`p7_zm_der2_light_hurricane_lamp`), usar `spawnflags 82` (`PRIMARY_OMNI` sin sombras) o sustituirlo por un proyector LED.
 
 ## 4. Flujo de regeneración, compilación y prueba
-1. Regenerar `.map` en raíz de BO3 con el Python de Blender (que incluye `numpy`) y copiar al repo:
+1. Regenerar `.map` en raíz de BO3 con el Python de Blender (o `uv run --offline --with numpy python ...` si no está Blender instalado) y copiar al repo:
    - `tools/bar_interior/gen_bar_interior.py` (si se tocó el Bar)
    - `tools/fase2/gen_lighting.py` (actualiza luces exteriores, `worldspawn` y `volume_sun`)
    - Copiar `BO3_ROOT\map_source\zm\zm_montecalo.map` → `map_source\zm\zm_montecalo.map`.
