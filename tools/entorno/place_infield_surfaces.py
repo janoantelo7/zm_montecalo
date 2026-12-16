@@ -60,7 +60,8 @@ OUT_GRASS_BIN = os.path.join(OUT_DIR, f'{OUT_GRASS_NAME}.XMODEL_BIN')
 OUT_CONC_BIN = os.path.join(OUT_DIR, f'{OUT_CONC_NAME}.XMODEL_BIN')
 
 # Materiales nativos PBR de BO3 verificados en gdt.db
-MAT_GRASS = 't7_grass_lawn_medium_small_green_vibrant'
+# t7_dirt_grassy_forest_ground aporta hierba natural parcheada con tierra (evita efecto alfombra plana)
+MAT_GRASS = 't7_dirt_grassy_forest_ground'
 MAT_CONCRETE = 't7_concrete_bare_weathered_01'
 
 Z_LIFT_CONCRETE = 0.85   # u. sobre 01_Suelo_Jugable (debajo de los pianos >= 1.6 u.)
@@ -68,7 +69,7 @@ Z_LIFT_GRASS = 0.95      # u. sobre 01_Suelo_Jugable (+0.10 sobre hormigon si ro
 MAX_EDGE_U = 18.0        # longitud maxima inicial de arista tras subdividir
 MIN_ADAPT_EDGE = 5.0     # limite inferior de arista en subdivision adaptativa sobre crestas
 MIN_CLEARANCE_U = 0.50   # holgura minima exigida en el centroide de cada triangulo
-UV_TILE_GRASS = 128.0    # 1 repeticion cada 128 u. (~3.25 m)
+UV_TILE_GRASS = 160.0    # 1 repeticion cada 160 u. (~4.0 m) para evitar patrones repetitivos
 UV_TILE_CONC = 128.0     # 1 repeticion cada 128 u. (~3.25 m)
 
 # Extension SW bajo los neumaticos y valla de madera de la esquina (Zona 5)
