@@ -37,6 +37,7 @@
 #define HUD_EXFIL_LABEL_Y         64
 #define HUD_EXFIL_TIMER_Y         80
 #define HUD_TRIAL_ACTIVE_Y        102
+#define HUD_TRIAL_TIMER_Y         118
 
 // --- Tiempos de transicion ---------------------------------------------------
 #define HUD_ZONE_POLL_DELAY       0.5
@@ -510,12 +511,33 @@ function update_trial_hud( str_text )
 	}
 }
 
+// Cuenta atras del Desafio activo con SetTimer nativo (debajo del marcador).
+// Se llama UNA vez al empezar el reto: el motor descuenta solo, sin SetText
+// cada segundo (cada texto distinto gasta un configstring y, tras varias
+// partidas de retos, el servidor puede caer con "configstring overflow").
+function start_trial_timer( n_seconds )
+{
+	if ( !isdefined( level.montecalo_hud_trial_timer ) )
+	{
+		hud_tmr = zm_montecalo_util::create_server_hud( HUD_TRIAL_TIMER_Y, 1.35 );
+		hud_tmr.color = ( 0.35, 0.92, 1.0 );
+		level.montecalo_hud_trial_timer = hud_tmr;
+	}
+
+	level.montecalo_hud_trial_timer SetTimer( n_seconds );
+}
+
 function clear_trial_hud()
 {
 	if ( isdefined( level.montecalo_hud_trial_active ) )
 	{
 		level.montecalo_hud_trial_active Destroy();
 		level.montecalo_hud_trial_active = undefined;
+	}
+	if ( isdefined( level.montecalo_hud_trial_timer ) )
+	{
+		level.montecalo_hud_trial_timer Destroy();
+		level.montecalo_hud_trial_timer = undefined;
 	}
 	level.montecalo_hud_trial_active_last = undefined;
 }

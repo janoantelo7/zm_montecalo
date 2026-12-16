@@ -1,5 +1,6 @@
 #using scripts\codescripts\struct;
 #using scripts\shared\clientfield_shared;
+#using scripts\shared\flag_shared;
 #using scripts\shared\system_shared;
 #using scripts\shared\util_shared;
 
@@ -50,7 +51,15 @@ function __main__()
 
 function private spawn_kart_engine_fx()
 {
-	util::wait_network_frame();
+	// Los FX en tag son eventos de un solo envio: si se lanzan durante la carga
+	// (antes de que los clientes esten dentro) se pierden. Esperamos a que acabe
+	// la pantalla negra inicial, cuando todos los jugadores ya estan conectados.
+	// __main__ puede correr antes de que _zm cree el flag: esperar a que exista.
+	while ( !level flag::exists( "initial_blackscreen_passed" ) )
+	{
+		wait( 0.05 );
+	}
+	level flag::wait_till( "initial_blackscreen_passed" );
 
 	a_structs = struct::get_array( "kart_engine_fx", "targetname" );
 	if ( !isdefined( a_structs ) || a_structs.size == 0 )
@@ -58,6 +67,10 @@ function private spawn_kart_engine_fx()
 		return;
 	}
 
+	// Primero se crean todos los anclajes y se espera un frame de red: si se
+	// llama a PlayFXOnTag en el mismo frame del Spawn, el cliente aun no conoce
+	// la entidad y el FX puede no verse nunca.
+	a_anchors = [];
 	foreach ( s_fx in a_structs )
 	{
 		e_anchor = Spawn( "script_model", s_fx.origin );
@@ -66,6 +79,15 @@ function private spawn_kart_engine_fx()
 			continue;
 		}
 		e_anchor SetModel( "tag_origin" );
+		e_anchor.montecalo_fx_struct = s_fx;
+		a_anchors[ a_anchors.size ] = e_anchor;
+	}
+
+	util::wait_network_frame();
+
+	foreach ( e_anchor in a_anchors )
+	{
+		s_fx = e_anchor.montecalo_fx_struct;
 		PlayFXOnTag( level._effect[ "kart_engine_smoke" ], e_anchor, "tag_origin" );
 		if ( isdefined( s_fx.script_string ) && s_fx.script_string == "fire" )
 		{
