@@ -167,7 +167,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 
 | Elemento | Zona (GDD) | Prefab / entidad | Estado |
 | :--- | :--- | :--- | :--- |
-| **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | ✅ Junto al Bar. |
+| **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | ✅ Dentro del Bar (centro libre entre barra y mesas, desde el 14-dic). |
 | **Arma de pared inicial** (escopeta) | `start_zone` | Prefab de wallbuy | ✅ Pared sur del Bar, por fuera. |
 | **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Junto al spawn. |
 | **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Junto al muro de neumáticos. |
@@ -180,6 +180,18 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
 | **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas. `pap_gate` preparado en `tools/fase3/gen_fase3_1.py` (sección 3), aún sin aplicar al `.map`. |
 | **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). |
+
+---
+
+## 10b. Decorado identificativo del circuito real: Bar, pianos y cartel (PR #29)
+
+No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve para comprobar que están bien en Radiant y en partida tras un pull. Detalle completo en `docs/ESTADO_MAPA_RADIANT.md` §1 (Bar y pianos) y §8 (cartel).
+
+| Elemento | Capa / modelo | Qué hace falta para que salga | Qué comprobar |
+| :--- | :--- | :--- | :--- |
+| **Bar rediseñado** (barra en L al fondo, mural, 2 TVs, 3 mesas con 2 sillas en la cristalera) | `000_Global/05_Interior_Bar` (`tools/bar_interior/gen_bar_interior.py`) | Material `mc_mat_bar_mural` en el GDT + textura `texture_assets/zm_montecalo/mc_img_bar_mural_c.tif` (la regenera `tools/build_and_deploy.ps1` si falta) y `gdtdb /update`. | El logo del mural no sale desplazado (si sale, seleccionar la cara y pulsar **Fit** en el Surface Inspector). Las puertas sur y noroeste y el centro (spawns) siguen libres. |
+| **Pianos azul y blanco** | `000_Global/01_Pianos`, `mc_graybox_kerbs` (`tools/entorno/place_kerbs.py`, `origin 0 0 3.5`) | Nada extra: sin colisión, no afecta al NavMesh. **Re-ejecutar `place_kerbs.py` tras regenerar `01_Suelo_Jugable`.** | Se ven por encima del asfalto y el césped en todo el trazado, sin parpadeo (*z-fighting*). |
+| **Cartel "Karting MonteCalo - Vimianzo, A Coruña"** | `000_Global/02_Edificios`, `mc_bldg_cartel_cordon` (lona añadida con `tools/entorno/fix_cartel_cordon.py`) | Copiar `model_export/zm_montecalo/02_edificios/mc_bldg_cartel_cordon.XMODEL_BIN` del repo a `<BO3>\model_export\zm_montecalo\02_edificios\` (material `mc_mat_cartel_cordon`). | La lona se ve por las dos caras, no solo el marco y los postes. |
 
 ---
 
