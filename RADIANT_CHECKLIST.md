@@ -185,12 +185,12 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | :--- | :--- | :--- | :--- |
 | **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | ✅ Dentro del Bar (centro libre entre barra y mesas, desde el 14-dic). |
 | **Arma de pared inicial** (escopeta) | `start_zone` | Prefab de wallbuy | ✅ Pared sur del Bar, por fuera. |
-| **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Junto al spawn. |
-| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Junto al muro de neumáticos. |
+| **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Pared norte de la zona de salida, paso del Bar a la puerta 2 (reubicada 2026-12-16). |
+| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Muro del fondo sur de la curva (reubicada 2026-12-16). |
 | **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | `spawnable_weapon_smg_standard` / `spawnable_weapon_ar_standard` | ✅ Pegados a barreras. |
-| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Recta norte. |
-| **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Nueva en la Fase 2. |
-| **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Movida al Paddock (antes era inalcanzable). |
+| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Muro interior de la recta, lado Paddock (reubicada 2026-12-16). |
+| **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Muro norte de la recta, lado oeste (reubicada 2026-12-16). |
+| **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Muro sur del Paddock, al oeste del PaP (reubicada 2026-12-16). |
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ En la lona de la carpa oeste (aún no hay caseta militar). |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |

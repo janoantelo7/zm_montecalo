@@ -105667,9 +105667,9 @@ guid "{E7DD248F-D4E2-495B-9B61-754A7209105C}"
 {
 guid "{C928822F-A511-4A5B-8917-315DD36C441E}"
 "classname" "misc_prefab"
-"angles" "0 87.4 0"
+"angles" "0 307.57 0"
 "model" "_prefabs/zm/zm_core/vending_revive_struct.map"
-"origin" "1500 -1180 188.27"
+"origin" "1556 -852 203.13"
 }
 // entity 10
 {
@@ -105946,25 +105946,25 @@ guid "{CB6324B4-1C5C-4D35-B839-4FD6490D111F}"
 {
 guid "{857BDCD7-4531-4F22-9810-7BAFA84FDF40}"
 "classname" "misc_prefab"
-"angles" "0 200.56 0"
+"angles" "0 217.57 0"
 "model" "_prefabs/zm/zm_core/vending_juggernaut_struct.map"
-"origin" "-1652 -1348 31.9"
+"origin" "-1548 -2316 -11.52"
 }
 // entity 30
 {
 guid "{3EEF199B-E31C-4B4E-AEE5-4CA29115A060}"
 "classname" "misc_prefab"
-"angles" "0 0 0"
+"angles" "0 169.11 0"
 "model" "_prefabs/zm/zm_core/vending_sleight_struct.map"
-"origin" "156 -468 141.36"
+"origin" "180 -580 142.82"
 }
 // entity 31
 {
 guid "{B312D909-A6A6-4351-8775-370135DD09A2}"
 "classname" "misc_prefab"
-"angles" "0 0 0"
+"angles" "0 217.23 0"
 "model" "_prefabs/zm/zm_core/vending_doubletap_struct.map"
-"origin" "196 -1300 111.99"
+"origin" "100 -1492 96.68"
 }
 // entity 32
 {
@@ -111919,8 +111919,8 @@ guid "{F2E00163-F5B1-11F1-9084-50BBB5EE4073}"
 guid "{F2E00164-F5B1-11F1-9084-50BBB5EE4073}"
 "classname" "misc_prefab"
 "model" "_prefabs/zm/zm_core/vending_marathon_struct.map"
-"origin" "652 -620 162.31"
-"angles" "0 160.56 0"
+"origin" "-1164 -268 106.46"
+"angles" "0 0 0"
 }
 {
 guid "{F2E00165-F5B1-11F1-9084-50BBB5EE4073}"
