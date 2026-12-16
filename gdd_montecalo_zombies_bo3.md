@@ -89,6 +89,7 @@ Plano: `docs/img/fase2_zonas_final.png`.
 
 ## 4. Mecánicas de Juego
 * **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
+  * **Reparto por zona (estado 2026-12-16):** confirmados por este GDD: Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola → Recta Principal (`recta_meta_zone`). **Pendientes de confirmar por Álvaro y Jano** (el GDD no les daba zona y se colocaron por suposición en la Fase 2): Stamin-Up → Recta Principal y Double Tap 2.0 → Paddock. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
 * **Cristales de Éter Oscuro (Mecánica Única):**
   * Dispersos en 5-6 puntos clave del circuito.
   * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).
