@@ -22,8 +22,8 @@
 //   Quick Revive  -> start_zone           (Zona 1, spawn)
 //   Juggernog     -> curva_sur_zone       (Zona 2, muro de neumaticos)
 //   Speed Cola    -> recta_meta_zone      (Zona 3, contenedor central)
-//   Stamin-Up     -> recta_meta_zone      (SUPOSICION: el GDD no le da zona)
-//   Double Tap 2  -> paddock_central_zone (SUPOSICION: el GDD no le da zona)
+//   Stamin-Up     -> recta_meta_zone      (confirmado por Alvaro 2026-12-16)
+//   Double Tap 2  -> paddock_central_zone (confirmado por Alvaro 2026-12-16)
 //
 // Para cambiar el reparto basta con editar register_gdd_perks().
 // Uso: llamar a zm_montecalo_perks::init() DESPUES de zm_usermap::main().
