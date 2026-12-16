@@ -16,6 +16,14 @@ fx,smoke/fx_smk_line_25_black
 fx,fire/fx_fire_barrel_30x30
 fx,fire/fx_fire_barrel_embers_30x30
 
+// FX Zona 5 (helicoptero estrellado y extraccion, _zm_montecalo_carretera.gsc)
+fx,fire/fx_fire_vehicle_sector
+fx,smoke/fx_smk_plume_4000_slow_black
+fx,fire/fx_fire_ground_rubble_50x50
+fx,smoke/fx_smk_vehicle_sector
+fx,light/fx_light_flashing_red_factory_zmb
+fx,dirt/fx_dust_swirl_debris_500
+
 scriptparsetree,scripts/zm/zm_montecalo.gsc
 scriptparsetree,scripts/zm/zm_montecalo.csc
 scriptparsetree,scripts/zm/_zm_montecalo_zones.gsc
@@ -23,6 +31,7 @@ scriptparsetree,scripts/zm/_zm_montecalo_crystals.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_power.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_traps.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_ending.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_carretera.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_rounds.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_perks.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_trials.gsc

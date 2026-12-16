@@ -69,7 +69,7 @@ Se puede repetir las veces que haga falta. Lo he probado sobre el `.map` de `mai
 1. Abre el `.map`. En la ventana de capas aparece `000_Global/11_Fase3_Extraccion`.
 2. Comprueba a ojo que el helicóptero estrellado queda apoyado en el suelo (está hundido 10 u. a propósito) y que la caja de la radio no flota.
 3. *(Opcional)* Pon encima de la caja la radio `p7_zm_der_radio_receiver` (Model Browser, misc_model). Si no, la caja ya marca el sitio.
-4. **FX.** Selecciona cada `montecalo_fx_marker`: su `script_noteworthy` dice qué efecto va ahí. Todos estos efectos los he comprobado en tu carpeta `share\raw\fx`:
+4. **FX: ya no hay que hacer nada (16-dic).** `scripts/zm/_zm_montecalo_carretera.gsc` lee cada `montecalo_fx_marker` y enciende su efecto solo (el fuego y el humo siempre; las bengalas y el polvo con la extracción). No crees exploders ni FX a mano; si ya los creaste, bórralos. La tabla queda como referencia de qué efecto va en cada marcador (todos comprobados en `share\raw\fx`):
 
 | Marcador | Qué poner en Radiant | Efecto |
 | :--- | :--- | :--- |
@@ -80,7 +80,7 @@ Se puede repetir las veces que haga falta. Lo he probado sobre el `.map` de `mai
 | 4 esquinas del aterrizaje | Exploder `fx_montecalo_exfil_flares` | `light/fx_light_flashing_red_factory_zmb` |
 | Centro del aterrizaje | Exploder `fx_montecalo_exfil_landing` | `dirt/fx_dust_swirl_debris_500` |
 
-   Si no pones ningún FX, todo funciona igual, solo que sin fuego, bengalas ni polvo.
+   El fuego de suelo junto a la cola quema (10 de daño cada 0,5 s a menos de 48 u.).
 5. *(Opcional, no es de esta fase)* La radio de lore 4 (`montecalo_lore_radio`, `script_int 4`) pega junto al helicóptero estrellado.
 
 ## Compilar (PC de Álvaro)

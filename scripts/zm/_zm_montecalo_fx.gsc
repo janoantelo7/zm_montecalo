@@ -118,4 +118,7 @@ function trap_state( b_active )
 function exfil_state( n_state )
 {
 	level clientfield::set( "montecalo_exfil_state", n_state );
+
+	// FX de servidor de la Zona 5 (_zm_montecalo_carretera.gsc): bengalas y polvo del rotor
+	level notify( "montecalo_exfil_state", n_state );
 }

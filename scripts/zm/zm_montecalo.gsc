@@ -58,6 +58,7 @@
 #using scripts\zm\_zm_montecalo_power;
 #using scripts\zm\_zm_montecalo_traps;
 #using scripts\zm\_zm_montecalo_ending;
+#using scripts\zm\_zm_montecalo_carretera;
 #using scripts\zm\_zm_montecalo_rounds;
 #using scripts\zm\_zm_montecalo_perks;
 #using scripts\zm\_zm_montecalo_trials;
@@ -94,6 +95,7 @@ function main()
 	zm_montecalo_power::init();
 	zm_montecalo_traps::init();
 	zm_montecalo_ending::init();
+	zm_montecalo_carretera::init();   // Zona 5: FX del estrellado, fuego y aviso de la puerta 6
 	zm_montecalo_perks::init();
 	zm_montecalo_trials::init();
 

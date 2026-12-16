@@ -88,6 +88,22 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 **Todo lo de esta sección lo coloca `tools/fase3/gen_fase3_3.py`** (capa `000_Global/11_Fase3_Extraccion`), junto con el helicóptero estrellado de brushes, una luz de fuego y marcadores `montecalo_fx_marker` para los FX. Pasos y pruebas en `docs/FASE3_3_GUIA.md`. **No hay ningún xmodel de helicóptero en las Mod Tools** (comprobado en `gdt.db`): los dos son graybox de brushes hasta que haya modelos de Blender.
 
+### 5b. Zona 5 viva: FX automáticos, fuego y aviso (`_zm_montecalo_carretera.gsc`, 16-dic)
+
+**No hay que colocar nada nuevo en Radiant.** El script reutiliza los `montecalo_fx_marker` que ya puso `gen_fase3_3.py`:
+
+| Marcador (`script_noteworthy`) | Qué hace el script |
+| :--- | :--- |
+| `fx (siempre): <fx>` (4 en el estrellado) | Enciende el FX al cargar el mapa y no lo apaga (fuego + columna de humo negro). |
+| `exploder fx_montecalo_exfil_flares: <fx>` (4 esquinas) | Bengalas rojas durante el aguante y el embarque; se apagan si la extracción falla. |
+| `exploder fx_montecalo_exfil_landing: <fx>` (centro) | Polvo del rotor mientras el helicóptero de rescate está posado. |
+| Cualquier `fx (siempre): fire/...` a ras de suelo | Quema: 10 de daño cada 0,5 s a quien se meta a menos de 48 u. (no afecta a caídos). Hoy solo el fuego junto a la cola, en (2205, -513). |
+
+- **No crees exploders ni entidades FX a mano** para la Zona 5 (paso 4 de `docs/FASE3_3_GUIA.md` ya no hace falta). Si ya los creaste, bórralos o las bengalas saldrán dobles.
+- Al abrir la **puerta 6** (`script_flag` `enter_carretera_heli`) sale un mensaje único que apunta a la radio del helicóptero (`heli_exfil_trigger`): con luz dice que ya se puede pedir la extracción; sin luz, que hay que encenderla.
+- Si cambias el nombre de un FX en un marcador, añádelo también al `#precache` de `_zm_montecalo_carretera.gsc` y a `zone_source/zm_montecalo.zone`, o no se verá.
+- Para probar: solo hace falta **linkear** (`tools/build_and_deploy.ps1 -Link`), no recompilar el `.map` ni iluminar.
+
 ---
 
 ## 6. Easter Egg (`_zm_montecalo_eegg.gsc`)
@@ -132,7 +148,7 @@ Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_s
 
 ## 8. FX de Cliente y Atmósfera (`_zm_montecalo_fx.gsc` / `.csc`)
 
-No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant** (si no existen, no pasa nada).
+Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pasa nada). **Excepción, Zona 5:** las bengalas y el polvo de la extracción ya los enciende el servidor desde los marcadores (`_zm_montecalo_carretera.gsc`, §5b), así que esos dos exploders **no hay que crearlos**.
 
 | Exploder (`script_exploder` / nombre) | Cuándo se dispara | Notas |
 | :--- | :--- | :--- |
@@ -140,8 +156,8 @@ No hay assets FX nuevos en la zone: todo se dispara con **exploders de Radiant**
 | `fx_montecalo_lightning` | Cliente: relámpagos aleatorios (3-8 s en Luna de Sangre, 18-40 s normal) | Flash de luz + destello verde/púrpura en el horizonte. |
 | `fx_montecalo_crystal_break_<id>` | Al romper el cristal con `script_count` = `<id>` | Un exploder por cristal (p. ej. `_1`, `_2`, `_3`), en su posición. |
 | `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
-| `fx_montecalo_exfil_flares` | Durante el aguante y el embarque de la extracción | Bengalas en las 4 esquinas de la zona de aterrizaje (`light/fx_light_flashing_red_factory_zmb`). Se detiene si falla. |
-| `fx_montecalo_exfil_landing` | Cuando el helicóptero de rescate se posa (estado 3) | Polvo del rotor en el centro del aterrizaje (`dirt/fx_dust_swirl_debris_500`). Se detiene al despegar o fallar. |
+| `fx_montecalo_exfil_flares` *(no crear, ver §5b)* | Durante el aguante y el embarque de la extracción | Bengalas en las 4 esquinas de la zona de aterrizaje (`light/fx_light_flashing_red_factory_zmb`). Se detiene si falla. |
+| `fx_montecalo_exfil_landing` *(no crear, ver §5b)* | Cuando el helicóptero de rescate se posa (estado 3) | Polvo del rotor en el centro del aterrizaje (`dirt/fx_dust_swirl_debris_500`). Se detiene al despegar o fallar. |
 
 **Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
 
