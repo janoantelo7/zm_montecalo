@@ -13,3 +13,4 @@ Cuando trabajes en alguna de estas áreas, consulta el archivo correspondiente a
 - **Exportación Blender → BO3 Mod Tools:** `.agents/skills/blender-to-bo3/SKILL.md`
 - **Errores de Linker / GSC / sonido (`snd_convert`):** `.agents/skills/bo3-linker-troubleshooting/SKILL.md`
 - **Detalle completo del `.map`:** `docs/ESTADO_MAPA_RADIANT.md`
+- **Consejos del foro Modme (NavMesh, zonas, perks, finales, sonido, errores):** `docs/REFERENCIAS_MODME.md`
