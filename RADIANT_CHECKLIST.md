@@ -276,7 +276,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - **Zona actual (por jugador):** esquina superior izquierda (`y=12`, con indicador `[NITRO]` activo) + banner centrado arriba (`y=22`) con fundido suave al entrar en una zona nueva (`Curva Sur`, `Curvas Técnicas`, `Recta de Meta`, `Paddock Central`, `Carretera`).
 - **Progreso de Cristales / Electricidad / PaP:** esquina superior izquierda (`y=30`).
 - **Aviso de Luna de Sangre:** indicador pulsante en rojo (`y=46`) durante las rondas de perros.
-- **Estado de Desafíos / Trials:** esquina superior izquierda (`y=62`: activo, recompensa lista en el terminal, recargando o total completados) + marcador centrado (`y=102`) mientras dura un reto.
+- **Estado de Desafíos / Trials:** esquina superior izquierda (`y=62`: activo, recompensa lista en el terminal, recargando o total completados) + marcador centrado (`y=102`, progreso `X/N`) y cuenta atrás nativa `SetTimer` debajo (`y=118`) mientras dura un reto.
 - **Cuenta atrás de Extracción:** banner y temporizador nativo `MM:SS` (`SetTimer`) centrados arriba (`y=64`/`y=80`), dorado en fase de aguante y verde en fase de embarque (sin solaparse con los subtítulos de radio en `y=130`).
 
 ---

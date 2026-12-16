@@ -340,9 +340,16 @@ function private run_trial( e_trig, e_buyer )
 
 	b_use_hud = IS_TRUE( level.montecalo_hud_enabled );
 	hud_trial = undefined;
-	if ( !b_use_hud )
+	hud_trial_timer = undefined;
+	if ( b_use_hud )
 	{
-		hud_trial = create_trial_hud();
+		zm_montecalo_hud::start_trial_timer( s_trial.n_time );
+	}
+	else
+	{
+		hud_trial = create_trial_hud( 100 );
+		hud_trial_timer = create_trial_hud( 118 );
+		hud_trial_timer SetTimer( s_trial.n_time );
 	}
 	n_end_time = GetTime() + ( s_trial.n_time * 1000 );
 	b_half_announced = false;
@@ -364,8 +371,9 @@ function private run_trial( e_trig, e_buyer )
 			break;
 		}
 
-		n_left_s = Int( ( n_left_ms + 999 ) / 1000 );   // redondeo hacia arriba
-		str_trial_line = s_trial.str_name + ": " + n_kills + "/" + s_trial.n_goal + "  -  " + n_left_s + "s";
+		// Solo progreso en el texto (pocos valores distintos); el tiempo lo
+		// descuenta un SetTimer aparte para no agotar configstrings.
+		str_trial_line = s_trial.str_name + ": " + n_kills + "/" + s_trial.n_goal;
 		if ( b_use_hud )
 		{
 			zm_montecalo_hud::update_trial_hud( str_trial_line );
@@ -388,9 +396,16 @@ function private run_trial( e_trig, e_buyer )
 	{
 		zm_montecalo_hud::clear_trial_hud();
 	}
-	else if ( isdefined( hud_trial ) )
+	else
 	{
-		hud_trial Destroy();
+		if ( isdefined( hud_trial ) )
+		{
+			hud_trial Destroy();
+		}
+		if ( isdefined( hud_trial_timer ) )
+		{
+			hud_trial_timer Destroy();
+		}
 	}
 	level flag::clear( "trial_active" );
 	level.montecalo_trial_current = undefined;
@@ -513,14 +528,14 @@ function private pick_reward_powerup()
 // HUD (mismo estilo que el contador de _zm_montecalo_ending.gsc)
 //*****************************************************************************
 
-function private create_trial_hud()
+function private create_trial_hud( n_y )
 {
 	hud_trial = hud::createServerFontString( "objective", 1.6 );
 	hud_trial.horzAlign = "center";
 	hud_trial.vertAlign = "top";
 	hud_trial.alignX = "center";
 	hud_trial.alignY = "top";
-	hud_trial.y = 100;
+	hud_trial.y = n_y;
 	hud_trial.alpha = 1;
 	hud_trial.foreground = true;
 	hud_trial.hidewheninmenu = true;
