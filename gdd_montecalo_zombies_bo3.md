@@ -41,12 +41,18 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 
 * **Valla perimetral (13-dic-2026):** todo el perímetro del circuito (norte, oeste y sur) es una **valla improvisada de tablones de madera envejecida** (tablones horizontales hasta ~1,40 m, postes de madera torcidos que sobresalen, refuerzos en Z y 2 hilos de espino), que encaja con las ventanas/barricadas de zombis de la valla sur. Sustituye a la malla metálica del modelo de *Assetto Corsa*; el muro bajo de hormigón con publicidad se mantiene. Generador: `tools/entorno/gen_fence_wood.py`.
 
+* **Elementos identificativos del circuito real (PR #29, 15-dic-2026):** lo que hace reconocible Karting Montecalo dentro del mapa.
+  * **Bar (zona de spawn):** reproduce el bar real. **Barra en L al fondo** (pared este, con brazo hacia el oeste) de chapa antideslizante y encimera roja, taburetes, mueble de botellas, nevera y estantería en la pared norte; en la pared del fondo un **mural** (damero blanco/negro + logo oficial de Karting Montecalo y lema "PURE RACE EXPERIENCE", material `mc_mat_bar_mural`, provisional hasta usar las texturas del Blender original) con 2 TVs; **3 mesas blancas con 2 sillas cada una junto a la cristalera** oeste, mirando al circuito; vigas rojas y suelo de cemento oscuro. Los jugadores aparecen en el centro libre del Bar, entre la barra y las mesas.
+  * **Pianos azul y blanco:** los bordillos (*kerbs*) del trazado real, con las texturas del Blender original, ya se ven en partida. Son decorado sin colisión (se pisa el asfalto), así que no cambian el recorrido de los zombis.
+  * **Cartel "Karting MonteCalo - Vimianzo, A Coruña":** el cartel enmarcado junto a la valla sureste vuelve a mostrar su lona por las dos caras (antes solo se veían el marco y los postes).
+  * Detalle técnico (capas, coordenadas, scripts): `docs/ESTADO_MAPA_RADIANT.md` §1 (Bar y pianos) y §8 (cartel); qué comprobar en Radiant: `RADIANT_CHECKLIST.md` §10b.
+
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
 * **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
 * **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquina de *Quick Revive* (o *GobbleGum*).
 * **Salidas:** Dos rutas (hacia la Recta Principal o hacia la Zona de Curvas Técnicas).
-* **Estado actual (Fase 2, 2026-12-12):** el spawn de jugadores sigue **junto al Bar** (decisión de Álvaro), así que en el `.map` la zona de spawn (`start_zone`) es el Bar (abierto por una puerta en su pared sur), los spawns, el tablero del puente y la franja sur detrás de la valla. La Curva Sur del GDD se reparte entre `start_zone` y `curva_sur_zone`. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5.
+* **Estado actual (Fase 2, 2026-12-12; spawns movidos dentro del Bar el 14-dic):** el spawn de jugadores está **en el Bar** (decisión de Álvaro), así que en el `.map` la zona de spawn (`start_zone`) es el Bar (abierto por una puerta en su pared sur), los spawns, el tablero del puente y la franja sur detrás de la valla. La Curva Sur del GDD se reparte entre `start_zone` y `curva_sur_zone`. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5.
 
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
