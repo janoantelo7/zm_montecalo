@@ -145,19 +145,21 @@ Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script
 | Entidad | Zona | Posición (x y) | Notas |
 | :--- | :--- | :--- | :--- |
 | Spawns de jugador (8) + `info_player_start` | `start_zone` | 1556 -1335 | Sin cambios (junto al Bar). |
-| Quick Revive | `start_zone` | 1500 -1180 | Junto al spawn. |
+| Quick Revive | `start_zone` | 1556 -852 | **Reubicada 2026-12-16:** pared norte de la zona de salida, en el paso del Bar a la puerta 2. |
 | Escopeta de pared | `start_zone` | pared sur del Bar, al 57 % | Movida para dejar sitio a la puerta sur. |
-| Juggernog | `curva_sur_zone` | -1652 -1348 | Junto al muro de neumáticos. |
+| Juggernog | `curva_sur_zone` | -1548 -2316 | **Reubicada 2026-12-16:** muro del fondo sur de la curva (rincón tipo Kino). |
 | Subfusil de pared (`smg_standard`) | `curva_sur_zone` | -1364 -1764 | Pegado a una barrera. |
 | Fusil de pared (`ar_standard`) | `curva_sur_zone` | -1716 -1916 | Pegado a una barrera. |
-| Speed Cola | `recta_meta_zone` | 156 -468 | Recta norte. |
-| **Stamin-Up** (nueva) | `recta_meta_zone` | 652 -620 | Prefab `vending_marathon_struct`. |
-| Double Tap 2 | `paddock_central_zone` | 196 -1300 | Antes estaba en la franja sur, inalcanzable. |
-| Pack-a-Punch | `paddock_central_zone` | 476 -1348 | |
+| Speed Cola | `recta_meta_zone` | 180 -580 | **Reubicada 2026-12-16:** muro interior (lado Paddock) de la recta. |
+| **Stamin-Up** | `recta_meta_zone` | -1164 -268 | Prefab `vending_marathon_struct`. **Reubicada 2026-12-16:** muro norte de la recta, lado oeste. |
+| Double Tap 2 | `paddock_central_zone` | 100 -1492 | **Reubicada 2026-12-16:** muro sur del Paddock, al oeste del PaP. |
+| Pack-a-Punch | `paddock_central_zone` | 476 -1348 | Se queda en abierto: la compuerta de la Fase 3 necesita un anillo libre de 160 u. alrededor. |
 | Interruptor de electricidad | `paddock_central_zone` | 78 -1019 | Sin cambios. |
 | Caja misteriosa `start_chest` | `paddock_central_zone` | 684 -1324 | **Caja real** (`zbarrier_zmcore_MagicBox` + struct `treasure_chest_use`). El prefab de bloques de hormigón queda debajo. |
 | Caja `chest_curva` | `curva_sur_zone` | -1100 -1852 | Para cuando la caja se mueva / Fire Sale. |
 | Caja `chest_recta` | `recta_meta_zone` | -1500 -452 | Ídem. |
+
+**Perks pegadas a paredes (2026-12-16):** antes las perks salían en mitad de las zonas (`gen_fase2.py` buscaba el hueco libre más cercano con 40 u. de margen alrededor). Ahora las perks con `"wall": true` en `fase2_config.json` usan `wall_spot()`: a 24–40 u. de la barrera más cercana, de espaldas a ella, con ≥ 160 u. libres delante (no estrechan el paso ni el NavMesh) y a más de 140 u. de las puertas, 120 u. de otras máquinas y 100 u. de los spawners. Para moverlas sin regenerar toda la Fase 2: `& $py tools\fase2\move_perks.py` (solo toca `origin`/`angles` de las 5 perks; plano en `tools/fase2/perks_preview.png`).
 
 **Por qué la caja no funcionaba:** el prefab `buyable_magic_box_start` solo trae los bloques de hormigón; la caja de verdad es un `zbarrier_zmcore_MagicBox` con `script_noteworthy <nombre>_zbarrier` más un struct `treasure_chest_use` con `script_noteworthy <nombre>` en el mismo sitio (patrón de `zm_giant`).
 

@@ -42,12 +42,12 @@
   "bridge_door": {"label": "7", "u": -300, "zones": ["start_zone", "paddock_central_zone"], "flag": "enter_paddock_from_bridge", "cost": 1500},
   "spawners": {"start_zone": [4, 3], "recta_meta_zone": [6, 3], "curva_sur_zone": [8, 3], "paddock_central_zone": [6, 3], "carretera_heli_zone": [8, 3]},
   "perks": {
-    "{C928822F-A511-4A5B-8917-315DD36C441E}": {"name": "quick_revive", "zone": "start_zone", "target": [1500, -1180]},
-    "{857BDCD7-4531-4F22-9810-7BAFA84FDF40}": {"name": "juggernog", "zone": "curva_sur_zone", "target": [-1650, -1350]},
-    "{3EEF199B-E31C-4B4E-AEE5-4CA29115A060}": {"name": "speed_cola", "zone": "recta_meta_zone", "target": [158, -468]},
-    "{B312D909-A6A6-4351-8775-370135DD09A2}": {"name": "double_tap2", "zone": "paddock_central_zone", "target": [200, -1300]},
+    "{C928822F-A511-4A5B-8917-315DD36C441E}": {"name": "quick_revive", "zone": "start_zone", "target": [1550, -860], "wall": true, "note": "pared norte de la zona de salida, en el paso del Bar a la puerta 2"},
+    "{857BDCD7-4531-4F22-9810-7BAFA84FDF40}": {"name": "juggernog", "zone": "curva_sur_zone", "target": [-1600, -2270], "wall": true, "note": "fondo sur de la curva (rincon tipo Kino)"},
+    "{3EEF199B-E31C-4B4E-AEE5-4CA29115A060}": {"name": "speed_cola", "zone": "recta_meta_zone", "target": [300, -640], "wall": true, "note": "muro interior (lado Paddock) de la recta"},
+    "{B312D909-A6A6-4351-8775-370135DD09A2}": {"name": "double_tap2", "zone": "paddock_central_zone", "target": [60, -1450], "wall": true, "note": "muro sur del Paddock, al oeste del PaP"},
     "{1127C9B4-8853-4BC7-A81D-DD7CB0A50EBB}": {"name": "pack_a_punch", "zone": "paddock_central_zone", "target": [480, -1350], "yaw_off": 180},
-    "new_staminup": {"name": "stamin_up", "zone": "recta_meta_zone", "target": [650, -620], "prefab": "_prefabs/zm/zm_core/vending_marathon_struct.map"}
+    "new_staminup": {"name": "stamin_up", "zone": "recta_meta_zone", "target": [-1200, -290], "wall": true, "note": "muro norte de la recta, lado oeste", "prefab": "_prefabs/zm/zm_core/vending_marathon_struct.map"}
   },
   "chests": [
     {"name": "start_chest", "zone": "paddock_central_zone", "target": [700, -1300]},
