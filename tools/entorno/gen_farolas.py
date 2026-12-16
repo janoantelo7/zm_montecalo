@@ -336,17 +336,17 @@ def make_textures(dry=False):
     lum_h = 0.80 + 0.22 * (nh - 0.5) + grain_h
     housing = np.clip(np.array((44, 47, 52), 'float32')[None, None, :] * lum_h[..., None], 0, 255)
 
-    # 3) Panel LED encendido (matriz de diodos LED blanca fria desaturada + borde reflector)
+    # 3) Panel LED encendido (matriz de diodos LED calida ambar para reflejos nocturnos sobre charcos)
     border = (xx < 0.07) | (xx > 0.93) | (yy < 0.09) | (yy > 0.91)
     # Matriz 6x4 de celdas LED suaves dentro del difusor
     gx = np.abs(np.sin((xx - 0.07) / 0.86 * math.pi * 6.0))
     gy = np.abs(np.sin((yy - 0.09) / 0.82 * math.pi * 4.0))
     cell = np.clip(0.78 + 0.22 * (gx * gy) ** 0.35, 0.0, 1.0)
     led_on = np.zeros((S, S, 3), 'float32')
-    led_on[..., 0] = 218.0 * cell
-    led_on[..., 1] = 234.0 * cell
-    led_on[..., 2] = 255.0 * cell
-    led_on[border] = (72.0, 78.0, 86.0)
+    led_on[..., 0] = 255.0 * cell
+    led_on[..., 1] = 212.0 * cell
+    led_on[..., 2] = 146.0 * cell
+    led_on[border] = (82.0, 72.0, 62.0)
 
     # 4) Panel LED apagado (cristal oscuro con celdas inactivas tenues)
     led_off = np.zeros((S, S, 3), 'float32')

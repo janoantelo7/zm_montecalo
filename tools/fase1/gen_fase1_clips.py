@@ -28,7 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 BO3_ROOT = os.path.abspath(os.path.join(REPO, '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
+sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
 from xbin_mesh import parse  # noqa: E402
+from place_kerbs import terrain_grid, ground_z  # noqa: E402
 
 MAP_PATH = os.path.join(BO3_ROOT, 'map_source', 'zm', 'zm_montecalo.map')
 MODEL_DIR = os.path.join(BO3_ROOT, 'model_export', 'zm_montecalo')
@@ -48,6 +50,7 @@ PAD = 1.0           # holgura alrededor de la geometria
 TOP_EXTRA = 48.0    # el clip sube por encima de la barrera (evita saltarla sin sobresalir de mas)
 BOTTOM_EXTRA = 16.0
 MIN_CELLS = 3       # ignora tornillos/detalles diminutos
+BURIED_CLEARANCE = 2.5  # ignora celdas cuya geometria queda enterrada bajo 01_Suelo_Jugable (evita paredes invisibles)
 
 # (modelo, carpeta, zcut) - zcut: ignora triangulos cuyo z minimo supera este valor
 MODELS = [
@@ -318,13 +321,28 @@ def under_bridge_deck(x, y, pad_w=14.0, pad_u=12.0):
     return (-300.0 - pad_u <= u <= 320.0 + pad_u) and abs(w) <= BRIDGE_HALF_W + pad_w
 
 
-def build(bridge_mode):
+def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR):
+    with open(map_path, 'r', encoding='utf-8', newline='') as fh:
+        map_text = fh.read().replace('\r\n', '\n')
+    t_xs, t_ys, t_g = terrain_grid(map_text)
+
     specs = list(MODELS) + [BRIDGE[bridge_mode]]
     brushes = []; stats = []
     for name, folder, zcut in specs:
-        path = os.path.join(MODEL_DIR, folder, name + '.XMODEL_BIN')
+        path = os.path.join(model_dir, folder, name + '.XMODEL_BIN')
         v, t = parse(path)
         cells = raster(v, t, zcut, model_name=name)
+        # Filtrar celdas enterradas bajo el terreno jugable (p. ej. faldas subterraneas de mc_barr_plastic_blocks
+        # en curva_sur a Z=-11..-6 que, al sumar TOP_EXTRA=+48, creaban paredes invisibles sobre el piano/asfalto).
+        if cells:
+            kept = {}
+            for q, zv in cells.items():
+                cx_c = (q[0] + 0.5) * CELL
+                cy_c = (q[1] + 0.5) * CELL
+                gz = float(ground_z(t_xs, t_ys, t_g, cx_c, cy_c))
+                if zv[1] > gz + BURIED_CLEARANCE:
+                    kept[q] = zv
+            cells = kept
         if bridge_mode == 'walkable' and name != 'mc_bldg_bridge':
             # Fase 2.5: quitar celdas de barreras dentro de las rampas/escaleras del puente
             # para que sus clips nunca atraviesen la escalera (las rampas ya son macizas hasta el suelo).
@@ -394,8 +412,8 @@ def preview(brushes, out_png, res=6.0):
     return [(n, pal[i % len(pal)]) for i, n in enumerate(names)]
 
 
-def inject(brushes):
-    with open(MAP_PATH, 'r', encoding='utf-8', newline='') as fh:
+def inject(brushes, map_path=MAP_PATH):
+    with open(map_path, 'r', encoding='utf-8', newline='') as fh:
         text = fh.read()
     nl = '\r\n' if '\r\n' in text else '\n'
     block = nl.join([BEGIN] + [poly_brush_text(i, n, vv).replace('\n', nl) for i, (n, vv) in enumerate(brushes)] + [END])
@@ -409,16 +427,18 @@ def inject(brushes):
             raise RuntimeError('No encuentro el bloque del suelo jugable para anclar los clips')
         k += len(anchor)
         text = text[:k] + nl + block + text[k:]
-    with open(MAP_PATH, 'w', encoding='utf-8', newline='') as fh:
+    with open(map_path, 'w', encoding='utf-8', newline='') as fh:
         fh.write(text)
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--bridge', choices=sorted(BRIDGE), default='walkable')
+    ap.add_argument('--map', default=MAP_PATH)
+    ap.add_argument('--model-dir', default=MODEL_DIR)
     ap.add_argument('--preview', default=os.path.join(HERE, 'fase1_clips_preview.png'))
     a = ap.parse_args()
-    brushes, stats = build(a.bridge)
+    brushes, stats = build(a.bridge, map_path=a.map, model_dir=a.model_dir)
     for n, c, b in stats:
         print('[CLIP] %-28s celdas=%6d brushes=%4d' % (n, c, b))
     print('[CLIP] total brushes: %d' % len(brushes))
@@ -427,8 +447,8 @@ def main():
     for n, col in legend:
         print('       %s rgb%s' % (n, col))
     if not a.dry_run:
-        inject(brushes)
-        print('[MAP] actualizado: %s' % MAP_PATH)
+        inject(brushes, map_path=a.map)
+        print('[MAP] actualizado: %s' % a.map)
 
 
 if __name__ == '__main__':
