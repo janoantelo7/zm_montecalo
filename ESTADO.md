@@ -15,7 +15,7 @@
 
 ## Qué falta / siguiente paso
 - **Iluminar (`-ledSilent +low +localprobes`, pulsar No al guardar), linkear y probar en partida** la carretera norte-oeste, los dos bloqueos y Fase 3.
-- **Definir en papel** antes de picar código: pasos finales del Easter Egg: 3 propuestas en `docs/EASTER_EGG_PROPUESTAS.md`, pendiente de que Álvaro y Jano elijan.
+- **Definir en papel** antes de picar código: pasos finales del Easter Egg: 3 propuestas en `docs/EASTER_EGG_PROPUESTAS.md`, posible candidata la B (Gran Premio), sin elegir.
 
 ## Reglas de ahorro de contexto para este repo
 1. **Lee primero este `ESTADO.md`**; abre `docs/ESTADO_MAPA_RADIANT.md`, `RADIANT_CHECKLIST.md` o `gdd_montecalo_zombies_bo3.md` solo si la tarea toca esa parte.

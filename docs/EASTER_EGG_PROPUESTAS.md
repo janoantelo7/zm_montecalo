@@ -1,6 +1,6 @@
 # Easter Egg de Montecalo: propuestas para elegir
 
-> **Estado:** borrador para que Álvaro y Jano elijan (16-dic-2026). **No hay código nuevo.** El `_zm_montecalo_eegg.gsc` que ya está en `main` no se toca hasta que haya decisión.
+> **Estado:** borrador para que Álvaro y Jano elijan (16-dic-2026). **Posible candidata: B (Gran Premio), sin elegir todavía.** **No hay código nuevo.** El `_zm_montecalo_eegg.gsc` que ya está en `main` no se toca hasta que haya decisión.
 > Las tres propuestas reutilizan lo que ya existe (cristales, `power_on`, trampa de la chicane, Trials, Taller de Boxes, radios de lore, extracción y Luna de Sangre), así que ninguna necesita modelos nuevos de Blender para funcionar.
 
 ## Punto de partida: lo que ya hay en `main`
@@ -34,7 +34,9 @@ Las tres propuestas pueden montarse sobre el sistema de pasos que ya existe (`ad
 
 ---
 
-## Propuesta B: "Gran Premio de Montecalo" (temática de carreras)
+## Propuesta B: "Gran Premio de Montecalo" (temática de carreras) · posible candidata
+
+> **Posible candidata (16-dic, Álvaro):** es la que más gusta por ahora, pero **no está elegida**; falta que Jano opine.
 
 **Idea:** el Easter Egg aprovecha que el mapa es un circuito de karts: cronometraje, vuelta rápida y podio. Es la más original y la que más identidad le da al mapa.
 
