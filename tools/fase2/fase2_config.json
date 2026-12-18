@@ -41,7 +41,7 @@
     {"model": "mc_barr_props_guardrails", "x0": 1315, "x1": 1430, "y0": -1675, "y1": -1390, "z_min": 260, "dz": 36.0, "note": "Fase 2.5: sube +36 u la pantalla/arco de meta para pasar de pie comodamente"}
   ],
   "native_curves": [],
-  "bridge_door": {"label": "7", "u": -300, "zones": ["start_zone", "paddock_central_zone"], "flag": "enter_paddock_from_bridge", "cost": 1500},
+  "bridge_power_gates": {"west_u": -495.0, "east_u": 488.0, "sink": 84.0, "height": 74.0, "model": "mc_env_bridge_gate", "flag": "enter_paddock_from_bridge", "note": "Sin puerta comprable: ambos accesos del puente quedan cerrados hasta activar power_on"},
   "spawners": {"start_zone": [4, 3], "recta_meta_zone": [6, 3], "curva_sur_zone": [8, 3], "paddock_central_zone": [6, 3], "carretera_heli_zone": [8, 3]},
   "perks": {
     "{C928822F-A511-4A5B-8917-315DD36C441E}": {"name": "quick_revive", "zone": "start_zone", "target": [2067, -819], "fixed_pos": [2067.2, -818.7, 222.0], "fixed_yaw": 348.16, "note": "dentro del Bar en el hueco de la pared norte (reemplaza al PaP)"},
@@ -61,7 +61,7 @@
     {"name": "ar_standard", "zone": "curva_sur_zone", "target": [-1750, -2000], "prefab": "_prefabs/zm/zm_core/spawnable_weapon_ar_standard.map"}
   ],
   "reach": {"start_zone": [[2100, -1000], [1910, -1170], [1556, -1335]], "paddock_central_zone": [[478, -1348]]},
-  "debris_style": {"model": "p7_sandbag_stack_44_middle", "step": 56, "step_by_label": {"7": 9999}, "layers": 1, "layer_h": 41, "yaw_off": -90, "note": "sacos terreros (eleccion de Alvaro 2026-12-13); el modelo mide 28x61x43, lado largo en Y; puerta 7 (puente) una sola pila"},
+  "debris_style": {"model": "p7_sandbag_stack_44_middle", "step": 56, "layers": 1, "layer_h": 41, "yaw_off": -90, "note": "sacos terreros (eleccion de Alvaro 2026-12-13); el modelo mide 28x61x43, lado largo en Y"},
   "lighting": {
     "color": "1.0 0.80 0.54",
     "pole_color": "1.0 0.80 0.54",
@@ -85,17 +85,17 @@
     "bar_spot_radius": 380,
     "bar_spot_stops": 8.7,
     "bridge_spots": [
-      {"name": "puente_-120", "u": -120, "v": 34.5, "rail_z": 328.8},
-      {"name": "puente_160",  "u":  160, "v": 34.0, "rail_z": 321.7}
+      {"name": "puente_-120", "u": -120, "v": 35.4, "rail_z": 340.4},
+      {"name": "puente_160",  "u":  160, "v": 35.4, "rail_z": 350.3}
     ],
     "bridge_spot_radius": 350,
     "bridge_spot_stops": 8.5,
     "bridge_spot_fov_outer": 108,
     "bridge_spot_fov_inner": 44,
     "paddock_spots": [
-      {"name": "carpa_oeste_sur",  "xyz": [260, -1111, 240], "face": 262.5},
-      {"name": "carpa_este_sur",   "xyz": [650, -1188, 267], "face": 258.8},
-      {"name": "carpa_este_norte", "xyz": [650,  -958, 264], "face": 77.6}
+      {"name": "carpa_oeste_sur",  "xyz": [260, -1111, 272], "face": 262.5},
+      {"name": "carpa_este_sur",   "xyz": [650, -1188, 299], "face": 258.8},
+      {"name": "carpa_este_norte", "xyz": [650,  -958, 296], "face": 77.6}
     ],
     "poles": [
       {"name": "oeste_sw",     "xy": [-2020, -2120], "face": 15,  "active": false, "sector": "curva_oeste"},

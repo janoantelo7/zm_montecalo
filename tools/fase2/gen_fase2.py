@@ -34,8 +34,18 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools', 'fase1'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
+sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
 import zonelib as ZL                     # noqa: E402
 import gen_bar_interior as BAR           # noqa: E402
+from gen_bridge import (                 # noqa: E402
+    BRIDGE_AXIS,
+    BRIDGE_DECK_U0,
+    BRIDGE_DECK_U1,
+    BRIDGE_WEST_U,
+    BRIDGE_EAST_U,
+    BRIDGE_DECK_THICK,
+    deck_z as bridge_deck_z,
+)
 
 CFG = ZL.CFG
 MAP_PATH = ZL.MAP_PATH
@@ -57,9 +67,8 @@ G_POWER = '{03FC8C4D-0512-4201-97AA-1B07B23EC1DC}'
 G_PLAYER_START = '{A461D6F4-EB4F-41A1-96E0-12917846D930}'
 BAR_SOUTH_FACE = ((1839.783, -1130.655), (2355.548, -1238.762))
 
-BRIDGE_AXIS = (1365.6, -1160.0, -5.08)
-BRIDGE_DECK_Z = 289.0
-BRIDGE_DECK_U = (-300.0, 495.0)          # tramo del puente que pertenece a start_zone (tablero + rampa este)
+BRIDGE_DECK_U = (BRIDGE_DECK_U0, BRIDGE_EAST_U)  # tramo del puente que pertenece a start_zone (tablero + rampa este)
+BRIDGE_DECK_Z = bridge_deck_z(BRIDGE_DECK_U0)
 
 DEBRIS_MODEL = 'p7_zm_der_barricade_wall_main'   # barricada de madera de Der Riese (~170 u de ancho)
 DEBRIS_STEP = 150.0
@@ -433,11 +442,16 @@ def main():
             g = grid.gz[max(0, j0 * S):j1 * S, max(0, i0 * S):i1 * S]
             zlo = np.nanmin(g) - 64; zhi = np.nanmax(g) + 320
             # bajo el tablero del puente, la zona de abajo termina antes del tablero
-            deck = any(under_deck(x, y) for x in np.linspace(x0, x1, 5) for y in np.linspace(y0, y1, 5))
-            if deck:
-                zhi = min(zhi, BRIDGE_DECK_Z - 24)
+            deck_us = []
+            for x in np.linspace(x0, x1, 5):
+                for y in np.linspace(y0, y1, 5):
+                    if under_deck(x, y):
+                        dx_, dy_ = x - BRIDGE_AXIS[0], y - BRIDGE_AXIS[1]
+                        deck_us.append(dx_ * bx + dy_ * by)
+            if deck_us:
+                zhi = min(zhi, bridge_deck_z(min(deck_us)) - 24)
             vol_brushes[z].append(brush(aabb(x0, y0, x1, y1, round(zlo), round(zhi)), 'volume', layer=LAYER))
-    # tablero del puente -> start_zone (rodajas en caja a lo largo del eje)
+    # tablero del puente -> start_zone (rodajas en caja siguiendo la pendiente real)
     u = BRIDGE_DECK_U[0]
     while u < BRIDGE_DECK_U[1]:
         u2 = min(u + 64, BRIDGE_DECK_U[1]); pts = []
@@ -445,7 +459,9 @@ def main():
             for ww in (-42, 42):
                 pts.append((BRIDGE_AXIS[0] + uu * bx - ww * by, BRIDGE_AXIS[1] + uu * by + ww * bx))
         xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-        vol_brushes['start_zone'].append(brush(aabb(min(xs), min(ys), max(xs), max(ys), BRIDGE_DECK_Z - 23, BRIDGE_DECK_Z + 200), 'volume', layer=LAYER))
+        zlo_s = min(bridge_deck_z(u), bridge_deck_z(u2)) - 23
+        zhi_s = max(bridge_deck_z(u), bridge_deck_z(u2)) + 200
+        vol_brushes['start_zone'].append(brush(aabb(min(xs), min(ys), max(xs), max(ys), round(zlo_s), round(zhi_s)), 'volume', layer=LAYER))
         u = u2
     rep.append('volumenes: ' + ', '.join('%s %d' % (z, len(vol_brushes[z])) for z in zones))
 
@@ -458,9 +474,10 @@ def main():
         A, B = extend(c['a'], c['b'], 20)
         zs = [zgr(grid, A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t) for t in np.linspace(0, 1, 9)]
         z_top = max(zs) + 180
-        # Fase 2.5: los sellos bajo el puente NUNCA pueden superar el tablero (z=281)
+        # Fase 2.5: los sellos bajo el puente NUNCA pueden superar la cara inferior del tablero
         if c.get('under_bridge') or any(under_deck(p[0], p[1]) for p in (A, B, ((A[0]+B[0])/2, (A[1]+B[1])/2))):
-            z_top = min(z_top, BRIDGE_DECK_Z - 8)
+            u_min = min(((p[0] - BRIDGE_AXIS[0]) * bx + (p[1] - BRIDGE_AXIS[1]) * by) for p in (A, B, ((A[0]+B[0])/2, (A[1]+B[1])/2)))
+            z_top = min(z_top, bridge_deck_z(u_min) - BRIDGE_DECK_THICK)
         seal_lines += brush(oriented_box(A, B, 8, min(zs) - 32, z_top), 'clip', comment='fase2_sello %s' % c['label'])
         # Modelo visual real en el sello para que no sea un muro invisible
         if c.get('model'):
@@ -662,11 +679,36 @@ def main():
         A, B = extend(c['a'], c['b'], 24 if c.get('breach') else 20)
         new += add_debris(c['label'], A, B, lambda x, y: zgr(grid, x, y), c['flag'], c['cost'])
         rep.append('puerta %s: %s %s pts (%d u)' % (c['label'], c['flag'], c['cost'], math.hypot(B[0] - A[0], B[1] - A[1])))
-    bd = CFG['bridge_door']
-    cu = bd['u']; px0, py0 = BRIDGE_AXIS[0] + cu * bx, BRIDGE_AXIS[1] + cu * by
-    A = (px0 + 52 * by, py0 - 52 * bx); B = (px0 - 52 * by, py0 + 52 * bx)
-    new += add_debris(bd['label'], A, B, lambda x, y: BRIDGE_DECK_Z, bd['flag'], bd['cost'])
-    rep.append('puerta %s (puente): %s %s pts' % (bd['label'], bd['flag'], bd['cost']))
+    if 'bridge_door' in CFG:
+        bd = CFG['bridge_door']
+        cu = bd['u']; px0, py0 = BRIDGE_AXIS[0] + cu * bx, BRIDGE_AXIS[1] + cu * by
+        A = (px0 + 52 * by, py0 - 52 * bx); B = (px0 - 52 * by, py0 + 52 * bx)
+        new += add_debris(bd['label'], A, B, lambda x, y: bridge_deck_z(cu), bd['flag'], bd['cost'])
+        rep.append('puerta %s (puente): %s %s pts' % (bd['label'], bd['flag'], bd['cost']))
+    elif 'bridge_power_gates' in CFG:
+        bpg = CFG['bridge_power_gates']
+        sink = float(bpg.get('sink', 84.0))
+        gh = float(bpg.get('height', 74.0))
+        gmodel = bpg.get('model', 'mc_env_bridge_gate')
+        vec = '0 0 %s' % fm(-sink)
+        for side_lbl, cu, yaw_add in (('oeste', float(bpg['west_u']), 180.0), ('este', float(bpg['east_u']), 0.0)):
+            px0, py0 = BRIDGE_AXIS[0] + cu * bx, BRIDGE_AXIS[1] + cu * by
+            pz0 = bridge_deck_z(cu)
+            A = (px0 + 40 * by, py0 - 40 * bx)
+            B = (px0 - 40 * by, py0 + 40 * bx)
+            door_pts.append((px0, py0))
+            yaw = (BRIDGE_AXIS[2] + yaw_add) % 360.0
+            new += ent([('classname', 'script_brushmodel'), ('DYNAMICPATH', '1'), ('targetname', 'bridge_power_gate'),
+                        ('script_vector', vec), ('spawnflags', '1')],
+                       [brush(oriented_box(A, B, 8, pz0 - 8, pz0 + gh), 'clip', layer=LAYER)])
+            new += ent([('classname', 'script_model'), ('model', gmodel), ('targetname', 'bridge_power_gate'),
+                        ('script_vector', vec), ('origin', '%s %s %s' % (fm(px0), fm(py0), fm(pz0))),
+                        ('angles', '0 %s 0' % fm(yaw)), ('client_server', 'ServerSide'),
+                        ('modelscale', '1'), ('shadow_casting', '1')])
+            new += ent([('classname', 'trigger_use'), ('targetname', 'bridge_power_hint'),
+                        ('cursorhint', 'HINT_NOICON')],
+                       [brush(oriented_box(A, B, 68, pz0 - 8, pz0 + gh + 8), 'trigger', layer=LAYER)])
+            rep.append('compuerta electrica puente (%s): u=%s z=%s -> baja %s u.' % (side_lbl, fm(cu), fm(pz0), fm(sink)))
 
     # f) perks y PaP
     placed = []

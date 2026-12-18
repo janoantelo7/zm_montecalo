@@ -28,8 +28,7 @@ function zone_init()
 	zm_zonemgr::add_adjacent_zone( "curva_sur_zone", "paddock_central_zone", "enter_paddock_from_curva" );
 	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "paddock_central_zone", "enter_paddock_from_recta" );
 
-	// Atajo por el puente (puerta 7, decision de Alvaro en la Fase 2): escombro arriba
-	// de la rampa oeste del puente, que baja del Bar (start_zone) al Paddock Central.
+	// Atajo por el puente peatonal: cerrado en ambos extremos hasta activar la electricidad (power_on).
 	zm_zonemgr::add_adjacent_zone( "start_zone", "paddock_central_zone", "enter_paddock_from_bridge" );
 
 	// Zona 5 (GDD): Carretera Nacional y Helicoptero Estrellado, fuera de la valla.

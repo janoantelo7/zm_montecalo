@@ -12,8 +12,10 @@
 
 function init()
 {
+	level thread init_bridge_gate_hints();
 	level thread watch_power_events();
 	level thread watch_pap_gate();
+	level thread watch_bridge_gate();
 }
 
 function private watch_power_events()
@@ -93,4 +95,53 @@ function private open_pap_gate()
 	{
 		self ConnectPaths();
 	}
+}
+
+function private init_bridge_gate_hints()
+{
+	a_hints = GetEntArray( "bridge_power_hint", "targetname" );
+	if ( !isdefined( a_hints ) || a_hints.size == 0 )
+	{
+		return;
+	}
+
+	foreach ( e_hint in a_hints )
+	{
+		e_hint SetCursorHint( "HINT_NOICON" );
+		e_hint SetHintString( "Activa la electricidad para abrir el puente" );
+	}
+}
+
+function private watch_bridge_gate()
+{
+	// El puente peatonal permanece cerrado en ambos extremos hasta activar la electricidad.
+	level flag::wait_till( "power_on" );
+
+	if ( level flag::exists( "enter_paddock_from_bridge" ) )
+	{
+		level flag::set( "enter_paddock_from_bridge" );
+	}
+
+	a_hints = GetEntArray( "bridge_power_hint", "targetname" );
+	if ( isdefined( a_hints ) )
+	{
+		foreach ( e_hint in a_hints )
+		{
+			e_hint Delete();
+		}
+	}
+
+	a_gates = GetEntArray( "bridge_power_gate", "targetname" );
+	if ( !isdefined( a_gates ) || a_gates.size == 0 )
+	{
+		return;
+	}
+
+	foreach ( e_gate in a_gates )
+	{
+		e_gate thread open_pap_gate();
+	}
+
+	wait( 2.8 );
+	IPrintLnBold( "Puente desbloqueado!" );
 }

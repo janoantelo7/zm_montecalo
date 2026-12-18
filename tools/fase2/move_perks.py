@@ -64,10 +64,15 @@ def main():
     if not ok:
         print('\n'.join(zrep)); print('[PERKS] El analisis de zonas falla: no escribo nada'); sys.exit(1)
 
-    # puntos de puertas (mitad de cada corte "door" + puerta del puente)
+    # puntos de puertas (mitad de cada corte "door" + accesos del puente)
     door_pts = [((c['a'][0] + c['b'][0]) / 2, (c['a'][1] + c['b'][1]) / 2) for c in CFG['cuts'] if c['kind'] == 'door']
     bx, by = math.cos(math.radians(G2.BRIDGE_AXIS[2])), math.sin(math.radians(G2.BRIDGE_AXIS[2]))
-    door_pts.append((G2.BRIDGE_AXIS[0] + CFG['bridge_door']['u'] * bx, G2.BRIDGE_AXIS[1] + CFG['bridge_door']['u'] * by))
+    if 'bridge_door' in CFG:
+        door_pts.append((G2.BRIDGE_AXIS[0] + CFG['bridge_door']['u'] * bx, G2.BRIDGE_AXIS[1] + CFG['bridge_door']['u'] * by))
+    elif 'bridge_power_gates' in CFG:
+        bpg = CFG['bridge_power_gates']
+        for uk in ('west_u', 'east_u'):
+            door_pts.append((G2.BRIDGE_AXIS[0] + bpg[uk] * bx, G2.BRIDGE_AXIS[1] + bpg[uk] * by))
 
     doc = G2.MapDoc(text)
     L = doc.lines

@@ -15,7 +15,7 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | `000_Global/01_Infield` *(15-dic)* | `mc_env_infield_grass` (`t7_grass_lawn_medium_small_green_vibrant`, `+0.95 u.`) y `mc_env_infield_concrete` (`t7_concrete_bare_weathered_01`, `+0.85 u.`): superficies interiores de césped y hormigón conformadas con subdivisión adaptativa a `01_Suelo_Jugable` (sin colisión, `noCastShadow 1`), bloque `BEGIN/END_AUTO_MONTECALO_INFIELD` | `tools/entorno/place_infield_surfaces.py` |
 | `000_Global/01_Suelo_Jugable` | 180 Terrain Patches 17×17 (122 asfalto + 27 césped + 31 bosque; malla 289×161, `UV_SCALE = 8.0`, inpainting armónico + talud arbolado exterior norte-oeste), `X -2672..2944`, `Y -2432..448` | `tools/blender/generate_playable_ground_and_clips.py` |
 | `000_Global/01_Colisiones_Clip` | 5 clips base (4 muros perimetrales + cartel del cordón) **+ 3895 clips de barreras (Fase 1 + 2.5 + valla de madera) + 58 clips de carretera norte-oeste (talud exterior, pila de coches NE, pila de troncos Oeste y 4 coches aparcados)** | base: `generate_playable_ground_and_clips.py`; Fase 1/2.5: `tools/fase1/gen_fase1_clips.py`; carretera: `tools/entorno/gen_north_road.py` |
-| `000_Global/02_Edificios` | `mc_bldg_cartel_bar`, `mc_bldg_cartel_cordon` (cartel de Vimianzo; lona añadida el 15-dic con `tools/entorno/fix_cartel_cordon.py`, ver §8), `mc_bldg_placa_montecalo`, `mc_bldg_bridge`, `mc_bldg_box_west`, `mc_bldg_box_east` | `export_block2_buildings.py` |
+| `000_Global/02_Edificios` | `mc_bldg_cartel_bar`, `mc_bldg_cartel_cordon` (cartel de Vimianzo; lona añadida el 15-dic con `tools/entorno/fix_cartel_cordon.py`, ver §8), `mc_bldg_placa_montecalo`, `mc_bldg_bridge` (regenerado en acero oxidado con `tools/entorno/gen_bridge.py`, origen `1365.6 -1160 0`, yaw `-5.08°`), `mc_bldg_box_west`, `mc_bldg_box_east` | `export_block2_buildings.py` + `gen_bridge.py` |
 | `000_Global/03_Barreras` | 9 XModels de barreras (`BulletCollisionLOD None`: la colisión la dan los clips; recortados en puertas 3/6, Bar y 3 barricadas sur). **Desde el 13-dic, `mc_barr_fence_a/b/c` ya no tienen malla ni postes metálicos** (solo muro de hormigón y publicidad) + 3 XModels de **valla de tablones de madera** `mc_env_fence_wood_a/b/c` (norte, oeste, sur) | `export_block3_barriers.py` + `tools/fase2/cut_barriers.py`; valla: `tools/entorno/gen_fence_wood.py` |
 | `000_Global/04_Entorno_Nativo` | Árboles, setos y neumáticos nativos + **carretera perimetral norte-oeste** (`mc_env_north_road`, `mc_env_north_shoulder`, pila altísima de **18 coches nativos** en NE, pila altísima de **87 troncos `mc_env_log_pile_west`** en Oeste/SO, 4 coches abandonados aparcados y 67 árboles/arbustos del talud, bloque `BEGIN/END_AUTO_MONTECALO_NORTH_ROAD_ENTS`) + **5 karts destruidos** (`mc_prop_kart_destroyed`) con `kart_engine_fx` + **escalera metálica Puerta 3** | a mano + `tools/entorno/gen_north_road.py` + `place_infield_surfaces.py` + `place_door3_stairs.py` |
 | `000_Global/04_Charcos_FX` *(issue #33, 16-dic)* | **61 decals conformados** de charcos/asfalto húmedo/aceite/erosión tierra-césped + **84 cintas de líneas blancas de límite de pista** (`t7_decal_signage_street_lines_white`, extraídas de `mc_graybox_road_main`, `BEGIN/END_AUTO_MONTECALO_PUDDLES_WORLD`), **41 microdetalles de margen**, **76 mechones 3D de hierba**, **escena narrativa en escapatoria Z1** (`mc_prop_kart_overturned`, 3 cajas `p7_crate_wood_01*` + 2 sacos, extintor, bengala roja `8.4` stops, neumáticos) + **7 clips sólidos NavMesh** (5 karts destruidos + kart volcado + cajas Z1), **4 `reflection_probe` locales** y **34 `script_struct` `montecalo_ambient_fx`** | `tools/entorno/gen_road_puddles_fx.py` |
@@ -118,17 +118,17 @@ Plano: `docs/img/fase2_zonas_final.png` (azul `start_zone`, naranja `recta_meta_
 
 | Zona | Qué abarca | Volumen |
 | :--- | :--- | :--- |
-| `start_zone` | Spawn junto al Bar, el Bar por dentro y el tablero del puente (cerrada al sur por la valla + 3 barricadas reparables y al este por el sello `s3`) | 38 brushes `volume` + rodajas sobre el tablero del puente |
+| `start_zone` | Spawn interior del Bar, terraza sur y tablero del puente inclinado (cerrada al sur por la valla + 3 barricadas reparables y al este por el sello `s3`) | 43 brushes `volume` + rodajas siguiendo la pendiente del puente (`u = -300..+488`) |
 | `recta_meta_zone` | La recta norte (paralela a la carretera) y la esquina noroeste | 52 brushes |
 | `curva_sur_zone` | Las curvas oeste y la banda sur (Juggernog) | 35 brushes |
-| `paddock_central_zone` | El centro: carpas, PaP, interruptor | 42 brushes; bajo el tablero del puente termina a z≈265 |
+| `paddock_central_zone` | El centro: carpas, PaP, interruptor | 43 brushes; bajo el tablero del puente termina bajo la pendiente (`deck_z - 24`) |
 | `carretera_heli_zone` | Fuera de la valla norte (carretera y helicóptero) | 27 brushes |
 
 Cada zona es **un** `info_volume` (`targetname` = zona, `script_noteworthy player_volume`, `target <zona>_spawners`) hecho de muchas cajas de 32 u. que siguen el área de la zona, desde suelo−64 hasta suelo+320.
 
 ### Escombros comprables (`zombie_debris`)
 
-Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script_flag`) + un `script_brushmodel` de clip (`script_noteworthy clip`, se borra al comprar) + un muro de **sacos terreros** `p7_sandbag_stack_44_middle` (una fila que cubre todo el hueco, y **una sola pila en la puerta 7 del puente**; el lado largo sigue la puerta para que el frente se vea desde los dos lados; elección de Álvaro 2026-12-13) cuyas piezas salen volando hacia un `script_struct`. Estilo en `fase2_config.json` → `debris_style`.
+Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script_flag`) + un `script_brushmodel` de clip (`script_noteworthy clip`, se borra al comprar) + un muro de **sacos terreros** `p7_sandbag_stack_44_middle` (una fila que cubre todo el hueco; el lado largo sigue la puerta para que el frente se vea desde los dos lados; elección de Álvaro 2026-12-13) cuyas piezas salen volando hacia un `script_struct`. Estilo en `fase2_config.json` → `debris_style`. La antigua **Puerta 7** del puente se sustituyó por **compuertas eléctricas `bridge_power_gate`** en ambos extremos (`u = -495` oeste y `u = +488` este) que bajan automáticamente al activar `power_on` (ver `RADIANT_CHECKLIST.md` §3).
 
 | # | Une | `script_flag` | Precio | Dónde |
 | :--- | :--- | :--- | :--- | :--- |
@@ -138,7 +138,7 @@ Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script
 | 4 | `curva_sur_zone` ↔ `paddock_central_zone` | `enter_paddock_from_curva` | 1250 | `(-267,-1506)–(-205,-1816)` |
 | 5 | `recta_meta_zone` ↔ `paddock_central_zone` | `enter_paddock_from_recta` | 1250 | `x -700`, `y -1314..-1566` |
 | 6 | `recta_meta_zone` ↔ `carretera_heli_zone` | `enter_carretera_heli` | 1500 | Hueco en la valla norte, `(291,-340)–(445,-371)` |
-| 7 | `start_zone` ↔ `paddock_central_zone` | `enter_paddock_from_bridge` | 1500 | Arriba de la rampa oeste del puente (u = −300), a z=289 |
+| *(Puente)* | `start_zone` ↔ `paddock_central_zone` | `enter_paddock_from_bridge` | `power_on` | Compuertas eléctricas `mc_env_bridge_gate` (`bridge_power_gate`) en ambos extremos (`u = −495` z=184 y `u = +488` z=219) |
 
 ### Perks, caja, armas e interruptor
 
@@ -154,7 +154,7 @@ Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script
 | **Stamin-Up** | `recta_meta_zone` | -1164 -268 | Prefab `vending_marathon_struct`. **Reubicada 2026-12-16:** muro norte de la recta, lado oeste. |
 | Double Tap 2 | `paddock_central_zone` | 100 -1492 | **Reubicada 2026-12-16:** muro sur del Paddock, al oeste del PaP. |
 | Pack-a-Punch | `paddock_central_zone` | 476 -1348 | Se queda en abierto: la compuerta de la Fase 3 necesita un anillo libre de 160 u. alrededor. |
-| Interruptor de electricidad | `paddock_central_zone` | 78 -1019 | Sin cambios. |
+| Interruptor de electricidad | `paddock_central_zone` | 644 -975 (z 167.5, yaw 348.5) | **Reubicado 2026-12-18:** dentro de `mc_bldg_box_east`, pegado a la pared interior norte (entre dos patas) mirando al pasillo. |
 | Caja misteriosa `start_chest` | `paddock_central_zone` | 684 -1324 | **Caja real** (`zbarrier_zmcore_MagicBox` + struct `treasure_chest_use`). El prefab de bloques de hormigón queda debajo. |
 | Caja `chest_curva` | `curva_sur_zone` | -1100 -1852 | Para cuando la caja se mueva / Fire Sale. |
 | Caja `chest_recta` | `recta_meta_zone` | -1500 -452 | Ídem. |
@@ -192,10 +192,10 @@ Orientación de los prefabs (deducida de la sala del template): perks y Quick Re
 
 | Modelo | Clips | Notas |
 | :--- | :--- | :--- |
-| `mc_bldg_box_west` / `mc_bldg_box_east` | 84 / 71 | Solo patas y lonas laterales (por debajo de z 230/250): **el interior de las carpas y su lado abierto se pueden recorrer**. |
+| `mc_bldg_box_west` / `mc_bldg_box_east` | 33 / 49 | Elevadas **+32 u.** (`tools/entorno/raise_paddock_tents.py`, pies en suelo y ~111–115 u. libres bajo cenefas). Clips filtrados respecto al suelo local (`zmin <= gz + 45`): **sin clips aéreos bloqueando el paso interior** (solo patas y lonas laterales). |
 | Barreras (`tyres_*`, `plastic_*`, `fence_*` (solo muro de hormigón), `props_guardrails`) | 3119 |
 | Valla de madera `mc_env_fence_wood_a/b/c` | 288 / 42 / 221 | Siguen los tablones, postes y espino (tope = alambre + 48 u., unas 125 u. sobre el suelo: no se salta). Huecos en las 3 ventanas sur y la puerta 6. | Solo dentro del muro perimetral. Las celdas que caen sobre las rampas del puente se omiten y las de debajo del tablero topan en `z = 281` para no bloquear las escaleras ni el tablero. |
-| `mc_bldg_bridge` | 6 | **Transitable** (decisión de Álvaro): rampa oeste (u -505..-300), tablero a z=289 (8 u. de grosor) con barandillas de 44 u., rampa este (u 320..495), y el pilar central. Por debajo del tablero quedan unas 85–95 u., así que también se pasa por debajo. Eje del puente: centro `1365.6 -1160`, −5,08°, 68 u. de ancho. |
+| `mc_bldg_bridge` | 10 | **Transitable y recreado desde cero (`tools/entorno/gen_bridge.py`, 2026-12-18):** pendiente real `290 → 312 u.` (`u = -300..+320`, `7.5 u.` grosor, `85,2–107 u.` libres por debajo), escalera oeste (`u -495..-300`, z `184..290`), escalera este (`u 320..488`, z `312..219`), barandillas inclinadas de `44 u.` y pilar central (`u = 14`). **Malla oxidada** `mc_mat_bridge_mesh` (`lit_alphatest`), acero oxidado (`mc_mat_bridge_rust`), chapa lagrimada (`mc_mat_bridge_deck`), marco de cartel central vacío oxidado y aberturas laterales deformadas (barrotes doblados, tirantes partidos y malla rasgada). Cerrado en ambos extremos con `mc_env_bridge_gate` hasta activar `power_on`. |
 
 **Accesos, sellos y pantalla de meta (Fase 2 + 2.5):**
 - Las puertas 1, 2, 4 y 5 cortan la pista; las 3 y 6, el guardarrail del Bar y las 3 ventanas reparables de la valla sur se recortan con `cut_barriers.py` (importante sincronizar `model_export/zm_montecalo/03_barreras/*.XMODEL_BIN` con la raíz de BO3 tras un pull).
