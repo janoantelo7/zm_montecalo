@@ -1,13 +1,13 @@
-"""Genera la textura del mural del Bar (damero blanco/negro + logo "KARTING MONTECALO - PURE RACE EXPERIENCE").
+"""Genera las texturas del Bar:
+- mc_img_bar_mural_c.tif (1024x512): damero blanco/negro + logo "KARTING MONTECALO - PURE RACE EXPERIENCE".
+- mc_img_bar_checker_c.tif (512x512): damero inclinado sin costuras (tileable) para el resto de paredes del Bar.
 
 Uso: py -I gen_bar_textures.py [--out <carpeta>]
 
-- Escribe mc_img_bar_mural_c.tif (1024x512, RGB 8 bits sin comprimir) en <BO3>\\texture_assets\\zm_montecalo\\
-  (o en --out). Solo necesita numpy: el logotipo oficial (assets/logo_karting_montecalo.png, PNG RGBA con letras
-  blancas y fondo transparente, facilitado por Alvaro el 15-dic) se lee con zlib y se pone sobre un panel negro;
-  el lema "PURE RACE EXPERIENCE" se dibuja con una fuente de pixeles propia.
-- El material mc_mat_bar_mural (GDT, usage "interior wall") lo usa la cara interior de la pared este del Bar
-  (gen_bar_interior.py). tools/build_and_deploy.ps1 regenera el .tif si falta antes de enlazar.
+- Escribe los .tif (RGB 8 bits sin comprimir) en <BO3>\\texture_assets\\zm_montecalo\\ (o en --out).
+- Los materiales mc_mat_bar_mural y mc_mat_bar_checker (GDT, usage "interior wall") se usan en las paredes
+  interiores de la habitacion principal del Bar (gen_bar_interior.py).
+  tools/build_and_deploy.ps1 regenera los .tif si faltan antes de enlazar.
 """
 import argparse
 import os
@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
 
 W, H = 1024, 512
 NAME = 'mc_img_bar_mural_c'
+NAME_CHECKER = 'mc_img_bar_checker_c'
+CHECKER_SIZE = 512
 LOGO = os.path.join(HERE, 'assets', 'logo_karting_montecalo.png')
 
 # Fuente de pixeles 5x7 (solo las letras que hacen falta)
@@ -144,15 +146,43 @@ def make_mural():
     return np.clip(img.astype('int16') + noise, 0, 255).astype('uint8')
 
 
+def make_checker():
+    """Damero inclinado (atan(1/5) = 11.31 grados) 100% tileable sin costuras en 512x512.
+
+    Al usar vector entero (p=5, q=1) con ambos impares, desplazar x o y en CHECKER_SIZE suma
+    (p-q)=4 o (p+q)=6 (pares) a floor(u)+floor(v), garantizando continuidad exacta en los bordes.
+    Supermuestreo 2x para bordes diagonales suaves + ruido sutil de yeso.
+    """
+    import numpy as np
+    n = CHECKER_SIZE
+    ss = 2
+    ns = n * ss
+    y, x = np.mgrid[0:ns, 0:ns].astype('float32')
+    p, q = 5.0, 1.0
+    u = (p * x + q * y) / ns
+    v = (-q * x + p * y) / ns
+    checker = ((np.floor(u) + np.floor(v)) % 2).astype(bool)
+    hi = np.empty((ns, ns, 3), 'float32')
+    hi[:] = WHITE
+    hi[checker] = BLACK
+    img = hi.reshape(n, ss, n, ss, 3).mean(axis=(1, 3))
+    rs = np.random.RandomState(23)
+    noise = rs.randint(-6, 7, size=(n, n, 1))
+    return np.clip(img + noise, 0, 255).astype('uint8')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=TEX_DIR, help='carpeta de salida (por defecto <BO3>\\texture_assets\\zm_montecalo)')
     args = ap.parse_args()
     from gen_fence_wood import write_tif
     os.makedirs(args.out, exist_ok=True)
-    path = os.path.join(args.out, NAME + '.tif')
-    write_tif(path, make_mural())
-    print('[TEX] %s' % path)
+    path_mural = os.path.join(args.out, NAME + '.tif')
+    write_tif(path_mural, make_mural())
+    print('[TEX] %s' % path_mural)
+    path_chk = os.path.join(args.out, NAME_CHECKER + '.tif')
+    write_tif(path_chk, make_checker())
+    print('[TEX] %s' % path_chk)
 
 
 if __name__ == '__main__':

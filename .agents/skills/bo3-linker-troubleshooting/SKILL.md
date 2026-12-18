@@ -43,5 +43,8 @@ Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link
 
 ## 6. Avisos `code 1000` / `3000` del Linker, xmodels nativos y limpieza de Git
 - **`linker_modtools.exe` código `1000` / `3000`:** avisos no fatales (los `.ff`/`.xpak` se generan correctamente; `build_and_deploy.ps1` ya los trata como aviso). Si aparece `Found N bad bulletmeshes`, revisar `zone_source/all/assetinfo/<mapa>_bulletreport.csv` (esperable en props custom de alta densidad como `mc_prop_kart_*`).
-- **XModels nativos verificados en `cod2map64` + Linker:** usar `p7_foliage_leaves_ivy_dead_128x64` / `_32x16` (no `p7_foliage_leaves_dead_*`), `p7_barricade_concrete_modular_01`, `p7_light_metal_recessed_led`, `p7_zm_der_light_spot_base_plate`/`_frame`/`_housing`. Evitar `p7_barricade_metal_gate_01` y `p7_light_working_led_flood_01`.
+- **XModels nativos a evitar (fallan en `cod2map64` o en el Linker):**
+  - `p7_cai_hazard_cone_worn`: falla en el Linker con `ERROR: 'safety_cone' is not a valid physpreset asset` → usar `p7_tire_rubber_worn` o `p7_cinder_block`.
+  - `p7_barricade_metal_gate_01`, `p7_light_working_led_flood_01`, `p7_barrel_crash_01`, `p7_debris_wood_plank_old_splintered_64/96`, `p7_light_fluorescent_subway_01_glass_broken_01` y `p7_foliage_leaves_dead_*` → usar `p7_foliage_leaves_ivy_dead_128x64`/`_32x16`, `p7_barricade_concrete_modular_01`, `p7_debris_wood_plank_old_64/96`, `p7_light_fluorescent_subway_01` o luminarias emisivas `mc_env_foco_led_on`.
+- **Calibración de iluminación (`zm_factory`):** consultar la skill dedicada `bo3-radiant-lighting`.
 - **Limpieza de Git:** comprobar con `git status` que `zone/`, `zone_source/all/`, `zone_source/loc/`, `zone_source/english/`, `zone_source/spanish/`, `english/`, `spanish/` y `sound/zone/` sigan ignoradas en `.gitignore`.

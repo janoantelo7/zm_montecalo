@@ -37,4 +37,7 @@ function zone_init()
 	// el trigger de extraccion (heli_exfil_trigger) de _zm_montecalo_ending.gsc,
 	// asi que necesita zona propia para que spawneen zombis mientras se extrae.
 	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "carretera_heli_zone", "enter_carretera_heli" );
+
+	// Puerta 8 (salida norte del Bar hacia la carretera general, 750 pts)
+	zm_zonemgr::add_adjacent_zone( "start_zone", "carretera_heli_zone", "enter_carretera_bar" );
 }

@@ -277,16 +277,25 @@ function private entry_hint_think()
 {
 	level flag::wait_till( "initial_blackscreen_passed" );
 
-	// El flag lo crea zm_blockers a partir del script_flag del escombro de la puerta 6.
-	if ( !level flag::exists( CARRETERA_ENTRY_FLAG ) )
+	// Los flags los crea zm_blockers a partir del script_flag de la puerta 6 y la puerta 8 (Bar).
+	a_flags = [];
+	if ( level flag::exists( CARRETERA_ENTRY_FLAG ) )
+	{
+		ARRAY_ADD( a_flags, CARRETERA_ENTRY_FLAG );
+	}
+	if ( level flag::exists( "enter_carretera_bar" ) )
+	{
+		ARRAY_ADD( a_flags, "enter_carretera_bar" );
+	}
+	if ( a_flags.size == 0 )
 	{
 		/#
-		PrintLn( "zm_montecalo_carretera: no existe el flag " + CARRETERA_ENTRY_FLAG + " (falta la puerta 6)" );
+		PrintLn( "zm_montecalo_carretera: no existen flags de entrada a la carretera" );
 		#/
 		return;
 	}
 
-	level flag::wait_till( CARRETERA_ENTRY_FLAG );
+	level flag::wait_till_any( a_flags );
 
 	if ( level flag::exists( "power_on" ) && level flag::get( "power_on" ) )
 	{

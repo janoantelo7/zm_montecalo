@@ -1,16 +1,34 @@
-"""Genera el interior del Bar de zm_montecalo y lo inserta en el .map.
+"""Genera el Bar remodelado de zm_montecalo (estetica de brote zombi) y lo inserta en el .map.
 
-Uso: py -I gen_bar_interior.py <ruta_map_entrada> <ruta_map_salida>
+Uso:
+  python tools/bar_interior/gen_bar_interior.py [--dry-run] [--map <ruta>] [src] [dst]
 
-- Quita `auto_clip 4 (bar_edificio)` (clip macizo que rellenaba el bar).
-- Inserta en worldspawn el bloque BEGIN/END_BAR_INTERIOR: paredes clip con hueco de puerta,
-  suelo, barra, mueble trasero con baldas y mesas (brushes).
-- Distribucion inspirada en el Bar real (15-dic): barra en L al fondo (pared este), mesas junto a la cristalera,
-  mural damero en la pared del fondo (material mc_mat_bar_mural, ver gen_bar_textures.py).
-- Anade al final entidades (misc_model de props nativos y luces),
-  entre marcadores para poder regenerarlas.
+Caracteristicas (100% idempotente):
+- Quita `auto_clip 4 (bar_edificio)` y el antiguo `misc_model mc_bldg_bar` si existieran.
+- Inserta en worldspawn (capa `000_Global/05_Interior_Bar`) la estructura jugable de brushes:
+  * Paredes exteriores selladas (chapa corrugada exterior, yeso interior, zocalo, tejado principal).
+  * SIN tejado/alero sobre la terraza exterior sur (a cielo abierto como en la realidad).
+  * 3 accesos amplios funcionales con rampas suaves para NavMesh:
+      - Puerta Sur 1 (principal a terraza SO, s=32..104, 72 u.)
+      - Puerta Sur 2 (lateral a terraza SE / aseos, s=412..480, 68 u.)
+      - Puerta NO (salida al pasillo norte -> carretera general / Zona 5, ~64 u.)
+  * Zona de aseos/lavabo con espejo ampliada al fondo Este (s=385..525.5, 132 u. libres).
+  * Barra en L abierta (tramo largo paralelo al mural + brazo corto en chaflan hacia NO/-s,+t,
+    unidos en inglete exacto) con chapa antideslizante + encimera roja + mural oficial al derecho.
+  * Hueco para Quick Revive en la pared Norte (s=120..210, t=304..371).
+  * Cristalera oeste limpia (sin tablas clavadas en las ventanas).
+- Inserta entidades (props nativos BO3 de brote zombi + iluminacion nocturna calibrada a zm_factory).
 """
-import math, re, sys, uuid
+import argparse
+import math
+import os
+import re
+import sys
+import uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+DEFAULT_MAP = os.path.join(REPO, "map_source", "zm", "zm_montecalo.map")
 
 LAYER = "000_Global/05_Interior_Bar"
 BEGIN = "// === BEGIN_BAR_INTERIOR ==="
@@ -18,21 +36,29 @@ END = "// === END_BAR_INTERIOR ==="
 EBEGIN = "// === BEGIN_BAR_INTERIOR_ENTITIES ==="
 EEND = "// === END_BAR_INTERIOR_ENTITIES ==="
 
-# Esquinas del modelo mc_bldg_bar (leidas del XMODEL_BIN), orden antihorario visto desde arriba
-P0 = (1835.1, -1121.5)   # esquina SO (pared de la ventana / pared sur)
+# Esquinas del contorno base (orden antihorario visto desde arriba)
+P0 = (1835.1, -1121.5)   # esquina SO (cristalera / pared sur)
 P1 = (2349.4, -1229.3)   # esquina SE
 C = (2427.4, -866.6)     # esquina NE
 D = (1914.4, -759.1)     # esquina N
-W = (1688.8, -750.3)     # esquina NO (pared con la puerta)
+W = (1688.8, -750.3)     # esquina NO (puerta hacia carretera general)
 DOOR_E = (1763.6, -753.2)
 DOOR_W = (1699.8, -750.7)
 
-SOUTH_DOOR_S = (40.0, 104.0)   # puerta sur (Fase 2), en u. desde la esquina SO a lo largo de la pared sur
+# Puertas en pared Sur (hacia la terraza):
+# - Puerta 1: principal (SO, s=32..104 -> 72 u.)
+# - Puerta 2: aseos/lavabo (SE, s=412..480 -> 68 u.)
+# Entre ambas (s=104..412) queda el pano macizo con la escopeta de pared (s~300).
+SOUTH_DOOR_S = (32.0, 104.0)
+SOUTH_DOOR2_S = (412.0, 480.0)
+
 FLOOR_Z = 222.0         # justo por encima del terrain patch (216-221 dentro del bar)
+TERRACE_Z = 219.0       # pavimento de plaqueta blanca de la terraza exterior sur
 
 # Marco local: s a lo largo de la pared sur (P0->P1), t hacia dentro (norte)
 ux, uy = P1[0] - P0[0], P1[1] - P0[1]
-L = math.hypot(ux, uy); ux, uy = ux / L, uy / L
+L = math.hypot(ux, uy)
+ux, uy = ux / L, uy / L
 nx, ny = -uy, ux
 WALL_YAW = math.degrees(math.atan2(uy, ux))
 
@@ -46,8 +72,11 @@ def guid():
 
 
 def tex(mat, size=128):
-    w, h = TEX_SIZE.get(mat, (size, size))
-    return f"{mat} {w} {h} 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0"
+    spec = TEX_SPEC.get(mat)
+    if spec is not None:
+        w, h, ox, oy = spec
+        return f"{mat} {w} {h} {ox} {oy} 0 0 lightmap_gray 16384 16384 0 0 0 0"
+    return f"{mat} {size} {size} 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0"
 
 
 def fmt(v):
@@ -60,7 +89,7 @@ def P(x, y, z):
 
 def prism(poly, z0, z1, mat, label, detail=True, top_mat=None, size=128):
     """Brush convexo: poligono 2D antihorario extruido de z0 a z1."""
-    lines = [f"// bar_brush ({label})", "{", f" guid \"{guid()}\"", f' layer "{LAYER}"']
+    lines = [f"// bar_brush ({label})", "{", f' guid "{guid()}"', f' layer "{LAYER}"']
     if detail:
         lines.append("  contents detail;")
     v = poly
@@ -80,20 +109,28 @@ def local_box(s0, s1, t0, t1, z0, z1, mat, label, top_mat=None, detail=True):
     return prism(poly, z0, z1, mat, label, detail, top_mat)
 
 
-def wall(a, b, label, th=8.0, z0=196.0, z1=384.0):
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    l = math.hypot(dx, dy); dx, dy = dx / l, dy / l
-    ox, oy = dy * th / 2, -dx * th / 2          # derecha del segmento
-    ex, ey = dx * th / 2, dy * th / 2
-    a2 = (a[0] - ex, a[1] - ey); b2 = (b[0] + ex, b[1] + ey)
-    poly = [(a2[0] + ox, a2[1] + oy), (b2[0] + ox, b2[1] + oy), (b2[0] - ox, b2[1] - oy), (a2[0] - ox, a2[1] - oy)]
-    # el orden derecha->izquierda recorrido a->b es antihorario
-    return prism(poly, z0, z1, "clip", label, detail=False, size=64)
+def local_ramp(s0, s1, t_low, t_high, z_base, z_low, z_high, mat, label):
+    """Rampa suave en coordenadas locales (t_low -> t_high sube de z_low a z_high) para NavMesh."""
+    p00 = W2(s0, min(t_low, t_high))
+    p10 = W2(s1, min(t_low, t_high))
+    p11 = W2(s1, max(t_low, t_high))
+    p01 = W2(s0, max(t_low, t_high))
+    za = z_low if t_low < t_high else z_high
+    zb = z_high if t_low < t_high else z_low
+    lines = [f"// bar_brush ({label})", "{", f' guid "{guid()}"', f' layer "{LAYER}"']
+    lines.append(f" {P(p00[0], p00[1], z_base)} {P(p10[0], p10[1], z_base)} {P(p11[0], p11[1], z_base)} {tex(CAULK)}")
+    lines.append(f" {P(p00[0], p00[1], za)} {P(p01[0], p01[1], zb)} {P(p10[0], p10[1], za)} {tex(mat)}")
+    poly = [p00, p10, p11, p01]
+    for i in range(4):
+        a, b = poly[i], poly[(i + 1) % 4]
+        lines.append(f" {P(a[0], a[1], z_base)} {P(a[0], a[1], z_base + 16)} {P(b[0], b[1], z_base)} {tex(mat)}")
+    lines.append("}")
+    return "\n".join(lines)
 
 
-def prism_faces(poly, z0, z1, bottom, top, sides, label, detail=False, contents=None):
+def prism_faces(poly, z0, z1, bottom, top, sides, label, detail=False):
     """Brush convexo con material por cara. sides[i] = material de la arista poly[i]->poly[i+1]."""
-    lines = [f"// bar_brush ({label})", "{", f" guid \"{guid()}\"", f' layer "{LAYER}"']
+    lines = [f"// bar_brush ({label})", "{", f' guid "{guid()}"', f' layer "{LAYER}"']
     if detail:
         lines.append("  contents detail;")
     v = poly
@@ -106,35 +143,58 @@ def prism_faces(poly, z0, z1, bottom, top, sides, label, detail=False, contents=
     return "\n".join(lines)
 
 
-# --- Edificio del bar con brushes nativos (sustituye al modelo mc_bldg_bar) ---
-OUTLINE = [P0, P1, C, D, W]          # cara interior de las paredes = linea del modelo antiguo (se recalcula abajo)
-TH = 8.0                              # grosor de pared (hacia fuera)
-WALL_Z0 = 200.0                       # enterrada en el terreno
-CEIL_Z = 364.0                        # techo interior (por encima del cartel del bar, z 336-363)
-ROOF_Z = 372.0                        # cara superior del tejado
-OVERHANG = 14.0                       # alero
+# --- Materiales y cotas del edificio ---
+OUTLINE = [P0, P1, C, D, W]
+TH = 8.0
+WALL_Z0 = 200.0
+CEIL_Z = 364.0
+ROOF_Z = 372.0
+OVERHANG = 14.0
 
-MAT_EXT = "t7_metal_corrugated_01"            # chapa exterior (como el bar real)
+MAT_EXT = "t7_metal_corrugated_01"            # chapa exterior oscura (fotos 3-4)
+MAT_EXT_RUST = "t7_metal_corrugated_rust"     # chapa oxidada
 MAT_INT = "core_plaster_light"                # yeso interior
 MAT_ZOC = "core_wood_dark"                    # zocalo y marcos
 MAT_CEIL = "t7_metal_aged_ceiling_01"         # techo interior
-MAT_ROOF = "t7_metal_corrugated_rust"         # tejado
-MAT_TRIM = "t7_metal_black_trim_01"           # canto del tejado
+MAT_ROOF = "t7_metal_corrugated_rust"         # tejado oxidado
+MAT_TRIM = "t7_metal_black_trim_01"           # canto del tejado / carpinteria metalica
 MAT_GLASS = "com_glass_clear"                 # cristal transparente nativo
+MAT_FLOOR_TILE = "t7_ceramic_tile_large_white_wide_grout"  # plaqueta blanca interior (Bar + terraza)
+MAT_BATH_FLOOR = "t7_ceramic_tile_small_white"             # plaqueta blanca pequena en aseos
+MAT_BATH_WALL = "core_plaster_light"
 CAULK = "caulk"
+
+MAT_BAR_FRONT = "t7_metal_diamond_plate_worn"        # frontal de chapa antideslizante (fotos 1-2)
+MAT_BAR_TOP = "t7_acrylic_red_flake"                  # encimera roja brillante
+MAT_BAR_SIDE = "t7_metal_bare_stainless_steel_brushed"
+MAT_RED = "t7_acrylic_red_flake"                      # vigas rojas y franja superior
+MAT_TABLE = "t7_metal_painted_clean_white"            # tableros blancos
+MAT_MURAL = "mc_mat_bar_mural"                        # mural damero + logo KARTING MONTECALO
+MAT_CHECKER = "mc_mat_bar_checker"                    # damero inclinado sin costuras para paredes del bar
+MAT_LED_EMISSIVE = "mc_mat_farola_led_on"             # panel LED emisivo real (ya en GDT) para plafones del techo
+# Mural en cara orientada hacia -X: w negativo invierte U horizontalmente para leerse al derecho,
+# offset_v alinea el borde inferior con FLOOR_Z=222 (364-222=142 u. de alto).
+TEX_SPEC = {
+    MAT_MURAL: (-275, 142, 0, 80),
+    MAT_CHECKER: (176, 176, 0, 0),
+    MAT_FLOOR_TILE: (64, 64, 0, 0),
+    MAT_BATH_FLOOR: (48, 48, 0, 0),
+    MAT_LED_EMISSIVE: (24, 24, 0, 0),
+}
 
 
 def _offset_poly(poly, d):
-    """Desplaza un poligono antihorario hacia fuera d unidades (inglete en esquinas).
-    d puede ser un numero o una lista con un desplazamiento por arista (negativo = hacia dentro)."""
-    n = len(poly); lines = []
+    n = len(poly)
+    lines = []
     ds = d if isinstance(d, (list, tuple)) else [d] * n
     for i in range(n):
-        d = ds[i]
+        di = ds[i]
         a, b = poly[i], poly[(i + 1) % n]
-        dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy); dx, dy = dx / l, dy / l
-        nx_, ny_ = dy, -dx                     # derecha = exterior
-        lines.append(((a[0] + nx_ * d, a[1] + ny_ * d), (dx, dy)))
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        ll = math.hypot(dx, dy)
+        dx, dy = dx / ll, dy / ll
+        nx_, ny_ = dy, -dx
+        lines.append(((a[0] + nx_ * di, a[1] + ny_ * di), (dx, dy)))
     out = []
     for i in range(n):
         (p1, d1), (p2, d2) = lines[i - 1], lines[i]
@@ -144,14 +204,12 @@ def _offset_poly(poly, d):
     return out
 
 
-# La cristalera (arista 4, W->P0) se mete 9 u. hacia dentro para que su cara exterior quede justo detras
-# del cartel mc_bldg_cartel_bar, que esta en el plano de la fachada antigua.
+# La cristalera (arista 4, W->P0) se mete 9 u. hacia dentro para quedar detras de mc_bldg_cartel_bar
 OUTLINE = _offset_poly(OUTLINE, [0, 0, 0, 0, -(TH + 1)])
 OUTER = _offset_poly(OUTLINE, TH)
 
 
 def _edge_point(i, f):
-    """Punto a fraccion f de la arista i: (interior, exterior)."""
     n = len(OUTLINE)
     a, b = OUTLINE[i], OUTLINE[(i + 1) % n]
     ip = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
@@ -159,8 +217,9 @@ def _edge_point(i, f):
         return ip, OUTER[i]
     if f >= 1.0:
         return ip, OUTER[(i + 1) % n]
-    dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy)
-    return ip, (ip[0] + dy / l * TH, ip[1] - dx / l * TH)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ll = math.hypot(dx, dy)
+    return ip, (ip[0] + dy / ll * TH, ip[1] - dx / ll * TH)
 
 
 def _frac(i, p):
@@ -170,68 +229,205 @@ def _frac(i, p):
 
 
 def wall_piece(i, f0, f1, z0, z1, label, ext=MAT_EXT, inn=MAT_INT, end=CAULK, bottom=CAULK, top=CAULK):
-    i0, o0 = _edge_point(i, f0); i1, o1 = _edge_point(i, f1)
-    poly = [o0, o1, i1, i0]                  # exterior a->b, luego interior b->a: antihorario
+    i0, o0 = _edge_point(i, f0)
+    i1, o1 = _edge_point(i, f1)
+    poly = [o0, o1, i1, i0]
     return prism_faces(poly, z0, z1, bottom, top, [ext, end, inn, end], label)
 
 
 def inner_strip(i, f0, f1, z0, z1, depth, mat, label):
-    """Tira pegada a la cara interior (zocalo, alfeizar)."""
     n = len(OUTLINE)
     a, b = OUTLINE[i], OUTLINE[(i + 1) % n]
-    dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy)
-    nx_, ny_ = -dy / l * depth, dx / l * depth      # hacia dentro
-    p0 = (a[0] + dx * f0, a[1] + dy * f0); p1 = (a[0] + dx * f1, a[1] + dy * f1)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ll = math.hypot(dx, dy)
+    nx_, ny_ = -dy / ll * depth, dx / ll * depth
+    p0 = (a[0] + dx * f0, a[1] + dy * f0)
+    p1 = (a[0] + dx * f1, a[1] + dy * f1)
     poly = [p0, p1, (p1[0] + nx_, p1[1] + ny_), (p0[0] + nx_, p0[1] + ny_)]
     return prism_faces(poly, z0, z1, CAULK, mat, [CAULK, mat, mat, mat], label, detail=True)
 
 
 def mid_slab(i, f0, f1, z0, z1, off, th, mat, label, contents_detail=True, sides=None):
-    """Lamina dentro del grosor del muro (cristal / clip): off = distancia desde la cara interior hacia fuera."""
     n = len(OUTLINE)
     a, b = OUTLINE[i], OUTLINE[(i + 1) % n]
-    dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy)
-    ox, oy = dy / l, -dx / l                          # hacia fuera
-    p0 = (a[0] + dx * f0, a[1] + dy * f0); p1 = (a[0] + dx * f1, a[1] + dy * f1)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ll = math.hypot(dx, dy)
+    ox, oy = dy / ll, -dx / ll
+    p0 = (a[0] + dx * f0, a[1] + dy * f0)
+    p1 = (a[0] + dx * f1, a[1] + dy * f1)
     q = lambda p, k: (p[0] + ox * k, p[1] + oy * k)
     poly = [q(p0, off + th), q(p1, off + th), q(p1, off), q(p0, off)]
     m = sides or [mat] * 4
     return prism_faces(poly, z0, z1, mat, mat, m, label, detail=contents_detail)
 
 
+# --- Parametros de planta (revision 2026-12-18) ---
+# 1) Zona de aseos/lavabo ampliada al fondo Este: tabique en s = 385..393 (132 u. de ancho interior)
+BATH_WALL_S0, BATH_WALL_S1 = 385.0, 393.0
+BATH_DOOR_T0, BATH_DOOR_T1 = 24.0, 96.0
+
+# 2) Barra en L abierta (foto 2 + plano rojo):
+#    - Tramo largo paralelo al muro trasero del mural: s = 294..314, t = 110..260 (paso camarero s=318..360)
+#    - Brazo corto en chaflan abierto (~140 deg): gira en (s=294, t=260) hacia (-s, +t), es decir
+#      hacia el cliente y el norte/izquierda (como una L abierta casi perpendicular, NO un gancho hacia atras).
+BAR_S0, BAR_S1 = 294.0, 314.0
+BAR_T0, BAR_T1 = 110.0, 260.0
+BAR_ARM_LEN = 74.0
+BAR_ARM_ANG = 148.0   # 148 deg en (s, t): ds = -0.848 (hacia cliente), dt = +0.530 (abierto hacia N)
+BACK_S0, BACK_S1 = 363.0, 383.0         # mueble bajo pegado a la cara oeste del tabique de aseos
+BACK_T0, BACK_T1 = 108.0, 326.0
+
+# 3) Hueco Quick Revive (reemplaza al PaP en pared Norte: s = 120..210, t = 304..371)
+QR_S0, QR_S1 = 120.0, 210.0
+QR_CENTER_LOCAL = (165.0, 344.0)
+QR_CENTER_WORLD = W2(*QR_CENTER_LOCAL)
+
+# 4) Cristalera (EDGE_WIN: W -> P0) en coordenadas locales (s, t)
+_WIN_A = (10.8, 0.0)
+_WIN_B = (-209.6, 334.9)
+_wl = math.hypot(_WIN_B[0] - _WIN_A[0], _WIN_B[1] - _WIN_A[1])
+WIN_U = ((_WIN_B[0] - _WIN_A[0]) / _wl, (_WIN_B[1] - _WIN_A[1]) / _wl)
+WIN_N = (-WIN_U[1], WIN_U[0])
+if WIN_N[0] < 0:
+    WIN_N = (-WIN_N[0], -WIN_N[1])
+
+TABLE_SPECS = [
+    (0.20, 50.0, 8.0),
+    (0.37, 54.0, -14.0),
+    (0.55, 48.0, 5.0),
+]
+
+
+def win_point(f, off):
+    return (
+        _WIN_A[0] + (_WIN_B[0] - _WIN_A[0]) * f + WIN_N[0] * off,
+        _WIN_A[1] + (_WIN_B[1] - _WIN_A[1]) * f + WIN_N[1] * off,
+    )
+
+
+def oriented_box_rot(c, hu, hv, z0, z1, mat, label, extra_deg=0.0, top_mat=None):
+    """Caja en coordenadas locales alineada con la cristalera + giro extra (mesas descolocadas)."""
+    s, t = c
+    rad = math.radians(extra_deg)
+    cr, sr = math.cos(rad), math.sin(rad)
+    ru = (WIN_U[0] * cr - WIN_U[1] * sr, WIN_U[0] * sr + WIN_U[1] * cr)
+    rn = (WIN_N[0] * cr - WIN_N[1] * sr, WIN_N[0] * sr + WIN_N[1] * cr)
+    pts = []
+    for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        pts.append(W2(s + ru[0] * hu * su + rn[0] * hv * sv, t + ru[1] * hu * su + rn[1] * hv * sv))
+    area = sum(pts[i][0] * pts[(i + 1) % 4][1] - pts[(i + 1) % 4][0] * pts[i][1] for i in range(4))
+    if area < 0:
+        pts.reverse()
+    return prism(pts, z0, z1, mat, label, True, top_mat)
+
+
+def _ccw_world(local_pts):
+    pts = [W2(s, t) for (s, t) in local_pts]
+    area = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+    if area < 0:
+        pts.reverse()
+    return pts
+
+
+def bar_l_polygons(pad=0.0):
+    """Devuelve (poly_main, poly_arm) en coordenadas de mundo, unidos con inglete exacto en el codo.
+
+    La barra sigue el plano rojo y la foto 2:
+    - Tramo largo paralelo al muro trasero (s = BAR_S0..BAR_S1, t = BAR_T0..BAR_T1).
+    - En el codo norte (t = BAR_T1) gira hacia (-s, +t) con angulo BAR_ARM_ANG (~148 deg),
+      formando una L abierta (casi perpendicular hacia el cliente/oeste).
+    """
+    s0 = BAR_S0 - pad
+    s1 = BAR_S1 + pad
+    t0 = BAR_T0 - pad
+    w = s1 - s0
+
+    # Vector unitario del brazo corto (hacia -s, +t) y su normal hacia el lado camarero (+s, +t)
+    rad = math.radians(BAR_ARM_ANG)
+    du_s, du_t = math.cos(rad), math.sin(rad)      # (-0.848, +0.530)
+    # Normal hacia el interior/camarero (queremos +s, +t): (-du_t, du_s) da (-0.530, -0.848), asi que (du_t, -du_s) = (+0.530, +0.848)
+    dn_s, dn_t = du_t, -du_s
+
+    # Linea cliente del tramo largo: s = s0; linea cliente del brazo: pasa por (s0, BAR_T1) con dir (du_s, du_t)
+    # Punto de inglete cliente (outer corner)
+    c_out = (s0, BAR_T1)
+    # Interseccion de linea camarero del tramo largo (s = s1) con linea camarero del brazo (desplazada w*dn)
+    # Brazo camarero: (s0 + w*dn_s + k*du_s, BAR_T1 + w*dn_t + k*du_t) = (s1, t_in)
+    # Como s1 - s0 = w: k*du_s = w*(1 - dn_s) -> k = w*(1 - dn_s) / du_s
+    k_in = w * (1.0 - dn_s) / du_s
+    c_in = (s1, BAR_T1 + w * dn_t + k_in * du_t)
+
+    # Extremo libre del brazo corto (longitud BAR_ARM_LEN + pad medida desde c_out)
+    L_arm = BAR_ARM_LEN + pad
+    e_out = (c_out[0] + du_s * L_arm, c_out[1] + du_t * L_arm)
+    e_in = (e_out[0] + dn_s * w, e_out[1] + dn_t * w)
+
+    poly_main = _ccw_world([(s0, t0), (s1, t0), c_in, c_out])
+    poly_arm = _ccw_world([c_out, c_in, e_in, e_out])
+    return poly_main, poly_arm, (c_out, e_out, du_s, du_t, dn_s, dn_t)
+
+
 def building():
     out = []
     fz = FLOOR_Z
     EDGE_S, EDGE_E, EDGE_N, EDGE_NW, EDGE_WIN = 0, 1, 2, 3, 4
-    # Pared sur con puerta (Fase 2: la puerta noroeste da contra la valla norte, asi que el Bar
-    # se abre por el sur, hacia el spawn). s = distancia desde la esquina SO, 40-104 u.
+
+    # --- PARED SUR (hacia terraza): 2 puertas amplias funcionales (SO principal + SE aseos) ---
     Ls = math.hypot(OUTLINE[1][0] - OUTLINE[0][0], OUTLINE[1][1] - OUTLINE[0][1])
-    sa, sb = SOUTH_DOOR_S[0] / Ls, SOUTH_DOOR_S[1] / Ls
-    out.append(wall_piece(EDGE_S, 0.0, sa, WALL_Z0, CEIL_Z, "pared_sur_puerta_a", end=MAT_ZOC))
-    out.append(wall_piece(EDGE_S, sb, 1.0, WALL_Z0, CEIL_Z, "pared_sur_puerta_b", end=MAT_ZOC))
-    out.append(wall_piece(EDGE_S, sa, sb, fz + 96, CEIL_Z, "dintel_puerta_sur", ext=MAT_EXT, inn=MAT_INT, end=MAT_ZOC, bottom=MAT_ZOC))
-    out.append(wall_piece(EDGE_S, sa, sb, WALL_Z0, fz, "umbral_puerta_sur", ext=MAT_ZOC, inn=MAT_ZOC, end=MAT_ZOC, top=MAT_ZOC))
-    out.append(inner_strip(EDGE_S, 0.0, sa, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_sur_a"))
-    out.append(inner_strip(EDGE_S, sb, 1.0, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_sur_b"))
-    # Paredes macizas este y norte
-    # Pared del fondo (este): mural damero + logo KARTING MONTECALO en la cara interior, detras de la barra
-    for i, name, inn in ((EDGE_E, "este", MAT_MURAL), (EDGE_N, "norte", MAT_INT)):
-        out.append(wall_piece(i, 0.0, 1.0, WALL_Z0, CEIL_Z, f"pared_{name}", inn=inn))
-        out.append(inner_strip(i, 0.0, 1.0, fz, fz + 8, 1.5, MAT_ZOC, f"zocalo_{name}"))
-    # Pared noroeste con la puerta (la abertura que ya tenia el modelo)
-    fa, fb = sorted((_frac(EDGE_NW, DOOR_E), _frac(EDGE_NW, DOOR_W)))
+    sa1, sb1 = SOUTH_DOOR_S[0] / Ls, SOUTH_DOOR_S[1] / Ls
+    sa2, sb2 = SOUTH_DOOR2_S[0] / Ls, SOUTH_DOOR2_S[1] / Ls
+    bath_mid_s = 0.5 * (BATH_WALL_S0 + BATH_WALL_S1)
+    f_s_bath = _frac(EDGE_S, W2(bath_mid_s, 0.0))
     DOOR_TOP = fz + 96
-    out.append(wall_piece(EDGE_NW, 0.0, fa, WALL_Z0, CEIL_Z, "pared_puerta_a", end=MAT_ZOC))
-    out.append(wall_piece(EDGE_NW, fb, 1.0, WALL_Z0, CEIL_Z, "pared_puerta_b", end=MAT_ZOC))
-    out.append(wall_piece(EDGE_NW, fa, fb, DOOR_TOP, CEIL_Z, "dintel_puerta", ext=MAT_EXT, inn=MAT_INT, end=MAT_ZOC, bottom=MAT_ZOC))
+
+    out.append(wall_piece(EDGE_S, 0.0, sa1, WALL_Z0, CEIL_Z, "pared_sur_puerta_a", inn=MAT_CHECKER, end=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sb1, f_s_bath, WALL_Z0, CEIL_Z, "pared_sur_puerta_b_bar", inn=MAT_CHECKER, end=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, f_s_bath, sa2, WALL_Z0, CEIL_Z, "pared_sur_puerta_b_aseo", inn=MAT_BATH_WALL, end=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sb2, 1.0, WALL_Z0, CEIL_Z, "pared_sur_puerta_c", inn=MAT_BATH_WALL, end=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sa1, sb1, DOOR_TOP, CEIL_Z, "dintel_puerta_sur", ext=MAT_EXT, inn=MAT_CHECKER, end=MAT_ZOC, bottom=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sa1, sb1, WALL_Z0, fz, "umbral_puerta_sur", ext=MAT_ZOC, inn=MAT_ZOC, end=MAT_ZOC, top=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sa2, sb2, DOOR_TOP, CEIL_Z, "dintel_puerta_sur2", ext=MAT_EXT, inn=MAT_BATH_WALL, end=MAT_ZOC, bottom=MAT_ZOC))
+    out.append(wall_piece(EDGE_S, sa2, sb2, WALL_Z0, fz, "umbral_puerta_sur2", ext=MAT_ZOC, inn=MAT_ZOC, end=MAT_ZOC, top=MAT_ZOC))
+    out.append(inner_strip(EDGE_S, 0.0, sa1, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_sur_a"))
+    out.append(inner_strip(EDGE_S, sb1, sa2, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_sur_b"))
+    out.append(inner_strip(EDGE_S, sb2, 1.0, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_sur_c"))
+    # Rampas suaves exteriores en ambas puertas sur (bajan de FLOOR_Z=222 a TERRACE_Z=219)
+    out.append(local_ramp(SOUTH_DOOR_S[0] + 10, SOUTH_DOOR_S[1] + 10, -28.0, -8.0, WALL_Z0, TERRACE_Z, fz - 0.2, MAT_FLOOR_TILE, "rampa_puerta_sur1"))
+    out.append(local_ramp(SOUTH_DOOR2_S[0] + 10, SOUTH_DOOR2_S[1] + 10, -28.0, -8.0, WALL_Z0, TERRACE_Z, fz - 0.2, MAT_FLOOR_TILE, "rampa_puerta_sur2"))
+    # Pavimento de plaqueta blanca cubriendo toda la terraza exterior sur hasta la barandilla oeste y la valla diagonal
+    terrace_poly = [
+        W2(14.0, -124.0),
+        W2(34.6, -214.0),
+        W2(105.0, -195.0),
+        W2(485.0, -41.0),
+        W2(525.0, -21.0),
+        W2(525.0, -8.0),
+        W2(2.0, -8.0),
+    ]
+    out.append(prism(terrace_poly, 192.0, TERRACE_Z, MAT_TRIM, "terraza_suelo_plaqueta", detail=False, top_mat=MAT_FLOOR_TILE))
+
+    # --- PAREDES MACIZAS ESTE (fondo aseos) Y NORTE (carretera general: aseos en yeso + bar en damero) ---
+    out.append(wall_piece(EDGE_E, 0.0, 1.0, WALL_Z0, CEIL_Z, "pared_este", ext=MAT_EXT, inn=MAT_BATH_WALL))
+    out.append(inner_strip(EDGE_E, 0.0, 1.0, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_este"))
+    f_n_bath = _frac(EDGE_N, W2(bath_mid_s, 371.0))
+    out.append(wall_piece(EDGE_N, 0.0, f_n_bath, WALL_Z0, CEIL_Z, "pared_norte_aseo", ext=MAT_EXT, inn=MAT_BATH_WALL))
+    out.append(wall_piece(EDGE_N, f_n_bath, 1.0, WALL_Z0, CEIL_Z, "pared_norte_bar", ext=MAT_EXT, inn=MAT_CHECKER))
+    out.append(inner_strip(EDGE_N, 0.0, 1.0, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_norte"))
+
+    # --- PARED NOROESTE CON PUERTA DE SALIDA A CARRETERA GENERAL (ZONA 5) ---
+    fa, fb = sorted((_frac(EDGE_NW, DOOR_E), _frac(EDGE_NW, DOOR_W)))
+    out.append(wall_piece(EDGE_NW, 0.0, fa, WALL_Z0, CEIL_Z, "pared_puerta_a", inn=MAT_CHECKER, end=MAT_ZOC))
+    out.append(wall_piece(EDGE_NW, fb, 1.0, WALL_Z0, CEIL_Z, "pared_puerta_b", inn=MAT_CHECKER, end=MAT_ZOC))
+    out.append(wall_piece(EDGE_NW, fa, fb, DOOR_TOP, CEIL_Z, "dintel_puerta", ext=MAT_EXT, inn=MAT_CHECKER, end=MAT_ZOC, bottom=MAT_ZOC))
     out.append(inner_strip(EDGE_NW, 0.0, fa, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_puerta_a"))
     out.append(inner_strip(EDGE_NW, fb, 1.0, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_puerta_b"))
-    # Umbral de la puerta (pisable, tapa el hueco entre suelo y terreno)
     out.append(wall_piece(EDGE_NW, fa, fb, WALL_Z0, fz, "umbral_puerta", ext=MAT_ZOC, inn=MAT_ZOC, end=MAT_ZOC, top=MAT_ZOC))
-    # Cristalera hacia el circuito (pared W->P0): murete, cristal con montantes y franja superior
-    SILL, HEAD = fz + 34, 332.0           # el cartel mc_bldg_cartel_bar va encima del cristal
-    out.append(wall_piece(EDGE_WIN, 0.0, 1.0, WALL_Z0, SILL, "cristalera_murete", end=CAULK, top=MAT_TRIM))
-    out.append(wall_piece(EDGE_WIN, 0.0, 1.0, HEAD, CEIL_Z, "cristalera_franja_sup", end=CAULK, bottom=MAT_TRIM))
+    out.append(local_ramp(-206.0, -142.0, 370.0, 344.0, WALL_Z0, fz - 5.0, fz - 0.5, MAT_BATH_FLOOR, "rampa_puerta_no"))
+
+    # --- CRISTALERA OESTE LIMPIA (sin tablas clavadas en las ventanas) ---
+    SILL, HEAD = fz + 34, 332.0
+    out.append(wall_piece(EDGE_WIN, 0.0, 1.0, WALL_Z0, SILL, "cristalera_murete", inn=MAT_CHECKER, end=CAULK, top=MAT_TRIM))
+    out.append(wall_piece(EDGE_WIN, 0.0, 1.0, HEAD, CEIL_Z, "cristalera_franja_sup", inn=MAT_CHECKER, end=CAULK, bottom=MAT_TRIM))
     L_win = math.hypot(OUTLINE[0][0] - OUTLINE[4][0], OUTLINE[0][1] - OUTLINE[4][1])
     post = 6.0 / L_win
     out.append(wall_piece(EDGE_WIN, 0.0, post, SILL, HEAD, "cristalera_poste_a", ext=MAT_TRIM, inn=MAT_ZOC, end=MAT_TRIM))
@@ -244,102 +440,106 @@ def building():
     out.append(mid_slab(EDGE_WIN, post, 1.0 - post, SILL, HEAD, 3.0, 2.0, "glass_clip", "cristalera_clip", contents_detail=False))
     out.append(inner_strip(EDGE_WIN, 0.0, 1.0, SILL - 2, SILL, 6, MAT_ZOC, "cristalera_alfeizar"))
     out.append(inner_strip(EDGE_WIN, 0.0, 1.0, fz, fz + 8, 1.5, MAT_ZOC, "zocalo_cristalera"))
-    # Tejado: losa con alero, techo interior y canto metalico
+
+    # --- TEJADO DEL EDIFICIO (sin tejado sobre la terraza sur, que es descubierta en la realidad) ---
     roof_poly = _offset_poly(OUTLINE, TH + OVERHANG)
     out.append(prism_faces(roof_poly, CEIL_Z, ROOF_Z, MAT_CEIL, MAT_ROOF, [MAT_TRIM] * len(roof_poly), "tejado"))
-    # Vigas vistas bajo el techo, perpendiculares a la pared sur. Rojas como la viga del bar real;
-    # la ultima (s=410) queda sobre la barra en L en lugar de pegada al mural.
-    for k, s in enumerate((60, 190, 320, 410)):
-        out.append(local_box(s - 4, s + 4, 0, 371, CEIL_Z - 8, CEIL_Z, MAT_RED, f"viga_{k}"))
+
+    # Franja roja decorativa pegada a la fachada sur (encima de las puertas, como foto 5)
+    out.append(local_box(12.0, 524.0, -10.0, -8.0, CEIL_Z - 20, CEIL_Z - 2, MAT_RED, "fachada_sur_franja_roja", detail=True))
+
+    # Vigas rojas interiores bajo el techo (como foto 1)
+    for k, s in enumerate((55, 165, 275, 360)):
+        out.append(local_box(s - 4, s + 4, 0, 371, CEIL_Z - 8, CEIL_Z, MAT_RED, f"viga_{k}", detail=True))
+
     return out
 
 
-# --- Distribucion inspirada en el Bar real de Karting Montecalo (foto de referencia 2026-12-15) ---
-# Barra en L al fondo (pared este, EDGE_E en s~525.5) con brazo corto hacia el oeste junto a la pared norte;
-# mesas blancas junto a la cristalera (EDGE_WIN) mirando al circuito; centro libre para los spawns
-# (s=180..372, t=155..219) y las dos puertas (sur s=40..104, noroeste junto a W) despejadas.
-MAT_BAR_FRONT = "t7_metal_diamond_plate_worn"        # frontal de chapa antideslizante (como el bar real)
-MAT_BAR_TOP = "t7_acrylic_red_flake"                  # encimera roja brillante
-MAT_BAR_SIDE = "t7_metal_bare_stainless_steel_brushed"
-MAT_RED = "t7_acrylic_red_flake"                      # vigas rojas del techo
-MAT_TABLE = "t7_metal_painted_clean_white"            # tableros blancos de las mesas
-MAT_MURAL = "mc_mat_bar_mural"                        # damero + logo KARTING MONTECALO (gen_bar_textures.py)
-TEX_SIZE = {MAT_MURAL: (372, 144)}                    # una sola repeticion en la pared este (Fit en Radiant si se desplaza)
+def interior_brushes():
+    out = []
+    z = FLOOR_Z
 
-BAR_S0, BAR_S1 = 436.0, 456.0          # cuerpo del tramo principal (paralelo a EDGE_E)
-BAR_T0, BAR_T1 = 60.0, 296.0
-ARM_S0 = 344.0                          # brazo de la L: s 344..436, t 276..296
-ARM_T0 = 276.0
-BACK_S0, BACK_S1 = 503.0, 523.0         # mueble bajo pegado a EDGE_E (pasillo del camarero s 460..503)
-BACK_T0, BACK_T1 = 24.0, 318.0
-SHELF_S0, SHELF_S1 = 345.0, 485.0       # estanteria con botellas en la pared norte, detras del brazo
-SHELF_T0, SHELF_T1 = 349.0, 369.0
+    # --- SUELO PRINCIPAL DE PLAQUETA BLANCA + CHAPA ANTIDESLIZANTE EN ZONA BARRA ---
+    out.append(prism(OUTLINE, z - 14, z, MAT_FLOOR_TILE, "suelo", detail=False))
+    # Suelo de aseos (plaqueta blanca pequena, ampliado a s=393..525.5)
+    out.append(local_box(BATH_WALL_S1, 525.5, 0.5, 370.5, z, z + 0.5, MAT_BATH_FLOOR, "suelo_aseos", detail=True))
+    # Chapa antideslizante delante de la barra y pasillo camarero
+    out.append(local_box(225.0, 292.0, 96.0, 308.0, z, z + 0.5, MAT_BAR_FRONT, "suelo_chapa_barra", detail=True))
+    out.append(local_box(BAR_S1 + 2, BACK_S0, 100.0, 340.0, z, z + 0.5, MAT_BAR_FRONT, "suelo_chapa_camarero", detail=True))
 
-# Cristalera: arista W->P0 en coordenadas locales (s, t)
-_WIN_A = (10.8, 0.0)
-_WIN_B = (-209.6, 334.9)
-_wl = math.hypot(_WIN_B[0] - _WIN_A[0], _WIN_B[1] - _WIN_A[1])
-WIN_U = ((_WIN_B[0] - _WIN_A[0]) / _wl, (_WIN_B[1] - _WIN_A[1]) / _wl)   # a lo largo del cristal (hacia el NO)
-WIN_N = (-WIN_U[1], WIN_U[0])                                            # hacia dentro del local
-if WIN_N[0] < 0:
-    WIN_N = (-WIN_N[0], -WIN_N[1])
-TABLE_F = (0.22, 0.39, 0.56)            # fraccion a lo largo de la cristalera (evita las dos puertas)
-TABLE_OFF = 45.0                        # distancia del centro de la mesa a la cara interior del cristal
+    # --- TABIQUE DE ASEOS (s = 385..393) CON PASO INTERIOR (t = 24..96) Y MURAL AL DERECHO ---
+    poly_tab_sur = [W2(BATH_WALL_S0, 0.0), W2(BATH_WALL_S1, 0.0), W2(BATH_WALL_S1, BATH_DOOR_T0), W2(BATH_WALL_S0, BATH_DOOR_T0)]
+    out.append(prism_faces(poly_tab_sur, z, CEIL_Z, CAULK, CAULK, [CAULK, MAT_BATH_WALL, MAT_ZOC, MAT_CHECKER], "tabique_aseo_sur", detail=False))
+    poly_tab = [W2(BATH_WALL_S0, BATH_DOOR_T1), W2(BATH_WALL_S1, BATH_DOOR_T1), W2(BATH_WALL_S1, 371.0), W2(BATH_WALL_S0, 371.0)]
+    # Arista 3 = cara oeste mirando hacia la barra -> MAT_MURAL (con w negativo para leerse al derecho)
+    out.append(prism_faces(poly_tab, z, CEIL_Z, CAULK, CAULK, [MAT_ZOC, MAT_BATH_WALL, CAULK, MAT_MURAL], "tabique_aseo_mural", detail=False))
+    poly_tab_din = [W2(BATH_WALL_S0, BATH_DOOR_T0), W2(BATH_WALL_S1, BATH_DOOR_T0), W2(BATH_WALL_S1, BATH_DOOR_T1), W2(BATH_WALL_S0, BATH_DOOR_T1)]
+    out.append(prism_faces(poly_tab_din, z + 96, CEIL_Z, MAT_ZOC, CAULK, [CAULK, MAT_BATH_WALL, CAULK, MAT_CHECKER], "tabique_aseo_dintel", detail=False))
 
+    # --- LAVABO CON ESPEJO EN ASEOS AMPLIADOS (s=415..505, t=340..369) ---
+    out.append(local_box(415.0, 505.0, 340.0, 369.0, z + 30, z + 35, MAT_TABLE, "aseo_lavabo_encimera", detail=True))
+    out.append(local_box(420.0, 500.0, 344.0, 369.0, z, z + 30, "core_wood_dark", "aseo_lavabo_mueble", detail=True))
+    out.append(local_box(444.0, 476.0, 346.0, 362.0, z + 34.5, z + 35.5, "t7_metal_bare_stainless_steel_brushed", "aseo_lavabo_pila", detail=True))
+    # Espejo visible montado sobre la pared norte encima del lavabo (marco oscuro + superficie reflectante)
+    out.append(local_box(432.0, 488.0, 368.5, 370.5, z + 46, z + 86, MAT_TRIM, "aseo_espejo_marco", detail=True))
+    out.append(local_box(434.5, 485.5, 367.8, 368.8, z + 48.5, z + 83.5, "t7_metal_bare_chrome_brushed", "aseo_espejo_vidrio", detail=True))
 
-def win_point(f, off):
-    return (_WIN_A[0] + (_WIN_B[0] - _WIN_A[0]) * f + WIN_N[0] * off,
-            _WIN_A[1] + (_WIN_B[1] - _WIN_A[1]) * f + WIN_N[1] * off)
+    # --- BARRA EN L ABIERTA CON INGLETE EXACTO (foto 2 + plano rojo) ---
+    body_main, body_arm, _ = bar_l_polygons(pad=0.0)
+    top_main, top_arm, _ = bar_l_polygons(pad=4.0)
+    out.append(prism(body_main, z, z + 40, MAT_BAR_FRONT, "barra_cuerpo", detail=False, top_mat=MAT_BAR_SIDE))
+    out.append(prism(body_arm, z, z + 40, MAT_BAR_FRONT, "barra_brazo_cuerpo", detail=False, top_mat=MAT_BAR_SIDE))
+    out.append(prism(top_main, z + 40, z + 43, MAT_BAR_TOP, "barra_encimera", detail=True))
+    out.append(prism(top_arm, z + 40, z + 43, MAT_BAR_TOP, "barra_brazo_encimera", detail=True))
+    out.append(local_box(BAR_S0 - 3, BAR_S0 - 1, BAR_T0 + 4, BAR_T1 - 6, z + 4, z + 6, "t7_metal_bare_chrome_brushed", "barra_reposapies", detail=True))
 
+    # Mueble bajo trasero detras de la barra (bajo el mural)
+    out.append(local_box(BACK_S0, BACK_S1, BACK_T0, BACK_T1, z, z + 36, "core_wood_dark", "mueble_trasero", detail=False))
+    out.append(local_box(BACK_S0 - 2, BACK_S1, BACK_T0 - 2, BACK_T1 + 2, z + 36, z + 38, MAT_BAR_SIDE, "mueble_trasero_tapa", detail=True))
 
-TABLES = [win_point(f, TABLE_OFF) for f in TABLE_F]
+    # Estanteria con botellas en la pared norte detras de la barra (s=270..375, t=352..370)
+    out.append(local_box(270.0, 375.0, 352.0, 370.0, z, z + 36, "core_wood_dark", "estanteria_mueble", detail=False))
+    out.append(local_box(268.0, 377.0, 350.0, 370.0, z + 36, z + 38, MAT_BAR_SIDE, "estanteria_tapa", detail=True))
+    out.append(local_box(270.0, 375.0, 358.0, 370.0, z + 62, z + 64, "core_wood_dark", "balda_1", detail=True))
+    out.append(local_box(270.0, 375.0, 358.0, 370.0, z + 84, z + 86, "core_wood_dark", "balda_2", detail=True))
 
+    # --- HUECO / NICHO QUICK REVIVE (pared Norte, s=120..210, t=304..371) ---
+    out.append(local_box(QR_S0, QR_S0 + 7, 344.0, 370.0, z, z + 114, MAT_TRIM, "qr_nicho_pilar_o", detail=True))
+    out.append(local_box(QR_S1 - 7, QR_S1, 344.0, 370.0, z, z + 114, MAT_TRIM, "qr_nicho_pilar_e", detail=True))
+    out.append(local_box(QR_S0, QR_S1, 342.0, 370.0, z + 112, z + 122, MAT_RED, "qr_nicho_dintel", detail=True))
+    out.append(local_box(QR_S0 + 7, QR_S1 - 7, 310.0, 369.0, z, z + 0.5, MAT_BAR_FRONT, "qr_nicho_suelo", detail=True))
 
-def oriented_box(c, hu, hv, z0, z1, mat, label, top_mat=None):
-    """Caja en coordenadas locales alineada con la cristalera (u = WIN_U, v = WIN_N)."""
-    s, t = c
-    pts = []
-    for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-        pts.append(W2(s + WIN_U[0] * hu * su + WIN_N[0] * hv * sv, t + WIN_U[1] * hu * su + WIN_N[1] * hv * sv))
-    # asegurar orden antihorario
-    area = sum(pts[i][0] * pts[(i + 1) % 4][1] - pts[(i + 1) % 4][0] * pts[i][1] for i in range(4))
-    if area < 0:
-        pts.reverse()
-    return prism(pts, z0, z1, mat, label, True, top_mat)
+    # --- PLAFONES LED EMISIVOS VISIBLES EN TECHO, NICHO QR Y BANO (emparejados 1:1 con cada luz) ---
+    # Cada luminaria lleva carcasa oscura (MAT_TRIM) + difusor emisivo saliente (MAT_LED_EMISSIVE en base y laterales)
+    # para que el foco brille de forma creible incluso mirando en horizontal desde la altura del jugador.
+    def led_panel(cs, ct, hs, ht, z_bot, z_top, label, drop=1.0):
+        poly_frame = [W2(cs - hs, ct - ht), W2(cs + hs, ct - ht), W2(cs + hs, ct + ht), W2(cs - hs, ct + ht)]
+        poly_lens = [W2(cs - (hs - 1.5), ct - (ht - 1.5)), W2(cs + (hs - 1.5), ct - (ht - 1.5)),
+                     W2(cs + (hs - 1.5), ct + (ht - 1.5)), W2(cs - (hs - 1.5), ct + (ht - 1.5))]
+        return [
+            prism_faces(poly_frame, z_bot, z_top, MAT_TRIM, CAULK, [MAT_TRIM] * 4, f"{label}_marco", detail=True),
+            prism_faces(poly_lens, z_bot - drop, z_bot, MAT_LED_EMISSIVE, CAULK, [MAT_LED_EMISSIVE] * 4, f"{label}_difusor", detail=True),
+        ]
+
+    out.extend(led_panel(296.0, 195.0, 12.0, 12.0, CEIL_Z - 1.5, CEIL_Z, "panel_led_barra"))
+    out.extend(led_panel(348.0, 225.0, 12.0, 12.0, CEIL_Z - 1.5, CEIL_Z, "panel_led_mural"))
+    out.extend(led_panel(125.0, 165.0, 12.0, 12.0, CEIL_Z - 1.5, CEIL_Z, "panel_led_centro"))
+    out.extend(led_panel(QR_CENTER_LOCAL[0], 353.0, 9.0, 6.0, z + 110.5, z + 112.0, "panel_led_qr", drop=0.8))
+    # Fluorescente emisivo centrado en el techo del bano (justo encima de bar_light_aseos, 14x58 u.)
+    out.extend(led_panel(460.0, 225.0, 7.0, 29.0, CEIL_Z - 2.0, CEIL_Z, "panel_led_aseos", drop=2.2))
+
+    # --- MESAS BLANCAS DESCOLOCADAS JUNTO A LA CRISTALERA ---
+    for i, (f, off, deg) in enumerate(TABLE_SPECS):
+        c = win_point(f, off)
+        out.append(oriented_box_rot(c, 20, 15, z + 29, z + 31, MAT_TABLE, f"mesa_{i}_tablero", extra_deg=deg))
+        out.append(oriented_box_rot(c, 2, 2, z + 1, z + 29, "t7_metal_dark", f"mesa_{i}_pata", extra_deg=deg))
+        out.append(oriented_box_rot(c, 10, 10, z, z + 1, "t7_metal_dark", f"mesa_{i}_base", extra_deg=deg))
+
+    return out
 
 
 def brushes():
-    out = building()
-    # Suelo: cemento sellado oscuro + chapa antideslizante delante de la barra y en el pasillo del camarero
-    out.append(prism(OUTLINE, FLOOR_Z - 14, FLOOR_Z, "t7_concrete_floor_sealed_01_warm_drk", "suelo"))
-    z = FLOOR_Z
-    out.append(local_box(380, 432, 30, ARM_T0 - 4, z, z + 0.5, MAT_BAR_FRONT, "suelo_chapa_barra"))
-    out.append(local_box(330, 380, 230, ARM_T0 - 4, z, z + 0.5, MAT_BAR_FRONT, "suelo_chapa_brazo"))
-    out.append(local_box(BAR_S1 + 4, BACK_S0, 4, 345, z, z + 0.5, MAT_BAR_FRONT, "suelo_chapa_camarero"))
-    # Barra en L: cuerpo de chapa, encimera roja con vuelo de 4 u. y reposapies cromado
-    out.append(local_box(BAR_S0, BAR_S1, BAR_T0, BAR_T1, z, z + 40, MAT_BAR_FRONT, "barra_cuerpo", top_mat=MAT_BAR_SIDE))
-    out.append(local_box(ARM_S0, BAR_S0, ARM_T0, BAR_T1, z, z + 40, MAT_BAR_FRONT, "barra_brazo_cuerpo", top_mat=MAT_BAR_SIDE))
-    out.append(local_box(BAR_S0 - 4, BAR_S1 + 4, BAR_T0 - 4, BAR_T1 + 4, z + 40, z + 43, MAT_BAR_TOP, "barra_encimera"))
-    out.append(local_box(ARM_S0 - 4, BAR_S0 - 4, ARM_T0 - 4, BAR_T1 + 4, z + 40, z + 43, MAT_BAR_TOP, "barra_brazo_encimera"))
-    out.append(local_box(BAR_S0 - 3, BAR_S0 - 1, BAR_T0, ARM_T0 - 3, z + 4, z + 6, "t7_metal_bare_chrome_brushed", "barra_reposapies"))
-    out.append(local_box(ARM_S0, BAR_S0 - 3, ARM_T0 - 3, ARM_T0 - 1, z + 4, z + 6, "t7_metal_bare_chrome_brushed", "barra_brazo_reposapies"))
-    # Mueble bajo pegado a la pared del fondo (cafetera / radio / vasos), bajo el mural
-    out.append(local_box(BACK_S0, BACK_S1, BACK_T0, BACK_T1, z, z + 36, "core_wood_dark", "mueble_trasero"))
-    out.append(local_box(BACK_S0 - 2, BACK_S1, BACK_T0 - 2, BACK_T1 + 2, z + 36, z + 38, MAT_BAR_SIDE, "mueble_trasero_tapa"))
-    # Estanteria oscura con botellas en la pared norte (detras del brazo de la L)
-    out.append(local_box(SHELF_S0, SHELF_S1, SHELF_T0, SHELF_T1, z, z + 36, "core_wood_dark", "estanteria_mueble"))
-    out.append(local_box(SHELF_S0 - 2, SHELF_S1 + 2, SHELF_T0 - 2, SHELF_T1, z + 36, z + 38, MAT_BAR_SIDE, "estanteria_tapa"))
-    out.append(local_box(SHELF_S0, SHELF_S1, SHELF_T1 - 12, SHELF_T1, z + 60, z + 62, "core_wood_dark", "balda_1"))
-    out.append(local_box(SHELF_S0, SHELF_S1, SHELF_T1 - 12, SHELF_T1, z + 82, z + 84, "core_wood_dark", "balda_2"))
-    for s in (SHELF_S0, (SHELF_S0 + SHELF_S1) / 2 - 1, SHELF_S1 - 2):
-        out.append(local_box(s, s + 2, SHELF_T1 - 12, SHELF_T1, z + 38, z + 60, "core_wood_dark", f"balda_soporte_a_{int(s)}"))
-        out.append(local_box(s, s + 2, SHELF_T1 - 12, SHELF_T1, z + 62, z + 82, "core_wood_dark", f"balda_soporte_b_{int(s)}"))
-    # Mesas blancas junto a la cristalera (tablero alineado con el cristal + pata + base)
-    for i, c in enumerate(TABLES):
-        out.append(oriented_box(c, 20, 15, z + 29, z + 31, MAT_TABLE, f"mesa_{i}_tablero"))
-        out.append(oriented_box(c, 2, 2, z + 1, z + 29, "t7_metal_dark", f"mesa_{i}_pata"))
-        out.append(oriented_box(c, 10, 10, z, z + 1, "t7_metal_dark", f"mesa_{i}_base"))
-    return out
+    return building() + interior_brushes()
 
 
 def ent_model(model, s, t, zz, yaw_off=0.0, scale=1.0, pitch=0.0, roll=0.0):
@@ -353,159 +553,234 @@ def ent_model(model, s, t, zz, yaw_off=0.0, scale=1.0, pitch=0.0, roll=0.0):
     ]
 
 
-def ent_light(name, s, t, zz, color="0.88 0.92 0.96", radius=220, stops=9.3, spot=True, fov_outer=115, fov_inner=48, shadows=True):
+def ent_light(name, s, t, zz, color="0.88 0.92 0.96", radius=220, stops=9.0, spot=True,
+              fov_outer=115, fov_inner=40, shadows=True, superellipse="0.2 1 0.2 1",
+              roundness="0.85", far_edge="0.45", cut_on=0):
     x, y = W2(s, t)
     light_type = "PRIMARY_SPOT" if spot else "PRIMARY_OMNI"
-    # Bitmask oficial BO3 (zm_giant_light.map):
-    #   con sombras:  68 = SPOT+FALLOFF, 66 = OMNI+FALLOFF
-    #   sin sombras:  84 = SPOT+FALLOFF+NOSHADOWMAP, 82 = OMNI+FALLOFF+NOSHADOWMAP
-    # Sin culling_cutoff/culling_falloff para evitar apagados/encendidos al acercarse al Bar.
-    # En PRIMARY_SPOT, omitir "angles" apunta hacia abajo (-Z).
     if shadows:
         spawnflags = "68" if spot else "66"
         noshadow = "0"
     else:
         spawnflags = "84" if spot else "82"
         noshadow = "1"
-    out = [
+    kv = [
         f'layer "{LAYER}"', '"classname" "light"', f'"PRIMARY_NOSHADOWMAP" "{noshadow}"', f'"_color" "{color}"',
         '"animmode" "loop"', '"animscale" "1"', '"bulbRadius" "0.01"',
         '"def" "white_light"', '"dirSpan" "100 100 100"', '"exploderFade" "1"',
         f'"name" "{name}"', f'"origin" "{fmt(x)} {fmt(y)} {fmt(zz)}"', f'"radius" "{radius}"',
         '"shadowUpdate" "Never"', f'"stops" "{stops}"', '"ENABLE_FALLOFF" "1"', f'"PRIMARY_TYPE" "{light_type}"',
         '"client_server" "ClientSide"', '"def_tile" "1 1"', '"excludeDedicated" "Off"', '"falloffdistance" "12"',
-        '"far_edge" "0.95"', f'"fov_outer" "{fov_outer}"', f'"fov_inner" "{fov_inner}"', '"lightingstate1" "1"', '"lightingstate2" "1"',
-        '"lightingstate3" "1"', '"lightingstate4" "1"', '"penumbraRadius" "2.5"', '"roundness" "0.5"',
-        '"shadowmapScale" "1"', '"superellipse" "0.75 1 0.75 1"', '"volumetricSampleCount" "1"', f'"spawnflags" "{spawnflags}"',
+        f'"far_edge" "{far_edge}"', f'"fov_outer" "{fov_outer}"', f'"fov_inner" "{fov_inner}"',
+        '"lightingstate1" "1"', '"lightingstate2" "1"', '"lightingstate3" "1"', '"lightingstate4" "1"',
+        '"penumbraRadius" "2.5"', f'"roundness" "{roundness}"', '"shadowmapScale" "1"',
+        f'"superellipse" "{superellipse}"', '"volumetricSampleCount" "1"', f'"spawnflags" "{spawnflags}"',
     ]
-    return out
-
-
-def ent_probe(s, t, zz):
-    x, y = W2(s, t)
-    return [
-        f'layer "{LAYER}"', '"classname" "reflection_probe"', '"ao_power" "2"', '"ao_range" "16"',
-        '"ao_strength_double_sided" "0.2"', '"exploderFade" "1"', f'"origin" "{fmt(x)} {fmt(y)} {fmt(zz)}"',
-        '"radius" "320"', '"resolution" "3x"', '"adaptive_quality_boost" "Off"', '"ao_strength" "1"',
-        '"blend_maxs" "3 3 3"', '"blend_mins" "3 3 3"', '"box" "0"', '"client_server" "ClientSide"',
-        '"debugColor" "1 0.6 0.2"', '"grid_density" "0"', '"high_detail" "1"', '"in_play_space" "1"',
-        '"inpaint_occluded_rays" "1"', '"name" "probe_bar"', '"placement_offset" "72"',
-        '"size_max" "72 72 72"', '"size_min" "72 72 72"',
-    ]
+    if cut_on > 0:
+        kv.append(f'"cut_on" "{cut_on}"')
+    return kv
 
 
 def win_yaw():
-    """yaw_off (grados, marco local) para que un modelo con frente +X mire hacia el cristal."""
     return math.degrees(math.atan2(-WIN_N[1], -WIN_N[0])) % 360
 
 
 def entities():
     z = FLOOR_Z
     ents = []
-    # Taburetes delante de la barra en L (frente en s=432 / t=272), separados 45 u. para no atascar
-    for i, t in enumerate((85, 130, 175, 220)):
-        ents.append(ent_model("p7_barstool_modern_02_red", BAR_S0 - 22, t, z, yaw_off=(i * 37) % 90))
-    for i, s in enumerate((355, 392)):
-        ents.append(ent_model("p7_barstool_modern_02_red", s, ARM_T0 - 24, z, yaw_off=(i * 53) % 90))
-    liquor = ["p7_bottle_glass_liquor_01", "p7_bottle_glass_liquor_02", "p7_bottle_glass_liquor_03",
-              "p7_bottle_glass_liquor_04", "p7_bottle_glass_wine_01"]
-    # Botellas en la estanteria de la pared norte (tapa + dos baldas)
+
+    # --- TABURETES DELANTE DE LA BARRA EN L ABIERTA (3 en tramo largo + 2 en brazo corto, 1 volcado) ---
+    for i, t in enumerate((132, 176, 220)):
+        ents.append(ent_model("p7_barstool_modern_02_red", BAR_S0 - 20, t, z, yaw_off=(i * 37) % 90))
+    # 2 taburetes frente al brazo corto en chaflan (lado cliente = -dn)
+    _, _, (c_out, _, du_s, du_t, dn_s, dn_t) = bar_l_polygons(pad=0.0)
+    for k, dist in enumerate((26.0, 62.0)):
+        bs = c_out[0] + du_s * dist - dn_s * 22.0
+        bt = c_out[1] + du_t * dist - dn_t * 22.0
+        if k == 1:
+            ents.append(ent_model("p7_barstool_modern_02_red", bs - 4, bt - 6, z + 10, yaw_off=30, pitch=90))
+        else:
+            ents.append(ent_model("p7_barstool_modern_02_red", bs, bt, z, yaw_off=55))
+
+    # --- BOTELLAS, VASOS, BARRILES Y EQUIPAMIENTO DETRAS DE LA BARRA ---
+    liquor = [
+        "p7_bottle_glass_liquor_01", "p7_bottle_glass_liquor_02", "p7_bottle_glass_liquor_03",
+        "p7_bottle_glass_liquor_04", "p7_bottle_glass_wine_01",
+    ]
     k = 0
-    for s in range(int(SHELF_S0) + 10, int(SHELF_S1) - 6, 16):
-        ents.append(ent_model(liquor[k % 5], s, SHELF_T1 - 8, z + 38, yaw_off=(k * 53) % 360)); k += 1
-    for s in range(int(SHELF_S0) + 8, int(SHELF_S1) - 6, 14):
-        ents.append(ent_model(liquor[(k + 2) % 5], s, SHELF_T1 - 6, z + 62, yaw_off=(k * 41) % 360)); k += 1
-    for s in range(int(SHELF_S0) + 14, int(SHELF_S1) - 6, 20):
-        # Deja libre el centro de balda_2 (s ~ 415) para el farol de tormenta
-        if abs(s - 415) < 12:
-            continue
-        ents.append(ent_model(liquor[(k + 1) % 5], s, SHELF_T1 - 6, z + 84, yaw_off=(k * 29) % 360)); k += 1
-    # Unas cuantas botellas mas en el mueble bajo del fondo
-    for t in range(40, 120, 16):
-        ents.append(ent_model(liquor[k % 5], BACK_S1 - 8, t, z + 38, yaw_off=(k * 67) % 360)); k += 1
-    # Vasos sobre la encimera roja y radio + nevera detras de la barra
-    for t in (100, 160, 215, 262):
-        ents.append(ent_model("p6_bar_beer_glass", BAR_S0 + 4, t, z + 43))
-    for s in (370, 410):
-        ents.append(ent_model("p7_bartop_glass_wine", s, ARM_T0 + 6, z + 43))
-    for t in (150, 166, 182):
-        ents.append(ent_model("p6_bar_beer_glass", BACK_S0 + 8, t, z + 38))
-    ents.append(ent_model("p7_zm_der_radio_receiver", BACK_S0 + 9, 280, z + 38, yaw_off=180))
-    ents.append(ent_model("p7_cai_fridge_metal_plant", 508, 350, z, yaw_off=180))
-    # Pantallas en la pared del fondo, a ambos lados del logo del mural (frente hacia el oeste)
-    for t in (55, 300):
-        ents.append(ent_model("p7_consumer_grade_monitor_wall_medium", 523, t, z + 92, yaw_off=180))
-    # Sillas junto a la cristalera: dos por mesa en el lado de dentro, mirando al cristal / circuito
+    for s in range(280, 368, 16):
+        ents.append(ent_model(liquor[k % 5], s, 360, z + 38, yaw_off=(k * 53) % 360))
+        k += 1
+    for s in range(278, 368, 18):
+        ents.append(ent_model(liquor[(k + 2) % 5], s, 362, z + 64, yaw_off=(k * 41) % 360))
+        k += 1
+    for s in range(282, 366, 22):
+        if abs(s - 298) < 14:
+            continue  # hueco para el farol de tormenta
+        ents.append(ent_model(liquor[(k + 1) % 5], s, 362, z + 86, yaw_off=(k * 29) % 360))
+        k += 1
+    for t in range(130, 210, 18):
+        ents.append(ent_model(liquor[k % 5], BACK_S1 - 8, t, z + 38, yaw_off=(k * 67) % 360))
+        k += 1
+
+    # Vasos sobre la encimera roja
+    ents.append(ent_model("p6_bar_beer_glass", BAR_S0 + 6, 145, z + 43))
+    ents.append(ent_model("p6_bar_beer_glass", BAR_S0 + 10, 205, z + 43, pitch=90, yaw_off=35))
+    ents.append(ent_model("p7_bartop_glass_wine", BAR_S0 + 4, 244, z + 43))
+    # Radio, nevera y barril detras de la barra
+    ents.append(ent_model("p7_zm_der_radio_receiver", BACK_S0 + 8, 290, z + 38, yaw_off=180))
+    ents.append(ent_model("p7_cai_fridge_metal_plant", 368, 348, z, yaw_off=180))
+    ents.append(ent_model("p7_barrel_keg_beer_metal", 336, 128, z, yaw_off=15))
+    # 2 pantallas de TV pegadas al mural (yaw_off=270 orienta la pantalla frontal hacia -s, sin atravesar al bano)
+    for t in (140, 305):
+        ents.append(ent_model("p7_consumer_grade_monitor_wall_medium", BATH_WALL_S0 - 2.5, t, z + 94, yaw_off=270))
+
+    # --- LAVABO CON ESPEJO EN ASEOS AMPLIADOS (s=415..505, t=340..370) ---
+    ents.append(ent_model("p7_faucet_kitchen_stainless_modern_01", 460, 361.0, z + 35, yaw_off=270))
+    ents.append(ent_model("p7_medical_dispenser_soap", 498, 369.0, z + 46, yaw_off=270))
+    ents.append(ent_model("p7_dispenser_paper_towel", 418, 369.0, z + 52, yaw_off=270))
+    ents.append(ent_model("p7_trashcan_metal_modern_paper", 512, 310, z, yaw_off=180))
+    ents.append(ent_model("p7_debris_glass_shards_04_mirror", 460, 312, z + 0.5, yaw_off=40))
+
+    # --- MESAS, SILLAS Y SOFAS DESCOLOCADOS JUNTO A LA CRISTALERA (sin tablas en ventanas) ---
     wy = win_yaw()
-    for (s, t) in TABLES:
+    for idx, (f, off, deg) in enumerate(TABLE_SPECS):
+        s, t = win_point(f, off)
         for side in (-1, 1):
-            cs = s + WIN_N[0] * 30 + WIN_U[0] * 13 * side
-            ct = t + WIN_N[1] * 30 + WIN_U[1] * 13 * side
-            ents.append(ent_model("p7_chair_wood_fancy_01", cs, ct, z, yaw_off=wy))
-    # Ambiente de brote: cristales rotos, vasos y papeles por el suelo, lejos de puertas y spawns
-    ents.append(ent_model("p7_debris_glass_shards_01", 395, 150, z + 0.5))
-    ents.append(ent_model("p7_debris_glass_shards_03", 150, 330, z + 0.5, yaw_off=70))
-    ents.append(ent_model("p7_debris_trash_cup_red_02", 405, 245, z + 0.5, yaw_off=20))
-    ents.append(ent_model("p7_debris_trash_cup_coffee_02", 40, 230, z + 0.5, yaw_off=130))
-    ents.append(ent_model("p7_debris_trash_paper_02", 260, 345, z + 0.5, yaw_off=45))
-    ents.append(ent_model("p7_debris_trash_paper_04", 150, 110, z + 0.5, yaw_off=200))
-    # Papelera en la esquina de la cristalera (esquina SO, al oeste de la puerta sur), como en el bar real
-    ents.append(ent_model("p7_trashcan_metal_modern_paper", 22, 16, z, yaw_off=0))
-    # Iluminacion nocturna interior (calibrada a zm_factory + falloffdistance=12, ref. zm_giant_light.map):
-    # - 3 focos LED empotrados en el techo (`p7_light_metal_recessed_led` + PRIMARY_SPOT hacia abajo, spawnflags=68)
-    # - 1 farol de tormenta (`p7_zm_der2_light_hurricane_lamp`) en la repisa superior de las bebidas detras de la barra
-    #   con luz calida PRIMARY_OMNI sin sombras (spawnflags=82) para que la jaula del farol no proyecte sombras duras.
-    # (Se quitan los antiguos focos de obra en el suelo cuyo soporte proyectaba sombra negra sobre la pared.)
-    lights = (
-        ("bar_light_barra",   430, 180, "1.0 0.84 0.62", 240, 9.3, 115, 48),   # calida sobre la barra en L y mural
-        ("bar_light_centro",  235, 190, "0.88 0.92 0.96", 270, 9.3, 120, 52),  # neutra sobre el centro/spawns
-        ("bar_light_entrada", -20, 165, "0.84 0.90 0.96", 230, 9.0, 115, 48),  # tenue sobre las mesas de la cristalera
+            cs = s + WIN_N[0] * 30 + WIN_U[0] * 14 * side
+            ct = t + WIN_N[1] * 30 + WIN_U[1] * 14 * side
+            if (idx == 0 and side == 1) or (idx == 2 and side == -1):
+                ents.append(ent_model("p7_chair_wood_fancy_01", cs + 6, ct, z + 10, yaw_off=wy + 35 * side, pitch=90))
+            else:
+                ents.append(ent_model("p7_chair_wood_fancy_01", cs, ct, z, yaw_off=wy + deg + 12 * side))
+    for f in (0.28, 0.46):
+        ss, tt = win_point(f, 18.0)
+        ents.append(ent_model("p7_couch_modern_leather", ss, tt, z, yaw_off=(wy + 180) % 360, scale=0.85))
+
+    # --- ESCOMBRO LIGERO Y STORYTELLING DE BROTE ---
+    ents.append(ent_model("p7_debris_glass_shards_03", 272, 175, z + 0.5, yaw_off=70))
+    ents.append(ent_model("p7_debris_trash_cup_red_02", 278, 232, z + 0.5, yaw_off=20))
+    ents.append(ent_model("p7_debris_trash_cup_coffee_02", 85, 220, z + 0.5, yaw_off=130))
+    ents.append(ent_model("p7_debris_trash_paper_02", 140, 295, z + 0.5, yaw_off=45))
+    ents.append(ent_model("p7_debris_trash_paper_04", 135, 95, z + 0.5, yaw_off=200))
+    ents.append(ent_model("p7_trashcan_metal_modern_paper", 20, 18, z, yaw_off=0))
+
+    # --- ILUMINACION NOCTURNA INTERIOR (1:1 con cada luminaria emisiva visible, calibrada a zm_factory) ---
+    # Todas las PRIMARY_SPOT activan sombras reales (sf=68) y superellipse suave (0.2 1 0.2 1)
+    # para impedir fugas entre bano/salon/exterior y evitar bordes circulares duros en paredes.
+    # Plafones LED emisivos de techo (panel_led_barra, panel_led_mural, panel_led_centro):
+    ceiling_lights = (
+        ("bar_light_barra",   296, 195, "1.0 0.84 0.62", 260, 9.1, 115, 40),   # calida sobre la barra en L
+        ("bar_light_mural",   348, 225, "1.0 0.90 0.78", 220, 9.0, 115, 38),   # extra tras la barra: mural + TVs
+        ("bar_light_centro",  125, 165, "0.90 0.93 0.97", 275, 9.0, 115, 40),  # neutra en salon principal y mesas
     )
-    for name, ls, lt, col, rad, stops, fovo, fovi in lights:
-        ents.append(ent_model("p7_light_metal_recessed_led", ls, lt, CEIL_Z - 1, yaw_off=0))
+    for name, ls, lt, col, rad, stops, fovo, fovi in ceiling_lights:
         ents.append(ent_light(name, ls, lt, CEIL_Z - 12, color=col, radius=rad, stops=stops, spot=True,
-                              fov_outer=fovo, fov_inner=fovi, shadows=True))
-    # Farol de tormenta en la repisa de las bebidas (balda_2 de la estanteria norte, detras de la barra)
-    hl_s, hl_t, hl_z = 415.0, SHELF_T1 - 6.5, z + 84.0
+                              fov_outer=fovo, fov_inner=fovi, shadows=True, cut_on=2))
+
+    # Luz focal sobre Quick Revive: sale directamente de panel_led_qr (bajo el dintel rojo en z=332.5) con sombras
+    qr_ls, qr_lt = QR_CENTER_LOCAL[0], 353.0
+    ents.append(ent_light("bar_light_qr", qr_ls, qr_lt, z + 106.0,
+                          color="0.72 0.90 1.0", radius=155, stops=8.8, spot=True,
+                          fov_outer=95, fov_inner=30, shadows=True, roundness="0.90", cut_on=2))
+
+    # Farol de tormenta en balda superior detras de la barra (s=298 + rad=86 = 384 < tabique 385 -> 0 fuga al bano)
+    hl_s, hl_t, hl_z = 298.0, 362.0, z + 86.0
     ents.append(ent_model("p7_zm_der2_light_hurricane_lamp", hl_s, hl_t, hl_z, yaw_off=270, scale=0.78))
-    ents.append(ent_light("bar_light_hurricane", hl_s, hl_t - 7.5, hl_z + 10.0,
-                          color="1.0 0.76 0.42", radius=200, stops=8.8, spot=False, shadows=False))
-    # Foco LED de pared en el muro norte oscuro (entre la esquina NO y la estanteria de bebidas)
-    nw_s, nw_t, nw_z = 135.0, 370.8, z + 114.0
+    ents.append(ent_light("bar_light_hurricane", hl_s, hl_t - 6.0, hl_z + 10.0,
+                          color="1.0 0.74 0.40", radius=86, stops=8.5, spot=False, shadows=False, far_edge="0.30"))
+
+    # Fluorescente en el techo de los aseos ampliados: emite desde panel_led_aseos con sombras reales (sf=68)
+    ents.append(ent_light("bar_light_aseos", 460, 225, CEIL_Z - 14,
+                          color="0.86 0.96 0.90", radius=230, stops=8.9, spot=True,
+                          fov_outer=115, fov_inner=38, shadows=True,
+                          superellipse="0.25 1 0.25 1", roundness="0.35", far_edge="0.45", cut_on=4))
+
+    # Foco LED de pared en el pasillo norte (hacia puerta NO -> Zona 5) con sombras reales
+    nw_s, nw_t, nw_z = 20.0, 370.5, z + 112.0
     ents.append(ent_model("mc_env_foco_led_on", nw_s, nw_t, nw_z, yaw_off=270))
-    ents.append(ent_light("bar_light_pared_norte", nw_s, nw_t - 18.0, nw_z - 4.0,
-                          color="0.90 0.92 0.96", radius=250, stops=9.0, spot=True,
-                          fov_outer=120, fov_inner=55, shadows=False))
-    # Sin reflection probe propio: un probe sin brushes da 'Multi-face probe has an unclosed shape' al iluminar.
+    ents.append(ent_light("bar_light_pasillo_no", nw_s, nw_t - 18.0, nw_z - 4.0,
+                          color="0.90 0.92 0.96", radius=230, stops=8.9, spot=True,
+                          fov_outer=112, fov_inner=36, shadows=True, cut_on=4))
+
     return ents
 
 
+# Spawns de jugadores dentro del Bar (zona central despejada en plaqueta blanca, mirando hacia la barra/mural/QR)
+SPAWN_YAW = (WALL_YAW + 5.0) % 360.0
+SPAWN_GUID_LOCAL = {
+    "{A461D6F4-EB4F-41A1-96E0-12917846D930}": (142.0, 140.0),  # info_player_start
+    "{B539AFA5-D7BE-4F06-B0D4-C10677A8A824}": (142.0, 140.0),  # player_respawn_point
+    "{765AF289-2015-4E05-B15F-47A9B76EB8FB}": (110.0,  65.0),  # initial_spawn_points 1
+    "{E9F9D28C-42C4-45FC-BEA2-41A04DFBE7EB}": (110.0, 115.0),  # initial_spawn_points 2
+    "{F3B58547-7A7F-4762-9E71-9CA4F4D4D28A}": (110.0, 165.0),  # initial_spawn_points 3
+    "{FF7DD7CB-6064-4B64-9736-69A57893A0EF}": (110.0, 215.0),  # initial_spawn_points 4
+    "{D20AB367-4935-4B05-8351-1EA616F240FA}": (175.0,  65.0),  # initial_spawn_points 5
+    "{41A2AF19-DADF-47CD-B57C-A41B8659E244}": (175.0, 115.0),  # initial_spawn_points 6
+    "{76EC74E1-1879-49C5-AD6D-C68795605325}": (175.0, 165.0),  # initial_spawn_points 7
+    "{5A279C37-5418-4ECF-A990-A011F983269A}": (175.0, 215.0),  # initial_spawn_points 8
+}
+
+
+def move_player_spawns(text):
+    """Reubica de forma idempotente info_player_start, player_respawn_point y los 8 initial_spawn_points al Bar."""
+    moved = 0
+    z_sp = FLOOR_Z + 1.0
+    ang_str = f"0 {fmt(SPAWN_YAW)} 0"
+    for g_id, (ss, tt) in SPAWN_GUID_LOCAL.items():
+        x, y = W2(ss, tt)
+        org_str = f"{fmt(x)} {fmt(y)} {fmt(z_sp)}"
+        pat = re.compile(r'(guid "' + re.escape(g_id) + r'"\n(?:(?!\n\}).)*?\n\})', flags=re.S)
+        def _repl(m):
+            blk = m.group(1)
+            blk = re.sub(r'"origin" "[^"]+"', f'"origin" "{org_str}"', blk, count=1)
+            blk = re.sub(r'"angles" "[^"]+"', f'"angles" "{ang_str}"', blk, count=1)
+            return blk
+        text, n = pat.subn(_repl, text, count=1)
+        moved += n
+    return text, moved
+
+
 def main():
-    src, dst = sys.argv[1], sys.argv[2]
+    ap = argparse.ArgumentParser(description="Genera el Bar remodelado en el .map (idempotente).")
+    ap.add_argument("--dry-run", action="store_true", help="No escribe en el .map; solo informa.")
+    ap.add_argument("--map", default=None, help="Ruta del .map (entrada y salida).")
+    ap.add_argument("pos", nargs="*", help="Opcional: <src> [dst] por compatibilidad.")
+    args = ap.parse_args()
+
+    if args.map:
+        src = dst = args.map
+    elif len(args.pos) >= 2:
+        src, dst = args.pos[0], args.pos[1]
+    elif len(args.pos) == 1:
+        src = dst = args.pos[0]
+    else:
+        src = dst = DEFAULT_MAP
+
     text = open(src, encoding="utf-8").read()
     nl = "\r\n" if "\r\n" in text else "\n"
     text = text.replace("\r\n", "\n")
 
-    # 1) quitar el clip macizo del bar
-    text, n = re.subn(r"// auto_clip 4 \(bar_edificio\)\n\{.*?\n\}\n", "", text, flags=re.S)
-    print("auto_clip 4 eliminado:", n)
+    # 1) quitar clip macizo y modelo antiguo si existieran
+    text, n1 = re.subn(r"// auto_clip 4 \(bar_edificio\)\n\{.*?\n\}\n", "", text, flags=re.S)
+    text, n2 = re.subn(r'// entity \d+\n\{\n(?:(?!\n\}\n).)*?"model" "mc_bldg_bar"\n.*?\n\}\n', "", text, flags=re.S)
 
-    # 1b) quitar el misc_model del edificio antiguo (planos de Blender); el asset sigue en el GDT
-    text, n = re.subn(r"// entity \d+\n\{\n(?:(?!\n\}\n).)*?\"model\" \"mc_bldg_bar\"\n.*?\n\}\n", "", text, flags=re.S)
-    print("misc_model mc_bldg_bar eliminado:", n)
-
-    # 2) quitar una generacion anterior (idempotente)
+    # 2) quitar generacion anterior (idempotente)
     text = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n", "", text, flags=re.S)
     text = re.sub(re.escape(EBEGIN) + r".*?" + re.escape(EEND) + r"\n?", "", text, flags=re.S)
 
-    # 3) capa nueva en la cabecera
+    # 3) capa en cabecera
     if f'"{LAYER}"' not in text:
-        text = text.replace('"000_Global/04_Entorno_Nativo" flags \n',
-                            f'"000_Global/04_Entorno_Nativo" flags \n"{LAYER}" flags \n', 1)
+        text = text.replace(
+            '"000_Global/04_Entorno_Nativo" flags \n',
+            f'"000_Global/04_Entorno_Nativo" flags \n"{LAYER}" flags \n',
+            1,
+        )
         assert f'"{LAYER}"' in text, "no se pudo anadir la capa"
 
-    # 4) brushes dentro del worldspawn (idempotente antes o despues de FASE1_CLIPS)
-    block = BEGIN + "\n" + "\n".join(brushes()) + "\n" + END + "\n"
+    # 4) brushes en worldspawn
+    br_list = brushes()
+    block = BEGIN + "\n" + "\n".join(br_list) + "\n" + END + "\n"
     anchor_f1 = "// === END_AUTO_MONTECALO_FASE1_CLIPS ===\n"
     anchor_g = "// === END_AUTO_MONTECALO_GROUND_AND_CLIPS ===\n"
     if anchor_f1 in text:
@@ -516,12 +791,13 @@ def main():
         raise AssertionError("no encuentro el ancla en worldspawn para insertar el Bar")
 
     # 5) entidades al final
+    ent_list = entities()
     last = max(int(m) for m in re.findall(r"^// entity (\d+)$", text, flags=re.M))
     parts = [EBEGIN]
-    for i, e in enumerate(entities()):
+    for i, e in enumerate(ent_list):
         parts.append(f"// entity {last + 1 + i}")
         parts.append("{")
-        parts.append(f"guid \"{guid()}\"")
+        parts.append(f'guid "{guid()}"')
         parts.extend(e)
         parts.append("}")
     parts.append(EEND)
@@ -529,8 +805,20 @@ def main():
         text += "\n"
     text += "\n".join(parts) + "\n"
 
+    # 6) reubicar spawns de jugadores dentro del Bar (info_player_start + respawn + 8 initial_spawn_points)
+    text, n_spawns = move_player_spawns(text)
+
+    print(
+        f"[BAR] brushes={len(br_list)} entidades={len(ent_list)} spawns_movidos={n_spawns} "
+        f"auto_clip_rm={n1} mc_bldg_bar_rm={n2} "
+        f"qr_world=({QR_CENTER_WORLD[0]:.1f}, {QR_CENTER_WORLD[1]:.1f}) yaw={WALL_YAW:.2f}"
+    )
+    if args.dry_run:
+        print("[BAR] --dry-run: no se modifica el .map")
+        return
+
     open(dst, "w", encoding="utf-8", newline=nl).write(text.replace("\n", nl))
-    print("brushes:", len(brushes()), "entidades:", len(entities()), "yaw pared:", round(WALL_YAW, 2))
+    print(f"[BAR] actualizado: {dst}")
 
 
 if __name__ == "__main__":
