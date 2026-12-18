@@ -31,21 +31,22 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 - Si se renombra o mueve la carpeta raíz del proyecto en disco, abrir la nueva ruta como workspace en Antigravity para que la terminal (`run_command`) no apunte a la ruta antigua.
 
 ## Archivos fuera del repo (Radiant / GDT / modelos)
-- Copia de trabajo (la que usan Radiant y el Linker), en la raíz de BO3: `map_source/zm/zm_montecalo.map`, `source_data/zm_montecalo_assets.gdt`, `model_export/zm_montecalo/`.
-- La copia versionada está en el repo con las mismas rutas relativas. Antes de commitear, copiar de la raíz de BO3 al repo; tras un pull, copiar del repo a la raíz de BO3.
+- Copia de trabajo (la que usan Radiant y el Linker), en la raíz de BO3: `map_source/zm/zm_montecalo.map` y `model_export/zm_montecalo/`. En cambio, `source_data/zm_montecalo_assets.gdt` debe existir **únicamente** en el repo (duplicarlo en `BO3_ROOT/source_data/` rompe `gdtdb.exe` con `Duplicate asset`); tras añadir imágenes, materiales o modelos al GDT, ejecutar `build_and_deploy.ps1 -UpdateGdt`.
+- La copia versionada de `.map` y `model_export/` está en el repo con las mismas rutas relativas. Antes de commitear, copiar de la raíz de BO3 al repo; tras un pull, copiar del repo a la raíz de BO3.
 - Tras modificar `.XMODEL_BIN` (por ejemplo con `cut_barriers.py`), sincronizar `model_export/zm_montecalo/` hacia `BO3_ROOT` y restaurar desde `HEAD` los modelos sin cambios reales para no ensuciar el diff.
 - Nunca borrar ni mover los originales de la raíz de BO3.
 - Nadie más toca el .map mientras uno lo edita (sus conflictos no se pueden resolver).
 - **Cada cambio de diseño del mapa actualiza la documentación** en el mismo commit: `docs/ESTADO_MAPA_RADIANT.md` (estado real del `.map`) y, si aplica, el GDD y `RADIANT_CHECKLIST.md`.
 - `cod2map64.exe` debe lanzarse con la carpeta `bin` como directorio de trabajo; si no, el NavMesh no carga sus ajustes y sale casi vacío.
-- No ejecutar `radiant_modtools.exe -ledSilent` de forma desatendida (muestra un diálogo modal *"Save?"* al terminar); entregar el comando al usuario indicando que pulse **No** al guardar.
+- No ejecutar `radiant_modtools.exe -ledSilent` de forma desatendida (muestra un diálogo modal *"Save?"* al terminar); entregar el comando al usuario ejecutándolo **desde `BO3_ROOT\bin` con ruta absoluta al `.map`**, indicando pulsar **No** al guardar y verificar que `LastWriteTime` de `share\raw\maps\zm\zm_montecalo.led` se ha actualizado antes de enlazar (en BO3 todas las entidades `light` salen del `.led`, no del `.d3dbsp`).
 
 ## Iluminación en Radiant (BO3 / SSI `zm_factory`)
 - **`culling_cutoff` / `culling_falloff`:** en BO3 son el **tamaño mínimo proyectado en pantalla (píxeles)**, no distancia en pulgadas. Valores altos (p. ej. `3000/3500`) apagan las luces lejanas y las encienden solo al acercarse, creando el efecto de «luz siguiendo al jugador». En luces exteriores y principales, **omitir ambas claves** (como en `zm_giant_light.map`).
 - **Calibración nocturna `zm_factory`:** usar siempre `falloffdistance "12"` y `bulbRadius "0.01"` (valores mayores aplanan la atenuación y queman reflejos en asfalto húmedo). Mantener `stops` en rango nocturno (`8.5` rellenos altos, `8.8–9.6` focos/interior, `10.5` farolas altas) y evitar solapar múltiples `PRIMARY_OMNI` sin sombras en un mismo punto.
 - **Bitmask oficial `spawnflags` y `PRIMARY_SPOT`:** `66` = OMNI+FALLOFF con sombras, `82` = OMNI+FALLOFF sin sombras, `68` = SPOT+FALLOFF con sombras, `84` = SPOT+FALLOFF sin sombras. En `PRIMARY_SPOT`, **omitir `"angles"`** apunta recto hacia abajo (`-Z`); `"angles" "90 0 0"` apunta en horizontal.
 - **Sincronización de `worldspawn` y `volume_sun`:** `zm_usermap.gsc` llama a `util::set_lighting_state( 1 )` (estado 2 → `ssi2`), así que `volume_sun` debe fijar `ssi` y `ssi1`..`ssi4` a `"zm_factory"`. En `worldspawn`, no dejar `"wsi" "default_day"` y mantener acotada la autoexposición nocturna (`evauto 1`, `evmin 2.5`, `evmax 3.5`, `evcmp 2.5`).
-- **Orden obligatorio antes de linkear:** `tools/build_and_deploy.ps1` **no** ejecuta `radiant_modtools.exe -ledSilent`. Tras cualquier cambio de luces, cielo o exposición, ejecutar primero `-ledSilent +low +localprobes` (pulsando **No** al guardar) para regenerar `.led` y la `reflection_probe`, y después `-Link`.
+- **Sombras interiores, conos suaves y luminarias emisivas:** en `PRIMARY_SPOT` interiores y de fachada pegadas a muros usar siempre sombras reales (`spawnflags 68`, `PRIMARY_NOSHADOWMAP "0"`), `superellipse "0.2 1 0.2 1"`, `far_edge "0.45"`, `fov_outer <= 115` y emparejar cada luz 1:1 con una luminaria emisiva visible (`mc_env_foco_led_on` o plafón con `mc_mat_farola_led_on`).
+- **Orden obligatorio antes de linkear:** `tools/build_and_deploy.ps1` **no** ejecuta `radiant_modtools.exe -ledSilent`. Tras cualquier cambio de luces, cielo o exposición, ejecutar primero `-ledSilent +low +localprobes` desde `BO3_ROOT\bin` con ruta absoluta (pulsando **No** al guardar) para regenerar `.led` y la `reflection_probe`, comprobar la fecha del `.led` y después ejecutar `-Link`.
 
 ## Flujo de ramas
 - Antes de abrir un PR a `main`, hacer `git fetch` y fusionar `origin/main` en la rama; ante conflictos de scripts, conservar la versión más completa de `main` y aplicar encima el renombrado.

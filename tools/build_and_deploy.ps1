@@ -115,11 +115,12 @@ $TextureGenerators = @(
         )
     },
     @{
-        Name    = "Mural del Bar (gen_bar_textures.py)"
+        Name    = "Mural y damero del Bar (gen_bar_textures.py)"
         Script  = "tools\bar_interior\gen_bar_textures.py"
         Args    = @()
         Outputs = @(
-            "mc_img_bar_mural_c.tif"
+            "mc_img_bar_mural_c.tif",
+            "mc_img_bar_checker_c.tif"
         )
     },
     @{

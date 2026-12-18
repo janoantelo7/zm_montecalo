@@ -671,18 +671,22 @@ def main():
     # f) perks y PaP
     placed = []
     for g, p in CFG['perks'].items():
-        zmask = masks[p['zone']]
-        if p.get('wall'):
-            # pegada a una pared, de espaldas a ella (ver wall_spot)
-            x, y, face = wall_spot(grid, zmask, p['target'], avoid=perk_avoid(placed, door_pts))
+        if p.get('fixed_pos'):
+            x, y, z = p['fixed_pos']
+            yaw = float(p.get('fixed_yaw', 0.0)) % 360
         else:
-            ok_cells = free_spots(grid, zmask, 40)
-            x, y = nearest_cell(ok_cells, *p['target'])
-            face = away_from_wall(grid, x, y)
-            if face is None:
-                sx, sy = CFG['seeds'][p['zone']]; face = yaw_of(sx - x, sy - y)
-        yaw = (face + p.get('yaw_off', 90)) % 360
-        z = zgr(grid, x, y)
+            zmask = masks[p['zone']]
+            if p.get('wall'):
+                # pegada a una pared, de espaldas a ella (ver wall_spot)
+                x, y, face = wall_spot(grid, zmask, p['target'], avoid=perk_avoid(placed, door_pts))
+            else:
+                ok_cells = free_spots(grid, zmask, 40)
+                x, y = nearest_cell(ok_cells, *p['target'])
+                face = away_from_wall(grid, x, y)
+                if face is None:
+                    sx, sy = CFG['seeds'][p['zone']]; face = yaw_of(sx - x, sy - y)
+            yaw = (face + p.get('yaw_off', 90)) % 360
+            z = zgr(grid, x, y)
         placed.append((x, y))
         if g.startswith('new_'):
             new += ent([('classname', 'misc_prefab'), ('model', p['prefab']), ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))),

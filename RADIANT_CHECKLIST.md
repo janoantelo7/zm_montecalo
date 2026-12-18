@@ -31,6 +31,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 | 5 | `recta_meta_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` | `enter_paddock_from_recta` | 1250 | ✅ Fase 2 |
 | 6 | `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` `zombie_debris` (hueco en la valla norte) | `enter_carretera_heli` | 1500 | ✅ Fase 2 |
 | 7 | `start_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` (arriba de la rampa oeste del puente) | `enter_paddock_from_bridge` | 1500 | ✅ Fase 2 (nueva, decisión de Álvaro) |
+| 8 | `start_zone` ↔ `carretera_heli_zone` | `trigger_use` `zombie_debris` (puerta NO del Bar a carretera general) | `enter_carretera_bar` | 750 | ✅ Fase 2 (remodelación Bar 2026-12-18) |
 
 Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + muro de sacos terreros `p7_sandbag_stack_44_middle` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
 
@@ -100,7 +101,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | Cualquier `fx (siempre): fire/...` a ras de suelo | Quema: 10 de daño cada 0,5 s a quien se meta a menos de 48 u. (no afecta a caídos). Hoy solo el fuego junto a la cola, en (2205, -513). |
 
 - **No crees exploders ni entidades FX a mano** para la Zona 5 (paso 4 de `docs/FASE3_3_GUIA.md` ya no hace falta). Si ya los creaste, bórralos o las bengalas saldrán dobles.
-- Al abrir la **puerta 6** (`script_flag` `enter_carretera_heli`) sale un mensaje único que apunta a la radio del helicóptero (`heli_exfil_trigger`): con luz dice que ya se puede pedir la extracción; sin luz, que hay que encenderla.
+- Al abrir la **puerta 6** (`enter_carretera_heli`) o la **puerta 8** (`enter_carretera_bar`) sale un mensaje único que apunta a la radio del helicóptero (`heli_exfil_trigger`): con luz dice que ya se puede pedir la extracción; sin luz, que hay que encenderla.
 - Si cambias el nombre de un FX en un marcador, añádelo también al `#precache` de `_zm_montecalo_carretera.gsc` y a `zone_source/zm_montecalo.zone`, o no se verá.
 - Para probar: solo hace falta **linkear** (`tools/build_and_deploy.ps1 -Link`), no recompilar el `.map` ni iluminar.
 
@@ -183,9 +184,9 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 
 | Elemento | Zona (GDD) | Prefab / entidad | Estado |
 | :--- | :--- | :--- | :--- |
-| **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + structs `initial_spawn_points` del template | ✅ Dentro del Bar (centro libre entre barra y mesas, desde el 14-dic). |
+| **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + `player_respawn_point` + 8 `initial_spawn_points` | ✅ Dentro del Bar (cuadrícula 2×4 en centro libre entre barra y mesas, `z=223`, `gen_bar_interior.py`). |
 | **Arma de pared inicial** (escopeta) | `start_zone` | Prefab de wallbuy | ✅ Pared sur del Bar, por fuera. |
-| **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Pared norte de la zona de salida, paso del Bar a la puerta 2 (reubicada 2026-12-16). |
+| **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Nicho de pared norte **dentro del Bar** (`2067.2, -818.7, 222`, `yaw 348.16`, 2026-12-18). |
 | **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Muro del fondo sur de la curva (reubicada 2026-12-16). |
 | **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | `spawnable_weapon_smg_standard` / `spawnable_weapon_ar_standard` | ✅ Pegados a barreras. |
 | **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Muro interior de la recta, lado Paddock (reubicada 2026-12-16). |
@@ -194,7 +195,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ En la lona de la carpa oeste (aún no hay caseta militar). |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
-| **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas. `pap_gate` preparado en `tools/fase3/gen_fase3_1.py` (sección 3), aún sin aplicar al `.map`. |
+| **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas (`476, -1348`) con compuerta en anillo `pap_gate` (`tools/fase3/gen_fase3_1.py`). |
 | **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). |
 
 ---
@@ -304,7 +305,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 ## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
-- `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`, `enter_paddock_from_bridge`: Desbloquean la adyacencia entre zonas.
+- `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`, `enter_paddock_from_bridge`, `enter_carretera_bar`: Desbloquean la adyacencia entre zonas.
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
 - `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).

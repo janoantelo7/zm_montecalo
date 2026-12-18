@@ -20,10 +20,16 @@ En `source_data/ssi.gdt`, `zm_factory` define luz lunar a `stops = -2` y autoexp
 
 | Grupo | Archivo | Tipo | `stops` | `radius` | `falloffdistance` | `bulbRadius` | `spawnflags` | `angles` | `culling_*` |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Farolas circuito (`mc_env_farola_on`, 8 activas + 6 `off`) | `gen_lighting.py` | `PRIMARY_SPOT` | `9.9` | `680` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
-| Focos pared/alero/puente (`mc_env_foco_led_on`, `mc_env_foco_puente_on`) | `gen_lighting.py` | `PRIMARY_SPOT` | `8.5–8.7` | `350–380` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
-| Techo Bar (`p7_light_metal_recessed_led`, 3) + muro norte (`mc_env_foco_led_on`) | `gen_bar_interior.py` | `PRIMARY_SPOT` | `9.0–9.3` | `230–270` | `12` | `0.01` | `68` / `84` | *(omitir = `-Z`)* | *(omitir)* |
-| Farol repisa Bar (`p7_zm_der2_light_hurricane_lamp`) | `gen_bar_interior.py` | `PRIMARY_OMNI` | `8.8` | `200` | `12` | `0.01` | `82` | — | *(omitir)* |
+| Farolas circuito (`mc_env_farola_on`, 11 activas + 6 `off`) | `gen_lighting.py` | `PRIMARY_SPOT` | `9.9` | `680` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
+| Focos fachada Bar (`mc_env_foco_led_on`, `bar_sur_*`) | `gen_lighting.py` | `PRIMARY_SPOT` | `8.7` | `380` | `12` | `0.01` | **`68`** | *(omitir = `-Z`)* | *(omitir)* |
+| Focos carpas/puente (`mc_env_foco_led_on`, `mc_env_foco_puente_on`) | `gen_lighting.py` | `PRIMARY_SPOT` | `8.5–8.6` | `350–380` | `12` | `0.01` | `84` | *(omitir = `-Z`)* | *(omitir)* |
+| Interior Bar y baño (plafones LED emisivos `mc_mat_farola_led_on` + pared norte) | `gen_bar_interior.py` | `PRIMARY_SPOT` | `8.8–9.2` | `155–275` | `12` | `0.01` | **`68`** | *(omitir = `-Z`)* | *(omitir)* |
+| Farol repisa Bar (`p7_zm_der2_light_hurricane_lamp`) | `gen_bar_interior.py` | `PRIMARY_OMNI` | `8.5` | `86` (`< d_tabique`) | `12` | `0.01` | `82` | — | *(omitir)* |
+
+### Modelado del haz y presupuesto de sombras (`docs_modtools/Lighting_Parameters.pdf`)
+- **Interiores y focos pegados a fachadas (< 40 u.):** activar siempre sombras reales (`spawnflags 68`, `PRIMARY_NOSHADOWMAP "0"`) para evitar fugas entre habitaciones o a través del muro exterior. Mantener **≤ 12 shadowmaps simultáneos** en una misma zona a `shadowmapScale "1"`.
+- **Conos suaves sin manchas circulares duras:** usar `superellipse "0.2 1 0.2 1"` (no `"0.75 1 0.75 1"`), `roundness "0.85"` (`"0.35"` en tubos fluorescentes rectangulares), `far_edge "0.45"` (no `"0.95"`), `fov_outer <= 115` (> 120° produce artefactos de sombra) y `cut_on "2"`–`"4"` debajo de plafones.
+- **`PRIMARY_OMNI` sin sombras (`82`):** solo cuando la jaula del modelo impide usar shadowmap; fijar `radius` estrictamente menor que la distancia al tabique contiguo (`radius < d_tabique`) para impedir físicamente fugas a otra habitación.
 
 ### Bitmask oficial de `spawnflags` en BO3
 - `bit 1 (2)` = `PRIMARY_OMNI`
@@ -38,21 +44,23 @@ En `source_data/ssi.gdt`, `zm_factory` define luz lunar a `stops = -2` y autoexp
    - Verificar `falloffdistance "12"` y `bulbRadius "0.01"`.
    - Evitar apilar más de 2–3 luces en un mismo punto y preferir `PRIMARY_SPOT` hacia abajo frente a `PRIMARY_OMNI` 360° en focos y farolas.
    - Re-hornear siempre la `reflection_probe` (`-ledSilent +low +localprobes`) tras bajar luces: una probe horneada con luces quemadas seguirá reflejando blanco sobre el asfalto húmedo.
-3. **Los cambios de iluminación no se ven in-game tras usar `build_and_deploy.ps1`:** el script compila BSP y ejecuta el Linker, pero **no** ejecuta `radiant_modtools.exe -ledSilent`.
-4. **Sombras negras duras o luces «saliendo de la nada»:** no usar rellenos invisibles flotantes (`fill_enabled: false`); toda luz debe ir emparejada con una luminaria física con material emisivo (`mc_env_farola_on`, `mc_env_foco_led_on`, `mc_env_foco_puente_on`). Si un modelo tiene pivote desplazado (`p7_zm_der_light_spot_housing`, `X=18..43`) o jaula (`p7_zm_der2_light_hurricane_lamp`), usar `spawnflags 82` (`PRIMARY_OMNI` sin sombras) o sustituirlo por un proyector LED.
+3. **Los cambios de iluminación no se ven in-game o aparecen «luces fantasma» tras mover focos:**
+   - En BO3 (`docs_modtools/Generate_LED.pdf`), **todas las entidades `light` se leen del `.led`, no del `.d3dbsp`**. `build_and_deploy.ps1` no ejecuta `-ledSilent`.
+   - Ejecutar `radiant_modtools.exe -ledSilent` desde `usermaps\zm_montecalo` con ruta relativa falla silenciosamente sin sobrescribir `zm_montecalo.led`. Comprobar siempre `LastWriteTime` de `share\raw\maps\zm\zm_montecalo.led` antes de linkear.
+4. **Fugas de luz entre habitaciones o desde la fachada exterior:** activar `spawnflags 68` (`PRIMARY_NOSHADOWMAP "0"`) en las `PRIMARY_SPOT` interiores y de fachada, y acotar el `radius` de cualquier `PRIMARY_OMNI` sin sombras (`82`) por debajo de la distancia al tabique.
+5. **Sombras negras duras o luces «saliendo de la nada»:** no usar rellenos invisibles (`fill_enabled: false`); toda luz debe ir emparejada 1:1 con una luminaria física **emisiva** visible. Props nativos como `p7_light_metal_recessed_led` o `p7_light_fluorescent_subway_01` no son emisivos (se ven oscuros y pueden tener pivote descentrado): sustituirlos por `mc_env_foco_led_on` o plafones de 2 piezas (carcasa `MAT_TRIM` + difusor saliente con `mc_mat_farola_led_on` en base y laterales). Si un modelo tiene jaula (`p7_zm_der2_light_hurricane_lamp`), usar `spawnflags 82` con `radius` acotado.
 
 ## 4. Flujo de regeneración, compilación y prueba
-1. Regenerar `.map` en raíz de BO3 con el Python de Blender (o `uv run --offline --with numpy python ...` si no está Blender instalado) y copiar al repo:
+1. Regenerar `.map` en el repo (o raíz de BO3) y sincronizar con `build_and_deploy.ps1 -SyncMap ToBO3`:
    - `tools/bar_interior/gen_bar_interior.py` (si se tocó el Bar)
    - `tools/fase2/gen_lighting.py` (actualiza luces exteriores, `worldspawn` y `volume_sun`)
-   - Copiar `BO3_ROOT\map_source\zm\zm_montecalo.map` → `map_source\zm\zm_montecalo.map`.
-2. Compilar BSP + NavMesh desde `BO3_ROOT\bin`:
+2. Compilar BSP + NavMesh (`.\tools\build_and_deploy.ps1 -SyncMap ToBO3 -CompileMap`, que lanza `cod2map64.exe` desde `BO3_ROOT\bin`).
+3. Re-iluminar manualmente **desde `BO3_ROOT\bin` con ruta absoluta** (el usuario debe pulsar **No** en *"Save?"*) y verificar que `LastWriteTime` del `.led` se haya actualizado:
    ```powershell
-   .\cod2map64.exe -platform pc -navmesh -navvolume -loadFrom "..\map_source\zm\zm_montecalo.map" "..\share\raw\maps\zm\zm_montecalo.d3dbsp"
-   ```
-3. Re-iluminar manualmente (el usuario debe pulsar **No** en el diálogo *"Save?"*):
-   ```powershell
+   Push-Location ..\..\bin
    .\radiant_modtools.exe -ledSilent +low +localprobes "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\map_source\zm\zm_montecalo.map"
+   Pop-Location
+   Get-Item ..\..\share\raw\maps\zm\zm_montecalo.led | Select-Object Name, LastWriteTime
    ```
 4. Enlazar, desplegar y lanzar el juego:
    ```powershell

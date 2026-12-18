@@ -18,11 +18,12 @@
     "note": "GDD Zona 2: torre de vigilancia con foco dinamico iluminando la pista. El foco mira hacia la semilla de la zona."
   },
   "pap_gate": {
+    "mode": "ring",
     "half": 80,
     "height": 128,
     "sink": 136,
     "model": "p7_barricade_concrete_modular_01",
     "step": 96,
-    "note": "Anillo cuadrado alrededor del PaP: clip invisible + barreras de hormigon. Al cumplirse power_on + pap_unlocked se hunde 'sink' unidades en el suelo."
+    "note": "Anillo cuadrado alrededor del PaP en el Paddock Central: clip invisible + barreras de hormigon. Al cumplirse power_on + pap_unlocked se hunde 'sink' unidades en el suelo."
   }
 }

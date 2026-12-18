@@ -36,29 +36,18 @@ Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link
   & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\BlackOps3.exe" +set fs_game zm_montecalo +devmap zm_montecalo
   ```
 
-## 4. Cierre silencioso al cargar mapa / errores de Linker en XModels e imágenes
+## 4. Cierre silencioso al cargar mapa / errores de Linker y script
 - **`ERROR: mismatch Image Format 'compressed'` / `there is no techset for surface`:** provoca cierre silencioso al cargar el mapa. En `image.gdf` para texturas con canal alfa (`lit_alphatest`), usar `"compressionMethod" "compressed high color"` (nunca `"compressed"`).
 - **`Vertex normal is 0` / `bad static model`:** limpiar caras degeneradas (`dissolve_degenerate`, `calc_area() < 1e-4`), vértices huérfanos y ejecutar `bm.normal_update()` antes de exportar `.XMODEL_BIN`.
+- **`Dev only calls must be wrapped in a devblock /#...#/`:** envolver cualquier `PrintLn(...)` en `/# ... #/`.
+- **`Unresolved external ... with 5 parameters` en `.csc`:** sustituir `Earthquake( localClient, scale, dur, pos, rad )` por `GetLocalPlayer( localClient ) Earthquake( scale, dur, pos, rad )`.
 
 ## 5. Limpieza de Git tras compilar
 - Comprobar con `git status` que las carpetas generadas por el Linker (`zone_source/all/`, `zone_source/loc/`, `zone_source/english/`, `english/`, `sound/zone/`) estén ignoradas en `.gitignore` antes de hacer commit.
 
-## 4. Error `Could not find zone 'es_zm_montecalo'` y arranque con carpeta `455130` separada
-1. Si Black Ops III está en español, el Mod Tools Launcher solo enlaza `en_<mapa>`. Enlazar la zona española manualmente:
-   ```powershell
-   & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\bin\linker_modtools.exe" -language spanish -modsource zm_montecalo
-   ```
-2. Si el Launcher se queda bloqueado al pulsar **Run** porque `BlackOps3.exe` está en `Call of Duty Black Ops III\` (y no en `Call of Duty Black Ops III 455130\`), copiar `zone\zm_montecalo.*`, `zone\es_zm_montecalo.*` y `zone\snd\` a `...\Call of Duty Black Ops III\usermaps\zm_montecalo\zone\` y lanzar:
-   ```powershell
-   & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\BlackOps3.exe" +set fs_game zm_montecalo +devmap zm_montecalo
-   ```
-
-## 5. Cierres silenciosos y errores de script al cargar el mapa
-- **Cierre silencioso al entrar al mapa (`there is no techset for surface N` en el log del Linker):** revisar que ninguna textura con alfa use `"compressionMethod" "compressed"` en el GDT (usar `"compressed high color"`) y que ningún `.XMODEL_BIN` tenga `Vertex normal is 0`.
-- **`Dev only calls must be wrapped in a devblock /#...#/`:** envolver cualquier `PrintLn(...)` en `/# ... #/`.
-- **`Unresolved external ... with 5 parameters` en `.csc`:** sustituir `Earthquake( localClient, scale, dur, pos, rad )` por `GetLocalPlayer( localClient ) Earthquake( scale, dur, pos, rad )`.
-
-## 6. Fase 2.5: Linker 3000, modelos nativos e iluminación
-- **`linker_modtools.exe` código `3000`:** significa *"linked with warnings"* (no fatal; los `.ff` y `.XMODEL_BIN` se generan correctamente). `tools/build_and_deploy.ps1` ya lo trata como aviso.
-- **Modelos nativos verificados en `cod2map64` + Linker:** usar `p7_barricade_concrete_modular_01`, `p7_light_metal_recessed_led` y `p7_zm_der_light_spot_base_plate`/`_frame`/`_housing`. Evitar `p7_barricade_metal_gate_01` y `p7_light_working_led_flood_01` (fallan en `cod2map64`).
-- **Iluminación bajo `ssi = zm_factory` (`stops`):** en interiores con paredes claras (`core_plaster_light`), mantener `PRIMARY_SPOT` en `9.8–10.5` y `PRIMARY_OMNI` en `10.8–11.0` (valores `>= 12.4` sobreexponen la escena).
+## 6. Linker `3000`/`1000` y xmodels nativos problemáticos
+- **`linker_modtools.exe` código `3000` o `1000`:** significa *"linked with warnings"* (no fatal; los `.ff`/`.xpak` se generan correctamente). `tools/build_and_deploy.ps1` ya lo trata como aviso.
+- **Modelos nativos a evitar (fallan en `cod2map64` o en el Linker):**
+  - `p7_cai_hazard_cone_worn`: falla en el Linker con `ERROR: 'safety_cone' is not a valid physpreset asset` → usar `p7_tire_rubber_worn` o `p7_cinder_block`.
+  - `p7_barricade_metal_gate_01`, `p7_light_working_led_flood_01`, `p7_barrel_crash_01`, `p7_debris_wood_plank_old_splintered_64/96`, `p7_light_fluorescent_subway_01_glass_broken_01` (nombres inexistentes o de sub-malla en `gdt.db`) → usar `p7_barricade_concrete_modular_01`, `p7_debris_wood_plank_old_64/96`, `p7_light_fluorescent_subway_01` o luminarias emisivas `mc_env_foco_led_on`.
+- **Calibración de iluminación (`zm_factory`):** consultar la skill dedicada `bo3-radiant-lighting`.

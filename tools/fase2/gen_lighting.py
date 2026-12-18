@@ -56,7 +56,7 @@ def kvs(pairs):
     return [('layer', LAYER)] + pairs
 
 
-def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, fov_outer=115, fov_inner=50):
+def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, fov_outer=115, fov_inner=50, shadows=False):
     # Bitmask oficial BO3 (verificado en zm_giant_light.map):
     #   bit 1 (2)  = PRIMARY_OMNI
     #   bit 2 (4)  = PRIMARY_SPOT
@@ -66,19 +66,30 @@ def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, 
     # para evitar que las luces se apaguen a distancia y parezcan seguir al jugador.
     # En PRIMARY_SPOT, omitir "angles" apunta recto hacia abajo (-Z).
     light_type = 'PRIMARY_SPOT' if spot else 'PRIMARY_OMNI'
-    spawnflags = '84' if spot else '82'
+    if shadows:
+        spawnflags = '68' if spot else '66'
+        noshadow = '0'
+        se = '0.2 1 0.2 1'
+        fe = '0.50'
+        rnd = '0.85'
+    else:
+        spawnflags = '84' if spot else '82'
+        noshadow = '1'
+        se = '0.75 1 0.75 1'
+        fe = '0.95'
+        rnd = '0.5'
     pairs = [
-        ('classname', 'light'), ('PRIMARY_NOSHADOWMAP', '1'), ('_color', color),
+        ('classname', 'light'), ('PRIMARY_NOSHADOWMAP', noshadow), ('_color', color),
         ('animmode', 'loop'), ('animscale', '1'), ('bulbRadius', '0.01'),
         ('def', 'white_light'), ('dirSpan', '100 100 100'), ('exploderFade', '1'),
         ('name', name), ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))), ('radius', str(radius)),
         ('shadowUpdate', 'Never'), ('stops', str(stops)), ('ENABLE_FALLOFF', '1'), ('PRIMARY_TYPE', light_type),
         ('client_server', 'ClientSide'), ('def_tile', '1 1'), ('excludeDedicated', 'Off'),
-        ('falloffdistance', str(falloff_distance)), ('far_edge', '0.95'),
+        ('falloffdistance', str(falloff_distance)), ('far_edge', fe),
         ('fov_outer', str(fov_outer)), ('fov_inner', str(fov_inner)),
         ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
-        ('penumbraRadius', '1.5'), ('roundness', '0.5'), ('shadowmapScale', '1'),
-        ('superellipse', '0.75 1 0.75 1'), ('volumetricSampleCount', '1'), ('spawnflags', spawnflags),
+        ('penumbraRadius', '2.0' if shadows else '1.5'), ('roundness', rnd), ('shadowmapScale', '1'),
+        ('superellipse', se), ('volumetricSampleCount', '1'), ('spawnflags', spawnflags),
     ]
     return kvs(pairs)
 
@@ -244,13 +255,13 @@ def main():
     base_fov_o = cfg.get('spot_fov_outer', 112)
     base_fov_i = cfg.get('spot_fov_inner', 46)
 
-    def add_mounted_spot(name, mx, my, mz, yaw_deg, mname, light_local, col, rad, st, fovo, fovi):
+    def add_mounted_spot(name, mx, my, mz, yaw_deg, mname, light_local, col, rad, st, fovo, fovi, shadows=False):
         yaw = yaw_deg % 360.0
         ents.extend(F2.ent(model(mname, mx, my, mz, '0 %s 0' % F2.fm(yaw))))
         lx, ly, lz = local_to_world(mx, my, mz, yaw, light_local)
         count['focos'] += 1
         ents.extend(F2.ent(light('foco_' + name, lx, ly, lz, col, rad, st,
-                                 spot=True, falloff_distance=fd, fov_outer=fovo, fov_inner=fovi)))
+                                 spot=True, falloff_distance=fd, fov_outer=fovo, fov_inner=fovi, shadows=shadows)))
 
     # 2a) Paddock / Carpas: anclados a ras del alero real de mc_bldg_box_west/east
     for sp in cfg.get('paddock_spots', []):
@@ -277,7 +288,7 @@ def main():
         my = ay + dy * t + ny * 0.5
         add_mounted_spot(
             'bar_sur_%d' % int(t * 100), mx, my, bar_z, bar_face, wall_spot_model, WALL_LIGHT_LOCAL,
-            bar_spot_color, bar_rad, bar_st, base_fov_o, base_fov_i,
+            bar_spot_color, bar_rad, bar_st, base_fov_o, base_fov_i, shadows=True,
         )
 
     # 2c) Puente peatonal: postes compactos anclados a la barandilla norte mirando a la pasarela
