@@ -30,7 +30,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 | 4 | `curva_sur_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` | `enter_paddock_from_curva` | 1250 | ✅ Fase 2 |
 | 5 | `recta_meta_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` | `enter_paddock_from_recta` | 1250 | ✅ Fase 2 |
 | 6 | `recta_meta_zone` ↔ `carretera_heli_zone` | `trigger_use` `zombie_debris` (hueco en la valla norte) | `enter_carretera_heli` | 1500 | ✅ Fase 2 |
-| 7 | `start_zone` ↔ `paddock_central_zone` | `trigger_use` `zombie_debris` (arriba de la rampa oeste del puente) | `enter_paddock_from_bridge` | 1500 | ✅ Fase 2 (nueva, decisión de Álvaro) |
+| 7 | `start_zone` ↔ `paddock_central_zone` | Compuertas eléctricas `bridge_power_gate` (`mc_env_bridge_gate` + `trigger_use` `bridge_power_hint`) en ambos extremos del puente (`u = -495`, `u = +488`) | `enter_paddock_from_bridge` | `power_on` | ✅ Desbloqueado con electricidad (2026-12-18, sin puerta comprable) |
 | 8 | `start_zone` ↔ `carretera_heli_zone` | `trigger_use` `zombie_debris` (puerta NO del Bar a carretera general) | `enter_carretera_bar` | 750 | ✅ Fase 2 (remodelación Bar 2026-12-18) |
 
 Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + muro de sacos terreros `p7_sandbag_stack_44_middle` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
@@ -56,6 +56,8 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | **Interruptor de Electricidad** | Prefab estándar `power_switch` | *(del prefab)* | Activa el flag global `power_on` | Requerido para focos, trampa, compuerta PaP y extracción. |
 | **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Al activarse `power_on` barren en bucle **90° de arco centrados** en la orientación que tienen en Radiant (de −45° a +45° en Yaw). Orienta el foco hacia el centro de lo que tiene que iluminar. Es solo el modelo: no lleva luz real (una luz de Radiant no gira con él). |
 | **Compuerta del Pack-a-Punch** | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Se abre automáticamente al activar `power_on` (estilo clásico). Pueden ser varias piezas con el mismo `targetname`: se mueven todas a la vez. Solo los `script_brushmodel` (con `DYNAMICPATH 1`) reconectan el NavMesh al abrirse. |
+| **Compuertas del Puente Peatonal** | `script_brushmodel` + `script_model` (`mc_env_bridge_gate`) | `bridge_power_gate` | `script_vector`: `0 0 -84` | Bloquean ambos extremos del puente (`u = -495` oeste y `u = +488` este) hasta activar `power_on`. Al encender la electricidad activan `enter_paddock_from_bridge`, bajan, eliminan los `trigger_use` `bridge_power_hint` y llaman a `ConnectPaths()`. |
+| **Aviso de Puente Bloqueado** | `trigger_use` | `bridge_power_hint` | — | Muestra *"Activa la electricidad para abrir el puente"* antes de `power_on` y se elimina al abrirse. |
 
 **Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` añade (capa `000_Global/09_Fase3_Mecanicas`):
 - Una **torre de vigilancia** de brushes (4 patas de madera, plataforma de chapa a 256 u., clip alrededor) en `curva_sur_zone`, con el foco `p7_zm_der_light_spot_housing` encima mirando a la pista.
@@ -192,7 +194,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Muro interior de la recta, lado Paddock (reubicada 2026-12-16). |
 | **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Muro norte de la recta, lado oeste (reubicada 2026-12-16). |
 | **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Muro sur del Paddock, al oeste del PaP (reubicada 2026-12-16). |
-| **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ En la lona de la carpa oeste (aún no hay caseta militar). |
+| **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
 | **Pack-a-Punch** | `paddock_central_zone` | Prefab de PaP | ✅ Al sur de las carpas (`476, -1348`) con compuerta en anillo `pap_gate` (`tools/fase3/gen_fase3_1.py`). |

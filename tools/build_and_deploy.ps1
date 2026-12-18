@@ -148,6 +148,17 @@ $TextureGenerators = @(
             "mc_img_log_bark_c.tif",
             "mc_img_log_end_c.tif"
         )
+    },
+    @{
+        Name    = "Puente oxidado (gen_bridge.py)"
+        Script  = "tools\entorno\gen_bridge.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_bridge_rust_c.tif",
+            "mc_img_bridge_deck_c.tif",
+            "mc_img_bridge_mesh_c.tif",
+            "mc_img_bridge_gate_c.tif"
+        )
     }
 )
 

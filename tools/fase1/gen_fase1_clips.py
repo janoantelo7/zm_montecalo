@@ -31,6 +31,19 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
 from xbin_mesh import parse  # noqa: E402
 from place_kerbs import terrain_grid, ground_z  # noqa: E402
+from gen_bridge import (  # noqa: E402
+    BRIDGE_AXIS,
+    BRIDGE_HALF_W,
+    BRIDGE_DECK_U0,
+    BRIDGE_DECK_U1,
+    BRIDGE_WEST_U,
+    BRIDGE_EAST_U,
+    BRIDGE_DECK_THICK,
+    BRIDGE_RAIL_H,
+    BRIDGE_PILLAR_U,
+    BRIDGE_PROFILE,
+    deck_z as bridge_deck_z,
+)
 
 MAP_PATH = os.path.join(BO3_ROOT, 'map_source', 'zm', 'zm_montecalo.map')
 MODEL_DIR = os.path.join(BO3_ROOT, 'model_export', 'zm_montecalo')
@@ -118,7 +131,7 @@ def min_rect(points):
     return best
 
 
-def raster(v, t, zcut, model_name=None):
+def raster(v, t, zcut, model_name=None, tgrid=None):
     cells = {}
     for idx, o, m in t:
         if max(idx) >= len(v):
@@ -128,6 +141,13 @@ def raster(v, t, zcut, model_name=None):
         if zcut is not None and zmin > zcut:
             continue
         xs = [p[0] for p in P]; ys = [p[1] for p in P]
+        # Carpas del Paddock: ignorar cualquier triangulo aereo (cenefas, vigas, techo) respecto al suelo
+        # local para que nunca aparezcan clips invisibles bloqueando el paso por dentro.
+        if model_name in ('mc_bldg_box_west', 'mc_bldg_box_east') and tgrid is not None:
+            mx = sum(xs) / 3.0; my = sum(ys) / 3.0
+            gz_tri = float(ground_z(tgrid[0], tgrid[1], tgrid[2], mx, my))
+            if zmin > gz_tri + 45.0:
+                continue
         # Fase 2.5: pantalla/arco de meta sobre la pista (mc_barr_props_guardrails, X 1310..1435, Y -1680..-1385):
         # ignorar el travesano aereo (zmin >= 255) para que solo los dos postes laterales tengan clip
         # y el jugador pueda pasar de pie sin agacharse por debajo de la pantalla.
@@ -262,41 +282,40 @@ def poly_brush_text(idx, label, verts):
     return '\n'.join(out)
 
 
-# Puente transitable: rampas + tablero de clip siguiendo el perfil real del modelo
-# (eje a -5.08 grados, centro 1365.6,-1160; tablero a z=289, rampas hasta el suelo).
-BRIDGE_AXIS = (1365.6, -1160.0, -5.08)
-BRIDGE_HALF_W = 34.0
-BRIDGE_DECK_Z = 289.0
-BRIDGE_DECK_THICK = 8.0
-BRIDGE_PROFILE = [  # (u0, z_top0, u1, z_top1, etiqueta)
-    (-505.0, 186.0, -300.0, 289.0, 'puente_rampa_oeste'),
-    (-300.0, 289.0, 320.0, 289.0, 'puente_tablero'),
-    (320.0, 289.0, 495.0, 213.0, 'puente_rampa_este'),
-]
-
-
 def bridge_walkable_brushes():
+    """Clips exactos para el puente inclinado regenerado por gen_bridge.py (sin leer el XMODEL local)."""
     cx, cy, a = BRIDGE_AXIS
     c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+
     def W(u, w, z):
-        return (round(cx + u*c - w*s, 1), round(cy + u*s + w*c, 1), round(z, 1))
+        return (round(cx + u * c - w * s, 1), round(cy + u * s + w * c, 1), round(z, 1))
+
     res = []
     hw = BRIDGE_HALF_W
+    dt = BRIDGE_DECK_THICK
+    rh = BRIDGE_RAIL_H
     for u0, z0, u1, z1, label in BRIDGE_PROFILE:
         if label == 'puente_tablero':
-            bot0 = bot1 = BRIDGE_DECK_Z - BRIDGE_DECK_THICK   # hueco por debajo
+            bot0, bot1 = z0 - dt, z1 - dt  # hueco 100% libre por debajo (85-107 u.)
         else:
-            bot0 = min(z0, z1) - 24.0; bot1 = bot0          # rampa maciza hasta el suelo
+            bot0 = bot1 = min(z0, z1) - 24.0  # rampa maciza hasta el suelo
         verts = [W(u0, -hw, bot0), W(u1, -hw, bot1), W(u1, hw, bot1), W(u0, hw, bot0),
                  W(u0, -hw, z0), W(u1, -hw, z1), W(u1, hw, z1), W(u0, hw, z0)]
         res.append((label, verts))
-        # barandillas (solo en el tablero; por debajo queda libre)
-        if label == 'puente_tablero':
-            for side in (-1, 1):
-                w0, w1 = sorted((side*hw, side*(hw+8)))
-                zb, zt = BRIDGE_DECK_Z - BRIDGE_DECK_THICK, BRIDGE_DECK_Z + 44
-                res.append(('puente_barandilla', [W(u0, w0, zb), W(u1, w0, zb), W(u1, w1, zb), W(u0, w1, zb),
-                                                  W(u0, w0, zt), W(u1, w0, zt), W(u1, w1, zt), W(u0, w1, zt)]))
+        # Barandillas continuas siguiendo la pendiente del tablero y ambas escaleras
+        for side in (-1, 1):
+            w0, w1 = sorted((side * hw, side * (hw + 6.0)))
+            zb0, zb1 = z0 - dt, z1 - dt
+            zt0, zt1 = z0 + rh, z1 + rh
+            res.append(('puente_barandilla', [W(u0, w0, zb0), W(u1, w0, zb1), W(u1, w1, zb1), W(u0, w1, zb0),
+                                              W(u0, w0, zt0), W(u1, w0, zt1), W(u1, w1, zt1), W(u0, w1, zt0)]))
+    # Pilar central pesado (u=BRIDGE_PILLAR_U, tope bajo la cara inferior del tablero)
+    pu = BRIDGE_PILLAR_U
+    pz_top = bridge_deck_z(pu) - dt
+    res.append(('puente_pilar_central', [W(pu - 7.0, -7.0, 155.0), W(pu + 7.0, -7.0, 155.0),
+                                         W(pu + 7.0, 7.0, 155.0), W(pu - 7.0, 7.0, 155.0),
+                                         W(pu - 7.0, -7.0, pz_top), W(pu + 7.0, -7.0, pz_top),
+                                         W(pu + 7.0, 7.0, pz_top), W(pu - 7.0, 7.0, pz_top)]))
     return res
 
 
@@ -312,13 +331,13 @@ def in_bridge_ramp_corridor(x, y, pad_w=16.0, pad_u=14.0):
     u, w = bridge_local(x, y)
     if abs(w) > BRIDGE_HALF_W + pad_w:
         return False
-    return (-505.0 - pad_u <= u < -300.0 + 4.0) or (320.0 - 4.0 < u <= 495.0 + pad_u)
+    return (BRIDGE_WEST_U - pad_u <= u < BRIDGE_DECK_U0 + 4.0) or (BRIDGE_DECK_U1 - 4.0 < u <= BRIDGE_EAST_U + pad_u)
 
 
 def under_bridge_deck(x, y, pad_w=14.0, pad_u=12.0):
-    """True si (x, y) cae bajo el tablero del puente (donde los clips deben topar en z=281)."""
+    """True si (x, y) cae bajo el tablero del puente (donde los clips deben topar bajo el tablero)."""
     u, w = bridge_local(x, y)
-    return (-300.0 - pad_u <= u <= 320.0 + pad_u) and abs(w) <= BRIDGE_HALF_W + pad_w
+    return (BRIDGE_DECK_U0 - pad_u <= u <= BRIDGE_DECK_U1 + pad_u) and abs(w) <= BRIDGE_HALF_W + pad_w
 
 
 def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR):
@@ -326,12 +345,12 @@ def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR):
         map_text = fh.read().replace('\r\n', '\n')
     t_xs, t_ys, t_g = terrain_grid(map_text)
 
-    specs = list(MODELS) + [BRIDGE[bridge_mode]]
+    specs = list(MODELS) if bridge_mode == 'walkable' else list(MODELS) + [BRIDGE[bridge_mode]]
     brushes = []; stats = []
     for name, folder, zcut in specs:
         path = os.path.join(model_dir, folder, name + '.XMODEL_BIN')
         v, t = parse(path)
-        cells = raster(v, t, zcut, model_name=name)
+        cells = raster(v, t, zcut, model_name=name, tgrid=(t_xs, t_ys, t_g))
         # Filtrar celdas enterradas bajo el terreno jugable (p. ej. faldas subterraneas de mc_barr_plastic_blocks
         # en curva_sur a Z=-11..-6 que, al sumar TOP_EXTRA=+48, creaban paredes invisibles sobre el piano/asfalto).
         if cells:
@@ -368,8 +387,9 @@ def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR):
                         continue
                     z1 = min(z1, BRIDGE_DECK_Z - BRIDGE_DECK_THICK)
                 elif any(under_bridge_deck(p[0], p[1]) for p in pts + [(cx, cy)]):
-                    # Fase 2.5: ningun clip de barrera bajo el tablero puede subir por encima del suelo del tablero
-                    z1 = min(z1, BRIDGE_DECK_Z - BRIDGE_DECK_THICK)
+                    # Fase 2.5: ningun clip de barrera bajo el tablero puede subir por encima de la cara inferior del tablero
+                    u_min = min(bridge_local(p[0], p[1])[0] for p in pts + [(cx, cy)])
+                    z1 = min(z1, bridge_deck_z(u_min) - BRIDGE_DECK_THICK)
             z0 = round(z0); z1 = round(z1)
             if z1 <= z0 + 2:
                 continue
