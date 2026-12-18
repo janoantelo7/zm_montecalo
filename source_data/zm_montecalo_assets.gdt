@@ -2480,7 +2480,7 @@
 		"filename" "zm_montecalo\\05_entorno\\mc_env_infield_grass.XMODEL_BIN"
 		"highLodDist" "0"
 		"lodPresets" "custom"
-		"materials" "t7_grass_lawn_medium_small_green_vibrant\r\n"
+		"materials" "t7_dirt_grassy_forest_ground\r\n"
 		"noCastShadow" "1"
 		"scale" "1"
 		"type" "rigid"

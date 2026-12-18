@@ -33,6 +33,11 @@
     Enlaza EN + ES, despliega y arranca el mapa in-game con +devmap zm_montecalo.
 
 .EXAMPLE
+    .\tools\build_and_deploy.ps1 -Deploy -LaunchMenu
+    Despliega zone\ y abre BlackOps3.exe en el menu principal (sin +devmap) para probar
+    la tarjeta del mapa, previewimage.png y loadingimage.png desde Zombies -> Cambiar mapa.
+
+.EXAMPLE
     .\tools\build_and_deploy.ps1 -SyncMap FromBO3 -ValidateOnly
     Copia el .map editado en Radiant desde <BO3_ROOT>\map_source\zm\ hacia el repo antes de commitear.
 #>
@@ -49,6 +54,7 @@ param(
     [string[]]$Languages = @("english", "spanish"),
     [switch]$Deploy,
     [switch]$Launch,
+    [switch]$LaunchMenu,
     [string]$MapName = "zm_montecalo",
     [string]$ModToolsRoot = "",
     [string]$GameRoot = ""
@@ -501,7 +507,7 @@ if ($ValidateOnly) {
 }
 
 # Si no se paso ninguna accion de build/deploy/launch, mostrar ayuda breve
-if (-not ($CompileMap -or $UpdateGdt -or $Link -or $Deploy -or $Launch)) {
+if (-not ($CompileMap -or $UpdateGdt -or $Link -or $Deploy -or $Launch -or $LaunchMenu)) {
     Write-Host ""
     Write-Host "Validacion completada. Para compilar/desplegar, usa por ejemplo:" -ForegroundColor Cyan
     Write-Host "  .\tools\build_and_deploy.ps1 -UpdateGdt -CompileMap -Link -Deploy -Launch" -ForegroundColor White
@@ -596,8 +602,12 @@ if ($Deploy) {
 }
 
 # ---------------------------------------------------------------------------
-# Lanzar BlackOps3.exe con el mapa cargado
+# Lanzar BlackOps3.exe con el mapa cargado (+devmap) o en el menu principal
 # ---------------------------------------------------------------------------
+if ($Launch -and $LaunchMenu) {
+    throw "No combines -Launch y -LaunchMenu a la vez; elige uno de los dos."
+}
+
 if ($Launch) {
     Write-Section "5. Lanzando BlackOps3.exe (+devmap $MapName)"
     if (-not (Test-Path $GameExe)) {
@@ -605,4 +615,11 @@ if ($Launch) {
     }
     Start-Process -FilePath $GameExe -ArgumentList "+set", "fs_game", $MapName, "+devmap", $MapName -WorkingDirectory $GameRoot
     Write-Ok "BlackOps3.exe lanzado desde $GameRoot"
+} elseif ($LaunchMenu) {
+    Write-Section "5. Lanzando BlackOps3.exe (menu principal, sin +devmap)"
+    if (-not (Test-Path $GameExe)) {
+        throw "No se encuentra BlackOps3.exe en: $GameExe (usa -GameRoot para indicar la ruta)."
+    }
+    Start-Process -FilePath $GameExe -WorkingDirectory $GameRoot
+    Write-Ok "BlackOps3.exe lanzado en menu principal desde $GameRoot (Zombies -> Cambiar mapa -> MONTECALO)"
 }

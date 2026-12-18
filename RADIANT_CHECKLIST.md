@@ -294,11 +294,14 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 ---
 
-## 14b. FX de Motores de Karts Destruidos (`_zm_montecalo_fx.gsc`)
+## 14b. FX de Motores de Karts y Ambiente Nocturno de Carretera (`_zm_montecalo_fx.gsc`)
 
 | Elemento | Tipo de Entidad | `targetname` | `script_string` | Detalles |
 | :--- | :--- | :--- | :--- | :--- |
 | **Emisor motor de kart** (x5, generado por `place_infield_surfaces.py`) | `script_struct` | `kart_engine_fx` | `"smoke"` o `"fire"` | Reproduce `smoke/fx_smk_line_25_black` en todos los structs y, si `script_string == "fire"`, añade `fire/fx_fire_barrel_30x30` + `fire/fx_fire_barrel_embers_30x30` sobre el bloque motor. |
+| **Bruma baja rasante** (x16, generado por `gen_road_puddles_fx.py`, capa `04_Charcos_FX`) | `script_struct` | `montecalo_ambient_fx` | `"ground_fog_slow"`, `"ground_fog_wind"` o `"ground_fog_factory"` | Reproduce `fog/fx_fog_ground_flat_rolling_slow_sm`, `fog/fx_fog_ground_light_wind_150x150` o `dlc0/factory/fx_fog_ground_light_md_factory` en curvas, quitamiedos, Bar, carpas y carretera exterior. |
+| **Motas y polillas en farolas/Bar** (x13 + x3, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"light_motes"` o `"light_moths"` | Reproduce `dlc0/factory/fx_dust_motes_150x150_factory` bajo las 11 farolas activas y fachada sur del Bar, y `animals/fx_moth_light_source_white` en 3 farolas clave. |
+| **Bengala roja en escapatoria Z1** (x2, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"flare_embers"` y `"flare_smoke"` | Reproduce `fire/fx_fire_embers_rubble_10x10` y `smoke/fx_smk_line_25_black` en la punta de la bengala junto a las cajas de armas y su luz `runoff_flare_red_light`. |
 
 ---
 

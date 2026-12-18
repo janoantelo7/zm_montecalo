@@ -31,7 +31,9 @@ description: Reglas y restricciones técnicas para el desarrollo del mapa zm_mon
 - Si se renombra o mueve la carpeta raíz del proyecto en disco, abrir la nueva ruta como workspace en Antigravity para que la terminal (`run_command`) no apunte a la ruta antigua.
 
 ## Archivos fuera del repo (Radiant / GDT / modelos)
-- Copia de trabajo (la que usan Radiant y el Linker), en la raíz de BO3: `map_source/zm/zm_montecalo.map` y `model_export/zm_montecalo/`. En cambio, `source_data/zm_montecalo_assets.gdt` debe existir **únicamente** en el repo (duplicarlo en `BO3_ROOT/source_data/` rompe `gdtdb.exe` con `Duplicate asset`); tras añadir imágenes, materiales o modelos al GDT, ejecutar `build_and_deploy.ps1 -UpdateGdt`.
+- Copia de trabajo (la que usan Radiant y el Linker), en la raíz de BO3: `map_source/zm/zm_montecalo.map` y `model_export/zm_montecalo/`.
+- **GDT único en el repo:** `source_data/zm_montecalo_assets.gdt` debe existir **solo** en `usermaps/zm_montecalo/source_data/` (nunca duplicarlo en `BO3_ROOT/source_data/`; `gdtdb.exe` escanea ambas rutas y falla con `Duplicate asset`); tras añadir imágenes, materiales o modelos al GDT, ejecutar `build_and_deploy.ps1 -UpdateGdt`.
+- **GUIDs hexadecimales en generadores `.map`:** cualquier `guid "{...}"` generado por script debe contener solo dígitos hex (`[0-9a-fA-F]`); letras fuera de hex (`G`, `H`, `I`) provocan crash de `Radiant_modtools.exe` (`entity.cpp:2748` / `CLSIDFromString`) con cascada `SharedPtrBlockAllocator.h:64` y `Device.cpp:395`.
 - La copia versionada de `.map` y `model_export/` está en el repo con las mismas rutas relativas. Antes de commitear, copiar de la raíz de BO3 al repo; tras un pull, copiar del repo a la raíz de BO3.
 - Tras modificar `.XMODEL_BIN` (por ejemplo con `cut_barriers.py`), sincronizar `model_export/zm_montecalo/` hacia `BO3_ROOT` y restaurar desde `HEAD` los modelos sin cambios reales para no ensuciar el diff.
 - Nunca borrar ni mover los originales de la raíz de BO3.

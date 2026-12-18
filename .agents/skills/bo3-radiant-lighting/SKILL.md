@@ -37,6 +37,11 @@ En `source_data/ssi.gdt`, `zm_factory` define luz lunar a `stops = -2` y autoexp
 - `bit 4 (16)` = `PRIMARY_NOSHADOWMAP` (`1`)
 - `bit 6 (64)` = `ENABLE_FALLOFF` (`1`)
 
+### Asfalto húmedo, paleta cálida y sondas locales (issue #33)
+- Paleta exterior validada en `tools/fase2/fase2_config.json` para contrastar con el cielo nocturno frío de `zm_factory`: `pole_color "1.0 0.80 0.54"`, `bar_spot_color "1.0 0.86 0.64"`, `spot_color "0.96 0.88 0.74"`.
+- 4 `reflection_probe` locales en `tools/entorno/gen_road_puddles_fx.py` (`box 1`, `blend 96 96 64`, sin solapar) para reflejos localizados sobre charcos y asfalto húmedo.
+- Decals conformados sobre la pista: usar `mesh` dentro de `worldspawn` con `contents nonColliding;` y alfa radial por vértice; para las líneas blancas de pista (`t7_decal_signage_street_lines_white`), añadir `decalLayerSort "Signage - Old"`.
+
 ## 3. Diagnóstico rápido de fallos comunes
 1. **«Una luz parece seguir al jugador» o las luces lejanas salen apagadas:** comprobar `culling_cutoff` / `culling_falloff` en las entidades `light`. Son umbrales de píxeles en pantalla, no pulgadas: eliminarlos en luces principales/exteriores.
 2. **Escena quemada / blancos saturados en suelo, puente o zombis:**

@@ -2,52 +2,49 @@
 name: bo3-linker-troubleshooting
 description: >-
   Use this skill when diagnosing or fixing Call of Duty: Black Ops III Mod Tools
-  Launcher, Linker (`linker_modtools.exe`), GSC compilation, or `snd_convert.exe`
-  sound alias errors (such as `unable to load file 'sound/zone//<map>.all.alias.sz'`).
+  Launcher, Linker (`linker_modtools.exe`), `cod2map64.exe`, `gdtdb.exe`, GSC/CSC
+  compilation, `snd_convert.exe` sound alias errors, or BO3 Zombies loading screen
+  (`.mkv` / `previewimage.png` / `workshop.json`) crashes and black screens.
 ---
 
-# BO3 Mod Tools Linker & Sound Troubleshooting
+# BO3 Mod Tools Linker, Sound & Loading Screen Troubleshooting
 
-Procedimiento verificado en `zm_montecalo` para resolver errores de compilación y enlace en Windows.
+Procedimiento verificado en `zm_montecalo` para resolver errores de compilación, enlace y carga en Windows.
 
-## 1. Error `syntax error, unexpected TOKEN_CONDITIONAL` en `.gsc` / `.csc`
-1. Buscar operadores ternarios (`? :`) en `scripts/zm/*.gsc` y `scripts/zm/*.csc`.
-2. Reemplazarlos por bloques `if / else` estándar.
-
-## 2. Error `unable to load file 'sound/zone//<map>.all.alias.sz'` (y `.english.alias.sz`)
-Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link** del Launcher y no genera los archivos `.sz`.
-
-1. **Separador decimal de Windows (causa confirmada en equipos en español):**
-   - Si Windows usa coma (`,`) como símbolo decimal, `snd_convert.exe` falla sin mostrar mensaje (se puede notar en logs como `0,660 sec`).
-   - Solución: `Win + R` → `intl.cpl` → **Configuración adicional…** → **Números** → cambiar **Símbolo decimal** a `.` (y si miles es `.`, cambiarlo a espacio o `,`) → **Aplicar** → reiniciar el Launcher y volver a compilar con **Link**.
-2. **Verificar `.zone` y `.szc`:**
-   - Confirmar que `zone_source/<map>.zone` tenga `sound,<map>` (la doble barra `//` del log es formato interno normal de `linker_modtools.exe`).
-   - Confirmar que `sound/zoneconfig/<map>.szc` exista y apunte a `user_aliases.csv` y `ambient_mod.csv` (no hace falta crear `sound/aliases/<map>.csv` si se usan los alias globales).
-3. **Carpeta separada de Steam (`Call of Duty Black Ops III 455130`):**
-   - Si el juego no arranca o no encuentra el mapa al pulsar **Run**, comprobar si Steam instaló los Mod Tools en `...\common\Call of Duty Black Ops III 455130` separado de `...\common\Call of Duty Black Ops III`. En ese caso, cerrar Steam, fusionar ambas carpetas y actualizar `"installdir"` en `steamapps/appmanifest_455130.acf`.
-
-## 3. Juego en español (`Could not find zone 'es_<map>'`) y botón `Run` colgado
-- **Zona en español:** el Launcher enlaza solo inglés (`en_<map>`) por defecto. Si BO3 está en español, ejecutar manualmente:
-  ```powershell
-  & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\bin\linker_modtools.exe" -language spanish -modsource zm_montecalo
-  ```
-- **Mod Tools (`455130`) separado del juego base:** si `Run` en el Launcher se queda colgado buscando `BlackOps3.exe` en `Call of Duty Black Ops III 455130\`, copiar `usermaps\zm_montecalo\zone\*` a `E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\usermaps\zm_montecalo\zone\` y lanzar:
-  ```powershell
-  & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\BlackOps3.exe" +set fs_game zm_montecalo +devmap zm_montecalo
-  ```
-
-## 4. Cierre silencioso al cargar mapa / errores de Linker y script
-- **`ERROR: mismatch Image Format 'compressed'` / `there is no techset for surface`:** provoca cierre silencioso al cargar el mapa. En `image.gdf` para texturas con canal alfa (`lit_alphatest`), usar `"compressionMethod" "compressed high color"` (nunca `"compressed"`).
-- **`Vertex normal is 0` / `bad static model`:** limpiar caras degeneradas (`dissolve_degenerate`, `calc_area() < 1e-4`), vértices huérfanos y ejecutar `bm.normal_update()` antes de exportar `.XMODEL_BIN`.
+## 1. Error `syntax error, unexpected TOKEN_CONDITIONAL` y errores GSC/CSC
+- **Prohibido el ternario (`? :`)** en `scripts/zm/*.gsc` y `scripts/zm/*.csc`: sustituir siempre por `if / else`.
 - **`Dev only calls must be wrapped in a devblock /#...#/`:** envolver cualquier `PrintLn(...)` en `/# ... #/`.
 - **`Unresolved external ... with 5 parameters` en `.csc`:** sustituir `Earthquake( localClient, scale, dur, pos, rad )` por `GetLocalPlayer( localClient ) Earthquake( scale, dur, pos, rad )`.
 
-## 5. Limpieza de Git tras compilar
-- Comprobar con `git status` que las carpetas generadas por el Linker (`zone_source/all/`, `zone_source/loc/`, `zone_source/english/`, `english/`, `sound/zone/`) estén ignoradas en `.gitignore` antes de hacer commit.
+## 2. Error `unable to load file 'sound/zone//<map>.all.alias.sz'` (y `.english.alias.sz`)
+Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link** y no genera los `.sz`.
 
-## 6. Linker `3000`/`1000` y xmodels nativos problemáticos
-- **`linker_modtools.exe` código `3000` o `1000`:** significa *"linked with warnings"* (no fatal; los `.ff`/`.xpak` se generan correctamente). `tools/build_and_deploy.ps1` ya lo trata como aviso.
-- **Modelos nativos a evitar (fallan en `cod2map64` o en el Linker):**
+1. **Separador decimal de Windows (equipos en español):** si Windows usa coma (`,`), `snd_convert.exe` falla sin mensaje (`0,660 sec` en logs). Solución: `Win + R` → `intl.cpl` → **Configuración adicional…** → **Números** → **Símbolo decimal** a `.` (y miles a espacio o `,`) → **Aplicar** → relinkear.
+2. **Verificar `.zone` y `.szc`:** `zone_source/<map>.zone` debe contener `sound,<map>` y `sound/zoneconfig/<map>.szc` apuntar a `user_aliases.csv` y `ambient_mod.csv`.
+
+## 3. Juego en español (`Could not find zone 'es_<map>'`) y carpeta `455130` separada
+- **Zona en español:** el Launcher solo enlaza `en_<map>`. Usar `tools/build_and_deploy.ps1 -Link -Deploy -Launch` o manualmente:
+  ```powershell
+  & "E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III 455130\bin\linker_modtools.exe" -language spanish -modsource zm_montecalo
+  ```
+- **Mod Tools (`455130`) separado del juego base:** si **Run** se queda colgado buscando `BlackOps3.exe` en `Call of Duty Black Ops III 455130\`, copiar `zone\*` a `E:\SteamLibrary\steamapps\common\Call of Duty Black Ops III\usermaps\zm_montecalo\zone\` y lanzar `BlackOps3.exe` desde ahí (`build_and_deploy.ps1 -Deploy -Launch`).
+
+## 4. Cierre silencioso al cargar mapa por GDT, imágenes o XModels
+- **`ERROR: mismatch Image Format 'compressed'` / `there is no techset for surface`:** en `image.gdf` para texturas con alfa (`lit_alphatest`), usar `"compressionMethod" "compressed high color"` (nunca `"compressed"`).
+- **`Vertex normal is 0` / `bad static model`:** limpiar caras degeneradas (`dissolve_degenerate`, `calc_area() < 1e-4`), vértices huérfanos y ejecutar `bm.normal_update()` antes de exportar `.XMODEL_BIN`.
+- **`gdtdb.exe` `Duplicate asset`:** borrar cualquier copia de `zm_montecalo_assets.gdt` en `BO3_ROOT\source_data\` (dejar solo la del repo `usermaps/zm_montecalo/source_data/`).
+
+## 5. Pantalla de carga Zombies (`_load.mkv`, `previewimage.png`, `workshop.json`) y crash `0xC0000005`
+- **Reparto real en BO3 Zombies (`zm_*`):**
+  - `zone/previewimage.png` (`600×340` 24-bit RGB) + `zone/workshop.json` → tarjeta en **Zombies → Cambiar mapa** (usar `.\tools\build_and_deploy.ps1 -LaunchMenu` para probarla; `+devmap` se salta el menú).
+  - `zone/video/<mapa>_load.mkv` → vídeo de carga al entrar en partida (se reproduce tanto desde el menú como con `+devmap`; `loadingimage.png` solo la usa Multijugador).
+- **Causa del cierre inmediato (`0xC0000005` en `H264 → NV12`):** `ffmpeg` moderno (`Lavf63`) y versiones nuevas de HandBrake escriben elementos Matroska v4 (`CRC32 0xBF` en `Info`/`Tracks`/`Cluster`, `Colour 0x55B0`, `FlagInterlaced=2`, `MaxBlockAdditionID 0x55EE`, `TrackUID` de 8 bytes y sin `DisplayWidth/Height`) que rompen el demuxer 2015 de BO3.
+- **Regeneración validada:** ejecutar `python tools/entorno/gen_loading_screen.py <imagen_origen>` (genera PNGs 24-bit RGB sin alfa, codifica `H.264 Main@4.0` `1920×1080` `30 fps` `yuv420p` `bt709` sin audio ni VBV/`-maxrate`, y remuxa a estructura EBML `Lavf57` limpia sin `CRC32` ni `Colour`, con `FlagInterlaced=0`, `DisplayW/H` explícitos y `TrackUID=1`), y desplegar con `.\tools\build_and_deploy.ps1 -Deploy`.
+
+## 6. Avisos `code 1000` / `3000` del Linker, xmodels nativos y limpieza de Git
+- **`linker_modtools.exe` código `1000` / `3000`:** avisos no fatales (los `.ff`/`.xpak` se generan correctamente; `build_and_deploy.ps1` ya los trata como aviso). Si aparece `Found N bad bulletmeshes`, revisar `zone_source/all/assetinfo/<mapa>_bulletreport.csv` (esperable en props custom de alta densidad como `mc_prop_kart_*`).
+- **XModels nativos a evitar (fallan en `cod2map64` o en el Linker):**
   - `p7_cai_hazard_cone_worn`: falla en el Linker con `ERROR: 'safety_cone' is not a valid physpreset asset` → usar `p7_tire_rubber_worn` o `p7_cinder_block`.
-  - `p7_barricade_metal_gate_01`, `p7_light_working_led_flood_01`, `p7_barrel_crash_01`, `p7_debris_wood_plank_old_splintered_64/96`, `p7_light_fluorescent_subway_01_glass_broken_01` (nombres inexistentes o de sub-malla en `gdt.db`) → usar `p7_barricade_concrete_modular_01`, `p7_debris_wood_plank_old_64/96`, `p7_light_fluorescent_subway_01` o luminarias emisivas `mc_env_foco_led_on`.
+  - `p7_barricade_metal_gate_01`, `p7_light_working_led_flood_01`, `p7_barrel_crash_01`, `p7_debris_wood_plank_old_splintered_64/96`, `p7_light_fluorescent_subway_01_glass_broken_01` y `p7_foliage_leaves_dead_*` → usar `p7_foliage_leaves_ivy_dead_128x64`/`_32x16`, `p7_barricade_concrete_modular_01`, `p7_debris_wood_plank_old_64/96`, `p7_light_fluorescent_subway_01` o luminarias emisivas `mc_env_foco_led_on`.
 - **Calibración de iluminación (`zm_factory`):** consultar la skill dedicada `bo3-radiant-lighting`.
+- **Limpieza de Git:** comprobar con `git status` que `zone/`, `zone_source/all/`, `zone_source/loc/`, `zone_source/english/`, `zone_source/spanish/`, `english/`, `spanish/` y `sound/zone/` sigan ignoradas en `.gitignore`.
