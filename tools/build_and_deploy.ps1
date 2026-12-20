@@ -4,7 +4,8 @@
 
 .DESCRIPTION
     Herramienta todo-en-uno para el equipo de zm_montecalo (Windows PowerShell 5.1+):
-      1. Comprueba el separador decimal de Windows (avisa si es ',' porque snd_convert.exe falla).
+      1. Comprueba el separador decimal de Windows (avisa si es ',' porque snd_convert.exe falla;
+         -Link precompila el sonido con cultura invariante para esquivarlo).
       2. Valida todos los .gsc/.csc en scripts/zm/:
          - Prohibe el operador ternario (? :) fuera de comentarios y cadenas.
          - Exige que toda llamada a PrintLn(...) vaya dentro de un devblock /# ... #/.
@@ -267,6 +268,107 @@ function Ensure-GeneratedTextures {
 }
 
 # ---------------------------------------------------------------------------
+# Sonido: precompilar los .sz con cultura invariante antes del Linker
+# ---------------------------------------------------------------------------
+# snd_convert.exe es .NET y, si Windows usa coma decimal (es-ES), sale con codigo 1
+# sin escribir nada. El Linker lo ignora y termina con codigo 2000000 y
+# "unable to load file 'sound/zone//<mapa>.all.alias.sz'". Aqui lo lanzamos en un
+# powershell.exe aparte con InvariantCulture (punto decimal) para que genere
+# usermaps\<mapa>\sound\zone\*.sz; el Linker reutiliza esos archivos aunque su
+# propia llamada a snd_convert vuelva a fallar. Verificado en el PC de Alvaro (20-dic-2026).
+function Invoke-SoundPrebuild {
+    $SndConvertExe = Join-Path $ModToolsRoot "sound\snd_convert.exe"
+    $SndZoneDir = Join-Path $RepoRoot "sound\zone"
+    if (-not (Test-PathSafe $SndConvertExe)) {
+        Write-Warn "No se encuentra snd_convert.exe en $SndConvertExe; el Linker intentara convertir el sonido por su cuenta."
+        return
+    }
+    Write-Section "Precompilando sonido (snd_convert.exe con cultura invariante)"
+    $mapRel = "usermaps\$MapName"
+    $passes = @("all") + $Languages
+    $rootLit = $ModToolsRoot -replace "'", "''"
+    $exeLit = $SndConvertExe -replace "'", "''"
+    $sndDirLit = (Split-Path -Parent $SndConvertExe) -replace "'", "''"
+    foreach ($pass in $passes) {
+        $argList = @("pc", $mapRel, $mapRel, "zone_source", $mapRel, $pass, $MapName)
+        $argLiteral = ($argList | ForEach-Object { "'" + ($_ -replace "'", "''") + "'" }) -join ","
+        $child = @"
+`$ErrorActionPreference = 'Stop'
+`$inv = [System.Globalization.CultureInfo]::InvariantCulture
+[System.Threading.Thread]::CurrentThread.CurrentCulture = `$inv
+[System.Threading.Thread]::CurrentThread.CurrentUICulture = `$inv
+[System.Globalization.CultureInfo]::DefaultThreadCurrentCulture = `$inv
+[System.Globalization.CultureInfo]::DefaultThreadCurrentUICulture = `$inv
+`$env:PATH = '$sndDirLit;' + `$env:PATH
+Set-Location -LiteralPath '$rootLit'
+[System.Environment]::CurrentDirectory = '$rootLit'
+try {
+    `$asm = [System.Reflection.Assembly]::LoadFrom('$exeLit')
+} catch [System.BadImageFormatException] {
+    exit 99
+}
+`$ep = `$asm.EntryPoint
+[string[]]`$a = @($argLiteral)
+if (`$ep.GetParameters().Count -eq 0) {
+    `$r = `$ep.Invoke(`$null, @())
+} else {
+    `$r = `$ep.Invoke(`$null, [object[]]@(,`$a))
+}
+if (`$r -is [int]) { exit `$r }
+exit 0
+"@
+        $enc = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($child))
+        $psExe = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+        & $psExe -NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc
+        $code = $LASTEXITCODE
+        if ($code -eq 99) {
+            # snd_convert compilado solo para 32 bits: reintentar con el PowerShell de 32 bits
+            $psExe = Join-Path $env:SystemRoot "SysWOW64\WindowsPowerShell\v1.0\powershell.exe"
+            & $psExe -NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc
+            $code = $LASTEXITCODE
+        }
+        if ($code -ne 0) {
+            throw "snd_convert.exe ($pass) fallo con codigo $code incluso con cultura invariante. Revisa sound\zoneconfig\$MapName.szc y los CSV de alias."
+        }
+        Write-Ok "Sonido convertido ($pass)."
+    }
+    $allSz = Join-Path $SndZoneDir "$MapName.all.alias.sz"
+    if (-not (Test-PathSafe $allSz)) {
+        throw "snd_convert.exe termino sin generar $allSz"
+    }
+    Write-Ok "Bancos de sonido listos en $SndZoneDir"
+}
+
+# Revisa los .errorlog del Linker: el codigo 2000000 pasa como "aviso" (multiplo de 1000)
+# pero puede esconder errores reales como los alias de sonido.
+function Test-LinkerErrorLogs {
+    param([string]$Lang)
+    $logDirs = @(
+        (Join-Path $RepoRoot "zone_source\all\assetinfo"),
+        (Join-Path $RepoRoot "zone_source\$Lang\assetinfo")
+    )
+    $soundErrors = @()
+    foreach ($dir in $logDirs) {
+        if (-not (Test-PathSafe $dir)) { continue }
+        foreach ($log in (Get-ChildItem -LiteralPath $dir -Filter "*.errorlog" -ErrorAction SilentlyContinue)) {
+            foreach ($line in (Get-Content -LiteralPath $log.FullName)) {
+                if ($line -notmatch "ERROR") { continue }
+                $clean = $line -replace "\^\d", ""
+                if ($clean -match "alias|sound") {
+                    $soundErrors += "$($log.Name): $clean"
+                } else {
+                    Write-Warn "$($log.Name): $clean"
+                }
+            }
+        }
+    }
+    if ($soundErrors.Count -gt 0) {
+        foreach ($e in $soundErrors) { Write-Err $e }
+        throw "El Linker ($Lang) no cargo los alias de sonido. Ver errores arriba."
+    }
+}
+
+# ---------------------------------------------------------------------------
 # Validacion estatica de GSC / CSC, GDT y entorno
 # ---------------------------------------------------------------------------
 function Invoke-ProjectValidation {
@@ -276,7 +378,7 @@ function Invoke-ProjectValidation {
     # 1.1 Separador decimal de Windows (critico para snd_convert.exe)
     $decSep = [System.Globalization.CultureInfo]::CurrentCulture.NumberFormat.NumberDecimalSeparator
     if ($decSep -ne ".") {
-        Write-Warn "Separador decimal de Windows es '$decSep' (se recomienda '.'). snd_convert.exe puede fallar silenciosamente en Link."
+        Write-Warn "Separador decimal de Windows es '$decSep'. -Link precompila el sonido con cultura invariante para evitarlo; si usas el Launcher, cambia el separador a '.' en intl.cpl."
     } else {
         Write-Ok "Separador decimal de Windows: '.'"
     }
@@ -577,13 +679,16 @@ if ($Link) {
     if (-not (Test-Path $LinkerExe)) {
         throw "No se encuentra linker_modtools.exe en: $LinkerExe"
     }
+    Invoke-SoundPrebuild
     foreach ($lang in $Languages) {
         Write-Host "--- Linker ($lang) ---" -ForegroundColor Cyan
         & $LinkerExe -language $lang -modsource $MapName
-        if ($LASTEXITCODE -gt 0 -and ($LASTEXITCODE % 1000) -eq 0) {
-            Write-Warn "linker_modtools.exe ($lang) termino con avisos no fatales (codigo $LASTEXITCODE, archivos .ff/.xpak generados)."
-        } elseif ($LASTEXITCODE -ne 0) {
-            throw "linker_modtools.exe ($lang) fallo con codigo $LASTEXITCODE"
+        $linkCode = $LASTEXITCODE
+        Test-LinkerErrorLogs -Lang $lang
+        if ($linkCode -gt 0 -and ($linkCode % 1000) -eq 0) {
+            Write-Warn "linker_modtools.exe ($lang) termino con avisos no fatales (codigo $linkCode, archivos .ff/.xpak generados)."
+        } elseif ($linkCode -ne 0) {
+            throw "linker_modtools.exe ($lang) fallo con codigo $linkCode"
         }
         Write-Ok "Enlazado completado para idioma '$lang'."
     }

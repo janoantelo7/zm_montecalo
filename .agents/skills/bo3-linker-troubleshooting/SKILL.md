@@ -17,10 +17,11 @@ Procedimiento verificado en `zm_montecalo` para resolver errores de compilación
 - **`Unresolved external ... with 5 parameters` en `.csc`:** sustituir `Earthquake( localClient, scale, dur, pos, rad )` por `GetLocalPlayer( localClient ) Earthquake( scale, dur, pos, rad )`.
 
 ## 2. Error `unable to load file 'sound/zone//<map>.all.alias.sz'` (y `.english.alias.sz`)
-Causa confirmada: `snd_convert.exe` falla silenciosamente durante el paso **Link** y no genera los `.sz`.
+Causa confirmada en el PC de Álvaro (20-dic-2026, cultura `es-ES`): el Linker lanza `<BO3_ROOT>\sound\snd_convert.exe pc usermaps\<map> usermaps\<map> zone_source usermaps\<map> all <map>` (y otra vez con el idioma). Es una herramienta .NET que, con **coma decimal**, sale con código 1 sin escribir nada ni avisar. El Linker termina con código `2000000` (múltiplo de 1000, por eso antes se tomaba por "aviso") y el error solo aparece en `zone_source\all\assetinfo\<map>.errorlog`. El `.szc` **no** es la causa (se probó con un JSON corregido y falla igual).
 
-1. **Separador decimal de Windows (equipos en español):** si Windows usa coma (`,`), `snd_convert.exe` falla sin mensaje (`0,660 sec` en logs). Solución: `Win + R` → `intl.cpl` → **Configuración adicional…** → **Números** → **Símbolo decimal** a `.` (y miles a espacio o `,`) → **Aplicar** → relinkear.
-2. **Verificar `.zone` y `.szc`:** `zone_source/<map>.zone` debe contener `sound,<map>` y `sound/zoneconfig/<map>.szc` apuntar a `user_aliases.csv` y `ambient_mod.csv`.
+1. **Solución automática (recomendada):** `tools/build_and_deploy.ps1 -Link` ejecuta antes `Invoke-SoundPrebuild`, que carga `snd_convert.exe` en un `powershell.exe` aparte con `InvariantCulture` y genera `usermaps\<map>\sound\zone\*.sz`. El Linker reutiliza esos `.sz` aunque su propia llamada vuelva a fallar. Después de cada idioma, `Test-LinkerErrorLogs` lee los `.errorlog` y corta el build si hay errores de alias.
+2. **Solución manual (si se enlaza desde el Launcher):** `Win + R` → `intl.cpl` → **Configuración adicional…** → **Números** → **Símbolo decimal** a `.` → **Aplicar** → relinkear.
+3. **Verificar `.zone` y `.szc`:** `zone_source/<map>.zone` debe contener `sound,<map>` y `sound/zoneconfig/<map>.szc` apuntar a `user_aliases.csv` y `ambient_mod.csv` (rutas relativas a `<BO3_ROOT>\share\raw\sound\aliases\` y `...\ambients\`). `sound/zone/` está en `.gitignore`.
 
 ## 3. Juego en español (`Could not find zone 'es_<map>'`) y carpeta `455130` separada
 - **Zona en español:** el Launcher solo enlaza `en_<map>`. Usar `tools/build_and_deploy.ps1 -Link -Deploy -Launch` o manualmente:
