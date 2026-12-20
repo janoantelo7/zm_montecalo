@@ -13,6 +13,7 @@
 
 ## Qué falta / siguiente paso
 - **Compilar y probar `feat/puente-oxidado`:** tras `build_and_deploy.ps1 -SyncMap FromBO3 -UpdateGdt -CompileMap`, re-hornear `.led` desde `BO3_ROOT\bin` (`-ledSilent +low +localprobes`, pulsar No), enlazar (`-Link -Deploy`) y verificar in-game el puente oxidado, las deformaciones en aberturas laterales, la colisión/NavMesh y el desbloqueo por `power_on` (ambos extremos).
+- **Mini-jefe "El Piloto" (rama `feature/mini-boss-kart`, sin compilar):** zombi oculto con el kart `mc_prop_kart_destroyed` y un piloto enganchados (`_zm_montecalo_kart_boss.gsc`). Solo requiere `-Link`; probar con `developer 1` + `/set montecalo_dev_kart 1` y ajustar `KART_PILOT_OFFSET` si el piloto flota o se entierra.
 - **Probar en partida completa** las mecánicas de Fase 3 y definir los pasos finales del Easter Egg.
 
 ## Reglas de ahorro de contexto para este repo

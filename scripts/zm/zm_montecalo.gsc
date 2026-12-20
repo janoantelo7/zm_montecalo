@@ -60,6 +60,7 @@
 #using scripts\zm\_zm_montecalo_ending;
 #using scripts\zm\_zm_montecalo_carretera;
 #using scripts\zm\_zm_montecalo_rounds;
+#using scripts\zm\_zm_montecalo_kart_boss;
 #using scripts\zm\_zm_montecalo_perks;
 #using scripts\zm\_zm_montecalo_trials;
 #using scripts\zm\_zm_montecalo_craftables;
@@ -91,6 +92,7 @@ function main()
 
 	// Inicializacion de modulos gameplay de Montecalo
 	zm_montecalo_rounds::init();
+	zm_montecalo_kart_boss::init();    // Mini-jefe "El Piloto" (zombi en kart), tras rounds
 	zm_montecalo_crystals::init();
 	zm_montecalo_power::init();
 	zm_montecalo_traps::init();
