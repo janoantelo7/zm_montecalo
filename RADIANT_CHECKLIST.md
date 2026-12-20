@@ -179,6 +179,7 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 | **Zone** (ya añadido) | `scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.gsc`, `xmodel,mc_prop_kart_destroyed` (el kart se crea por script, no basta con tenerlo colocado en el `.map`) y `xanim,ai_zombie_base_idle_au_v1` (animación del piloto). |
 | **Spawner** | Ninguno nuevo: reutiliza los `zombie_spawner` normales de las zonas activas. |
 | **Ajustes** | `#define` al inicio del script: rondas, vida, velocidad, daño del atropello y offsets del kart, del piloto y del escape (si el piloto queda flotando o enterrado, ajustar `KART_PILOT_OFFSET`). `KART_HIDE_BRAIN 0` deja ver el zombi "cerebro" para depurar. |
+| **Sonido del motor** (rama `feature/motor-kart-boss`) | Alias `mc_kart_boss_engine_start`, `mc_kart_boss_engine_loop` y `mc_kart_boss_engine_death` en `sound/aliases/zm_montecalo_aliases.csv` (fuente añadida en `sound/zoneconfig/zm_montecalo.szc`). `build_and_deploy.ps1 -Link` genera los WAV en `<BO3>\sound_assets\zm_montecalo\` si faltan (`tools/sonido/gen_kart_engine.py`) y copia el CSV a `<BO3>\share\raw\sound\aliases\`. Si se enlaza desde el Launcher, hacer antes esos dos pasos a mano o el sonido del mapa entero falla. `#define KART_SND_* ""` silencia cada sonido. |
 | **Probar sin esperar a la ronda 12** | Con `developer 1`: `/set montecalo_dev_kart 1` saca un kart al momento. |
 | **Notifies** | `montecalo_kart_boss_spawned` (ai) y `montecalo_kart_boss_killed` (origin, attacker), por si los Trials o el Easter Egg los quieren usar. |
 

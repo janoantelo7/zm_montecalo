@@ -15,7 +15,7 @@
          - Detecta duplicados simultaneos entre <BO3_ROOT>\source_data\ y usermaps\zm_montecalo\source_data\.
          - Detecta valores prohibidos ("BulletCollisionLOD" "LOD0" o "compressionMethod" "compressed").
       4. Opcionalmente sincroniza zm_montecalo.map entre repo y <BO3_ROOT>\map_source\zm\ (-SyncMap).
-      5. Regenera automaticamente texturas .tif faltantes en texture_assets\zm_montecalo\
+      5. Regenera automaticamente texturas .tif (y sonidos .wav en -Link) faltantes en texture_assets\zm_montecalo\
          (tools/entorno/gen_fence_wood.py --only-textures, tools/bar_interior/gen_bar_textures.py) antes de enlazar.
       6. Opcionalmente actualiza gdtdb (-UpdateGdt), compila BSP+NavMesh (-CompileMap),
          enlaza en ingles y espanol (-Link), copia zone\ a la carpeta real del juego (-Deploy)
@@ -163,6 +163,22 @@ $TextureGenerators = @(
     }
 )
 
+# Registro de generadores procedurales de sonido .wav (sound_assets\<mapa>\).
+# Mismo criterio que las texturas: si faltan los .wav se regeneran antes de enlazar.
+$SoundAssetsDir = Join-Path $ModToolsRoot "sound_assets\$MapName"
+$SoundGenerators = @(
+    @{
+        Name    = "Motor del mini-jefe kart (gen_kart_engine.py)"
+        Script  = "tools\sonido\gen_kart_engine.py"
+        Args    = @()
+        Outputs = @(
+            "mc_kart_engine_loop.wav",
+            "mc_kart_engine_start.wav",
+            "mc_kart_engine_death.wav"
+        )
+    }
+)
+
 function Write-Section {
     param([string]$Title)
     Write-Host ""
@@ -284,6 +300,27 @@ function Invoke-SoundPrebuild {
         return
     }
     Write-Section "Precompilando sonido (snd_convert.exe con cultura invariante)"
+
+    # 2a. .wav procedurales que falten en sound_assets\<mapa>\
+    foreach ($gen in $SoundGenerators) {
+        $missing = @($gen.Outputs | Where-Object { -not (Test-PathSafe (Join-Path $SoundAssetsDir $_)) })
+        if ($missing.Count -eq 0) { continue }
+        Write-Host "Generando sonidos que faltan ($($gen.Name)): $($missing -join ', ')" -ForegroundColor Yellow
+        $code = Invoke-PythonWithNumpy -ScriptPath (Join-Path $RepoRoot $gen.Script) -ScriptArgs $gen.Args
+        if ($code -ne 0) {
+            throw "El generador de sonido '$($gen.Script)' fallo con codigo $code"
+        }
+    }
+
+    # 2b. CSV de alias propios del repo -> share\raw\sound\aliases\ (snd_convert solo lee de ahi)
+    $RepoAliasDir = Join-Path $RepoRoot "sound\aliases"
+    $Bo3AliasDir = Join-Path $ModToolsRoot "share\raw\sound\aliases"
+    if (Test-PathSafe $RepoAliasDir) {
+        foreach ($csvFile in (Get-ChildItem -LiteralPath $RepoAliasDir -Filter "*.csv")) {
+            Copy-Item -LiteralPath $csvFile.FullName -Destination (Join-Path $Bo3AliasDir $csvFile.Name) -Force
+            Write-Ok "Alias copiados: $($csvFile.Name) -> $Bo3AliasDir"
+        }
+    }
     $mapRel = "usermaps\$MapName"
     $passes = @("all") + $Languages
     $rootLit = $ModToolsRoot -replace "'", "''"

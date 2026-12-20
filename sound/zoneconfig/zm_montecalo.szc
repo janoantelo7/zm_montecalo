@@ -20,6 +20,12 @@
  "Specs" : [ ] 
 },
 {
+ "Type" : "ALIAS",
+ "Name" : "zm_montecalo_aliases",
+ "Filename" : "zm_montecalo_aliases.csv",
+ "Specs" : [ ] 
+},
+{
  "Type" : "AMBIENT",
  "Name" : "ambient_mod",
  "Filename" : "ambient_mod.csv",

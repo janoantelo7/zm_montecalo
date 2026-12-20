@@ -14,7 +14,7 @@
 ## Qué falta / siguiente paso
 - **Sonido del mapa (`fix/alias-sonido-mapa`):** el error `unable to load file 'sound/zone//zm_montecalo.all.alias.sz'` venía de `snd_convert.exe` con coma decimal (Windows `es-ES`). `build_and_deploy.ps1 -Link` ya precompila el sonido con cultura invariante y corta el build si el `.errorlog` trae errores de alias. Probar con `-Link -Deploy`; si se enlaza desde el Launcher, poner el separador decimal en `.`.
 - **Compilar y probar `feat/puente-oxidado`:** tras `build_and_deploy.ps1 -SyncMap FromBO3 -UpdateGdt -CompileMap`, re-hornear `.led` desde `BO3_ROOT\bin` (`-ledSilent +low +localprobes`, pulsar No), enlazar (`-Link -Deploy`) y verificar in-game el puente oxidado, las deformaciones en aberturas laterales, la colisión/NavMesh y el desbloqueo por `power_on` (ambos extremos).
-- **Mini-jefe "El Piloto" (rama `feature/mini-boss-kart`, sin compilar):** zombi oculto con el kart `mc_prop_kart_destroyed` y un piloto enganchados (`_zm_montecalo_kart_boss.gsc`). Solo requiere `-Link`; probar con `developer 1` + `/set montecalo_dev_kart 1` y ajustar `KART_PILOT_OFFSET` si el piloto flota o se entierra.
+- **Mini-jefe "El Piloto" (rama `feature/mini-boss-kart`, sin compilar):** zombi oculto con el kart `mc_prop_kart_destroyed` y un piloto enganchados (`_zm_montecalo_kart_boss.gsc`). Solo requiere `-Link`; probar con `developer 1` + `/set montecalo_dev_kart 1` y ajustar `KART_PILOT_OFFSET` si el piloto flota o se entierra. Sonido de motor en `feature/motor-kart-boss` (WAV procedurales + alias propios, `-Link` lo prepara todo).
 - **Probar en partida completa** las mecánicas de Fase 3 y definir los pasos finales del Easter Egg.
 
 ## Reglas de ahorro de contexto para este repo
