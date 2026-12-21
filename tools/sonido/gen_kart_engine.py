@@ -143,7 +143,7 @@ def make_loop(rng):
     for t in (0.9, 2.6, 3.3):
         add_backfire(buf, t, 0.9, rng)
     buf = lowpass(buf, 3200, wrap=True)
-    return normalize(buf, 0.6)
+    return normalize(buf, 0.88)
 
 
 def make_start(rng):
@@ -164,7 +164,7 @@ def make_start(rng):
     fade = int(0.15 * RATE)
     for i in range(fade):
         buf[-1 - i] *= i / fade
-    return normalize(buf, 0.7)
+    return normalize(buf, 0.92)
 
 
 def make_death(rng):
@@ -183,7 +183,7 @@ def make_death(rng):
     fade = int(0.2 * RATE)
     for i in range(fade):
         buf[-1 - i] *= i / fade
-    return normalize(buf, 0.75)
+    return normalize(buf, 0.95)
 
 
 def main():
