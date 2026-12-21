@@ -57,3 +57,5 @@ __pycache__/
 *.pyc
 .vscode/
 .idea/
+# Bancos de sonido generados por snd_convert.exe (-Link)
+sound/zone/

@@ -12,6 +12,7 @@
 - **Fase 2, Fase 3 y entorno (`06–11`, `03_Barreras`, `04_Entorno_Nativo`):** 5 zonas sin fugas, 7 puertas comprables (1–6 y 8), 3 barricadas sur, perks en paredes, 17 farolas cálidas + 5 focos + 2 focos de puente (`rail_z` ajustado a pendiente), carretera NO con coches/troncos, valla de madera, karts, Cristales, torre, trampa chicane, Trials, extracción y pantalla de carga `.mkv`.
 
 ## Qué falta / siguiente paso
+- **Sonido del mapa (`fix/alias-sonido-mapa`):** el error `unable to load file 'sound/zone//zm_montecalo.all.alias.sz'` venía de `snd_convert.exe` con coma decimal (Windows `es-ES`). `build_and_deploy.ps1 -Link` ya precompila el sonido con cultura invariante y corta el build si el `.errorlog` trae errores de alias. Probar con `-Link -Deploy`; si se enlaza desde el Launcher, poner el separador decimal en `.`.
 - **Compilar y probar `feat/puente-oxidado`:** tras `build_and_deploy.ps1 -SyncMap FromBO3 -UpdateGdt -CompileMap`, re-hornear `.led` desde `BO3_ROOT\bin` (`-ledSilent +low +localprobes`, pulsar No), enlazar (`-Link -Deploy`) y verificar in-game el puente oxidado, las deformaciones en aberturas laterales, la colisión/NavMesh y el desbloqueo por `power_on` (ambos extremos).
 - **Probar en partida completa** las mecánicas de Fase 3 y definir los pasos finales del Easter Egg.
 
