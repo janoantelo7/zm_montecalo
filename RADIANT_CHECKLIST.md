@@ -170,16 +170,16 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 
 ## 9. Mini-jefe "El Piloto" (zombi en kart, `_zm_montecalo_kart_boss.gsc`)
 
-**Prototipo en la rama `feature/mini-boss-kart`, sin compilar.** En la ronda 12, el gancho `montecalo_miniboss_round` de `_zm_montecalo_rounds.gsc` llama a `level.montecalo_miniboss_spawn_func`, que ahora asigna `_zm_montecalo_kart_boss.gsc`. Después vuelve a salir cada 5-7 rondas, nunca en ronda de perros. Diseño completo en el GDD §4.
+**Prototipo probado in-game en la rama `feature/mini-boss-kart`.** En la ronda 12, el gancho `montecalo_miniboss_round` de `_zm_montecalo_rounds.gsc` llama a `level.montecalo_miniboss_spawn_func`, que ahora asigna `_zm_montecalo_kart_boss.gsc`. Después vuelve a salir cada 5-7 rondas, nunca en ronda de perros. Diseño completo en el GDD §4.
 
 | Requisito | Detalle |
 | :--- | :--- |
 | **Radiant: nada obligatorio** | Sin structs propios, sale en un `dog_location` activo (los de los perros: suelo abierto y con NavMesh) y, si no hay, en un `riser_location`. Elige el más cercano a un jugador que esté a más de 400 u. |
 | **Structs de spawn** (opcional) | `script_struct` con `targetname` = `montecalo_miniboss_spawn` en la carretera o el Paddock, con espacio libre y NavMesh. Si existen y están en una zona activa, tienen prioridad. |
-| **Zone** (ya añadido) | `scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.gsc`, `xmodel,mc_prop_kart_destroyed` (el kart se crea por script, no basta con tenerlo colocado en el `.map`) y `xanim,ai_zombie_base_idle_au_v1` (animación del piloto). |
+| **Zone** (ya añadido) | `scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.gsc`, `xmodel,mc_prop_kart_destroyed` (el kart se crea por script, no basta con tenerlo colocado en el `.map`), `xmodel,c_zom_der_zombie_head1` (respaldo de cabeza) y `xanim,ai_zombie_base_boardtear_aligned_m_1_hold` (animación del piloto con brazos al frente). |
 | **Spawner** | Ninguno nuevo: reutiliza los `zombie_spawner` normales de las zonas activas. |
-| **Ajustes** | `#define` al inicio del script: rondas, vida, velocidad, daño del atropello y offsets del kart, del piloto y del escape (si el piloto queda flotando o enterrado, ajustar `KART_PILOT_OFFSET`). `KART_HIDE_BRAIN 0` deja ver el zombi "cerebro" para depurar. |
-| **Probar sin esperar a la ronda 12** | Con `developer 1`: `/set montecalo_dev_kart 1` saca un kart al momento. |
+| **Ajustes** | `#define` al inicio del script: rondas, vida, escalado de velocidad (`1.02` base hasta ronda 12, `+0.005`/ronda, tope `1.10`), daño del atropello y offsets del kart, del piloto (`-8, 0, -26`) y del escape. `KART_HIDE_BRAIN 0` deja ver el zombi "cerebro" para depurar. |
+| **Nota sobre pruebas dev** | `linker_modtools.exe` elimina los bloques `/# ... #/` al compilar y la consola del BO3 retail no acepta `/set` ni dvars custom. Para pruebas rápidas sin esperar a la ronda 12, añadir temporalmente un atajo de botones en `devmap` (fuera de `/# ... #/`, protegido por `sv_cheats`/`developer`) y retirarlo antes de subir. |
 | **Notifies** | `montecalo_kart_boss_spawned` (ai) y `montecalo_kart_boss_killed` (origin, attacker), por si los Trials o el Easter Egg los quieren usar. |
 
 ## 10. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)

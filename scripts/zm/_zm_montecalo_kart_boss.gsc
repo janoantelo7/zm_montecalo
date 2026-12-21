@@ -14,6 +14,7 @@
 #using_animtree( "generic" );
 
 #precache( "model", "mc_prop_kart_destroyed" );
+#precache( "model", "c_zom_der_zombie_head1" );
 #precache( "model", "tag_origin" );
 #precache( "fx", "smoke/fx_smk_line_25_black" );
 #precache( "fx", "fire/fx_fire_barrel_30x30" );
@@ -35,9 +36,10 @@
 //   2. Kart: script_model "mc_prop_kart_destroyed" (el mismo del Paddock)
 //      enganchado con LinkTo al tag_origin del cerebro. El morro (+X del
 //      modelo) mira hacia donde corre el zombi.
-//   3. Piloto: script_model con el mismo cuerpo/cabeza del zombi cerebro,
+//   3. Piloto: script_model con el mismo cuerpo y accesorios del zombi cerebro
+//      (cabeza/gorro copiados con GetAttach*, con respaldo a c_zom_der_zombie_head1),
 //      hundido en el asiento (las piernas quedan bajo el suelo, ocultas por
-//      el kart) y con la animacion nativa "ai_zombie_base_idle_au_v1"
+//      el kart) y con la animacion nativa "ai_zombie_base_boardtear_aligned_m_1_hold"
 //      (brazos al frente = agarrando el volante). En BO3 no existe ninguna
 //      animacion nativa de ir sentado; cuando haya una propia (xanim) o un
 //      modelo de piloto posado, basta con cambiar los #define de abajo.
@@ -71,22 +73,25 @@
 #define KART_HEALTH_BASE           2500
 #define KART_HEALTH_PER_PLAYER     0.75   // +75 % de vida por cada jugador extra
 #define KART_HEALTH_BUFFER         100000 // Vida "falsa" del actor (no tocar)
-#define KART_ANIM_RATE             1.2    // Velocidad del sprint del cerebro
+#define KART_ANIM_RATE_BASE        1.02   // Velocidad sprint hasta ronda 12 (esquivable)
+#define KART_ANIM_RATE_PER_ROUND   0.005  // Escalado suave desde la ronda 12
+#define KART_ANIM_RATE_MAX         1.10   // Tope en rondas altas (ronda 28+)
 #define KART_KILL_POINTS           500    // Puntos para cada jugador vivo
 
 // Atropello: dano al jugador que este delante del kart mientras corre
 #define KART_RAM_RADIUS            56
 #define KART_RAM_HEIGHT            48
-#define KART_RAM_MIN_SPEED         120    // unidades/s minimas para atropellar
+#define KART_RAM_MIN_SPEED         100    // unidades/s minimas para atropellar
 #define KART_RAM_DAMAGE            55
 #define KART_RAM_COOLDOWN_MS       1500
 #define KART_RAM_PUSH              320
 
 // --- Aspecto (offsets en el espacio local del cerebro: X delante, Z arriba) -
 #define KART_MODEL                 "mc_prop_kart_destroyed"
+#define KART_PILOT_HEAD_FALLBACK   "c_zom_der_zombie_head1"
 #define KART_OFFSET                ( 0, 0, 0 )
-#define KART_PILOT_OFFSET          ( -8, 0, -30 ) // Asiento: hunde las piernas
-#define KART_PILOT_ANIM            %ai_zombie_base_idle_au_v1
+#define KART_PILOT_OFFSET          ( -8, 0, -26 ) // Asiento: hunde las piernas
+#define KART_PILOT_ANIM            %ai_zombie_base_boardtear_aligned_m_1_hold
 #define KART_EXHAUST_OFFSET        ( -34, -10, 18 )
 #define KART_HIDE_BRAIN            1      // 0 = ver el zombi cerebro (depurar)
 #define KART_SOLID                 0      // 1 = el kart bloquea al jugador
@@ -366,7 +371,7 @@ function private kart_boss_setup( s_spot )
 	self.maxhealth = KART_HEALTH_BUFFER;
 
 	self zombie_utility::set_zombie_run_cycle_override_value( "sprint" );
-	self ASMSetAnimationRate( KART_ANIM_RATE );
+	self ASMSetAnimationRate( get_kart_boss_anim_rate() );
 
 	self attach_kart_visuals();
 
@@ -398,6 +403,21 @@ function private get_kart_boss_health()
 	return Int( n_health );
 }
 
+function private get_kart_boss_anim_rate()
+{
+	n_rate = KART_ANIM_RATE_BASE;
+	if ( isdefined( level.round_number ) && level.round_number > KART_FIRST_ROUND_FALLBACK )
+	{
+		n_extra = level.round_number - KART_FIRST_ROUND_FALLBACK;
+		n_rate = KART_ANIM_RATE_BASE + ( n_extra * KART_ANIM_RATE_PER_ROUND );
+		if ( n_rate > KART_ANIM_RATE_MAX )
+		{
+			n_rate = KART_ANIM_RATE_MAX;
+		}
+	}
+	return n_rate;
+}
+
 function private attach_kart_visuals()
 {
 	// Kart
@@ -410,17 +430,48 @@ function private attach_kart_visuals()
 	}
 	self.e_kart LinkTo( self, "tag_origin", KART_OFFSET, ( 0, 0, 0 ) );
 
-	// Piloto: mismo cuerpo y cabeza que el zombi cerebro
+	// Piloto: mismo cuerpo y accesorios (cabeza/gorro) que el zombi cerebro
 	self.e_pilot = Spawn( "script_model", self.origin );
 	self.e_pilot SetModel( self.model );
-	if ( isdefined( self.headmodel ) )
+
+	n_attached = 0;
+	n_attach = self GetAttachSize();
+	for ( i = 0; i < n_attach; i++ )
 	{
-		self.e_pilot Attach( self.headmodel );
+		str_att_model = self GetAttachModelName( i );
+		str_att_tag = self GetAttachTagName( i );
+		if ( isdefined( str_att_model ) && str_att_model != "" )
+		{
+			if ( isdefined( str_att_tag ) && str_att_tag != "" )
+			{
+				self.e_pilot Attach( str_att_model, str_att_tag );
+			}
+			else
+			{
+				self.e_pilot Attach( str_att_model );
+			}
+			n_attached++;
+		}
 	}
-	if ( isdefined( self.hatmodel ) )
+
+	if ( n_attached == 0 )
 	{
-		self.e_pilot Attach( self.hatmodel );
+		if ( isdefined( self.headmodel ) && self.headmodel != "" )
+		{
+			self.e_pilot Attach( self.headmodel );
+			n_attached++;
+		}
+		if ( isdefined( self.hatmodel ) && self.hatmodel != "" )
+		{
+			self.e_pilot Attach( self.hatmodel );
+		}
 	}
+
+	if ( n_attached == 0 )
+	{
+		self.e_pilot Attach( KART_PILOT_HEAD_FALLBACK );
+	}
+
 	self.e_pilot.angles = self.angles;
 	self.e_pilot NotSolid();
 	self.e_pilot LinkTo( self, "tag_origin", KART_PILOT_OFFSET, ( 0, 0, 0 ) );
@@ -438,6 +489,8 @@ function private pilot_anim_loop()
 {
 	self endon( "death" );
 
+	util::wait_network_frame();
+
 	n_length = GetAnimLength( KART_PILOT_ANIM );
 	if ( n_length < 0.5 )
 	{
@@ -446,8 +499,7 @@ function private pilot_anim_loop()
 
 	while ( true )
 	{
-		self ClearAnim( KART_PILOT_ANIM, 0 );
-		self SetAnim( KART_PILOT_ANIM, 1.0, 0.2, 1.0 );
+		self SetAnimKnobRestart( KART_PILOT_ANIM, 1.0, 0.1, 1.0 );
 		wait( n_length - 0.05 );
 	}
 }
