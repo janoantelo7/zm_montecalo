@@ -142,7 +142,8 @@ function private watch_round_milestones()
 	}
 }
 
-// Gancho limpio del mini-jefe (GDD: Panzer Soldat / Mangler desde la ronda 12).
+// Gancho limpio del mini-jefe (GDD: "El Piloto", zombi en kart, desde la ronda 12).
+// Lo asigna _zm_montecalo_kart_boss.gsc.
 // Un modulo futuro asigna level.montecalo_miniboss_spawn_func = &mi_funcion;
 // que recibe un array de structs de spawn (targetname "montecalo_miniboss_spawn").
 // Solo se dispara una vez por partida. Sin spawn_func no se muestra ningun aviso.

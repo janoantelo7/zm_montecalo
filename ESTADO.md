@@ -14,6 +14,7 @@
 ## Qué falta / siguiente paso
 - **Sonido del mapa (`fix/alias-sonido-mapa`):** el error `unable to load file 'sound/zone//zm_montecalo.all.alias.sz'` venía de `snd_convert.exe` con coma decimal (Windows `es-ES`). `build_and_deploy.ps1 -Link` ya precompila el sonido con cultura invariante y corta el build si el `.errorlog` trae errores de alias. Probar con `-Link -Deploy`; si se enlaza desde el Launcher, poner el separador decimal en `.`.
 - **Compilar y probar `feat/puente-oxidado`:** tras `build_and_deploy.ps1 -SyncMap FromBO3 -UpdateGdt -CompileMap`, re-hornear `.led` desde `BO3_ROOT\bin` (`-ledSilent +low +localprobes`, pulsar No), enlazar (`-Link -Deploy`) y verificar in-game el puente oxidado, las deformaciones en aberturas laterales, la colisión/NavMesh y el desbloqueo por `power_on` (ambos extremos).
+- **Mini-jefe "El Piloto" (`feature/mini-boss-kart`, probado in-game):** zombi oculto con `mc_prop_kart_destroyed`, piloto con cabeza (`GetAttach*` + respaldo `c_zom_der_zombie_head1`) y brazos al frente (`ai_zombie_base_boardtear_aligned_m_1_hold`, `Z -26`), velocidad sprint `1.02` escalando `+0.005`/ronda hasta `1.10`. Listo para mergear.
 - **Probar en partida completa** las mecánicas de Fase 3 y definir los pasos finales del Easter Egg.
 
 ## Reglas de ahorro de contexto para este repo

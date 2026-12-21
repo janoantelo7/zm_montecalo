@@ -135,7 +135,7 @@ Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_s
 | **Puntos de aparición de perros** | `script_struct` dentro del volumen de cada zona | `script_noteworthy` = `dog_location` | Colocar 2-4 por zona, enlazados al volumen igual que los spawners de zombis. |
 | **Niebla de Luna de Sangre** *(opcional)* | Exploder de Radiant (FX de niebla roja/verde) | Nombre del exploder: `fx_montecalo_blood_moon` | Se enciende al empezar una ronda de perros y se apaga al terminar. Si no existe, no pasa nada. |
 
-**Ajustes en código** (`#define` al inicio del script): puntos iniciales (`500`), activar/desactivar perros, cada cuántas rondas sale el aviso de ronda hito (`5`) y ronda del futuro mini-jefe (`12`).
+**Ajustes en código** (`#define` al inicio del script): puntos iniciales (`500`), activar/desactivar perros, cada cuántas rondas sale el aviso de ronda hito (`5`) y ronda del mini-jefe (`12`, ver §9).
 
 **Notifies disponibles para otros módulos:** `montecalo_blood_moon_start`, `montecalo_blood_moon_end` y `montecalo_miniboss_round`.
 
@@ -168,15 +168,19 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 
 **Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado). Mantener idénticos en `.gsc` y `.csc`.
 
-## 9. Mini-jefe de la Ronda 12 (`montecalo_miniboss_round`)
+## 9. Mini-jefe "El Piloto" (zombi en kart, `_zm_montecalo_kart_boss.gsc`)
 
-El gancho está listo pero **no hay jefe todavía**. En la ronda 12 (una sola vez) se emite `level notify("montecalo_miniboss_round", a_spawns)` y, si existe, se llama a `level.montecalo_miniboss_spawn_func( a_spawns )`.
+**Prototipo probado in-game en la rama `feature/mini-boss-kart`.** En la ronda 12, el gancho `montecalo_miniboss_round` de `_zm_montecalo_rounds.gsc` llama a `level.montecalo_miniboss_spawn_func`, que ahora asigna `_zm_montecalo_kart_boss.gsc`. Después vuelve a salir cada 5-7 rondas, nunca en ronda de perros. Diseño completo en el GDD §4.
 
 | Requisito | Detalle |
 | :--- | :--- |
-| **Structs de spawn** (Radiant) | `script_struct` con `targetname` = `montecalo_miniboss_spawn`; 1-3 en la carretera / paddock con espacio libre y nav mesh. Opcionales de momento (el array puede llegar vacío). |
-| **Spawner / prefab** | Sí requerirá un actor spawner o módulo propio (Panzer Soldat/Mangler no están en el template base); se decidirá al implementar el módulo. |
-| **Cómo enganchar** | `level.montecalo_miniboss_spawn_func = &mi_modulo::spawn_miniboss;` antes de la ronda 12. |
+| **Radiant: nada obligatorio** | Sin structs propios, sale en un `dog_location` activo (los de los perros: suelo abierto y con NavMesh) y, si no hay, en un `riser_location`. Elige el más cercano a un jugador que esté a más de 400 u. |
+| **Structs de spawn** (opcional) | `script_struct` con `targetname` = `montecalo_miniboss_spawn` en la carretera o el Paddock, con espacio libre y NavMesh. Si existen y están en una zona activa, tienen prioridad. |
+| **Zone** (ya añadido) | `scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.gsc`, `xmodel,mc_prop_kart_destroyed` (el kart se crea por script, no basta con tenerlo colocado en el `.map`), `xmodel,c_zom_der_zombie_head1` (respaldo de cabeza) y `xanim,ai_zombie_base_boardtear_aligned_m_1_hold` (animación del piloto con brazos al frente). |
+| **Spawner** | Ninguno nuevo: reutiliza los `zombie_spawner` normales de las zonas activas. |
+| **Ajustes** | `#define` al inicio del script: rondas, vida, escalado de velocidad (`1.02` base hasta ronda 12, `+0.005`/ronda, tope `1.10`), daño del atropello y offsets del kart, del piloto (`-8, 0, -26`) y del escape. `KART_HIDE_BRAIN 0` deja ver el zombi "cerebro" para depurar. |
+| **Nota sobre pruebas dev** | `linker_modtools.exe` elimina los bloques `/# ... #/` al compilar y la consola del BO3 retail no acepta `/set` ni dvars custom. Para pruebas rápidas sin esperar a la ronda 12, añadir temporalmente un atajo de botones en `devmap` (fuera de `/# ... #/`, protegido por `sv_cheats`/`developer`) y retirarlo antes de subir. |
+| **Notifies** | `montecalo_kart_boss_spawned` (ai) y `montecalo_kart_boss_killed` (origin, attacker), por si los Trials o el Easter Egg los quieren usar. |
 
 ## 10. Entidades Estándar de BO3 según el GDD (prefabs de los Mod Tools)
 
