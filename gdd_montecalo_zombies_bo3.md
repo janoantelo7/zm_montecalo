@@ -111,7 +111,8 @@ Plano: `docs/img/fase2_zonas_final.png`.
   * *Cuándo sale:* la primera vez en la ronda 12 y luego cada 5-7 rondas, a mitad de ronda y junto a los zombis normales (como el Panzer de Origins). La ronda no acaba hasta matarlo. Si toca ronda de perros, se aplaza a la siguiente. Desde la ronda 25, con 3 o más jugadores, salen 2.
   * *Combate:* vida propia (`zombie_health × 12 + 2500`, +75 % por cada jugador extra). El Insta-Kill y la Nuke solo le quitan un poco. Si estás delante del kart mientras corre, te atropella (55 de daño y empujón, 1,5 s de margen entre golpes) y además pega como un zombi normal.
   * *Recompensa:* 500 pts a cada jugador vivo y un Max Ammo donde muere. El kart se queda ardiendo 12 s.
-  * *Pendiente para la versión final:* modelo de piloto propio (casco, mono, ojos brillantes) posado sentado o con animación propia, una variante del kart con las 4 ruedas y sonido de motor.
+  * *Sonido (rama `feature/motor-kart-boss`):* arranque con acelerón al aparecer, motor de dos tiempos ronco y con fallos en bucle pegado al kart (se oye acercarse, con efecto Doppler) y petardazo cuando muere. BO3 no trae ningún motor de coche cargado en Zombies, así que los tres WAV se generan por script (`tools/sonido/gen_kart_engine.py`) y van en alias propios (`sound/aliases/zm_montecalo_aliases.csv`).
+  * *Pendiente para la versión final:* modelo de piloto propio (casco, mono, ojos brillantes) posado sentado o con animación propia y una variante del kart con las 4 ruedas.
 
 ---
 

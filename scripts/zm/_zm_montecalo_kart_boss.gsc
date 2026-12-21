@@ -45,6 +45,8 @@
 //      modelo de piloto posado, basta con cambiar los #define de abajo.
 //   4. FX: humo negro siempre y fuego + brasas en el escape (los mismos FX
 //      de los karts destruidos, _zm_montecalo_fx.gsc).
+//   5. Sonido: arranque + motor en bucle sobre el kart y petardazo al morir
+//      (alias propios; BO3 no trae ningun motor de coche cargado en Zombies).
 //
 // Cuando aparece: la primera vez en la ronda 12 (gancho de
 // _zm_montecalo_rounds.gsc) y despues cada 5-7 rondas. Nunca en ronda de
@@ -95,6 +97,12 @@
 #define KART_EXHAUST_OFFSET        ( -34, -10, 18 )
 #define KART_HIDE_BRAIN            1      // 0 = ver el zombi cerebro (depurar)
 #define KART_SOLID                 0      // 1 = el kart bloquea al jugador
+
+// Sonido del motor (alias de sound/aliases/zm_montecalo_aliases.csv; WAV
+// generados por tools/sonido/gen_kart_engine.py). "" = sin sonido.
+#define KART_SND_ENGINE_LOOP       "mc_kart_boss_engine_loop"
+#define KART_SND_ENGINE_START      "mc_kart_boss_engine_start"
+#define KART_SND_ENGINE_DEATH      "mc_kart_boss_engine_death"
 
 // Structs opcionales de Radiant (los mismos que el gancho de rounds)
 #define KART_SPAWN_TARGETNAME      "montecalo_miniboss_spawn"
@@ -377,6 +385,7 @@ function private kart_boss_setup( s_spot )
 
 	util::wait_network_frame();
 	self start_kart_fx();
+	self thread start_kart_engine_sound();
 
 	self thread kart_ram_think();
 	self thread kart_boss_death_think();
@@ -525,6 +534,28 @@ function private start_kart_fx()
 	}
 }
 
+// Arranque y despues el motor en bucle, pegado al kart (se mueve con el)
+function private start_kart_engine_sound()
+{
+	self endon( "death" );
+
+	if ( !isdefined( self.e_kart ) )
+	{
+		return;
+	}
+
+	if ( KART_SND_ENGINE_START != "" )
+	{
+		self.e_kart PlaySound( KART_SND_ENGINE_START );
+		wait( 1.2 );
+	}
+
+	if ( KART_SND_ENGINE_LOOP != "" && isdefined( self.e_kart ) )
+	{
+		self.e_kart PlayLoopSound( KART_SND_ENGINE_LOOP, 0.5 );
+	}
+}
+
 //*****************************************************************************
 // ATROPELLO
 //*****************************************************************************
@@ -644,6 +675,11 @@ function private kart_boss_death_think()
 	// El kart se queda ardiendo unos segundos donde ha caido
 	if ( isdefined( e_kart ) )
 	{
+		e_kart StopLoopSound( 0.3 );
+		if ( KART_SND_ENGINE_DEATH != "" )
+		{
+			e_kart PlaySound( KART_SND_ENGINE_DEATH );
+		}
 		e_kart Unlink();
 		e_kart.origin = v_origin;
 		e_kart.angles = ( 0, v_angles[1], 0 );
