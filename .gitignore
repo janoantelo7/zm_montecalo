@@ -59,3 +59,7 @@ __pycache__/
 .idea/
 # Bancos de sonido generados por snd_convert.exe (-Link)
 sound/zone/
+
+# Modelos del piloto: derivan de la malla de zombi de las Mod Tools; cada PC los genera
+# con tools/blender/gen_kart_boss.py
+model_export/zm_montecalo/06_mini_jefe/mc_char_*

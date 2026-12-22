@@ -39,11 +39,10 @@ fx,dlc0/light/fx_light_green_teleporter_controller_factory
 fx,dlc0/light/fx_light_red_teleporter_controller_factory
 
 // Mini-jefe "El Piloto" (zombi en kart, _zm_montecalo_kart_boss.gsc)
-// El kart se crea por script (no basta con que este colocado en Radiant)
-// y el piloto usa una animacion nativa de zombi con el animtree "generic".
-xmodel,mc_prop_kart_destroyed
-xmodel,c_zom_der_zombie_head1
-xanim,ai_zombie_base_boardtear_aligned_m_1_hold
+// Modelos propios creados por script (tools/blender/create_kart_pilot_boss.py)
+xmodel,mc_prop_kart_boss
+xmodel,mc_char_kart_pilot_body
+xmodel,mc_char_kart_pilot_head
 
 scriptparsetree,scripts/zm/zm_montecalo.gsc
 scriptparsetree,scripts/zm/zm_montecalo.csc

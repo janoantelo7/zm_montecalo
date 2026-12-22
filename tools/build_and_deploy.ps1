@@ -171,6 +171,39 @@ $TextureGenerators = @(
             "mc_img_pap_clock_face_c.tif",
             "mc_img_pap_clock_red_c.tif"
         )
+    },
+    @{
+        # Ademas de las texturas genera los modelos del piloto, que no estan en el repo
+        # (derivan del zombi de las Mod Tools). Necesita Blender y tarda unos minutos.
+        Name    = "Mini-jefe El Piloto (gen_kart_boss.py)"
+        Script  = "tools\blender\gen_kart_boss.py"
+        Args    = @()
+        Outputs = @(
+            "..\..\model_export\$MapName\06_mini_jefe\mc_char_kart_pilot_body.XMODEL_BIN",
+            "..\..\model_export\$MapName\06_mini_jefe\mc_char_kart_pilot_head.XMODEL_BIN",
+            "mc_img_kartboss_body_c.tif",
+            "mc_img_kartboss_body_n.tif",
+            "mc_img_kartboss_body_g.tif",
+            "mc_img_kartboss_mech_c.tif",
+            "mc_img_kartboss_mech_n.tif",
+            "mc_img_kartboss_mech_g.tif",
+            "mc_img_kartboss_wheel_c.tif",
+            "mc_img_kartboss_wheel_n.tif",
+            "mc_img_kartboss_wheel_g.tif",
+            "mc_img_kartboss_suit_c.tif",
+            "mc_img_kartboss_suit_n.tif",
+            "mc_img_kartboss_suit_g.tif",
+            "mc_img_kartboss_chest_c.tif",
+            "mc_img_kartboss_chest_n.tif",
+            "mc_img_kartboss_chest_g.tif",
+            "mc_img_kartboss_head_c.tif",
+            "mc_img_kartboss_head_n.tif",
+            "mc_img_kartboss_head_g.tif",
+            "mc_img_kartboss_helmet_c.tif",
+            "mc_img_kartboss_helmet_n.tif",
+            "mc_img_kartboss_helmet_g.tif",
+            "mc_img_kartboss_eyes_c.tif"
+        )
     }
 )
 

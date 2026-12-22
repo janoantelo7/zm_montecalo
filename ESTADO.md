@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-22 (rama `feat/pap-cabina-teletransporte`: Cabina de Dirección de Carrera con Pack-a-Punch encima del Bar + teletransporte doble enlace estilo Kino der Toten, sobre PR #50).
+> **Actualizado:** 2026-12-22 (rama `feature/modelo-piloto-kart`: modelo propio del mini-jefe "El Piloto", sobre `main` con la Cabina PaP del PR #51).
 
 ## Qué está hecho
 - **Cabina PaP y teletransporte estilo Kino (`12_Cabina_PaP`, `tools/pap_cabin/gen_pap_cabin.py` + `gen_pap_clock.py`, `_zm_montecalo_teleporter.gsc`):** Cabina encima del tejado oeste del Bar (`s 4..244, t 24..348, z 374..496`) con **ventanales abiertos** (`clip_player`), **Pack-a-Punch** (`2082.71, -983.36, 374`), **reloj analógico 3D** encima del PaP (`mc_prop_pap_clock_face` + aguja roja giratoria `mc_prop_pap_clock_hand`, tictac últimos 10 s), consola, monitores y 2 plafones LED `sf=68`. Sin `pap_gate`. **Doble enlace tras `power_on` (sin límite):** carpa oeste (`mc_bldg_box_west`) → receptor Bar NO → viaje 35 s (o salida rápida `mc_tp_exit_trigger`) → vuelta al Bar (`cooldown 45 s`). Zona `pap_cabin_zone` sin spawners.
@@ -14,7 +14,7 @@
 ## Qué falta / siguiente paso
 - **Sonido del mapa (`main` + `fix/reintento-sonido-link`):** `-Link` precompila el sonido con cultura invariante y reintenta `snd_convert` (3 veces, 180 s máx.), regenerando los WAV del kart cuando cambia `gen_kart_engine.py`. Desde el Launcher, mantener el separador decimal en `.`.
 - **Cabina PaP (`feat/pap-cabina-teletransporte`, PR #51, probado in-game):** listos ventanales abiertos (`clip_player`), enlace doble sin temporizador y reloj físico 3D con aguja giratoria y tictac. Pendiente opcional: sustituir los 2 portapapeles `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
-- **Mini-jefe "El Piloto" (`feature/mini-boss-kart` + `feature/motor-kart-boss`, en `main`):** zombi en `mc_prop_kart_destroyed` con cabeza/brazos y sonido de motor 2T.
+- **Mini-jefe "El Piloto" (`feature/modelo-piloto-kart`):** modelos propios de kart, piloto sentado y cabeza con casco abierto (`tools/blender/gen_kart_boss.py`, se generan en cada PC). Enlazan sin errores; **falta verlos in-game** (`RADIANT_CHECKLIST.md` §9 explica cómo sacarlo en la ronda 2).
 - **Probar en partida completa** las mecánicas de Fase 3 y definir los pasos finales del Easter Egg.
 
 ## Reglas de ahorro de contexto para este repo

@@ -11,10 +11,9 @@
 
 #insert scripts\shared\shared.gsh;
 
-#using_animtree( "generic" );
-
-#precache( "model", "mc_prop_kart_destroyed" );
-#precache( "model", "c_zom_der_zombie_head1" );
+#precache( "model", "mc_prop_kart_boss" );
+#precache( "model", "mc_char_kart_pilot_body" );
+#precache( "model", "mc_char_kart_pilot_head" );
 #precache( "model", "tag_origin" );
 #precache( "fx", "smoke/fx_smk_line_25_black" );
 #precache( "fx", "fire/fx_fire_barrel_30x30" );
@@ -23,7 +22,7 @@
 #namespace zm_montecalo_kart_boss;
 
 //*****************************************************************************
-// MINI-JEFE "EL PILOTO" - zombi en kart (PROTOTIPO)
+// MINI-JEFE "EL PILOTO" - zombi en kart
 //
 // Idea: un zombi piloto con casco y mono que persigue a los jugadores montado
 // en un kart oxidado que echa humo y fuego por el escape.
@@ -33,16 +32,15 @@
 //      (Hide) y en sprint acelerado. Usa el NavMesh como cualquier zombi, asi
 //      que persigue bien, cruza puertas abiertas y no se atasca como un
 //      vehiculo con IA. Sus hitboxes siguen recibiendo los disparos.
-//   2. Kart: script_model "mc_prop_kart_destroyed" (el mismo del Paddock)
+//   2. Kart: script_model "mc_prop_kart_boss" (modelo propio, 4 ruedas)
 //      enganchado con LinkTo al tag_origin del cerebro. El morro (+X del
 //      modelo) mira hacia donde corre el zombi.
-//   3. Piloto: script_model con el mismo cuerpo y accesorios del zombi cerebro
-//      (cabeza/gorro copiados con GetAttach*, con respaldo a c_zom_der_zombie_head1),
-//      hundido en el asiento (las piernas quedan bajo el suelo, ocultas por
-//      el kart) y con la animacion nativa "ai_zombie_base_boardtear_aligned_m_1_hold"
-//      (brazos al frente = agarrando el volante). En BO3 no existe ninguna
-//      animacion nativa de ir sentado; cuando haya una propia (xanim) o un
-//      modelo de piloto posado, basta con cambiar los #define de abajo.
+//   3. Piloto: dos script_model propios, "mc_char_kart_pilot_body" (sentado,
+//      con las manos en el volante) y "mc_char_kart_pilot_head" (cabeza con
+//      casco abierto y ojos emisivos). Son modelos rigidos ya posados, sin
+//      animacion: BO3 no trae ninguna de ir sentado. La cabeza tiene su
+//      origen en el cuello por si algun dia se quiere girar desde aqui.
+//      Los tres salen de tools/blender/create_kart_pilot_boss.py.
 //   4. FX: humo negro siempre y fuego + brasas en el escape (los mismos FX
 //      de los karts destruidos, _zm_montecalo_fx.gsc).
 //   5. Sonido: arranque + motor en bucle sobre el kart y petardazo al morir
@@ -89,12 +87,13 @@
 #define KART_RAM_PUSH              320
 
 // --- Aspecto (offsets en el espacio local del cerebro: X delante, Z arriba) -
-#define KART_MODEL                 "mc_prop_kart_destroyed"
-#define KART_PILOT_HEAD_FALLBACK   "c_zom_der_zombie_head1"
+// Los tres modelos comparten origen (suelo, centro del kart); la cabeza, el cuello.
+#define KART_MODEL                 "mc_prop_kart_boss"
+#define KART_PILOT_MODEL           "mc_char_kart_pilot_body"
+#define KART_PILOT_HEAD_MODEL      "mc_char_kart_pilot_head"
 #define KART_OFFSET                ( 0, 0, 0 )
-#define KART_PILOT_OFFSET          ( -8, 0, -26 ) // Asiento: hunde las piernas
-#define KART_PILOT_ANIM            %ai_zombie_base_boardtear_aligned_m_1_hold
-#define KART_EXHAUST_OFFSET        ( -34, -10, 18 )
+#define KART_PILOT_HEAD_OFFSET     ( -13.5, 0, 35.03 )     // Cuello
+#define KART_EXHAUST_OFFSET        ( -36.9, -21, 23.6 )    // Boca del escape
 #define KART_HIDE_BRAIN            1      // 0 = ver el zombi cerebro (depurar)
 #define KART_SOLID                 0      // 1 = el kart bloquea al jugador
 
@@ -439,78 +438,23 @@ function private attach_kart_visuals()
 	}
 	self.e_kart LinkTo( self, "tag_origin", KART_OFFSET, ( 0, 0, 0 ) );
 
-	// Piloto: mismo cuerpo y accesorios (cabeza/gorro) que el zombi cerebro
+	// Piloto sentado y su cabeza (mismo espacio que el kart)
 	self.e_pilot = Spawn( "script_model", self.origin );
-	self.e_pilot SetModel( self.model );
-
-	n_attached = 0;
-	n_attach = self GetAttachSize();
-	for ( i = 0; i < n_attach; i++ )
-	{
-		str_att_model = self GetAttachModelName( i );
-		str_att_tag = self GetAttachTagName( i );
-		if ( isdefined( str_att_model ) && str_att_model != "" )
-		{
-			if ( isdefined( str_att_tag ) && str_att_tag != "" )
-			{
-				self.e_pilot Attach( str_att_model, str_att_tag );
-			}
-			else
-			{
-				self.e_pilot Attach( str_att_model );
-			}
-			n_attached++;
-		}
-	}
-
-	if ( n_attached == 0 )
-	{
-		if ( isdefined( self.headmodel ) && self.headmodel != "" )
-		{
-			self.e_pilot Attach( self.headmodel );
-			n_attached++;
-		}
-		if ( isdefined( self.hatmodel ) && self.hatmodel != "" )
-		{
-			self.e_pilot Attach( self.hatmodel );
-		}
-	}
-
-	if ( n_attached == 0 )
-	{
-		self.e_pilot Attach( KART_PILOT_HEAD_FALLBACK );
-	}
-
+	self.e_pilot SetModel( KART_PILOT_MODEL );
 	self.e_pilot.angles = self.angles;
 	self.e_pilot NotSolid();
-	self.e_pilot LinkTo( self, "tag_origin", KART_PILOT_OFFSET, ( 0, 0, 0 ) );
-	self.e_pilot UseAnimTree( #animtree );
-	self.e_pilot thread pilot_anim_loop();
+	self.e_pilot LinkTo( self, "tag_origin", KART_OFFSET, ( 0, 0, 0 ) );
+
+	self.e_pilot_head = Spawn( "script_model", self.origin );
+	self.e_pilot_head SetModel( KART_PILOT_HEAD_MODEL );
+	self.e_pilot_head.angles = self.angles;
+	self.e_pilot_head NotSolid();
+	self.e_pilot_head LinkTo( self, "tag_origin", KART_PILOT_HEAD_OFFSET, ( 0, 0, 0 ) );
 
 	// Anclaje del escape para los FX
 	self.e_exhaust = Spawn( "script_model", self.origin );
 	self.e_exhaust SetModel( "tag_origin" );
 	self.e_exhaust LinkTo( self, "tag_origin", KART_EXHAUST_OFFSET, ( 0, 180, 0 ) );
-}
-
-// La animacion se relanza al terminar por si el xanim no esta marcado como loop
-function private pilot_anim_loop()
-{
-	self endon( "death" );
-
-	util::wait_network_frame();
-
-	n_length = GetAnimLength( KART_PILOT_ANIM );
-	if ( n_length < 0.5 )
-	{
-		n_length = 0.5;
-	}
-
-	while ( true )
-	{
-		self SetAnimKnobRestart( KART_PILOT_ANIM, 1.0, 0.1, 1.0 );
-		wait( n_length - 0.05 );
-	}
 }
 
 function private start_kart_fx()
@@ -659,6 +603,7 @@ function private kart_boss_death_think()
 	v_angles = self.angles;
 	e_kart = self.e_kart;
 	e_pilot = self.e_pilot;
+	e_pilot_head = self.e_pilot_head;
 	e_exhaust = self.e_exhaust;
 
 	ArrayRemoveValue( level.montecalo_kart_bosses, self );
@@ -666,6 +611,10 @@ function private kart_boss_death_think()
 	if ( isdefined( e_pilot ) )
 	{
 		e_pilot Delete();
+	}
+	if ( isdefined( e_pilot_head ) )
+	{
+		e_pilot_head Delete();
 	}
 	if ( isdefined( e_exhaust ) )
 	{
