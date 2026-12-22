@@ -90,7 +90,7 @@ Plano: `docs/img/fase2_zonas_final.png`.
 | 6 | Recta Principal ↔ Carretera / Helicóptero (hueco en la valla) | 1500 |
 | 7 | Spawn ↔ Paddock por el puente (atajo, añadido en la Fase 2) | 1500 |
 
-**Reparto actual:** Quick Revive (pared norte de la salida, camino de la puerta 2) y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola (muro interior) y **Stamin-Up** (muro norte, lado oeste) en la Recta Principal; Double Tap 2.0 (muro sur del Paddock), PaP, interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van pegadas a una pared, de espaldas a ella, sin estrechar el paso (el PaP se queda en abierto por su compuerta).
+**Reparto actual:** Quick Revive (nicho de la pared norte dentro del Bar) y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola (muro interior) y **Stamin-Up** (muro norte, lado oeste) en la Recta Principal; Double Tap 2.0 (muro sur del Paddock), PaP, interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van pegadas a una pared, de espaldas a ella, sin estrechar el paso (el PaP se queda en abierto por su compuerta).
 
 ---
 
