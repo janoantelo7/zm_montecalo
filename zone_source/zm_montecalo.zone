@@ -38,6 +38,9 @@ fx,dlc0/factory/fx_teleporter_elec_strike_os
 fx,dlc0/light/fx_light_green_teleporter_controller_factory
 fx,dlc0/light/fx_light_red_teleporter_controller_factory
 
+// Foco de la torre de vigilancia encendido (_zm_montecalo_power.gsc lo cambia con power_on)
+xmodel,mc_mech_watchtower_lamp_on
+
 // Mini-jefe "El Piloto" (zombi en kart, _zm_montecalo_kart_boss.gsc)
 // El kart se crea por script (no basta con que este colocado en Radiant)
 // y el piloto usa una animacion nativa de zombi con el animtree "generic".

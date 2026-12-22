@@ -144,6 +144,22 @@ $TextureGenerators = @(
         )
     },
     @{
+        # Necesita Blender (unos minutos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
+        Name    = "Torres y carteles del kartodromo (gen_circuit_props.py)"
+        Script  = "tools\blender\gen_circuit_props.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_circuit_trim_c.tif",
+            "mc_img_circuit_trim_n.tif",
+            "mc_img_circuit_trim_g.tif",
+            "mc_img_circuit_signs_c.tif",
+            "mc_img_circuit_signs_n.tif",
+            "mc_img_circuit_signs_g.tif",
+            "mc_img_flood_lens_on_c.tif",
+            "mc_img_flood_lens_off_c.tif"
+        )
+    },
+    @{
         Name    = "Troncos carretera oeste (gen_north_road.py)"
         Script  = "tools\entorno\gen_north_road.py"
         Args    = @("--only-textures")

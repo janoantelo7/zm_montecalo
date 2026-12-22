@@ -11,8 +11,8 @@ Todo va en la capa nueva `000_Global/09_Fase3_Mecanicas`, así se puede ocultar 
 | Cristal 1 | Curva Sur, esquina sureste (≈ -900, -1996) | `script_model`, `targetname aether_crystal`, `script_count 1` |
 | Cristal 2 | Curva Sur, en las barreras del oeste (≈ -1868, -1140) | ídem, `script_count 2` |
 | Cristal 3 | Recta (≈ -804, -428) | ídem, `script_count 3` |
-| Torre de vigilancia | Curva Sur, oeste (≈ -1924, -1604) | 4 patas + plataforma de brushes a 256 u. y un clip alrededor |
-| Foco | Encima de la torre, mirando a la pista | `script_model` `p7_zm_der_light_spot_housing`, `targetname watchtower_spotlight` |
+| Torre de vigilancia *(modelo propio desde el 22-dic)* | Curva Sur, oeste (≈ -1932, -1604) | `misc_model` `mc_mech_watchtower` (plataforma a 254 u.) y un clip alrededor |
+| Foco | En la peana de la torre, mirando a la pista | `script_model` `mc_mech_watchtower_lamp`, `targetname watchtower_spotlight` (con `power_on` pasa a `mc_mech_watchtower_lamp_on`) |
 | Compuerta del PaP | Anillo de 160 × 160 u. alrededor del Pack-a-Punch | `script_brushmodel` de clip (`DYNAMICPATH 1`) + 8 barreras de hormigón, todo `targetname pap_gate`, `script_vector 0 0 -136` |
 
 **Número de cristales: 3** (decidido por Álvaro el 13-dic).

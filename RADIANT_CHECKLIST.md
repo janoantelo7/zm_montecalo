@@ -54,7 +54,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
 | **Interruptor de Electricidad** | Prefab estándar `power_switch` | *(del prefab)* | Activa el flag global `power_on` | Requerido para focos, trampa, compuerta PaP y extracción. |
-| **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Al activarse `power_on` barren en bucle **90° de arco centrados** en la orientación que tienen en Radiant (de −45° a +45° en Yaw). Orienta el foco hacia el centro de lo que tiene que iluminar. Es solo el modelo: no lleva luz real (una luz de Radiant no gira con él). |
+| **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Al activarse `power_on` barren en bucle **90° de arco centrados** en la orientación que tienen en Radiant (de −45° a +45° en Yaw). Orienta el foco hacia el centro de lo que tiene que iluminar. Es solo el modelo: no lleva luz real (una luz de Radiant no gira con él). El modelo del `.map` es `mc_mech_watchtower_lamp` (apagado); con `power_on` el script lo cambia por `mc_mech_watchtower_lamp_on` (en la zone). |
 | **Compuerta del Pack-a-Punch** *(desactivada 22-dic)* | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Sustituida por la Cabina PaP con teletransporte (`gen_pap_cabin.py`). `fase3_1_config.json` deja `"enabled": false`. |
 | **Teletransporte Cabina PaP (principal)** | `trigger_use` | `mc_tp_main_trigger` | — | En `mc_bldg_box_west` (Paddock). Tras `power_on`, inicia el enlace hacia el Bar (sin límite de tiempo); una vez enlazado teletransporta al grupo cercano (`<= 125 u.`) a `mc_tp_cabin_dest`. |
 | **Teletransporte Cabina PaP (enlace Bar)** | `trigger_use` | `mc_tp_link_trigger` | — | En esquina NO del Bar (`1934.8, -841.0`). Completa el enlace (sin temporizador). |
@@ -66,7 +66,15 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | **Aviso de Puente Bloqueado** | `trigger_use` | `bridge_power_hint` | — | Muestra *"Activa la electricidad para abrir el puente"* antes de `power_on` y se elimina al abrirse. |
 
 **Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` añade (capa `000_Global/09_Fase3_Mecanicas`):
-- Una **torre de vigilancia** de brushes (4 patas de madera, plataforma de chapa a 256 u., clip alrededor) en `curva_sur_zone`, con el foco `p7_zm_der_light_spot_housing` encima mirando a la pista.
+- La **torre de vigilancia** `mc_mech_watchtower` (`misc_model`, plataforma a 254 u., un clip alrededor) en `curva_sur_zone`, con el foco `mc_mech_watchtower_lamp` en su peana mirando a la pista. Sustituye a la torre provisional de brushes (22-dic).
+
+**Torres de focos y carteles (22-dic):** `tools/entorno/place_circuit_props.py` los pone en la capa `000_Global/13_Kartodromo` según `circuit_props_config.json`; no hay que colocar nada a mano. Qué mirar en Radiant y en partida:
+- [ ] Las 2 torres encendidas (`torre_curva_norte`, `torre_curva_sur`) alumbran el suelo sin quemarlo junto a las farolas. Si se pasan, bajar `stops` en el config.
+- [ ] La torre rota junto a la salida no estorba el paso ni el puente.
+- [ ] Las 6 lonas quedan pegadas a la valla y se leen desde la pista.
+- [ ] Las flechas de los carteles apuntan a su puerta: META (2 y 3), PADDOCK (4), BOXES (5), CARRETERA (6).
+- [ ] Zombis y jugadores rodean las torres sin engancharse.
+- [ ] Con la electricidad, el foco de la torre de vigilancia se enciende y barre la pista.
 - La **compuerta del PaP**: anillo cuadrado de 160 u. alrededor del Pack-a-Punch con un `script_brushmodel` de clip (`DYNAMICPATH 1`) y 8 barreras `p7_barricade_concrete_modular_01`, todo con `script_vector 0 0 -136` (se hunde en el suelo al abrirse).
 
 ---
