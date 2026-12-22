@@ -23,7 +23,8 @@ Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD
 | `000_Global/06_Fase2_Zonas` | Volúmenes de las 5 zonas (`carretera_heli_zone` ampliada a toda la carretera norte-oeste con 8 risers y 3 perros), 3 sellos visuales (`s1`, `s2`, `s3`), 3 barricadas reparables en valla sur y 7 escombros | `tools/fase2/gen_fase2.py` |
 | `000_Global/07_Iluminacion` | 17 farolas custom reales del circuito (`mc_env_farola_on/off`: 11 activas —incluidas 4 a lo largo de la carretera norte-oeste— + 6 apagadas para penumbra/contraste), 5 proyectores de pared/alero `mc_env_foco_led_on` (2 en fachada sur del Bar, 3 en aleros de carpas) y 2 postes de barandilla `mc_env_foco_puente_on` en el puente; **sin luces flotantes ni rellenos invisibles** | `tools/entorno/gen_farolas.py` + `tools/fase2/gen_lighting.py` |
 | `000_Global/08_Volumenes_Tecnicos` | Brushes de `volume_sun`, `umbra_volume` y `volume_fpstool` | `tools/fase2/hide_helper_layers.py` |
-| `000_Global/09_Fase3_Mecanicas` *(aplicado el 13-dic)* | 3 cristales `aether_crystal`, torre de vigilancia (brushes en el worldspawn) con foco `watchtower_spotlight` y compuerta `pap_gate` (clip + 8 barreras) | `tools/fase3/gen_fase3_1.py` |
+| `000_Global/09_Fase3_Mecanicas` *(aplicado el 13-dic; `pap_gate` retirado 22-dic)* | 3 cristales `aether_crystal` y torre de vigilancia (brushes en el worldspawn) con foco `watchtower_spotlight` | `tools/fase3/gen_fase3_1.py` |
+| `000_Global/12_Cabina_PaP` *(22-dic)* | Cabina de Dirección de Carrera encima del Bar (`s 4..244, t 24..348, z 374..496`, ventanales abiertos con `clip_player` sin cristal para disparar, consola, monitores, radio, **reloj analógico 3D** `mc_prop_pap_clock_face` + aguja giratoria `mc_prop_pap_clock_hand`, sillas, 2 plafones LED `sf=68`), pad de enlace en Bar NO (`1934.8, -841.0, 222`), pad principal en `mc_bldg_box_west` (`296.3, -1001.3, 147` con rampas suaves), 3 paneles `p7_zm_der2_teleporter_control_panel`, `info_volume pap_cabin_zone` y prefab Pack-a-Punch | `tools/pap_cabin/gen_pap_cabin.py` + `gen_pap_clock.py` |
 | `000_Global/10_Fase3_Trampa_Trials` *(aplicado el 13-dic)* | Trampa eléctrica de la chicane (`chicane_trap_damage`, 2 paneles `chicane_trap_trigger`, 6 arcos `chicane_trap_arc`) + terminal de Desafíos (`montecalo_trial_terminal`) y zona "Control de curva" (`montecalo_trial_zone`) | `tools/fase3/gen_fase3_2.py` |
 | `000_Global/11_Fase3_Extraccion` *(aplicado el 13-dic)* | Helicóptero estrellado de brushes + luz de fuego `heli_wreck_fire_light`, radio `heli_exfil_trigger`, zona de aterrizaje (`heli_exfil_land` + `heli_exfil_zone` + 4 sacos), helicóptero de rescate `heli_exfil_rescue`/`_rotor` aparcado en el cielo y marcadores `montecalo_fx_marker` (sus FX los enciende `_zm_montecalo_carretera.gsc` desde el 16-dic: no hacen falta exploders) | `tools/fase3/gen_fase3_3.py` |
 | `000_Global/No Comp` (`hidden ignore`) | Actor `actor_zm_nuked_basic_01` del template (no se compila) | — |
@@ -123,6 +124,7 @@ Plano: `docs/img/fase2_zonas_final.png` (azul `start_zone`, naranja `recta_meta_
 | `curva_sur_zone` | Las curvas oeste y la banda sur (Juggernog) | 35 brushes |
 | `paddock_central_zone` | El centro: carpas, PaP, interruptor | 43 brushes; bajo el tablero del puente termina bajo la pendiente (`deck_z - 24`) |
 | `carretera_heli_zone` | Fuera de la valla norte (carretera y helicóptero) | 27 brushes |
+| `pap_cabin_zone` *(22-dic)* | Cabina de Dirección de Carrera (PaP) encima del Bar | 1 `info_volume` sin `target` (0 spawners), adyacente `always_on` a `start_zone` |
 
 Cada zona es **un** `info_volume` (`targetname` = zona, `script_noteworthy player_volume`, `target <zona>_spawners`) hecho de muchas cajas de 32 u. que siguen el área de la zona, desde suelo−64 hasta suelo+320.
 
@@ -153,7 +155,7 @@ Cada uno es un `trigger_use` (`targetname zombie_debris`, `zombie_cost`, `script
 | Speed Cola | `recta_meta_zone` | 180 -580 | **Reubicada 2026-12-16:** muro interior (lado Paddock) de la recta. |
 | **Stamin-Up** | `recta_meta_zone` | -1164 -268 | Prefab `vending_marathon_struct`. **Reubicada 2026-12-16:** muro norte de la recta, lado oeste. |
 | Double Tap 2 | `paddock_central_zone` | 100 -1492 | **Reubicada 2026-12-16:** muro sur del Paddock, al oeste del PaP. |
-| Pack-a-Punch | `paddock_central_zone` | 476 -1348 | Se queda en abierto: la compuerta de la Fase 3 necesita un anillo libre de 160 u. alrededor. |
+| Pack-a-Punch | `pap_cabin_zone` | 2082.71 -983.36 (z 374, yaw 348.16) | **Reubicado 2026-12-22:** dentro de la Cabina de Dirección de Carrera encima del Bar; accesible por teletransporte de doble enlace (carpa oeste ↔ Bar). Sin `pap_gate`. |
 | Interruptor de electricidad | `paddock_central_zone` | 644 -975 (z 167.5, yaw 348.5) | **Reubicado 2026-12-18:** dentro de `mc_bldg_box_east`, pegado a la pared interior norte (entre dos patas) mirando al pasillo. |
 | Caja misteriosa `start_chest` | `paddock_central_zone` | 684 -1324 | **Caja real** (`zbarrier_zmcore_MagicBox` + struct `treasure_chest_use`). El prefab de bloques de hormigón queda debajo. |
 | Caja `chest_curva` | `curva_sur_zone` | -1100 -1852 | Para cuando la caja se mueva / Fire Sale. |

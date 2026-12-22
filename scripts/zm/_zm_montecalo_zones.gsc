@@ -39,4 +39,8 @@ function zone_init()
 
 	// Puerta 8 (salida norte del Bar hacia la carretera general, 750 pts)
 	zm_zonemgr::add_adjacent_zone( "start_zone", "carretera_heli_zone", "enter_carretera_bar" );
+
+	// Cabina de Direccion de Carrera (PaP encima del Bar): sin spawners propios;
+	// adyacente always_on a start_zone para que los zombis se mantengan activos abajo.
+	zm_zonemgr::add_adjacent_zone( "start_zone", "pap_cabin_zone", "always_on" );
 }

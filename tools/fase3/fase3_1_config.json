@@ -18,12 +18,13 @@
     "note": "GDD Zona 2: torre de vigilancia con foco dinamico iluminando la pista. El foco mira hacia la semilla de la zona."
   },
   "pap_gate": {
+    "enabled": false,
     "mode": "ring",
     "half": 80,
     "height": 128,
     "sink": 136,
     "model": "p7_barricade_concrete_modular_01",
     "step": 96,
-    "note": "Anillo cuadrado alrededor del PaP en el Paddock Central: clip invisible + barreras de hormigon. Al cumplirse power_on + pap_unlocked se hunde 'sink' unidades en el suelo."
+    "note": "DESACTIVADO (2026-12-22): el Pack-a-Punch ahora esta en la Cabina de Direccion de Carrera encima del Bar, accesible via teletransporte de doble enlace estilo Kino der Toten (tools/pap_cabin/gen_pap_cabin.py)."
   }
 }

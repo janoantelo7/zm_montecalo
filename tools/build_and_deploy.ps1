@@ -160,6 +160,15 @@ $TextureGenerators = @(
             "mc_img_bridge_mesh_c.tif",
             "mc_img_bridge_gate_c.tif"
         )
+    },
+    @{
+        Name    = "Reloj Cabina PaP (gen_pap_clock.py)"
+        Script  = "tools\pap_cabin\gen_pap_clock.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_pap_clock_face_c.tif",
+            "mc_img_pap_clock_red_c.tif"
+        )
     }
 )
 

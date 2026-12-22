@@ -158,54 +158,57 @@ def main():
     marks.append((tx, ty, (255, 255, 255)))
     rep.append('torre de vigilancia -> %s (%s, %s), altura %s, foco mirando a %s grados' % (w['zone'], fm(tx), fm(ty), H, fm(look)))
 
-    # c) compuerta del PaP
-    g = CFG3['pap_gate']
-    px, py, pz = [float(v) for v in doc.get_kv(G_PAP, 'origin').split()]
-    pyaw = float(doc.get_kv(G_PAP, 'angles').split()[1])
-    clip_br = []
-    visuals = []
-    blocked = 0
-    if g.get('mode') == 'front_barricade':
-        # PaP yaw = frente + 180 -> frente = pyaw + 180
-        front_yaw = (pyaw + 180.0) % 360.0
-        fx, fy = math.cos(math.radians(front_yaw)), math.sin(math.radians(front_yaw))
-        rx, ry = -fy, fx
-        off = float(g.get('front_offset', 40))
-        hw = float(g.get('width', 96)) * 0.5
-        cx, cy = px + fx * off, py + fy * off
-        A = (cx - rx * hw, cy - ry * hw)
-        B = (cx + rx * hw, cy + ry * hw)
-        clip_br.append(brush(oriented_box(A, B, 8, pz - 16, pz + g['height']), 'clip', layer=LAYER))
-        L = math.hypot(B[0] - A[0], B[1] - A[1])
-        n = max(1, int(math.ceil(L / g['step'])))
-        yaw = yaw_of(B[0] - A[0], B[1] - A[1])
-        for k in range(n):
-            t = (k + .5) / n
-            visuals.append((A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, yaw))
-    else:
-        hh = g['half']
-        corners = [rot(px, py, pyaw, u * hh, v * hh) for (u, v) in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
-        for s in range(4):
-            A, B = corners[s], corners[(s + 1) % 4]
-            blocked += seg_blocked(grid, A, B)
-            clip_br.append(brush(oriented_box(A, B, 6, pz - 16, pz + g['height']), 'clip', layer=LAYER))
+    # c) compuerta del PaP (desactivable desde fase3_1_config.json cuando el PaP va en cabina por teletransporte)
+    g = CFG3.get('pap_gate', {})
+    if g.get('enabled', True):
+        px, py, pz = [float(v) for v in doc.get_kv(G_PAP, 'origin').split()]
+        pyaw = float(doc.get_kv(G_PAP, 'angles').split()[1])
+        clip_br = []
+        visuals = []
+        blocked = 0
+        if g.get('mode') == 'front_barricade':
+            # PaP yaw = frente + 180 -> frente = pyaw + 180
+            front_yaw = (pyaw + 180.0) % 360.0
+            fx, fy = math.cos(math.radians(front_yaw)), math.sin(math.radians(front_yaw))
+            rx, ry = -fy, fx
+            off = float(g.get('front_offset', 40))
+            hw = float(g.get('width', 96)) * 0.5
+            cx, cy = px + fx * off, py + fy * off
+            A = (cx - rx * hw, cy - ry * hw)
+            B = (cx + rx * hw, cy + ry * hw)
+            clip_br.append(brush(oriented_box(A, B, 8, pz - 16, pz + g['height']), 'clip', layer=LAYER))
             L = math.hypot(B[0] - A[0], B[1] - A[1])
             n = max(1, int(math.ceil(L / g['step'])))
             yaw = yaw_of(B[0] - A[0], B[1] - A[1])
             for k in range(n):
                 t = (k + .5) / n
                 visuals.append((A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, yaw))
-    vec = '0 0 %s' % fm(-g['sink'])
-    new += ent([('classname', 'script_brushmodel'), ('DYNAMICPATH', '1'), ('targetname', 'pap_gate'), ('script_vector', vec),
-                ('spawnflags', '1')], clip_br)
-    for (vx, vy, yaw) in visuals:
-        new += ent([('classname', 'script_model'), ('model', g['model']), ('targetname', 'pap_gate'), ('script_vector', vec),
-                    ('origin', '%s %s %s' % (fm(vx), fm(vy), fm(pz))), ('angles', '0 %s 0' % fm(yaw)),
-                    ('client_server', 'ServerSide'), ('modelscale', '1'), ('shadow_casting', '1')])
-    marks.append((px, py, (255, 200, 0)))
-    rep.append('compuerta PaP (%s): en (%s, %s), %d barreras, se hunde %s u.' % (g.get('mode', 'ring'), fm(px), fm(py), len(visuals), g['sink']))
-    if blocked:
-        rep.append('AVISO: el anillo del PaP pisa %d celdas ocupadas (carpa o barrera). Revisalo en Radiant o baja "half".' % blocked)
+        else:
+            hh = g['half']
+            corners = [rot(px, py, pyaw, u * hh, v * hh) for (u, v) in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+            for s in range(4):
+                A, B = corners[s], corners[(s + 1) % 4]
+                blocked += seg_blocked(grid, A, B)
+                clip_br.append(brush(oriented_box(A, B, 6, pz - 16, pz + g['height']), 'clip', layer=LAYER))
+                L = math.hypot(B[0] - A[0], B[1] - A[1])
+                n = max(1, int(math.ceil(L / g['step'])))
+                yaw = yaw_of(B[0] - A[0], B[1] - A[1])
+                for k in range(n):
+                    t = (k + .5) / n
+                    visuals.append((A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, yaw))
+        vec = '0 0 %s' % fm(-g['sink'])
+        new += ent([('classname', 'script_brushmodel'), ('DYNAMICPATH', '1'), ('targetname', 'pap_gate'), ('script_vector', vec),
+                    ('spawnflags', '1')], clip_br)
+        for (vx, vy, yaw) in visuals:
+            new += ent([('classname', 'script_model'), ('model', g['model']), ('targetname', 'pap_gate'), ('script_vector', vec),
+                        ('origin', '%s %s %s' % (fm(vx), fm(vy), fm(pz))), ('angles', '0 %s 0' % fm(yaw)),
+                        ('client_server', 'ServerSide'), ('modelscale', '1'), ('shadow_casting', '1')])
+        marks.append((px, py, (255, 200, 0)))
+        rep.append('compuerta PaP (%s): en (%s, %s), %d barreras, se hunde %s u.' % (g.get('mode', 'ring'), fm(px), fm(py), len(visuals), g['sink']))
+        if blocked:
+            rep.append('AVISO: el anillo del PaP pisa %d celdas ocupadas (carpa o barrera). Revisalo en Radiant o baja "half".' % blocked)
+    else:
+        rep.append('compuerta PaP: desactivada (PaP en Cabina de Direccion de Carrera via teletransporte)')
 
     new.append(E_ENTS)
     world.append(E_WORLD)
