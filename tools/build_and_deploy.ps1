@@ -58,7 +58,9 @@ param(
     [switch]$LaunchMenu,
     [string]$MapName = "zm_montecalo",
     [string]$ModToolsRoot = "",
-    [string]$GameRoot = ""
+    [string]$GameRoot = "",
+    [int]$SndConvertTimeoutSec = 180,
+    [int]$SndConvertRetries = 3
 )
 
 Set-StrictMode -Version Latest
@@ -164,7 +166,9 @@ $TextureGenerators = @(
 )
 
 # Registro de generadores procedurales de sonido .wav (sound_assets\<mapa>\).
-# Mismo criterio que las texturas: si faltan los .wav se regeneran antes de enlazar.
+# Se regeneran antes de enlazar si falta algun .wav o si el script generador (o sus
+# Args) ha cambiado desde la ultima vez: la huella queda en <Name del script>.stamp
+# junto a los .wav.
 $SoundAssetsDir = Join-Path $ModToolsRoot "sound_assets\$MapName"
 $SoundGenerators = @(
     @{
@@ -292,6 +296,48 @@ function Ensure-GeneratedTextures {
 # powershell.exe aparte con InvariantCulture (punto decimal) para que genere
 # usermaps\<mapa>\sound\zone\*.sz; el Linker reutiliza esos archivos aunque su
 # propia llamada a snd_convert vuelva a fallar. Verificado en el PC de Alvaro (20-dic-2026).
+# Lanza un proceso en la misma consola y lo mata si pasa de TimeoutSec.
+# Devuelve su codigo de salida, o $script:TimeoutExitCode si se ha colgado.
+$script:TimeoutExitCode = -999
+function Invoke-ProcessWithTimeout {
+    param(
+        [string]$FilePath,
+        [string[]]$Arguments,
+        [int]$TimeoutSec
+    )
+    $p = Start-Process -FilePath $FilePath -ArgumentList $Arguments -NoNewWindow -PassThru
+    $null = $p.Handle  # sin esto, ExitCode sale vacio con -PassThru
+    if (-not $p.WaitForExit($TimeoutSec * 1000)) {
+        try { Stop-Process -Id $p.Id -Force -ErrorAction Stop } catch { }
+        return $script:TimeoutExitCode
+    }
+    $p.WaitForExit()
+    return $p.ExitCode
+}
+
+# Mientras corre el Linker, mata cualquier snd_convert.exe suyo que lleve colgado
+# mas de TimeoutSec. Los .sz ya estan precompilados, asi que el Linker sigue sin el.
+function Invoke-LinkerWithWatchdog {
+    param(
+        [string]$Lang,
+        [int]$TimeoutSec
+    )
+    $p = Start-Process -FilePath $LinkerExe -ArgumentList @("-language", $Lang, "-modsource", $MapName) -NoNewWindow -PassThru
+    $null = $p.Handle
+    while (-not $p.WaitForExit(2000)) {
+        foreach ($snd in @(Get-Process -Name "snd_convert" -ErrorAction SilentlyContinue)) {
+            try {
+                if (((Get-Date) - $snd.StartTime).TotalSeconds -gt $TimeoutSec) {
+                    Write-Warn "snd_convert.exe del Linker colgado mas de $TimeoutSec s (PID $($snd.Id)); se cierra y el Linker usa los .sz precompilados."
+                    Stop-Process -Id $snd.Id -Force -ErrorAction Stop
+                }
+            } catch { }
+        }
+    }
+    $p.WaitForExit()
+    return $p.ExitCode
+}
+
 function Invoke-SoundPrebuild {
     $SndConvertExe = Join-Path $ModToolsRoot "sound\snd_convert.exe"
     $SndZoneDir = Join-Path $RepoRoot "sound\zone"
@@ -301,15 +347,38 @@ function Invoke-SoundPrebuild {
     }
     Write-Section "Precompilando sonido (snd_convert.exe con cultura invariante)"
 
-    # 2a. .wav procedurales que falten en sound_assets\<mapa>\
+    # 2a. .wav procedurales: regenerar si faltan o si el generador ha cambiado
     foreach ($gen in $SoundGenerators) {
+        $scriptFull = Join-Path $RepoRoot $gen.Script
+        if (-not (Test-PathSafe $scriptFull)) {
+            throw "No se encuentra el script generador de sonido: $scriptFull"
+        }
+        $stampPath = Join-Path $SoundAssetsDir ([System.IO.Path]::GetFileNameWithoutExtension($gen.Script) + ".stamp")
+        $wantStamp = (Get-NormalizedTextHash $scriptFull) + "|" + ($gen.Args -join " ")
+        $haveStamp = ""
+        if (Test-PathSafe $stampPath) {
+            $haveStamp = ([System.IO.File]::ReadAllText($stampPath)).Trim()
+        }
         $missing = @($gen.Outputs | Where-Object { -not (Test-PathSafe (Join-Path $SoundAssetsDir $_)) })
-        if ($missing.Count -eq 0) { continue }
-        Write-Host "Generando sonidos que faltan ($($gen.Name)): $($missing -join ', ')" -ForegroundColor Yellow
-        $code = Invoke-PythonWithNumpy -ScriptPath (Join-Path $RepoRoot $gen.Script) -ScriptArgs $gen.Args
+        if ($missing.Count -eq 0 -and $haveStamp -eq $wantStamp) {
+            Write-Ok "Sonidos al dia: $($gen.Name)"
+            continue
+        }
+        if ($missing.Count -gt 0) {
+            Write-Host "Generando sonidos que faltan ($($gen.Name)): $($missing -join ', ')" -ForegroundColor Yellow
+        } else {
+            Write-Host "El generador ha cambiado desde la ultima vez: regenerando $($gen.Name)" -ForegroundColor Yellow
+        }
+        $code = Invoke-PythonWithNumpy -ScriptPath $scriptFull -ScriptArgs $gen.Args
         if ($code -ne 0) {
             throw "El generador de sonido '$($gen.Script)' fallo con codigo $code"
         }
+        $stillMissing = @($gen.Outputs | Where-Object { -not (Test-PathSafe (Join-Path $SoundAssetsDir $_)) })
+        if ($stillMissing.Count -gt 0) {
+            throw "Tras ejecutar '$($gen.Script)' siguen faltando: $($stillMissing -join ', ')"
+        }
+        [System.IO.File]::WriteAllText($stampPath, $wantStamp)
+        Write-Ok "Sonidos regenerados: $($gen.Name)"
     }
 
     # 2b. CSV de alias propios del repo -> share\raw\sound\aliases\ (snd_convert solo lee de ahi)
@@ -356,16 +425,28 @@ exit 0
 "@
         $enc = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($child))
         $psExe = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-        & $psExe -NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc
-        $code = $LASTEXITCODE
-        if ($code -eq 99) {
-            # snd_convert compilado solo para 32 bits: reintentar con el PowerShell de 32 bits
-            $psExe = Join-Path $env:SystemRoot "SysWOW64\WindowsPowerShell\v1.0\powershell.exe"
-            & $psExe -NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc
-            $code = $LASTEXITCODE
+        # snd_convert a veces lanza un NullReferenceException o se queda colgado
+        # (visto por Jano, 21-dic): se corta a los $SndConvertTimeoutSec s y se reintenta.
+        $code = -1
+        for ($attempt = 1; $attempt -le $SndConvertRetries; $attempt++) {
+            $code = Invoke-ProcessWithTimeout -FilePath $psExe -Arguments @("-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", $enc) -TimeoutSec $SndConvertTimeoutSec
+            if ($code -eq 99) {
+                # snd_convert compilado solo para 32 bits: usar el PowerShell de 32 bits
+                $psExe = Join-Path $env:SystemRoot "SysWOW64\WindowsPowerShell\v1.0\powershell.exe"
+                $code = Invoke-ProcessWithTimeout -FilePath $psExe -Arguments @("-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", $enc) -TimeoutSec $SndConvertTimeoutSec
+            }
+            if ($code -eq 0) { break }
+            if ($attempt -lt $SndConvertRetries) {
+                if ($code -eq $script:TimeoutExitCode) {
+                    Write-Warn "snd_convert.exe ($pass) colgado mas de $SndConvertTimeoutSec s; reintento $($attempt + 1) de $SndConvertRetries."
+                } else {
+                    Write-Warn "snd_convert.exe ($pass) fallo con codigo $code; reintento $($attempt + 1) de $SndConvertRetries."
+                }
+                Start-Sleep -Seconds 3
+            }
         }
         if ($code -ne 0) {
-            throw "snd_convert.exe ($pass) fallo con codigo $code incluso con cultura invariante. Revisa sound\zoneconfig\$MapName.szc y los CSV de alias."
+            throw "snd_convert.exe ($pass) fallo $SndConvertRetries veces (ultimo codigo $code) incluso con cultura invariante. Revisa sound\zoneconfig\$MapName.szc y los CSV de alias."
         }
         Write-Ok "Sonido convertido ($pass)."
     }
@@ -719,9 +800,16 @@ if ($Link) {
     Invoke-SoundPrebuild
     foreach ($lang in $Languages) {
         Write-Host "--- Linker ($lang) ---" -ForegroundColor Cyan
-        & $LinkerExe -language $lang -modsource $MapName
-        $linkCode = $LASTEXITCODE
-        Test-LinkerErrorLogs -Lang $lang
+        $linkCode = Invoke-LinkerWithWatchdog -Lang $lang -TimeoutSec $SndConvertTimeoutSec
+        try {
+            Test-LinkerErrorLogs -Lang $lang
+        } catch {
+            # Fallo transitorio de snd_convert dentro del Linker: un reintento completo
+            Write-Warn "$($_.Exception.Message) Reintentando sonido + Linker ($lang) una vez."
+            Invoke-SoundPrebuild
+            $linkCode = Invoke-LinkerWithWatchdog -Lang $lang -TimeoutSec $SndConvertTimeoutSec
+            Test-LinkerErrorLogs -Lang $lang
+        }
         if ($linkCode -gt 0 -and ($linkCode % 1000) -eq 0) {
             Write-Warn "linker_modtools.exe ($lang) termino con avisos no fatales (codigo $linkCode, archivos .ff/.xpak generados)."
         } elseif ($linkCode -ne 0) {
