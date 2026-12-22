@@ -73,6 +73,7 @@ function private register_zone_display_names()
 	level.montecalo_zone_names[ "recta_meta_zone" ]      = "RECTA DE META";
 	level.montecalo_zone_names[ "paddock_central_zone" ] = "PADDOCK CENTRAL";
 	level.montecalo_zone_names[ "carretera_heli_zone" ]  = "CARRETERA";
+	level.montecalo_zone_names[ "pap_cabin_zone" ]       = "CABINA DE CONTROL";
 }
 
 function get_zone_display_name( str_zone )
@@ -349,8 +350,36 @@ function private objective_hud_think()
 
 		if ( b_power )
 		{
-			str_text = "Pack-a-Punch disponible";
-			v_color = ( 0.22, 0.92, 0.72 );
+			str_tp = "";
+			if ( isdefined( level.montecalo_tp_state ) )
+			{
+				str_tp = level.montecalo_tp_state;
+			}
+			if ( str_tp == "ready" )
+			{
+				str_text = "PaP: Listo (carpa oeste)";
+				v_color = ( 0.22, 0.92, 0.72 );
+			}
+			else if ( str_tp == "linking" )
+			{
+				str_text = "PaP: Activa el receptor del Bar";
+				v_color = ( 0.98, 0.82, 0.22 );
+			}
+			else if ( str_tp == "in_cabin" )
+			{
+				str_text = "PaP: En Cabina de Control";
+				v_color = ( 0.45, 0.88, 1.0 );
+			}
+			else if ( str_tp == "cooldown" )
+			{
+				str_text = "PaP: Enfriandose...";
+				v_color = ( 0.92, 0.48, 0.30 );
+			}
+			else
+			{
+				str_text = "PaP: Enlaza carpa oeste y Bar";
+				v_color = ( 0.22, 0.92, 0.72 );
+			}
 		}
 		else
 		{

@@ -14,7 +14,6 @@ function init()
 {
 	level thread init_bridge_gate_hints();
 	level thread watch_power_events();
-	level thread watch_pap_gate();
 	level thread watch_bridge_gate();
 }
 

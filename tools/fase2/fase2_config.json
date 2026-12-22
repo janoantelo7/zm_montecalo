@@ -48,7 +48,7 @@
     "{857BDCD7-4531-4F22-9810-7BAFA84FDF40}": {"name": "juggernog", "zone": "curva_sur_zone", "target": [-1600, -2270], "wall": true, "note": "fondo sur de la curva (rincon tipo Kino)"},
     "{3EEF199B-E31C-4B4E-AEE5-4CA29115A060}": {"name": "speed_cola", "zone": "recta_meta_zone", "target": [300, -640], "wall": true, "note": "muro interior (lado Paddock) de la recta"},
     "{B312D909-A6A6-4351-8775-370135DD09A2}": {"name": "double_tap2", "zone": "paddock_central_zone", "target": [60, -1450], "wall": true, "note": "muro sur del Paddock, al oeste del PaP"},
-    "{1127C9B4-8853-4BC7-A81D-DD7CB0A50EBB}": {"name": "pack_a_punch", "zone": "paddock_central_zone", "target": [480, -1350], "yaw_off": 180},
+    "{1127C9B4-8853-4BC7-A81D-DD7CB0A50EBB}": {"name": "pack_a_punch", "zone": "pap_cabin_zone", "target": [2083, -983], "fixed_pos": [2082.71, -983.36, 374.0], "fixed_yaw": 348.16, "note": "Cabina de Direccion de Carrera encima del Bar (teletransporte doble enlace estilo Kino)"},
     "new_staminup": {"name": "stamin_up", "zone": "recta_meta_zone", "target": [-1200, -290], "wall": true, "note": "muro norte de la recta, lado oeste", "prefab": "_prefabs/zm/zm_core/vending_marathon_struct.map"}
   },
   "chests": [

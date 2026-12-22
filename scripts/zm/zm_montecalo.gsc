@@ -56,6 +56,7 @@
 #using scripts\zm\_zm_montecalo_zones;
 #using scripts\zm\_zm_montecalo_crystals;
 #using scripts\zm\_zm_montecalo_power;
+#using scripts\zm\_zm_montecalo_teleporter;
 #using scripts\zm\_zm_montecalo_traps;
 #using scripts\zm\_zm_montecalo_ending;
 #using scripts\zm\_zm_montecalo_carretera;
@@ -95,6 +96,7 @@ function main()
 	zm_montecalo_kart_boss::init();    // Mini-jefe "El Piloto" (zombi en kart), tras rounds
 	zm_montecalo_crystals::init();
 	zm_montecalo_power::init();
+	zm_montecalo_teleporter::init();
 	zm_montecalo_traps::init();
 	zm_montecalo_ending::init();
 	zm_montecalo_carretera::init();   // Zona 5: FX del estrellado, fuego y aviso de la puerta 6
