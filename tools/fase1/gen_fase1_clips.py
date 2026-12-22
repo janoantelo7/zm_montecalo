@@ -261,12 +261,21 @@ def brush_text(idx, label, pts, z0, z1):
     return '\n'.join(['// fase1_clip %d (%s)' % (idx, label), '{', ' guid "%s"' % guid, ' layer "%s"' % LAYER] + faces + ['}'])
 
 
+def clip_material_for(label):
+    """Material tool de Radiant para el brush: pasarela metalica en el suelo del puente y metal en barandillas/pilar."""
+    if label in ('puente_rampa_oeste', 'puente_tablero', 'puente_rampa_este'):
+        return 'metal_clip_catwalk'
+    if label in ('puente_barandilla', 'puente_pilar_central'):
+        return 'metal_clip'
+    return 'clip'
+
+
 def poly_brush_text(idx, label, verts):
     """Brush convexo a partir de sus 8 vertices (prisma con techo inclinado).
     verts: 4 de abajo + 4 de arriba, mismo orden en planta. Cada cara se escribe
     con 3 puntos cuyo (p2-p1)x(p3-p1) apunta HACIA DENTRO (convencion del .map)."""
     guid = '{F1C1%04X-F5B1-11F1-9084-50BBB5EE4073}' % idx
-    s = 'clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0'
+    s = '%s 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0' % clip_material_for(label)
     b = verts[:4]; tp = verts[4:]
     cen = [sum(p[k] for p in verts) / 8.0 for k in range(3)]
     quads = [b, tp] + [[b[k], b[(k+1) % 4], tp[(k+1) % 4], tp[k]] for k in range(4)]
