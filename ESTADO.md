@@ -12,9 +12,9 @@
 - **Fase 2, Fase 3 y entorno (`06–11`, `03_Barreras`, `04_Entorno_Nativo`):** 5 zonas + `pap_cabin_zone`, 7 puertas comprables (1–6 y 8), 3 barricadas sur, perks en paredes, 17 farolas cálidas + 5 focos + 2 focos de puente, carretera NO, valla de madera, karts, Cristales, torre, trampa chicane, Trials, extracción y pantalla de carga `.mkv`.
 
 ## Qué falta / siguiente paso
-- **Re-iluminar y probar `feat/pap-cabina-teletransporte`:** BSP + NavMesh (`136.028` tris) ya compilados. Falta ejecutar `radiant_modtools.exe -ledSilent +low +localprobes` desde `BO3_ROOT\bin` (pulsar **No**), comprobar fecha del `.led`, enlazar con `build_and_deploy.ps1 -Link -Deploy` y probar in-game: vistas panorámicas desde la cabina, enlace doble (carpa oeste → Bar → viaje → regreso/salida rápida), orientación de los 3 paneles `p7_zm_der2_teleporter_control_panel` y PaP.
-- **Rama actual:** `feat/pap-cabina-teletransporte` creada sobre `feat/sonido-metalico-puente` (`51a12fd`, ya mergeado en PR #50). Hacer `git fetch` y `git merge origin/main` (con `ssh-agent` activo) antes de abrir PR.
-- **Mini-jefe "El Piloto" (`feature/mini-boss-kart` + `feature/motor-kart-boss`, mergeado en `main`).**
+- **Sonido del mapa (`main` + `fix/reintento-sonido-link`):** `-Link` precompila el sonido con cultura invariante y reintenta `snd_convert` (3 veces, 180 s máx.), regenerando los WAV del kart cuando cambia `gen_kart_engine.py`. Desde el Launcher, mantener el separador decimal en `.`.
+- **Cabina PaP (`feat/pap-cabina-teletransporte`, PR #51, probado in-game):** listos ventanales abiertos (`clip_player`), enlace doble sin temporizador y reloj físico 3D con aguja giratoria y tictac. Pendiente opcional: sustituir los 2 portapapeles `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
+- **Mini-jefe "El Piloto" (`feature/mini-boss-kart` + `feature/motor-kart-boss`, en `main`):** zombi en `mc_prop_kart_destroyed` con cabeza/brazos y sonido de motor 2T.
 - **Probar en partida completa** las mecánicas de Fase 3 y definir los pasos finales del Easter Egg.
 
 ## Reglas de ahorro de contexto para este repo
