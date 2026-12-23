@@ -12,6 +12,7 @@ iwmap 4
 "000_Global/05_Interior_Bar" flags 
 "000_Global/12_Cabina_PaP" flags 
 "000_Global/07_Iluminacion" flags 
+"000_Global/13_Kartodromo" flags 
 "000_Global/08_Volumenes_Tecnicos" flags hidden 
 "000_Global/06_Fase2_Zonas" flags hidden 
 "000_Global/10_Fase3_Trampa_Trials" flags 
@@ -111337,73 +111338,9 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // === END_AUTO_MONTECALO_FASE2_SEALS ===
 // === BEGIN_AUTO_MONTECALO_FASE3_1_WORLD ===
-// fase3_torre pata
-{
- guid "{F3E10004-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/09_Fase3_Mecanicas"
- ( -1892 -1564 7 ) ( -1884 -1564 7 ) ( -1884 -1556 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1892 -1564 271 ) ( -1884 -1556 271 ) ( -1884 -1564 271 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1892 -1564 7 ) ( -1884 -1564 271 ) ( -1884 -1564 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1884 -1564 7 ) ( -1884 -1556 271 ) ( -1884 -1556 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1884 -1556 7 ) ( -1892 -1556 271 ) ( -1892 -1556 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1892 -1556 7 ) ( -1892 -1564 271 ) ( -1892 -1564 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// fase3_torre pata
-{
- guid "{F3E10005-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/09_Fase3_Mecanicas"
- ( -1892 -1652 7 ) ( -1884 -1652 7 ) ( -1884 -1644 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1892 -1652 271 ) ( -1884 -1644 271 ) ( -1884 -1652 271 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1892 -1652 7 ) ( -1884 -1652 271 ) ( -1884 -1652 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1884 -1652 7 ) ( -1884 -1644 271 ) ( -1884 -1644 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1884 -1644 7 ) ( -1892 -1644 271 ) ( -1892 -1644 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1892 -1644 7 ) ( -1892 -1652 271 ) ( -1892 -1652 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// fase3_torre pata
-{
- guid "{F3E10006-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/09_Fase3_Mecanicas"
- ( -1980 -1564 7 ) ( -1972 -1564 7 ) ( -1972 -1556 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1564 271 ) ( -1972 -1556 271 ) ( -1972 -1564 271 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1564 7 ) ( -1972 -1564 271 ) ( -1972 -1564 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1972 -1564 7 ) ( -1972 -1556 271 ) ( -1972 -1556 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1972 -1556 7 ) ( -1980 -1556 271 ) ( -1980 -1556 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1556 7 ) ( -1980 -1564 271 ) ( -1980 -1564 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// fase3_torre pata
-{
- guid "{F3E10007-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/09_Fase3_Mecanicas"
- ( -1980 -1652 7 ) ( -1972 -1652 7 ) ( -1972 -1644 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1652 271 ) ( -1972 -1644 271 ) ( -1972 -1652 271 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1652 7 ) ( -1972 -1652 271 ) ( -1972 -1652 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1972 -1652 7 ) ( -1972 -1644 271 ) ( -1972 -1644 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1972 -1644 7 ) ( -1980 -1644 271 ) ( -1980 -1644 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1644 7 ) ( -1980 -1652 271 ) ( -1980 -1652 7 ) core_wood_dark 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// fase3_torre plataforma
-{
- guid "{F3E10008-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/09_Fase3_Mecanicas"
- ( -1980 -1652 271 ) ( -1884 -1652 271 ) ( -1884 -1556 271 ) t7_metal_corrugated_01 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1652 279 ) ( -1884 -1556 279 ) ( -1884 -1652 279 ) t7_metal_corrugated_01 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1652 271 ) ( -1884 -1652 279 ) ( -1884 -1652 271 ) t7_metal_corrugated_01 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1884 -1652 271 ) ( -1884 -1556 279 ) ( -1884 -1556 271 ) t7_metal_corrugated_01 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1884 -1556 271 ) ( -1980 -1556 279 ) ( -1980 -1556 271 ) t7_metal_corrugated_01 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1980 -1556 271 ) ( -1980 -1652 279 ) ( -1980 -1652 271 ) t7_metal_corrugated_01 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// fase3_torre clip
-{
- guid "{F3E10009-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/09_Fase3_Mecanicas"
- ( -1984 -1656 7 ) ( -1880 -1656 7 ) ( -1880 -1552 7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1984 -1656 271 ) ( -1880 -1552 271 ) ( -1880 -1656 271 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1984 -1656 7 ) ( -1880 -1656 271 ) ( -1880 -1656 7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1880 -1656 7 ) ( -1880 -1552 271 ) ( -1880 -1552 7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1880 -1552 7 ) ( -1984 -1552 271 ) ( -1984 -1552 7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1984 -1552 7 ) ( -1984 -1656 271 ) ( -1984 -1656 7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
 // === END_AUTO_MONTECALO_FASE3_1_WORLD ===
+// === BEGIN_AUTO_MONTECALO_CIRCUIT_PROPS_WORLD ===
+// === END_AUTO_MONTECALO_CIRCUIT_PROPS_WORLD ===
 }
 // entity 1
 {
@@ -123334,62 +123271,6 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "84"
 }
 // === END_AUTO_MONTECALO_LIGHTS ===
-// === BEGIN_AUTO_MONTECALO_FASE3_1_ENTS ===
-{
-guid "{F3E10001-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/09_Fase3_Mecanicas"
-"classname" "script_model"
-"model" "p7_sin_rock_park_01_cluster_a"
-"targetname" "aether_crystal"
-"script_int" "100"
-"script_count" "1"
-"origin" "-900 -2004 11.37"
-"angles" "0 284.62 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-"shadow_casting" "1"
-}
-{
-guid "{F3E10002-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/09_Fase3_Mecanicas"
-"classname" "script_model"
-"model" "p7_sin_rock_park_01_cluster_a"
-"targetname" "aether_crystal"
-"script_int" "100"
-"script_count" "2"
-"origin" "-1868 -1140 54.46"
-"angles" "0 297.55 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-"shadow_casting" "1"
-}
-{
-guid "{F3E10003-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/09_Fase3_Mecanicas"
-"classname" "script_model"
-"model" "p7_sin_rock_park_01_cluster_a"
-"targetname" "aether_crystal"
-"script_int" "100"
-"script_count" "3"
-"origin" "-804 -428 142.36"
-"angles" "0 90 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-"shadow_casting" "1"
-}
-{
-guid "{F3E1000A-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/09_Fase3_Mecanicas"
-"classname" "script_model"
-"model" "p7_zm_der_light_spot_housing"
-"targetname" "watchtower_spotlight"
-"origin" "-1932 -1604 279"
-"angles" "25 42.01 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-"shadow_casting" "1"
-}
-// === END_AUTO_MONTECALO_FASE3_1_ENTS ===
 // === BEGIN_AUTO_MONTECALO_PAP_CABIN_ENTS ===
 // entity 604
 {
@@ -123884,3 +123765,133 @@ layer "000_Global/12_Cabina_PaP"
 "spawnflags" "68"
 }
 // === END_AUTO_MONTECALO_PAP_CABIN_ENTS ===
+// === BEGIN_AUTO_MONTECALO_FASE3_1_ENTS ===
+{
+guid "{F3E10001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/09_Fase3_Mecanicas"
+"classname" "script_model"
+"model" "p7_sin_rock_park_01_cluster_a"
+"targetname" "aether_crystal"
+"script_int" "100"
+"script_count" "1"
+"origin" "-900 -2004 11.37"
+"angles" "0 284.62 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+"shadow_casting" "1"
+}
+{
+guid "{F3E10002-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/09_Fase3_Mecanicas"
+"classname" "script_model"
+"model" "p7_sin_rock_park_01_cluster_a"
+"targetname" "aether_crystal"
+"script_int" "100"
+"script_count" "2"
+"origin" "-1868 -1140 54.46"
+"angles" "0 297.55 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+"shadow_casting" "1"
+}
+{
+guid "{F3E10003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/09_Fase3_Mecanicas"
+"classname" "script_model"
+"model" "p7_sin_rock_park_01_cluster_a"
+"targetname" "aether_crystal"
+"script_int" "100"
+"script_count" "3"
+"origin" "-804 -428 142.36"
+"angles" "0 90 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+"shadow_casting" "1"
+}
+// === END_AUTO_MONTECALO_FASE3_1_ENTS ===
+// === BEGIN_AUTO_MONTECALO_CIRCUIT_PROPS_ENTS ===
+{
+guid "{C1DC0001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_sign_ad_banner_01"
+"origin" "745.5 -454.3 216.3"
+"angles" "0 258.56 5.64"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{C1DC0002-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_sign_ad_banner_02"
+"origin" "-31.6 -298.5 181.5"
+"angles" "0 258.35 1.41"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{C1DC0003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_sign_ad_banner_03"
+"origin" "-839.3 -176.4 164.9"
+"angles" "0 265.67 2.26"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{C1DC0004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_sign_ad_banner_04"
+"origin" "295.5 -2014.8 124.2"
+"angles" "0 105.4 -5.26"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{C1DC0005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_sign_ad_banner_05"
+"origin" "-959.4 -2315.5 15.3"
+"angles" "0 102.37 -1.26"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{C1DC0006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_sign_ad_banner_06"
+"origin" "-2035.1 -1428.1 31.5"
+"angles" "0 353.76 -1.44"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// === END_AUTO_MONTECALO_CIRCUIT_PROPS_ENTS ===
