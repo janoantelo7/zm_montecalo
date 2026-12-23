@@ -11,8 +11,7 @@ Todo va en la capa nueva `000_Global/09_Fase3_Mecanicas`, así se puede ocultar 
 | Cristal 1 | Curva Sur, esquina sureste (≈ -900, -1996) | `script_model`, `targetname aether_crystal`, `script_count 1` |
 | Cristal 2 | Curva Sur, en las barreras del oeste (≈ -1868, -1140) | ídem, `script_count 2` |
 | Cristal 3 | Recta (≈ -804, -428) | ídem, `script_count 3` |
-| Torre de vigilancia *(modelo propio desde el 22-dic)* | Curva Sur, oeste (≈ -1932, -1604) | `misc_model` `mc_mech_watchtower` (plataforma a 254 u.) y un clip alrededor |
-| Foco | En la peana de la torre, mirando a la pista | `script_model` `mc_mech_watchtower_lamp`, `targetname watchtower_spotlight` (con `power_on` pasa a `mc_mech_watchtower_lamp_on`) |
+| Torre de vigilancia y su foco *(retirados el 23-dic, PR 52)* | — | No se colocan: `watchtower.enabled` es `false` en `fase3_1_config.json` |
 | Compuerta del PaP | Anillo de 160 × 160 u. alrededor del Pack-a-Punch | `script_brushmodel` de clip (`DYNAMICPATH 1`) + 8 barreras de hormigón, todo `targetname pap_gate`, `script_vector 0 0 -136` |
 
 **Número de cristales: 3** (decidido por Álvaro el 13-dic).
@@ -54,7 +53,7 @@ Se puede repetir las veces que haga falta: borra lo que puso la vez anterior y l
 
 1. Abre el `.map`. En la ventana de capas aparece `000_Global/09_Fase3_Mecanicas`.
 2. Comprueba a ojo que los cristales no quedan enterrados ni flotando. Si hace falta, sube o baja `z_off` del cristal en el config y vuelve a ejecutar el script.
-3. Comprueba que el foco queda encima de la torre y mira hacia la pista.
+3. Comprueba que ya no hay torre de vigilancia ni foco en la Curva Sur (retirados el 23-dic).
 4. *(Opcional)* Efecto al romper cada cristal: coloca un exploder de Radiant en la posición de cada cristal, con nombre `fx_montecalo_crystal_break_1`, `_2` y `_3`. Si no lo pones, no pasa nada.
 
 ## Compilar (PC de Álvaro)

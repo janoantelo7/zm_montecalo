@@ -1,5 +1,5 @@
 {
-  "_nota": "Lonas y flechas de curva del kartodromo (22-dic-2026). Las torres de focos y los carteles de zona se quitaron el 23-dic tras la prueba de Jano (PR 52): los modelos siguen en el repo, sin colocar. Los modelos salen de tools/blender/gen_circuit_props.py y este archivo dice donde van; lo lee place_circuit_props.py. Unidades de Radiant. Si falta z, la pieza se apoya en el suelo. yaw = hacia donde mira la cara (+X del modelo); roll inclina la lona con la valla.",
+  "_nota": "Lonas del kartodromo (22-dic-2026). Las torres de focos, los carteles de zona y las flechas de curva se quitaron el 23-dic tras la prueba de Jano (PR 52): los modelos siguen en el repo, sin colocar. Los modelos salen de tools/blender/gen_circuit_props.py y este archivo dice donde van; lo lee place_circuit_props.py. Unidades de Radiant. Si falta z, la pieza se apoya en el suelo. yaw = hacia donde mira la cara (+X del modelo); roll inclina la lona con la valla.",
   "layer": "000_Global/13_Kartodromo",
   "towers": [],
   "tower_clip": {"half": 18, "height": 150},
@@ -11,9 +11,6 @@
     {"model": "mc_sign_ad_banner_03", "xyz": [-839.3, -176.4, 164.9], "yaw": 265.67, "roll": 2.26, "note": "Grupo 935: valla norte, final de la Recta"},
     {"model": "mc_sign_ad_banner_04", "xyz": [295.5, -2014.8, 124.2], "yaw": 105.4, "roll": -5.26, "note": "Karting Montecalo: valla sur, entre la salida y la Curva Sur"},
     {"model": "mc_sign_ad_banner_05", "xyz": [-959.4, -2315.5, 15.3], "yaw": 102.37, "roll": -1.26, "note": "Taller El Piloto: valla sur, Curva Sur"},
-    {"model": "mc_sign_ad_banner_06", "xyz": [-2035.1, -1428.1, 31.5], "yaw": 353.76, "roll": -1.44, "note": "Eter Cola: valla oeste, Curva Sur"},
-    {"model": "mc_sign_chevron_yellow", "xy": [-1884, -556], "yaw": 352, "note": "final de la Recta: la pista gira a la izquierda"},
-    {"model": "mc_sign_chevron_red", "xy": [-1764, -2420], "yaw": 81, "note": "esquina suroeste de la Curva Sur"},
-    {"model": "mc_sign_chevron_yellow", "xy": [-132, -1284], "yaw": 166, "note": "horquilla junto al Paddock"}
+    {"model": "mc_sign_ad_banner_06", "xyz": [-2035.1, -1428.1, 31.5], "yaw": 353.76, "roll": -1.44, "note": "Eter Cola: valla oeste, Curva Sur"}
   ]
 }

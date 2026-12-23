@@ -4,11 +4,6 @@
 
 #insert scripts\shared\shared.gsh;
 
-// Foco de la torre de vigilancia encendido (el del .map es mc_mech_watchtower_lamp, apagado)
-#define SPOTLIGHT_MODEL_ON "mc_mech_watchtower_lamp_on"
-
-#precache( "model", "mc_mech_watchtower_lamp_on" );
-
 #namespace zm_montecalo_power;
 
 //*****************************************************************************
@@ -32,10 +27,6 @@ function private watch_power_events()
 	{
 		foreach ( e_light in a_spotlights )
 		{
-			if ( e_light.model == "mc_mech_watchtower_lamp" )
-			{
-				e_light SetModel( SPOTLIGHT_MODEL_ON );
-			}
 			e_light thread spotlight_sweep_think();
 		}
 	}

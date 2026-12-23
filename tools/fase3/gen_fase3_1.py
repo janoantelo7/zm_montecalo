@@ -136,26 +136,29 @@ def main():
         marks.append((x, y, (170, 60, 255)))
         rep.append('cristal %s -> %s (%s, %s, z %s), exploder fx_montecalo_crystal_break_%d' % (c['label'], c['zone'], fm(x), fm(y), fm(z), k + 1))
 
-    # b) torre de vigilancia + foco
+    # b) torre de vigilancia + foco (desactivable desde fase3_1_config.json)
     w = CFG3['watchtower']
-    hf, ch, H = w['half'], w['clip_half'], w['height']
-    ok = G2.free_spots(grid, masks[w['zone']], hf + 24)
-    tx, ty = G2.nearest_cell(ok, *w['target'])
-    tz = G2.zgr(grid, tx, ty)
-    sx, sy = ZL.CFG['seeds'][w['zone']]
-    look = yaw_of(sx - tx, sy - ty)
-    # el modelo no tiene colision propia: la da este clip, girado igual que la torre
-    world += brush(oriented_box(rot(tx, ty, look, -ch, 0), rot(tx, ty, look, ch, 0), ch, tz - 24, tz + H), 'clip', layer=LAYER,
-                   comment='fase3_torre clip')
-    new += ent([('classname', 'misc_model'), ('model', w['model']), ('origin', '%s %s %s' % (fm(tx), fm(ty), fm(tz))),
-                ('angles', '0 %s 0' % fm(look)), ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'),
-                ('lightingstate4', '1'), ('modelscale', '1'), ('static', '1')])
-    px, py = rot(tx, ty, look, *w['spotlight_offset'][:2])
-    new += ent([('classname', 'script_model'), ('model', w['spotlight_model']), ('targetname', 'watchtower_spotlight'),
-                ('origin', '%s %s %s' % (fm(px), fm(py), fm(tz + w['spotlight_offset'][2]))), ('angles', '%s %s 0' % (fm(w['spotlight_pitch']), fm(look))),
-                ('client_server', 'ServerSide'), ('modelscale', '1'), ('shadow_casting', '1')])
-    marks.append((tx, ty, (255, 255, 255)))
-    rep.append('torre de vigilancia -> %s (%s, %s), altura %s, foco mirando a %s grados' % (w['zone'], fm(tx), fm(ty), H, fm(look)))
+    if w.get('enabled', True):
+        hf, ch, H = w['half'], w['clip_half'], w['height']
+        ok = G2.free_spots(grid, masks[w['zone']], hf + 24)
+        tx, ty = G2.nearest_cell(ok, *w['target'])
+        tz = G2.zgr(grid, tx, ty)
+        sx, sy = ZL.CFG['seeds'][w['zone']]
+        look = yaw_of(sx - tx, sy - ty)
+        # el modelo no tiene colision propia: la da este clip, girado igual que la torre
+        world += brush(oriented_box(rot(tx, ty, look, -ch, 0), rot(tx, ty, look, ch, 0), ch, tz - 24, tz + H), 'clip', layer=LAYER,
+                       comment='fase3_torre clip')
+        new += ent([('classname', 'misc_model'), ('model', w['model']), ('origin', '%s %s %s' % (fm(tx), fm(ty), fm(tz))),
+                    ('angles', '0 %s 0' % fm(look)), ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'),
+                    ('lightingstate4', '1'), ('modelscale', '1'), ('static', '1')])
+        px, py = rot(tx, ty, look, *w['spotlight_offset'][:2])
+        new += ent([('classname', 'script_model'), ('model', w['spotlight_model']), ('targetname', 'watchtower_spotlight'),
+                    ('origin', '%s %s %s' % (fm(px), fm(py), fm(tz + w['spotlight_offset'][2]))), ('angles', '%s %s 0' % (fm(w['spotlight_pitch']), fm(look))),
+                    ('client_server', 'ServerSide'), ('modelscale', '1'), ('shadow_casting', '1')])
+        marks.append((tx, ty, (255, 255, 255)))
+        rep.append('torre de vigilancia -> %s (%s, %s), altura %s, foco mirando a %s grados' % (w['zone'], fm(tx), fm(ty), H, fm(look)))
+    else:
+        rep.append('torre de vigilancia: desactivada en fase3_1_config.json')
 
     # c) compuerta del PaP (desactivable desde fase3_1_config.json cuando el PaP va en cabina por teletransporte)
     g = CFG3.get('pap_gate', {})

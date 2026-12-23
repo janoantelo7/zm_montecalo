@@ -47,11 +47,9 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
   * **Cartel "Karting MonteCalo - Vimianzo, A Coruña":** el cartel enmarcado junto a la valla sureste vuelve a mostrar su lona por las dos caras (antes solo se veían el marco y los postes).
   * Detalle técnico (capas, coordenadas, scripts): `docs/ESTADO_MAPA_RADIANT.md` §1 (Bar y pianos) y §8 (cartel); qué comprobar en Radiant: `RADIANT_CHECKLIST.md` §10b.
 
-* **Lonas, flechas y torre de vigilancia del kartódromo (22-dic-2026, modelos de Álvaro; retocado el 23-dic tras la prueba de Jano):** modelos propios de aspecto oxidado y abandonado.
-  * **Torre de vigilancia** de la Zona 2: tubo, tablones y chapa, con un foco que se enciende y barre la pista al activar la electricidad.
+* **Lonas del kartódromo (22-dic-2026, modelos de Álvaro; retocado el 23-dic tras la prueba de Jano):** modelos propios de aspecto oxidado y abandonado.
   * **Lonas de publicidad** en las vallas: Bar Montecalo, Neumáticos Costa da Morte, Grupo 935, Karting Montecalo, Taller El Piloto y Éter Cola.
-  * **Flechas de curva** amarillas y rojas en tres giros de la pista.
-  * Las torres de focos y los carteles de zona se quitaron el 23-dic tras la prueba de Jano (PR 52); sus modelos siguen en el repo, sin colocar.
+  * Las torres de focos, los carteles de zona, las flechas de curva y la torre de vigilancia se quitaron el 23-dic tras las pruebas de Jano (PR 52); sus modelos siguen en el repo, sin colocar.
   * La línea de meta ya estaba en el mapa (va con los pianos).
 
 ### Zona 1: Curva Sur (Zona de Spawn)
@@ -63,7 +61,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
-* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista, cristales púrpuras incrustados en las barreras.
+* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista (retirada del mapa el 23-dic, PR 52), cristales púrpuras incrustados en las barreras.
 * **Equipamiento:** **Juggernog** (contra el muro del fondo sur de la curva, en un rincón tipo Kino), armas de pared (Subfusil / Rifle de asalto).
 
 ### Zona 3: Recta Principal y Boxes (Este)

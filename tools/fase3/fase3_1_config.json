@@ -8,6 +8,7 @@
     {"label": "3", "zone": "recta_meta_zone", "target": [-800, -400], "hp": 100, "z_off": 24, "note": "obliga a abrir tambien la Recta para llegar al PaP"}
   ],
   "watchtower": {
+    "enabled": false,
     "zone": "curva_sur_zone",
     "target": [-1950, -1600],
     "model": "mc_mech_watchtower",
@@ -17,7 +18,7 @@
     "spotlight_offset": [34, 0, 319],
     "spotlight_model": "mc_mech_watchtower_lamp",
     "spotlight_pitch": 20,
-    "note": "GDD Zona 2: torre de vigilancia con foco dinamico iluminando la pista. La torre (+X del modelo) y el foco miran hacia la semilla de la zona. half = hueco que busca; clip_half = clip real; spotlight_offset = peana del foco en el modelo."
+    "note": "DESACTIVADA (2026-12-23, PR 52): retirada del mapa tras la prueba de Jano; el modelo sigue en el repo. GDD Zona 2: torre de vigilancia con foco dinamico iluminando la pista. La torre (+X del modelo) y el foco miran hacia la semilla de la zona. half = hueco que busca; clip_half = clip real; spotlight_offset = peana del foco en el modelo."
   },
   "pap_gate": {
     "enabled": false,
