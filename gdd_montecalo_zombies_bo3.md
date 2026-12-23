@@ -47,11 +47,11 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
   * **Cartel "Karting MonteCalo - Vimianzo, A Coruña":** el cartel enmarcado junto a la valla sureste vuelve a mostrar su lona por las dos caras (antes solo se veían el marco y los postes).
   * Detalle técnico (capas, coordenadas, scripts): `docs/ESTADO_MAPA_RADIANT.md` §1 (Bar y pianos) y §8 (cartel); qué comprobar en Radiant: `RADIANT_CHECKLIST.md` §10b.
 
-* **Torres y carteles del kartódromo (22-dic-2026, modelos de Álvaro, pendientes de prueba in-game):** modelos propios de aspecto oxidado y abandonado.
-  * **Torres de focos:** 3 torres de ~13 m. Dos siguen encendidas (césped entre la Recta y la Curva Sur, e isla interior de la Curva Sur); la tercera está doblada y apagada junto a la salida.
+* **Lonas, flechas y torre de vigilancia del kartódromo (22-dic-2026, modelos de Álvaro; retocado el 23-dic tras la prueba de Jano):** modelos propios de aspecto oxidado y abandonado.
   * **Torre de vigilancia** de la Zona 2: tubo, tablones y chapa, con un foco que se enciende y barre la pista al activar la electricidad.
   * **Lonas de publicidad** en las vallas: Bar Montecalo, Neumáticos Costa da Morte, Grupo 935, Karting Montecalo, Taller El Piloto y Éter Cola.
-  * **Carteles de zona** con flecha junto a las puertas (META, PADDOCK, BOXES, CARRETERA) y **flechas de curva** amarillas y rojas, para orientarse sin mirar un mapa.
+  * **Flechas de curva** amarillas y rojas en tres giros de la pista.
+  * Las torres de focos y los carteles de zona se quitaron el 23-dic tras la prueba de Jano (PR 52); sus modelos siguen en el repo, sin colocar.
   * La línea de meta ya estaba en el mapa (va con los pianos).
 
 ### Zona 1: Curva Sur (Zona de Spawn)

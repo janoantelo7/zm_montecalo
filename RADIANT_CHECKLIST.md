@@ -67,15 +67,14 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 **Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` añade (capa `000_Global/09_Fase3_Mecanicas`):
 - La **torre de vigilancia** `mc_mech_watchtower` (`misc_model`, plataforma a 254 u., un clip alrededor) en `curva_sur_zone`, con el foco `mc_mech_watchtower_lamp` en su peana mirando a la pista. Sustituye a la torre provisional de brushes (22-dic).
-
-**Torres de focos y carteles (22-dic):** `tools/entorno/place_circuit_props.py` los pone en la capa `000_Global/13_Kartodromo` según `circuit_props_config.json`; no hay que colocar nada a mano. Qué mirar en Radiant y en partida:
-- [ ] Las 2 torres encendidas (`torre_curva_norte`, `torre_curva_sur`) alumbran el suelo sin quemarlo junto a las farolas. Si se pasan, bajar `stops` en el config.
-- [ ] La torre rota junto a la salida no estorba el paso ni el puente.
-- [ ] Las 6 lonas quedan pegadas a la valla y se leen desde la pista.
-- [ ] Las flechas de los carteles apuntan a su puerta: META (2 y 3), PADDOCK (4), BOXES (5), CARRETERA (6).
-- [ ] Zombis y jugadores rodean las torres sin engancharse.
-- [ ] Con la electricidad, el foco de la torre de vigilancia se enciende y barre la pista.
 - La **compuerta del PaP**: anillo cuadrado de 160 u. alrededor del Pack-a-Punch con un `script_brushmodel` de clip (`DYNAMICPATH 1`) y 8 barreras `p7_barricade_concrete_modular_01`, todo con `script_vector 0 0 -136` (se hunde en el suelo al abrirse).
+
+**Lonas y flechas del kartódromo (22-dic, retocado 23-dic):** `tools/entorno/place_circuit_props.py` las pone en la capa `000_Global/13_Kartodromo` según `circuit_props_config.json`; no hay que colocar nada a mano. Las torres de focos y los carteles de zona se quitaron el 23-dic tras la prueba de Jano (PR 52); sus modelos siguen en el repo, sin colocar. Qué mirar en Radiant y en partida:
+- [ ] No queda ninguna torre de focos ni cartel de zona (META, PADDOCK, BOXES, CARRETERA), ni clips o luces sueltos donde estaban.
+- [ ] Las 6 lonas quedan pegadas a la valla y se leen desde la pista.
+- [ ] Las 3 flechas de curva apuntan hacia donde gira la pista.
+- [ ] Zombis y jugadores rodean la torre de vigilancia sin engancharse.
+- [ ] Con la electricidad, el foco de la torre de vigilancia se enciende y barre la pista.
 
 ---
 

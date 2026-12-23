@@ -111351,97 +111351,9 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // === END_AUTO_MONTECALO_FASE3_1_WORLD ===
 // === BEGIN_AUTO_MONTECALO_CIRCUIT_PROPS_WORLD ===
-// kartodromo clip torre curva_norte
-{
- guid "{C1DC0002-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( -661.41 -772.59 56.91 ) ( -674.59 -723.41 56.91 ) ( -692.59 -754.59 56.91 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -661.41 -772.59 230.91 ) ( -692.59 -754.59 230.91 ) ( -674.59 -723.41 230.91 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -661.41 -772.59 56.91 ) ( -692.59 -754.59 56.91 ) ( -692.59 -754.59 230.91 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -692.59 -754.59 56.91 ) ( -674.59 -723.41 56.91 ) ( -674.59 -723.41 230.91 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -674.59 -723.41 56.91 ) ( -643.41 -741.41 56.91 ) ( -643.41 -741.41 230.91 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -643.41 -741.41 56.91 ) ( -661.41 -772.59 56.91 ) ( -661.41 -772.59 230.91 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// kartodromo clip torre curva_sur
-{
- guid "{C1DC0005-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( -1388.93 -1738.76 -4.82 ) ( -1435.07 -1717.24 -4.82 ) ( -1422.76 -1751.07 -4.82 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1388.93 -1738.76 169.18 ) ( -1422.76 -1751.07 169.18 ) ( -1435.07 -1717.24 169.18 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1388.93 -1738.76 -4.82 ) ( -1422.76 -1751.07 -4.82 ) ( -1422.76 -1751.07 169.18 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1422.76 -1751.07 -4.82 ) ( -1435.07 -1717.24 -4.82 ) ( -1435.07 -1717.24 169.18 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1435.07 -1717.24 -4.82 ) ( -1401.24 -1704.93 -4.82 ) ( -1401.24 -1704.93 169.18 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1401.24 -1704.93 -4.82 ) ( -1388.93 -1738.76 -4.82 ) ( -1388.93 -1738.76 169.18 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// kartodromo clip torre salida_rota
-{
- guid "{C1DC0008-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( 1316.93 -1361.24 170.13 ) ( 1363.07 -1382.76 170.13 ) ( 1350.76 -1348.93 170.13 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1316.93 -1361.24 344.13 ) ( 1350.76 -1348.93 344.13 ) ( 1363.07 -1382.76 344.13 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1316.93 -1361.24 170.13 ) ( 1350.76 -1348.93 170.13 ) ( 1350.76 -1348.93 344.13 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1350.76 -1348.93 170.13 ) ( 1363.07 -1382.76 170.13 ) ( 1363.07 -1382.76 344.13 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1363.07 -1382.76 170.13 ) ( 1329.24 -1395.07 170.13 ) ( 1329.24 -1395.07 344.13 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1329.24 -1395.07 170.13 ) ( 1316.93 -1361.24 170.13 ) ( 1316.93 -1361.24 344.13 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// kartodromo clip mc_sign_zone_meta
-{
- guid "{C1DC0010-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( 1346.29 -674.76 178.93 ) ( 1445.88 -688.24 178.93 ) ( 1446.23 -678.25 178.93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1346.29 -674.76 308.93 ) ( 1446.23 -678.25 308.93 ) ( 1445.88 -688.24 308.93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1346.29 -674.76 178.93 ) ( 1446.23 -678.25 178.93 ) ( 1446.23 -678.25 308.93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1446.23 -678.25 178.93 ) ( 1445.88 -688.24 178.93 ) ( 1445.88 -688.24 308.93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1445.88 -688.24 178.93 ) ( 1345.94 -684.75 178.93 ) ( 1345.94 -684.75 308.93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1345.94 -684.75 178.93 ) ( 1346.29 -674.76 178.93 ) ( 1346.29 -674.76 308.93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// kartodromo clip mc_sign_zone_meta
-{
- guid "{C1DC0012-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( -1438.14 -1222.71 5.82 ) ( -1366.72 -1293.41 5.82 ) ( -1360.42 -1285.64 5.82 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1438.14 -1222.71 135.82 ) ( -1360.42 -1285.64 135.82 ) ( -1366.72 -1293.41 135.82 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1438.14 -1222.71 5.82 ) ( -1360.42 -1285.64 5.82 ) ( -1360.42 -1285.64 135.82 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1360.42 -1285.64 5.82 ) ( -1366.72 -1293.41 5.82 ) ( -1366.72 -1293.41 135.82 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1366.72 -1293.41 5.82 ) ( -1444.43 -1230.48 5.82 ) ( -1444.43 -1230.48 135.82 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -1444.43 -1230.48 5.82 ) ( -1438.14 -1222.71 5.82 ) ( -1438.14 -1222.71 135.82 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// kartodromo clip mc_sign_zone_paddock
-{
- guid "{C1DC0014-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( -429.55 -1590.05 27.33 ) ( -332.16 -1565.25 27.33 ) ( -335.58 -1555.85 27.33 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -429.55 -1590.05 157.33 ) ( -335.58 -1555.85 157.33 ) ( -332.16 -1565.25 157.33 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -429.55 -1590.05 27.33 ) ( -335.58 -1555.85 27.33 ) ( -335.58 -1555.85 157.33 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -335.58 -1555.85 27.33 ) ( -332.16 -1565.25 27.33 ) ( -332.16 -1565.25 157.33 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -332.16 -1565.25 27.33 ) ( -426.13 -1599.45 27.33 ) ( -426.13 -1599.45 157.33 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -426.13 -1599.45 27.33 ) ( -429.55 -1590.05 27.33 ) ( -429.55 -1590.05 157.33 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// kartodromo clip mc_sign_zone_boxes
-{
- guid "{C1DC0016-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( -787.06 -1560.69 24.1 ) ( -885.46 -1540.29 24.1 ) ( -886.51 -1550.23 24.1 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -787.06 -1560.69 154.1 ) ( -886.51 -1550.23 154.1 ) ( -885.46 -1540.29 154.1 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -787.06 -1560.69 24.1 ) ( -886.51 -1550.23 24.1 ) ( -886.51 -1550.23 154.1 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -886.51 -1550.23 24.1 ) ( -885.46 -1540.29 24.1 ) ( -885.46 -1540.29 154.1 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -885.46 -1540.29 24.1 ) ( -786.01 -1550.74 24.1 ) ( -786.01 -1550.74 154.1 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -786.01 -1550.74 24.1 ) ( -787.06 -1560.69 24.1 ) ( -787.06 -1560.69 154.1 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// kartodromo clip mc_sign_zone_carretera
-{
- guid "{C1DC0018-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/13_Kartodromo"
- ( 145.77 -358.25 118.02 ) ( 246.06 -364.75 118.02 ) ( 245.71 -354.76 118.02 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 145.77 -358.25 248.02 ) ( 245.71 -354.76 248.02 ) ( 246.06 -364.75 248.02 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 145.77 -358.25 118.02 ) ( 245.71 -354.76 118.02 ) ( 245.71 -354.76 248.02 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 245.71 -354.76 118.02 ) ( 246.06 -364.75 118.02 ) ( 246.06 -364.75 248.02 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 246.06 -364.75 118.02 ) ( 146.12 -368.24 118.02 ) ( 146.12 -368.24 248.02 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 146.12 -368.24 118.02 ) ( 145.77 -358.25 118.02 ) ( 145.77 -358.25 248.02 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
 // kartodromo clip mc_sign_chevron_yellow
 {
- guid "{C1DC001A-F5B1-11F1-9084-50BBB5EE4073}"
+ guid "{C1DC0008-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/13_Kartodromo"
  ( -1895.05 -580.7 52.3 ) ( -1877.91 -530.6 52.3 ) ( -1887.81 -529.21 52.3 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( -1895.05 -580.7 182.3 ) ( -1887.81 -529.21 182.3 ) ( -1877.91 -530.6 182.3 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -111452,7 +111364,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // kartodromo clip mc_sign_chevron_red
 {
- guid "{C1DC001C-F5B1-11F1-9084-50BBB5EE4073}"
+ guid "{C1DC000A-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/13_Kartodromo"
  ( -1739.49 -2431.47 -34.74 ) ( -1789.29 -2413.46 -34.74 ) ( -1790.85 -2423.34 -34.74 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( -1739.49 -2431.47 95.26 ) ( -1790.85 -2423.34 95.26 ) ( -1789.29 -2413.46 95.26 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -111463,7 +111375,7 @@ layer "000_Global/01_Suelo_Jugable"
 }
 // kartodromo clip mc_sign_chevron_yellow
 {
- guid "{C1DC001E-F5B1-11F1-9084-50BBB5EE4073}"
+ guid "{C1DC000C-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/13_Kartodromo"
  ( -118.43 -1260.59 52.4 ) ( -140.72 -1308.62 52.4 ) ( -131.01 -1311.04 52.4 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( -118.43 -1260.59 182.4 ) ( -131.01 -1311.04 182.4 ) ( -140.72 -1308.62 182.4 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
@@ -123972,122 +123884,6 @@ layer "000_Global/09_Fase3_Mecanicas"
 guid "{C1DC0001-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
-"model" "mc_env_floodlight_tower"
-"origin" "-668 -748 80.91"
-"angles" "0 150 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0003-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/07_Iluminacion"
-"classname" "light"
-"PRIMARY_NOSHADOWMAP" "1"
-"_color" "1.0 0.80 0.54"
-"animmode" "loop"
-"animscale" "1"
-"bulbRadius" "0.01"
-"def" "white_light"
-"dirSpan" "100 100 100"
-"exploderFade" "1"
-"name" "torre_curva_norte"
-"origin" "-721.69 -717 558.91"
-"radius" "800"
-"shadowUpdate" "Never"
-"stops" "10.5"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_TYPE" "PRIMARY_SPOT"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.95"
-"fov_outer" "114"
-"fov_inner" "45"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"penumbraRadius" "1.5"
-"roundness" "0.5"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "1"
-"spawnflags" "84"
-}
-{
-guid "{C1DC0004-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
-"model" "mc_env_floodlight_tower"
-"origin" "-1412 -1728 19.18"
-"angles" "0 200 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0006-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/07_Iluminacion"
-"classname" "light"
-"PRIMARY_NOSHADOWMAP" "1"
-"_color" "1.0 0.80 0.54"
-"animmode" "loop"
-"animscale" "1"
-"bulbRadius" "0.01"
-"def" "white_light"
-"dirSpan" "100 100 100"
-"exploderFade" "1"
-"name" "torre_curva_sur"
-"origin" "-1470.26 -1749.21 497.18"
-"radius" "800"
-"shadowUpdate" "Never"
-"stops" "10.5"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_TYPE" "PRIMARY_SPOT"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.95"
-"fov_outer" "114"
-"fov_inner" "45"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"penumbraRadius" "1.5"
-"roundness" "0.5"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "1"
-"spawnflags" "84"
-}
-{
-guid "{C1DC0007-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
-"model" "mc_env_floodlight_tower_off"
-"origin" "1340 -1372 194.13"
-"angles" "0 20 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0009-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
 "model" "mc_sign_ad_banner_01"
 "origin" "745.5 -454.3 216.3"
 "angles" "0 258.56 5.64"
@@ -124099,7 +123895,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC000A-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC0002-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_ad_banner_02"
@@ -124113,7 +123909,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC000B-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC0003-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_ad_banner_03"
@@ -124127,7 +123923,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC000C-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC0004-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_ad_banner_04"
@@ -124141,7 +123937,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC000D-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC0005-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_ad_banner_05"
@@ -124155,7 +123951,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC000E-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC0006-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_ad_banner_06"
@@ -124169,77 +123965,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC000F-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
-"model" "mc_sign_zone_meta"
-"origin" "1396 -684 202.93"
-"angles" "0 268 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0011-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
-"model" "mc_sign_zone_meta"
-"origin" "-1404 -1260 29.82"
-"angles" "0 231 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0013-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
-"model" "mc_sign_zone_paddock"
-"origin" "-380 -1580 51.33"
-"angles" "0 290 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0015-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
-"model" "mc_sign_zone_boxes"
-"origin" "-836 -1548 48.1"
-"angles" "0 84 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0017-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/13_Kartodromo"
-"classname" "misc_model"
-"model" "mc_sign_zone_carretera"
-"origin" "196 -364 142.02"
-"angles" "0 272 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{C1DC0019-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC0007-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_chevron_yellow"
@@ -124253,7 +123979,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC001B-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC0009-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_chevron_red"
@@ -124267,7 +123993,7 @@ layer "000_Global/13_Kartodromo"
 "static" "1"
 }
 {
-guid "{C1DC001D-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{C1DC000B-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/13_Kartodromo"
 "classname" "misc_model"
 "model" "mc_sign_chevron_yellow"
