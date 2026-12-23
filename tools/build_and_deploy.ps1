@@ -124,12 +124,15 @@ $TextureGenerators = @(
         )
     },
     @{
-        Name    = "Mural y damero del Bar (gen_bar_textures.py)"
+        Name    = "Mural, damero y falso techo del Bar (gen_bar_textures.py)"
         Script  = "tools\bar_interior\gen_bar_textures.py"
         Args    = @()
         Outputs = @(
             "mc_img_bar_mural_c.tif",
-            "mc_img_bar_checker_c.tif"
+            "mc_img_bar_checker_c.tif",
+            "mc_img_bar_ceiling_c.tif",
+            "mc_img_bar_ceiling_bath_c.tif",
+            "mc_img_bar_ceiling_n.tif"
         )
     },
     @{
@@ -186,6 +189,18 @@ $TextureGenerators = @(
         Outputs = @(
             "mc_img_pap_clock_face_c.tif",
             "mc_img_pap_clock_red_c.tif"
+        )
+    },
+    @{
+        Name    = "Carpas pagoda Paddock (gen_paddock_tents.py)"
+        Script  = "tools\entorno\gen_paddock_tents.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_tent_roof_c.tif",
+            "mc_img_tent_wall_c.tif",
+            "mc_img_tent_wall_torn_c.tif",
+            "mc_img_tent_valance_c.tif",
+            "mc_img_tent_frame_c.tif"
         )
     }
 )
