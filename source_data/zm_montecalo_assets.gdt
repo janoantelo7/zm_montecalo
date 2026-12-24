@@ -4131,4 +4131,17 @@
 		"scale" "1"
 		"type" "rigid"
 	}
+	"mc_env_fence_low" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_fence_low.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_fence_wood\r\nmc_mat_fence_wood_dark\r\nmc_mat_fence_wire\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
 }

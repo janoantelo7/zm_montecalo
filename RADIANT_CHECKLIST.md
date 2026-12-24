@@ -79,6 +79,12 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] Los tablones se reparan desde dentro y el jugador no puede salir por el hueco.
 - [ ] Las lonas 04, 05 y 06 (sur y oeste) quedan a media valla, como las del norte.
 
+**Valla de madera a media altura en el lado norte (24-dic):** no hay que colocar nada a mano; el modelo `mc_env_fence_low` y sus clips ya están en el `.map` (capas `000_Global/03_Barreras` y `01_Colisiones_Clip`). Copiar `map_source` y `model_export` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -UpdateGdt -CompileMap`, luz (`-ledSilent`) y `-Link`. En partida:
+- [ ] La valla separa la recta norte del césped y sigue por detrás de los boxes; ya no hay barreras azules en ese recorrido ni pegadas a la valla del perímetro.
+- [ ] No se puede saltar, y no queda ninguna pared invisible donde estaban las barreras quitadas.
+- [ ] Los zombis la rodean sin quedarse atascados, sobre todo en la unión de la valla corta con la larga y detrás de los boxes.
+- [ ] Se ve y se dispara bien por encima.
+
 ---
 
 ## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)

@@ -84,6 +84,24 @@ def load_cfg():
     return json.load(open(os.path.join(HERE, 'fase2_config.json'), encoding='utf-8-sig'))
 
 
+def axis_drop(name, v, t):
+    """Triangulos de los tramos que sustituye la valla baja (`remove_axes` de tools/entorno/fence_low_config.json)."""
+    cfg = json.load(open(os.path.join(REPO, 'tools', 'entorno', 'fence_low_config.json'), encoding='utf-8-sig'))
+    segs = [(a, b) for r in cfg['remove_axes'].get(name, []) for a, b in zip(r['axis'], r['axis'][1:])]
+    r2 = float(cfg['remove_radius_u']) ** 2
+    out = []
+    for k, (idx, o, m) in enumerate(t):
+        x = sum(v[i][0] for i in idx) / 3.0
+        y = sum(v[i][1] for i in idx) / 3.0
+        for (ax, ay), (bx, by) in segs:
+            dx, dy = bx - ax, by - ay
+            s = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+            if (x - ax - s * dx) ** 2 + (y - ay - s * dy) ** 2 <= r2:
+                out.append(k)
+                break
+    return out
+
+
 def breaches():
     return [c for c in load_cfg()['cuts'] if c.get('breach')]
 
@@ -107,10 +125,11 @@ def main():
             shutil.copy2(live, orig)
         v, t = parse(orig)
         drop = []
+        axis_idx = set(axis_drop(name, v, t))
         strip = set(cfg.get('strip_materials', {}).get(name, []))
         strip_idx = set(i for i, mn in enumerate(material_names(load(orig))) if mn in strip) if strip else set()
         for k, (idx, o, m) in enumerate(t):
-            if m in strip_idx:
+            if m in strip_idx or k in axis_idx:
                 drop.append(k); continue
             P = [v[i] for i in idx]
             hit = False

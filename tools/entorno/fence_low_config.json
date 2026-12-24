@@ -1,0 +1,27 @@
+{
+  "_nota": "Valla de madera a media altura en lugar de las mini barreras azules del lado norte (24-dic-2026, aprobada por Alvaro). La lee tools/entorno/gen_fence_low.py. Unidades de Radiant; alturas sobre el suelo jugable.",
+  "model": "mc_env_fence_low",
+  "seed": 77,
+  "heights": {"boards_top_u": 46, "posts_top_min_u": 57, "posts_top_max_u": 62},
+  "max_bay_u": 94,
+  "max_chord_u": 3,
+  "missing_board_ratio": 0.05,
+  "uv_tile_units": 64,
+  "materials": ["mc_mat_fence_wood", "mc_mat_fence_wood_dark", "mc_mat_fence_wire"],
+  "map_layer": "000_Global/03_Barreras",
+  "fences": [
+    {"name": "larga", "note": "1WALL0: entre la recta norte y el cesped, y por detras de los boxes", "axis": [[-1172, -452], [-1144, -454], [-941, -457], [-845, -462], [-776, -468], [-635, -487], [-497, -510], [454, -681], [708, -729], [790, -747], [941, -785], [1001, -801], [1088, -836], [1140, -860], [1176, -878], [1230, -910], [1269, -937], [1293, -958], [1316, -982], [1337, -1006], [1353, -1031], [1369, -1061]]},
+    {"name": "corta", "note": "1WALL26: cierra el cesped norte por abajo y se une a la larga", "axis": [[-468, -612], [-444, -607], [-408, -603], [-361, -600], [-320, -599], [-192, -604], [-51, -613], [-38, -592]]}
+  ],
+  "remove_radius_u": 24,
+  "remove_axes": {
+    "_nota": "Tramos que se quitan de cada modelo de barrera (gen_fence_low.py y cut_barriers.py). 1WALL11/17/18 van pegadas a la valla alta del perimetro.",
+    "mc_barr_plastic_curves": [
+      {"name": "1WALL0", "axis": [[-1172, -452], [-1144, -454], [-941, -457], [-845, -462], [-776, -468], [-635, -487], [-497, -510], [454, -681], [708, -729], [790, -747], [941, -785], [1001, -801], [1088, -836], [1140, -860], [1176, -878], [1230, -910], [1269, -937], [1293, -958], [1316, -982], [1337, -1006], [1353, -1031], [1369, -1061]]},
+      {"name": "1WALL26", "axis": [[-468, -612], [-444, -607], [-408, -603], [-330, -599], [-234, -602], [-91, -610], [8, -618], [136, -631], [281, -654], [321, -660], [344, -666]]},
+      {"name": "1WALL11", "axis": [[-1436, -228], [-1405, -224], [-1160, -179], [-1128, -175], [-1105, -174], [-930, -178], [-734, -193], [-577, -200], [-498, -209], [-398, -226], [149, -343], [1013, -517], [1111, -540], [1238, -580]]},
+      {"name": "1WALL17", "axis": [[-1508, -2404], [-1193, -2346], [-906, -2286], [-575, -2221], [-355, -2172], [-53, -2095], [256, -2010], [617, -1916], [1097, -1782], [1410, -1683], [2736, -1270]]},
+      {"name": "1WALL18", "axis": [[-2004, -1284], [-2026, -1457], [-2030, -1494], [-2032, -1542], [-2036, -1780]]}
+    ]
+  }
+}
