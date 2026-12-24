@@ -71,6 +71,112 @@ def posts_on(line, cfg):
     return [(float(p[k][0]), float(p[k][1])) for k in q]
 
 
+def sample_polyline(line, step_u):
+    """Muestrea una polilinea cada ~step_u manteniendo todos los vertices originales."""
+    pts = [tuple(float(c) for c in line[0])]
+    for a, b in zip(line, line[1:]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        n = max(1, int(math.ceil(L / float(step_u))))
+        for k in range(1, n + 1):
+            t = k / float(n)
+            pts.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    return pts
+
+
+def add_blue_barrier(mesh, fence, cfg, ground):
+    """Barrera azul corrugada paralela a la valla de madera por el lado pista (`blue_side`)."""
+    bb = cfg.get('blue_barrier')
+    side = fence.get('blue_side', 0)
+    if not bb or not side:
+        return
+    pts = sample_polyline(fence['axis'], bb.get('step_u', 24))
+    off = float(fence.get('blue_offset_u', 4.5))
+    prof = [(float(d), float(z)) for d, z in bb['profile']]
+    mi = int(bb.get('material_index', 3))
+    uv_tile = mesh.uv_tile
+
+    # Normales laterales suavizadas con bisector acotado para esquinas limpias
+    seg_n = []
+    for a, b in zip(pts, pts[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy)
+        seg_n.append(((-dy / L) * side, (dx / L) * side))
+    norms = []
+    for i in range(len(pts)):
+        if i == 0:
+            norms.append(seg_n[0])
+        elif i == len(pts) - 1:
+            norms.append(seg_n[-1])
+        else:
+            bx = seg_n[i - 1][0] + seg_n[i][0]
+            by = seg_n[i - 1][1] + seg_n[i][1]
+            bL = math.hypot(bx, by)
+            if bL < 1e-6:
+                norms.append(seg_n[i])
+            else:
+                bx, by = bx / bL, by / bL
+                cos_h = max(0.7, bx * seg_n[i][0] + by * seg_n[i][1])
+                norms.append((bx / cos_h, by / cos_h))
+
+    # Longitud acumulada para U y perfil para V
+    ss = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        ss.append(ss[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    pv = [0.0]
+    for a, b in zip(prof, prof[1:]):
+        pv.append(pv[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    pv_end = pv[-1] + math.hypot(prof[0][0] - prof[-1][0], prof[0][1] - prof[-1][1])
+
+    # Secciones 3D en cada punto (evaluando ground_z en la posicion desplazada de la barrera)
+    rings = []
+    mid_d = sum(d for d, _ in prof) / len(prof)
+    for (x, y), (nx, ny) in zip(pts, norms):
+        gx = x + nx * (off + mid_d)
+        gy = y + ny * (off + mid_d)
+        gz = ground(gx, gy)
+        rings.append([(x + nx * (off + d), y + ny * (off + d), gz + z) for d, z in prof])
+
+    def emit_quad(q, want_n, uvs):
+        n = F.norm(F.cross(F.sub(q[1], q[0]), F.sub(q[2], q[0])))
+        if F.dot(n, want_n) < 0:
+            q = q[::-1]
+            uvs = uvs[::-1]
+            n = F.mul(n, -1.0)
+        base = len(mesh.verts)
+        for p in q:
+            mesh.verts.append(p)
+        for (i0, i1, i2) in ((0, 1, 2), (0, 2, 3)):
+            e1 = F.sub(q[i1], q[i0])
+            e2 = F.sub(q[i2], q[i0])
+            if F.dot(F.cross(e1, e2), F.cross(e1, e2)) < 1e-8:
+                continue
+            mesh.tris.append((mi, [(base + i0, n, uvs[i0]), (base + i2, n, uvs[i2]), (base + i1, n, uvs[i1])]))
+
+    np_len = len(prof)
+    for k in range(len(pts) - 1):
+        r0, r1 = rings[k], rings[k + 1]
+        snx, sny = seg_n[k]
+        u0, u1 = ss[k] / uv_tile, ss[k + 1] / uv_tile
+        for e in range(np_len):
+            e2 = (e + 1) % np_len
+            dd = prof[e2][0] - prof[e][0]
+            dz = prof[e2][1] - prof[e][1]
+            want_n = (snx * dz, sny * dz, -dd)
+            v0 = pv[e] / uv_tile
+            v1 = (pv[e2] if e2 != 0 else pv_end) / uv_tile
+            emit_quad([r0[e], r1[e], r1[e2], r0[e2]], want_n,
+                      [(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+
+    # Tapas cerradas exactas en ambos extremos (base + 2 nervios convexos)
+    cap_quads = ((0, 1, 9, 10), (2, 3, 4, 5), (6, 7, 8, 9))
+    for end_idx, tan in ((0, F.norm((pts[0][0] - pts[1][0], pts[0][1] - pts[1][1], 0.0))),
+                         (len(pts) - 1, F.norm((pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1], 0.0)))):
+        r = rings[end_idx]
+        for cq in cap_quads:
+            if max(cq) < np_len:
+                emit_quad([r[i] for i in cq], tan, [(prof[i][0] / uv_tile, prof[i][1] / uv_tile) for i in cq])
+
+
 def build(cfg, ground):
     H = cfg['heights']
     mesh = F.Mesh(cfg['uv_tile_units'])
@@ -78,6 +184,7 @@ def build(cfg, ground):
     bays = 0
     length = 0.0
     for fence in cfg['fences']:
+        add_blue_barrier(mesh, fence, cfg, ground)
         ps = posts_on(fence['axis'], cfg)
         tops = []
         for x, y in ps:
