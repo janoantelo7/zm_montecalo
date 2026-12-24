@@ -28,6 +28,7 @@
 - **Probar en partida completa** las mecánicas de Fase 3 y el Easter Egg, y opcionalmente sustituir `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
 
 ## Reglas de ahorro de contexto para este repo
+0. **Si alguien habla de «la curva 5»**, la numeración y sus coordenadas están en `docs/CURVAS.md`.
 1. **Lee primero este `ESTADO.md`**; abre `docs/ESTADO_MAPA_RADIANT.md`, `RADIANT_CHECKLIST.md` o `gdd_montecalo_zombies_bo3.md` solo si la tarea toca esa parte.
 2. **No leas `map_source/zm/zm_montecalo.map` entero** (pesa >6 MB): usa los generadores en `tools/` o busca por bloque/GUID.
 3. **Para revisar cambios recientes**, usa `git log -n 10 --oneline` y `git diff <commit>..HEAD` en lugar de auditar el repo completo.
