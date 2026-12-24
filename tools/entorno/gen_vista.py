@@ -45,7 +45,6 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 from xbin_write import write_xmodel_bin  # noqa: E402
 from place_kerbs import terrain_grid, ground_z  # noqa: E402
-from gen_paddock_tents import IMG_BLOCK, MAT_ALPHA_BLOCK, XM_BLOCK, write_tif_rgba  # noqa: E402
 
 LIDAR = os.path.join(HERE, 'lidar')
 CFG = json.load(open(os.path.join(HERE, 'vista_config.json'), encoding='utf-8'))
@@ -54,6 +53,89 @@ MAP_REPO = os.path.join(REPO, 'map_source', 'zm', 'zm_montecalo.map')
 TEX_DIR = os.path.join(BO3, 'texture_assets', 'zm_montecalo')
 FOLDER = '05_entorno'
 LAYER = '000_Global/14_Fondo_Real'
+# Plantillas del GDT y escritura de TIFF: copia propia, para no depender de gen_paddock_tents.py.
+IMG_BLOCK = '''\t"{name}" ( "image.gdf" )
+\t{{
+\t\t"arabicUnsafe" "0"
+\t\t"baseImage" "texture_assets\\\\zm_montecalo\\\\{name}.tif"
+\t\t"clampU" "0"
+\t\t"clampV" "0"
+\t\t"colorSRGB" "0"
+\t\t"compressionMethod" "{comp}"
+\t\t"coreSemantic" "sRGB3chAlpha"
+\t\t"doNotResize" "0"
+\t\t"forceStreaming" "0"
+\t\t"fromAlpha" "0"
+\t\t"germanUnsafe" "0"
+\t\t"glossVarianceScale" "1"
+\t\t"himipStreaming" "0"
+\t\t"imageType" "Texture"
+\t\t"japaneseUnsafe" "0"
+\t\t"legallyApproved" "0"
+\t\t"matureContent" "0"
+\t\t"mipBase" "1/1"
+\t\t"mipMask" ""
+\t\t"mipMode" "Average"
+\t\t"mipNorm" "0"
+\t\t"noMipMaps" "0"
+\t\t"noPicMip" "0"
+\t\t"premulAlpha" "0"
+\t\t"semantic" "diffuseMap"
+\t\t"streamable" "1"
+\t\t"textureAtlasColumnCount" "1"
+\t\t"textureAtlasRowCount" "1"
+\t\t"type" "image"
+\t}}'''
+
+MAT_ALPHA_BLOCK = '''\t"{name}" ( "material.gdf" )
+\t{{
+\t\t"alphaTest" "GE128"
+\t\t"cullFace" "None"
+\t\t"colorMap" "{img}"
+\t\t"glossSurfaceType" "<custom>"
+\t\t"materialCategory" "Geometry"
+\t\t"materialType" "lit_alphatest"
+\t\t"surfaceType" "plastic"
+\t\t"template" "material.template"
+\t\t"usage" "<not in editor>"
+\t}}'''
+
+XM_BLOCK = '''\t"{name}" ( "xmodel.gdf" )
+\t{{
+\t\t"BulletCollisionLOD" "None"
+\t\t"ShadowLOD" "Auto"
+\t\t"dropLOD" "Auto"
+\t\t"filename" "zm_montecalo\\\\{folder}\\\\{name}.XMODEL_BIN"
+\t\t"highLodDist" "0"
+\t\t"lodPresets" "custom"
+\t\t"materials" "{mats}"
+\t\t"noCastShadow" "0"
+\t\t"scale" "1"
+\t\t"type" "rigid"
+\t}}'''
+
+
+def write_tif_rgba(path, arr):
+    h, w, _ = arr.shape
+    raw = np.clip(arr, 0, 255).astype(np.uint8).tobytes()
+    header = struct.pack('<2sHI', b'II', 42, 8)
+    off_bps = 8 + 2 + 12 * 10 + 4
+    off_px = off_bps + 8
+    entries = [
+        (256, 4, 1, w), (257, 4, 1, h), (258, 3, 4, off_bps),
+        (259, 3, 1, 1), (262, 3, 1, 2), (273, 4, 1, off_px),
+        (277, 3, 1, 4), (278, 4, 1, h), (279, 4, 1, len(raw)),
+        (338, 3, 1, 2),
+    ]
+    ifd = struct.pack('<H', len(entries))
+    for tag, typ, cnt, val in entries:
+        ifd += struct.pack('<HHII', tag, typ, cnt, val)
+    ifd += struct.pack('<I', 0)
+    bps = struct.pack('<4H', 8, 8, 8, 8)
+    with open(path, 'wb') as fh:
+        fh.write(header + ifd + bps + raw)
+
+
 BEGIN = '// === BEGIN_AUTO_MONTECALO_VISTA_ENTS ==='
 END = '// === END_AUTO_MONTECALO_VISTA_ENTS ==='
 
