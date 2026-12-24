@@ -165775,9 +165775,6 @@ layer "000_Global/15_Mejoras_Giant"
 "script_sound" "mc_amb_generator_loop"
 "script_string" "power"
 }
-}
-}
-}
 {
 guid "{F5A1007E-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/15_Mejoras_Giant"
@@ -165800,7 +165797,6 @@ layer "000_Global/15_Mejoras_Giant"
  ( 2351.29 -1229.7 216 ) ( 2427.4 -866.6 362 ) ( 2427.4 -866.6 216 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 2427.4 -866.6 216 ) ( 1706.02 -715.4 362 ) ( 1706.02 -715.4 216 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1706.02 -715.4 216 ) ( 1629.91 -1078.49 362 ) ( 1629.91 -1078.49 216 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
 }
 }
 {
