@@ -75,6 +75,11 @@ xmodel,mc_prop_kart_destroyed
 xmodel,c_zom_der_zombie_head1
 xanim,ai_zombie_base_boardtear_aligned_m_1_hold
 
+// Easter Egg "Gran Premio" (_zm_montecalo_eegg.gsc cambia el modelo de los semaforos)
+xmodel,mc_prop_semaforo_off
+xmodel,mc_prop_semaforo_red
+xmodel,mc_prop_semaforo_green
+
 scriptparsetree,scripts/zm/zm_montecalo.gsc
 scriptparsetree,scripts/zm/zm_montecalo.csc
 scriptparsetree,scripts/zm/_zm_montecalo_zones.gsc

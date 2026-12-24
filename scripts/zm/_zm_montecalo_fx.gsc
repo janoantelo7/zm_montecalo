@@ -10,6 +10,7 @@
 #precache( "fx", "smoke/fx_smk_line_25_black" );
 #precache( "fx", "fire/fx_fire_barrel_30x30" );
 #precache( "fx", "fire/fx_fire_barrel_embers_30x30" );
+#precache( "fx", "electric/fx_elec_sparks_burst_sm_physx_wind" );
 
 #namespace zm_montecalo_fx;
 
@@ -47,6 +48,7 @@ function __init__()
 	level._effect[ "kart_engine_smoke" ]  = "smoke/fx_smk_line_25_black";
 	level._effect[ "kart_engine_fire" ]   = "fire/fx_fire_barrel_30x30";
 	level._effect[ "kart_engine_embers" ] = "fire/fx_fire_barrel_embers_30x30";
+	level._effect[ "elec_sparks_wind" ]   = "electric/fx_elec_sparks_burst_sm_physx_wind"; // Easter Egg (_zm_montecalo_eegg.gsc)
 
 	level thread watch_blood_moon();
 }

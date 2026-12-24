@@ -216,6 +216,16 @@ $TextureGenerators = @(
             "mc_img_vista_trees_c.tif",
             "mc_img_vista_terrain_c.tif"
         )
+    },
+    @{
+        Name    = "Semaforos y silueta del Easter Egg (gen_eegg_gran_premio.py)"
+        Script  = "tools\fase3\gen_eegg_gran_premio.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_semaforo_red_c.tif",
+            "mc_img_semaforo_green_c.tif",
+            "mc_img_wallbuy_thundergun_c.tif"
+        )
     }
 )
 
@@ -279,6 +289,16 @@ $SoundGenerators = @(
             "mc_pa_blood_moon.wav",
             "mc_pa_exfil.wav",
             "mc_pa_heli.wav"
+        )
+    },
+    @{
+        Name    = "Semaforos y fluorescente del Easter Egg (gen_eegg_sounds.py)"
+        Script  = "tools\sonido\gen_eegg_sounds.py"
+        Args    = @()
+        Outputs = @(
+            "mc_eegg_light_red.wav",
+            "mc_eegg_light_green.wav",
+            "mc_eegg_tube.wav"
         )
     }
 )
