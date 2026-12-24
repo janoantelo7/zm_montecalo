@@ -140,7 +140,7 @@ Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entid
 - **2 postes compactos de barandilla** (`mc_env_foco_puente_on` + `PRIMARY_SPOT`) montados en la barandilla norte del puente (`8.5 stops`, radio `350`, `0.80 0.88 0.96`).
 - **0 rellenos lunares invisibles** (`fill_enabled: false`): toda la luz del mapa emana de una luminaria física visible con panel LED emisivo; la penumbra nocturna la aporta únicamente el cielo/luna de `zm_factory`. Todas las luces usan `falloffdistance 12`, `bulbRadius 0.01`, sin `culling_cutoff`/`culling_falloff`, sin sombras (`spawnflags 84`) y con `worldspawn`/`volume_sun` sincronizados a `zm_factory`.
 
-**Sin niebla de mundo (24-dic):** `volume_worldfog`, `volume_litfog` y los 2 `volume_exposure` de `place_giant_f5.py` se quitaron porque en partida la pista quedaba tapada por un gris uniforme. La Luna de Sangre se queda sin su banco de niebla. No volver a ponerlos sin probarlos antes en el juego.
+**Sin niebla de mundo (24-dic):** `volume_worldfog`, `volume_litfog` y los 2 `volume_exposure` de `place_giant_f5.py` se quitaron porque en partida la pista quedaba tapada por un gris uniforme. La Luna de Sangre se queda sin su banco de niebla. No volver a ponerlos sin probarlos antes en el juego. Salen del `.led`: tras quitarlos hay que repetir la pasada de luz (`-ledSilent`) o siguen viéndose.
 
 **Electricidad:** el estado de luz inicial es el 2 (`set_lighting_state( 1 )`) y al dar la corriente pasa al 1. Las farolas con `"power": true` en `fase2_config.json` solo lucen en el estado 1. Las luces que traen dentro los prefabs de perks tienen los cuatro `lightingstate` a `0`; las máquinas se iluminan con los FX de *The Giant* que activa `_zm_montecalo_perks.gsc` (sin probar en partida).
 

@@ -204,7 +204,7 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 
 **Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
 
-**Sin niebla de mundo (24-dic):** `volume_worldfog`, `volume_litfog` y los 2 `volume_exposure` de `place_giant_f5.py` se quitaron porque en partida la pista quedaba tapada por un gris uniforme. La Luna de Sangre se queda sin su banco de niebla. No volver a ponerlos sin probarlos antes en el juego.
+**Sin niebla de mundo (24-dic):** `volume_worldfog`, `volume_litfog` y los 2 `volume_exposure` de `place_giant_f5.py` se quitaron porque en partida la pista quedaba tapada por un gris uniforme. La Luna de Sangre se queda sin su banco de niebla. No volver a ponerlos sin probarlos antes en el juego. Salen del `.led`: tras quitarlos hay que repetir la pasada de luz (`-ledSilent`) o siguen viéndose.
 
 **Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado), `montecalo_power` (1 bit: electricidad dada). Mantener idénticos en `.gsc` y `.csc`.
 
