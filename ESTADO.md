@@ -26,7 +26,7 @@
 
 ## Qué falta / siguiente paso
 - **Compilar, iluminar, enlazar y probar las mejoras de *The Giant*** (§14c). Aplazado: más ventanas, prefabs y FPS.
-- **Mini-jefe "El Piloto" (issue #61, PR #62, `feature/modelo-piloto-kart`):** modelos propios de kart y piloto con huesos y 11 animaciones, generados en cada PC (`tools/blender/gen_kart_boss.py`) y reproducidas en el cliente (`_zm_montecalo_kart_boss.csc`). **Probado in-game el 24-dic; falta fusionar el PR** (`RADIANT_CHECKLIST.md` §9).
+- **Mini-jefe "El Piloto" (issue #61, PR #62, `feature/modelo-piloto-kart`):** modelos propios de kart y piloto con huesos y 11 animaciones, generados en cada PC (`tools/blender/gen_kart_boss.py`) y reproducidas en el cliente (`_zm_montecalo_kart_boss.csc`). **Probado in-game el 24-dic. El PR #62 lleva también todo lo demás del 24-dic; falta probarlo y fusionarlo** (`RADIANT_CHECKLIST.md` §9).
 - **Probar en partida completa** las mecánicas de Fase 3 y el Easter Egg, y opcionalmente sustituir `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
 
 ## Reglas de ahorro de contexto para este repo

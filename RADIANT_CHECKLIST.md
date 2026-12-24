@@ -397,7 +397,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | :--- | :--- | :--- |
 | **Farolas con la electricidad** (5 de las 11 que ya había: `oeste_nw`, `norte_02`, `sur_sw`, `carretera_nw`, `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
 | **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
-| **Haces visibles** (5 farolas) | clave `volumetric 1` (`"volumetric": true` en el config) | Haz de luz dentro de la niebla iluminada. |
+| **Haces visibles** (5 farolas) | clave `volumetric 1` (`"volumetric": true` en el config) | Haz de luz. Pensado para la niebla iluminada, que se quitó: puede no notarse. |
 | **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, Luna de Sangre y extracción (`_zm_montecalo_pa.gsc`). |
 | **Sonido ambiente** (13) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas, generador y crujidos de metal. |
 | **Reverberación** (Bar, Cabina PaP y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_cabin`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
@@ -406,7 +406,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 **Para probarlo**, con la prueba del kart terminada y esta rama puesta en la carpeta del mapa:
 1. Cerrar Radiant y copiar a la raíz de BO3 los 7 modelos nuevos (4 del Easter Egg y 3 Copas Pistón): `Copy-Item model_export\zm_montecalo\05_entorno\mc_prop_semaforo_*, model_export\zm_montecalo\05_entorno\mc_prop_wallbuy_thundergun* ..\..\model_export\zm_montecalo\05_entorno\` y `New-Item -ItemType Directory -Force ..\..\model_export\zm_montecalo\04_props; Copy-Item model_export\zm_montecalo\04_props\mc_prop_copa_piston_* ..\..\model_export\zm_montecalo\04_props\`.
 2. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (copia el `.map` del repo a la raíz de BO3, registra los modelos y compila). Sirve también para el Easter Egg (§6), la gran hoguera con la barrera saltable (§3) y las Copas Pistón (§2). Las texturas de las copas las hace Blender la primera vez.
-3. Hornear la luz con `-ledSilent +low +localprobes` (pulsar **No** al guardar): sin esto no cambian ni las farolas ni la niebla iluminada.
+3. Hornear la luz con `-ledSilent +low +localprobes` (pulsar **No** al guardar): sin esto no cambian las farolas y, si el `.led` es anterior al arreglo, vuelve la niebla que tapaba la pista.
 4. `tools\build_and_deploy.ps1 -Link -Deploy` (genera solo los sonidos nuevos).
 
 **Qué mirar en partida:**
