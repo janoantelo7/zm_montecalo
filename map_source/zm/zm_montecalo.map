@@ -160222,3 +160222,567 @@ layer "000_Global/14_Ambientacion"
 "static" "1"
 }
 // === END_AUTO_MONTECALO_AMBIENTACION_ENTS ===
+// === BEGIN_AUTO_MONTECALO_GIANT_F3_ENTS ===
+// entity 781 (drip_bar_entrada_sur)
+{
+guid "{F3F10001-0001-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "water_drip_phys"
+"origin" "1941.367 -1082.47 358"
+"angles" "0 0 0"
+}
+// entity 782 (drip_bar_centro_norte)
+{
+guid "{F3F10001-0002-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "water_drip_phys"
+"origin" "2098.203 -919.172 358"
+"angles" "0 0 0"
+}
+// entity 783 (drip_bar_paso_barra)
+{
+guid "{F3F10001-0003-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "water_drip_slow"
+"origin" "2171.903 -1094.01 358"
+"angles" "0 0 0"
+}
+// entity 784 (drip_bano_entrada)
+{
+guid "{F3F10001-0004-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "water_drip_phys"
+"origin" "2270.785 -1090.214 358"
+"angles" "0 0 0"
+}
+// entity 785 (drip_bano_lavabo)
+{
+guid "{F3F10001-0005-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "water_drip_slow"
+"origin" "2378.18 -928.813 358"
+"angles" "0 0 0"
+}
+// entity 786 (dust_fall_bar_sur)
+{
+guid "{F3F10001-0006-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_fall_sm"
+"origin" "1941.367 -1082.47 354"
+"angles" "0 0 0"
+}
+// entity 787 (dust_fall_bar_norte)
+{
+guid "{F3F10001-0007-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_fall_sm"
+"origin" "2098.203 -919.172 354"
+"angles" "0 0 0"
+}
+// entity 788 (dust_fall_bar_cristalera)
+{
+guid "{F3F10001-0008-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_fall_sm"
+"origin" "1917.108 -905.735 354"
+"angles" "0 0 0"
+}
+// entity 789 (motes_bar_barra)
+{
+guid "{F3F10001-0009-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "2164.808 -991.371 316"
+"angles" "0 0 0"
+}
+// entity 790 (motes_bar_centro)
+{
+guid "{F3F10001-000A-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "1991.291 -985.653 316"
+"angles" "0 0 0"
+}
+// entity 791 (motes_bano_fluorescente)
+{
+guid "{F3F10001-000B-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "2331.474 -995.653 316"
+"angles" "0 0 0"
+}
+// entity 792 (motes_pap_cabin)
+{
+guid "{F3F10001-000C-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "2063.131 -979.255 456"
+"angles" "0 0 0"
+}
+// entity 793 (motes_pap_desk)
+{
+guid "{F3F10001-000D-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "1959.386 -957.509 456"
+"angles" "0 0 0"
+}
+// entity 794 (motes_carpa_oeste_sur)
+{
+guid "{F3F10001-000E-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "260 -1111 236"
+"angles" "0 0 0"
+}
+// entity 795 (motes_carpa_este_sur)
+{
+guid "{F3F10001-000F-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "650 -1188 263"
+"angles" "0 0 0"
+}
+// entity 796 (motes_carpa_este_norte)
+{
+guid "{F3F10001-0010-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_motes_lamp"
+"origin" "650 -958 260"
+"angles" "0 0 0"
+}
+// entity 797 (dust_fall_box_west)
+{
+guid "{F3F10001-0011-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "dust_fall_sm"
+"origin" "313.01 -1004.111 284.196"
+"angles" "0 0 0"
+}
+// entity 798 (sparks_power_switch)
+{
+guid "{F3F10001-0012-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "elec_sparks_sm"
+"origin" "675.045 -1171.259 231.574"
+"angles" "0 78.557 0"
+}
+// entity 799 (sparks_tp_console)
+{
+guid "{F3F10001-0013-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "elec_sparks_sm"
+"origin" "311 -927 189.8"
+"angles" "0 258.9 0"
+}
+// entity 800 (sparks_bridge_gate_w)
+{
+guid "{F3F10001-0014-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "elec_sparks_wind"
+"origin" "879.008 -1088.634 240"
+"angles" "0 174.92 0"
+}
+// entity 801 (sparks_pole_sur_mid_w)
+{
+guid "{F3F10001-0015-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "elec_sparks_wind"
+"origin" "-350 -2260 366.525"
+"angles" "0 108 0"
+}
+// entity 802 (sparks_pole_norte_01)
+{
+guid "{F3F10001-0016-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "elec_sparks_wind"
+"origin" "-960 -165 430.82"
+"angles" "0 265 0"
+}
+// entity 803 (fire_light_barrel_1)
+{
+guid "{F3F10001-0017-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "barrel_fire_light"
+"origin" "-1862 -560 123.47"
+"angles" "0 0 0"
+}
+// entity 804 (fire_light_barrel_2)
+{
+guid "{F3F10001-0018-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "barrel_fire_light"
+"origin" "-568 -716 128.594"
+"angles" "0 0 0"
+}
+// entity 805 (fire_light_barrel_3)
+{
+guid "{F3F10001-0019-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "barrel_fire_light"
+"origin" "300 -1893 167.681"
+"angles" "0 0 0"
+}
+// entity 806 (fire_light_bonfire)
+{
+guid "{F3F10001-001A-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "barrel_fire_light"
+"origin" "-1805 -2388 21.64"
+"angles" "0 0 0"
+}
+// entity 807 (embers_bonfire)
+{
+guid "{F3F10001-001B-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "embers_blowing"
+"origin" "-1770 -2350 -0.36"
+"angles" "0 42 0"
+}
+// entity 808 (embers_barrel_sur)
+{
+guid "{F3F10001-001C-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "embers_blowing"
+"origin" "318 -1885 141.613"
+"angles" "0 22 0"
+}
+// entity 809 (ash_meta_sur)
+{
+guid "{F3F10001-001D-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "ash_float"
+"origin" "1260 -1520 272.846"
+"angles" "0 0 0"
+}
+// entity 810 (ash_paddock)
+{
+guid "{F3F10001-001E-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "ash_float"
+"origin" "460 -1140 240.132"
+"angles" "0 0 0"
+}
+// entity 811 (ash_carretera)
+{
+guid "{F3F10001-001F-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "ash_float"
+"origin" "580 -255 244.883"
+"angles" "0 0 0"
+}
+// entity 812 (smoke_car_nroad_e)
+{
+guid "{F3F10001-0020-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "rubble_smoke"
+"origin" "1381.8 -457.1 222.359"
+"angles" "0 0 0"
+}
+// entity 813 (smoke_carpile_east)
+{
+guid "{F3F10001-0021-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "rubble_smoke"
+"origin" "2795 -720 223.762"
+"angles" "0 0 0"
+}
+// entity 814 (fxanim_paper_terrace)
+{
+guid "{F3A10001-0022-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_paper_floor_pile_01_s3_mod"
+"origin" "2055.4 -1264.741 219.5"
+"angles" "-0.124 24 -0.148"
+"modelscale" "0.95"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 815 (fxanim_paper_meta)
+{
+guid "{F3A10001-0023-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_newspaper_02_s2_mod"
+"origin" "1455 -1565 196.227"
+"angles" "0.443 112 -0.998"
+"modelscale" "1"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 816 (fxanim_paper_parrilla)
+{
+guid "{F3A10001-0024-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_newspaper_03_s2_mod"
+"origin" "1140 -1625 185.825"
+"angles" "-2.122 38 -0.863"
+"modelscale" "0.95"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 817 (fxanim_paper_box_w)
+{
+guid "{F3A10001-0025-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_paper_floor_pile_01_s3_mod"
+"origin" "285 -1065 137.83"
+"angles" "-4.163 342 3.737"
+"modelscale" "1"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 818 (fxanim_paper_box_e)
+{
+guid "{F3A10001-0026-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_newspaper_02_s2_mod"
+"origin" "615 -1105 165.76"
+"angles" "4.173 162 -3.692"
+"modelscale" "0.95"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 819 (fxanim_paper_recta_sur)
+{
+guid "{F3A10001-0027-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_newspaper_03_s2_mod"
+"origin" "-310 -2060 54.823"
+"angles" "-2.396 84 -6.315"
+"modelscale" "1"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 820 (fxanim_paper_curva_w)
+{
+guid "{F3A10001-0028-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_paper_floor_pile_01_s3_mod"
+"origin" "-1680 -1240 32.112"
+"angles" "0.091 52 -0.274"
+"modelscale" "0.95"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 821 (fxanim_paper_recta_n)
+{
+guid "{F3A10001-0029-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_newspaper_02_s2_mod"
+"origin" "260 -430 144.669"
+"angles" "1.754 175 0.24"
+"modelscale" "1"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 822 (fxanim_paper_nroad_e)
+{
+guid "{F3A10001-002A-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_paper_floor_pile_01_s3_mod"
+"origin" "1180 -425 196.681"
+"angles" "3.442 148 0.665"
+"modelscale" "1"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 823 (fxanim_paper_nroad_w)
+{
+guid "{F3A10001-002B-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_trash_newspaper_03_s2_mod"
+"origin" "-540 -115 125.556"
+"angles" "1.268 210 0.557"
+"modelscale" "0.95"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 824 (fxanim_chain_bridge_w)
+{
+guid "{F3A10001-002C-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_chain_metal_hang_03_smod"
+"origin" "1224.109 -1114.091 287"
+"angles" "0 -5.08 0"
+"modelscale" "0.85"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+"siege_anim" "p7_fxanim_gp_chain_metal_hang_03_s3_sanim"
+}
+// entity 825 (fxanim_chain_bridge_e)
+{
+guid "{F3A10001-002D-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_chain_metal_hang_03_smod"
+"origin" "1512.071 -1206.352 297.468"
+"angles" "0 -5.08 0"
+"modelscale" "0.85"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+"siege_anim" "p7_fxanim_gp_chain_metal_hang_03_s3_sanim"
+}
+// entity 826 (fxanim_chain_box_w)
+{
+guid "{F3A10001-002E-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_chain_metal_hang_03_smod"
+"origin" "313.83 -904.29 276.037"
+"angles" "0 -11.443 0"
+"modelscale" "0.8"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+"siege_anim" "p7_fxanim_gp_chain_metal_hang_03_s3_sanim"
+}
+// entity 827 (fxanim_chain_box_e)
+{
+guid "{F3A10001-002F-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_fxanim_gp_chain_metal_hang_03_smod"
+"origin" "688.237 -980.076 298.224"
+"angles" "0 -11.443 0"
+"modelscale" "0.8"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+"siege_anim" "p7_fxanim_gp_chain_metal_hang_03_s3_sanim"
+}
+// entity 828 (fxanim_sparking_wire_boxes)
+{
+guid "{F3B10001-0030-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "scriptbundle_scene"
+"angles" "0 168.557 0"
+"auto-run" "init"
+"include_in_probes" "1"
+"origin" "634.09 -1156.847 165.73"
+"targetname" "fxanim_mc_power_wire"
+"_color" "0.1 0.1 0.3"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"scriptbundlename" "p7_fxanim_gp_wire_sparking_ground_01_bundle"
+"spawnflags" "1"
+}
+// === END_AUTO_MONTECALO_GIANT_F3_ENTS ===
