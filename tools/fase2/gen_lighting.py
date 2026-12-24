@@ -161,11 +161,8 @@ def _sync_global_lighting(text):
         {
             'skyboxmodel': 'skybox_zm_factory',
             'ssi': 'zm_factory',
-            'bloom': 'zm_factory',
-            'vcolor': 'zm_factory',
             'vsky': 'zm_factory_lightning_ukko',
-            'lutmaterial': 'luts_t7_zm_factory',
-            'fogtime': '1',
+            'lutmaterial': 'luts_t7_default',
             'evauto': '1',
             'evmin': '2.5',
             'evmax': '3.5',
@@ -173,7 +170,7 @@ def _sync_global_lighting(text):
             'secondsLerpToDarker': '1',
             'secondsLerpToLighter': '1',
         },
-        removals=('wsi',),
+        removals=('wsi', 'bloom', 'vcolor', 'fogtime'),
     )
     lines = patch_entity(
         'volume_sun',

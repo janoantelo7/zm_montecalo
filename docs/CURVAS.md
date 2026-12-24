@@ -30,7 +30,7 @@ La meta queda entre la 10 y la 1, al final de la recta larga del sur del mapa (�
 | Sitio | Elemento |
 | :--- | :--- |
 | Curva 2, entrada | Copa Pistón de oro |
-| Curva 5 | Torreta automática (antes, trampa eléctrica). En el resto de documentos y en los scripts se llama «la **chicane**» |
+| Curva 5 | Trampa eléctrica (el 24-dic se cambió por una torreta y se volvió a la trampa). En el resto de documentos y en los scripts se llama «la **chicane**» |
 | Entre la 9 y la 10 | Copa Pistón de plata |
 | Curva 10, entrada | Juggernog |
 

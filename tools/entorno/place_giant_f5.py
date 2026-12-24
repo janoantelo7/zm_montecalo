@@ -5,12 +5,11 @@ NO coloca ninguna luz (las farolas que esperan a la electricidad son las que ya 
 salen de tools/fase2/gen_lighting.py). Coloca:
   1. Reaparicion por zona: un `player_respawn_point` por zona con 4 puntos cada uno
      (y corrige el `script_noteworthy` del original: `start_room` no era ninguna zona).
-  2. Taller de Boxes: 2 mesas, torreta y las 6 piezas con 3 sitios posibles cada una.
-  3. Secretos: 3 objetos de la cancion y 4 radios de lore.
-  4. 4.a caja misteriosa (Carretera) y 4 armas de pared nuevas.
-  5. Trampa de fuego `road_trap` en el hueco de la puerta 6 y pilotos de las dos trampas.
-  6. Altavoces de megafonia, emisores de sonido y generador.
-  7. Volumenes de reverberacion (la niebla y la exposicion se quitaron: tapaban la pista).
+  2. Secretos: 3 objetos de la cancion y 4 radios de lore.
+  3. 4.a caja misteriosa (Carretera) y 4 armas de pared pegadas a paredes fisicas reales.
+  4. Trampa de fuego `road_trap` en el hueco de la puerta 6 y pilotos de las dos trampas.
+  5. Altavoces de megafonia y emisores de sonido ambiente.
+  6. Volumenes de reverberacion (la niebla y la exposicion se quitaron: tapaban la pista).
 
 Los puntos se piden como objetivo y se mueven a la celda libre mas cercana (rejilla de
 zonelib + vertices reales de los modelos + separacion con perks, cajas, spawners...).
@@ -46,34 +45,22 @@ ZONES = ('start_zone', 'recta_meta_zone', 'curva_sur_zone', 'paddock_central_zon
 RESPAWN = {'recta_meta_zone': (900, -640), 'curva_sur_zone': (-1500, -1850),
            'paddock_central_zone': (300, -1330), 'carretera_heli_zone': (900, -250)}
 
-BENCHES = [('craft_bench_sentry', 'p7_cai_work_table_metal_03_white', (470, -1090)),
-           ('craft_bench_overdrive', 'p7_cai_work_table_metal_01_red', (180, -1150))]
-SENTRY = (300, -1300)
-
-PART_MODELS = {   # script_noteworthy: (modelo, tamano en %, altura sobre el suelo)
-    'sentry_battery': ('p7_hybrid_battery_36', 40, 14), 'sentry_barrel': ('wpn_t7_minigun_world_mounted', 100, 26),
-    'sentry_sensor': ('p7_camera_security_01', 100, 34), 'overdrive_tank': ('p7_zm_zod_nitrous_tank', 100, 10),
-    'overdrive_injector': ('p7_propane_blow_torch', 100, 14), 'overdrive_valve': ('p7_pipe_metal_hp_4_valve_01_yellow', 130, 18)}
-PARTS = {   # nunca en la Carretera: asi se puede construir sin comprar la puerta 6
-    'sentry_battery': [('recta_meta_zone', (-1250, -760)), ('recta_meta_zone', (600, -560)), ('recta_meta_zone', (-1700, -900))],
-    'sentry_barrel': [('curva_sur_zone', (-1950, -1450)), ('curva_sur_zone', (-1150, -2250)), ('curva_sur_zone', (250, -1950))],
-    'sentry_sensor': [('start_zone', (1500, -760)), ('start_zone', (2560, -960)), ('start_zone', (1000, -1700))],
-    'overdrive_tank': [('paddock_central_zone', (-560, -900)), ('paddock_central_zone', (900, -880)), ('paddock_central_zone', (-150, -1650))],
-    'overdrive_injector': [('recta_meta_zone', (-900, -1000)), ('recta_meta_zone', (-1000, -300)), ('recta_meta_zone', (1100, -700))],
-    'overdrive_valve': [('curva_sur_zone', (-700, -1700)), ('curva_sur_zone', (-1700, -2300)), ('curva_sur_zone', (550, -1850))]}
-
 MUSIC = [('start_zone', (2600, -1130)), ('curva_sur_zone', (-1980, -2300)), ('recta_meta_zone', (-1760, -520))]
 RADIOS = [(1, 'start_zone', (2250, -900)), (2, 'recta_meta_zone', (300, -470)),
           (3, 'paddock_central_zone', (560, -1010)), (4, 'carretera_heli_zone', (1830, -500))]
 
 CHEST = ('chest_carretera', 'carretera_heli_zone', (-1700, 60))
-WALLBUYS = [('frag_grenade', 'start_zone', (2330, -1010)), ('smg_fastfire', 'recta_meta_zone', (-650, -250)),
-            ('ar_longburst', 'paddock_central_zone', (440, -950)), ('ar_marksman', 'carretera_heli_zone', (-600, -90))]
+# Armas de pared pegadas a ras (1.5 u.) de paredes fisicas altas reales (Bar, lona ciega de Boxes y valla de madera).
+WALLBUYS = [
+    ('frag_grenade', 'start_zone',           (2385.49, -1106.66, 218.03), 257.86),  # pared este exterior del Bar
+    ('smg_fastfire', 'recta_meta_zone',      (1004.92,  -501.27, 189.79), 168.50),  # valla norte de madera (cara pista)
+    ('ar_longburst', 'paddock_central_zone', ( 657.01,  -968.29, 168.52), 168.56),  # lona norte interior carpa este Boxes
+    ('ar_marksman',  'carretera_heli_zone',  (-221.57,  -247.47, 131.45), 348.46),  # valla norte de madera (cara Carretera)
+]
 
 DOOR6 = ((291, -340), (445, -371))
 SPEAKER_POLES = ((-1975, -1240), (-260, -190), (740, -375), (520, -2035), (-1100, 265), (2620, -385), (1480, -1730))
 HUM_POLES = ((740, -375), (-260, -190), (1480, -1730), (520, -2035))
-GENERATOR = ('paddock_central_zone', (820, -960))
 
 _gid = [0]
 
@@ -218,21 +205,7 @@ def build(text):
             x, y = c[0] + dx, c[1] + dy
             new += struct(tn, (x, y, G2.zgr(s.grid, x, y) + 2), yaw, script_int=k, script_noteworthy='player_%d' % k)
 
-    # 2) taller
-    for tn, model, tgt in BENCHES:
-        p, face = s.find(tn, 'paddock_central_zone', tgt, clear=40, wall=True, keep=64)
-        new += prop(model, p, face) + use_trigger(tn, p, half=50)
-    p, face = s.find('montecalo_sentry_gun', 'paddock_central_zone', SENTRY, clear=48, keep=64)
-    new += ent([('classname', 'script_model'), ('model', 'veh_t7_turret_sentry_gun_world'), ('targetname', 'montecalo_sentry_gun'),
-                ('origin', v3(p)), ('angles', '0 %s 0' % fm(face)), ('client_server', 'ServerSide'), ('modelscale', '1')])
-    new += use_trigger('montecalo_sentry_trigger', p, half=48)
-    for part, spots in PARTS.items():
-        model, pct, dz = PART_MODELS[part]
-        for zone, tgt in spots:
-            p, face = s.find(part, zone, tgt, clear=20)
-            new += struct('craft_part_spawn', (p[0], p[1], p[2] + dz), face, script_noteworthy=part, model=model, script_int=pct)
-
-    # 3) secretos
+    # 2) secretos (sin taller ni construibles en Boxes)
     for zone, tgt in MUSIC:
         p, face = s.find('montecalo_music_ee', zone, tgt, clear=16, wall=True)
         new += prop('p7_zm_teddybear_sitting', (p[0], p[1], p[2] + 1), face + 90) + use_trigger('montecalo_music_ee', p, h=48)
@@ -247,19 +220,11 @@ def build(text):
     new += ent(G2.ZBARRIER_KV[:1] + [('origin', v3(p)), yaw, ('script_noteworthy', name + '_zbarrier')] + G2.ZBARRIER_KV[1:])
     new += ent([('classname', 'script_struct'), ('origin', v3(p)), yaw, ('script_noteworthy', name),
                 ('targetname', 'treasure_chest_use'), ('zombie_cost', '950')])
-    b = s.grid.blk
-    for wname, zone, tgt in WALLBUYS:
-        near = s.masks[zone] & ~b & (np.roll(b, 2, 0) | np.roll(b, -2, 0) | np.roll(b, 2, 1) | np.roll(b, -2, 1))
-        far = np.ones_like(near)                 # lejos de otros muebles, no de la propia pared
-        for (mx, my, _) in s.marks:
-            far &= (ZL.GX - mx) ** 2 + (ZL.GY - my) ** 2 > 80 ** 2
-        far &= G2.free_spots(s.grid, s.masks[zone] & ~(s.busy & ~b), 40) | ~s.busy
-        x, y = G2.nearest_cell(near & far, *tgt)
-        face = G2.away_from_wall(s.grid, x, y)
+    for wname, zone, (x, y, z), yaw_deg in WALLBUYS:
         s.marks.append((x, y, wname)); s.block(x, y, 60)
-        print('[GIANT_F5] %-26s %-21s %5.0f %6.0f' % ('arma ' + wname, zone, x, y))
+        print('[GIANT_F5] %-26s %-21s %5.0f %6.0f (yaw %.1f)' % ('arma ' + wname, zone, x, y, yaw_deg))
         new += ent([('classname', 'misc_prefab'), ('model', '_prefabs/zm/zm_core/spawnable_weapon_%s.map' % wname),
-                    ('origin', v3((x, y, G2.zgr(s.grid, x, y)))), ('angles', '0 %s 0' % fm((face - 90) % 360))])
+                    ('origin', v3((x, y, z))), ('angles', '0 %s 0' % fm(yaw_deg))])
 
     # 5) trampa de fuego de la puerta 6
     (ax, ay), (bx, by) = DOOR6
@@ -303,10 +268,6 @@ def build(text):
     for o in ((1385, -1160, 330), (1956, -428, 260), (-1500, -1160, 90)):   # puente, helicoptero, puerta 3
         new += struct('mc_snd_emitter', o, script_sound='mc_amb_metal', script_string='oneshot')
     new += struct('mc_snd_emitter', (0, -1000, 300), script_sound='mc_amb_wind_loop')
-    zone, tgt = GENERATOR
-    p, face = s.find('generador', zone, tgt, clear=48, wall=True, keep=80)
-    new += prop('p7_zm_der_generator_01', p, face)
-    new += struct('mc_snd_emitter', (p[0], p[1], p[2] + 40), script_sound='mc_amb_generator_loop', script_string='power')
 
     # 7) volumenes
     # Sin niebla (volume_worldfog / volume_litfog) ni volume_exposure: el 24-dic dejaron la pista tapada por

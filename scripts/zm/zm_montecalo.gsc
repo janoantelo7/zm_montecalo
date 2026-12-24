@@ -66,9 +66,6 @@
 #using scripts\zm\_zm_montecalo_kart_boss;
 #using scripts\zm\_zm_montecalo_perks;
 #using scripts\zm\_zm_montecalo_trials;
-#using scripts\zm\_zm_montecalo_craftables;
-#using scripts\zm\_zm_montecalo_sentry;
-#using scripts\zm\_zm_montecalo_overdrive;
 #using scripts\zm\_zm_montecalo_secrets;
 #using scripts\zm\_zm_montecalo_hud;
 #using scripts\zm\_zm_montecalo_eegg_reward;
@@ -111,11 +108,6 @@ function main()
 	zm_montecalo_carretera::init();   // Zona 5: FX del estrellado, fuego y aviso de la puerta 6
 	zm_montecalo_perks::init();
 	zm_montecalo_trials::init();
-
-	// Taller de Boxes: el motor de crafteo ANTES de los modulos que registran recetas
-	zm_montecalo_craftables::init();
-	zm_montecalo_sentry::init();
-	zm_montecalo_overdrive::init();
 
 	// Secretos de exploracion (cancion secreta + radios de lore)
 	zm_montecalo_secrets::init();

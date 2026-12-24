@@ -1,21 +1,22 @@
 {
-  "_nota": "Fase 3.2 (Issue #16): torreta de la chicane y terminal de Desafios (Trials). La lee gen_fase3_2.py. Coordenadas en unidades de Radiant (x, y); el script busca el sitio libre mas cercano dentro de la zona indicada.",
+  "_nota": "Fase 3.2 (Issue #16): trampa electrica de la chicane y terminal de Desafios (Trials). La lee gen_fase3_2.py. Coordenadas en unidades de Radiant (x, y); el script busca el sitio libre mas cercano dentro de la zona indicada.",
   "trap": {
     "zone": "paddock_central_zone",
     "chicane_model": "mc_barr_plastic_chicane",
     "lane_seed": [-650, -1440],
     "reach": 240,
     "x_min": -684,
-    "_lane_nota": "Pasillo que vigila la torreta: el tramo del Paddock pegado a la barrera de plastico de la chicane, desde la puerta 5 (x -700) hasta 'reach' u. de la barrera. 'lane_seed' es un punto dentro del pasillo.",
+    "height": 128,
+    "_lane_nota": "Volumen de dano = pasillo del Paddock pegado a la barrera de plastico de la chicane, desde la puerta 5 (x -700) hasta 'reach' u. de la barrera. 'lane_seed' es un punto dentro del pasillo.",
     "panel_model": "p7_electrical_box_tall_red",
     "panels": [
       {"label": "A", "zone": "recta_meta_zone", "target": [-780, -1300], "note": "Lado de la Recta, junto a la puerta 5: se ve la chicane al abrirla"},
       {"label": "B", "zone": "paddock_central_zone", "target": [-420, -760], "note": "Salida norte de la chicane, hacia la horquilla del Paddock"}
     ],
-    "gun_model": "veh_t7_turret_sentry_gun_world",
-    "gun_clear": 24,
-    "gun_range": 800,
-    "_gun_nota": "Torreta chicane_trap_gun: el script elige el borde del pasillo que mas tramo ve. gun_range debe coincidir con TRAP_TURRET_RANGE de _zm_montecalo_traps.gsc."
+    "arc_models": ["p7_fxp_electric_arc_03", "p7_fxp_electric_arc_04"],
+    "arcs": 6,
+    "arc_z": 40,
+    "_arc_nota": "Arcos electricos (modelos FX nativos sin colision). El script los oculta y los hace parpadear solo mientras la trampa esta activa."
   },
   "trials": {
     "terminal_zone": "recta_meta_zone",

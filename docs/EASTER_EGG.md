@@ -9,7 +9,7 @@ Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der T
 | 0 | Encender la electricidad. Antes, los semáforos no responden. | Nada (a propósito). |
 | 1 | Disparar a los 3 semáforos ocultos con cualquier arma y en cualquier orden. | Se encienden en rojo, pitido y chispas. |
 | 2 | Completar 3 Desafíos **distintos** en el terminal de la Recta. El terminal deja de repetir los ya hechos. | El HUD normal de los Desafíos. |
-| 3 | Eliminar 15 zombis con la torreta de la chicane (la de Boxes no cuenta). Las bajas se suman entre activaciones. | Aviso a las 5 y a las 10. |
+| 3 | Eliminar 15 zombis con la trampa eléctrica de la chicane (curva 5). Las bajas se suman entre activaciones. | Aviso a las 5 y a las 10. |
 | 4 | Disparar a los mismos 3 semáforos con un arma del **Pack-a-Punch**, en cualquier orden. | Se ponen en verde. Con un arma normal suena "denegado". |
 | 5 | Cae la Luna de Sangre y sale **El Piloto reforzado**. Hay que eliminarlo, sin límite de tiempo. | Kart un 15 % más grande y con el doble de vida que el normal de esa ronda. |
 
@@ -51,7 +51,7 @@ No se han añadido luces, así que no hace falta `-ledSilent` por este cambio. S
 - [ ] Sin electricidad, disparar a un semáforo no hace nada.
 - [ ] Con electricidad, los 3 se ponen en rojo y suena el pitido.
 - [ ] Los 3 Desafíos salen distintos y el tercero da paso a la chicane.
-- [ ] La torreta de la chicane cuenta las bajas (avisos 5/15 y 10/15).
+- [ ] La trampa cuenta las bajas (avisos 5/15 y 10/15).
 - [ ] Un arma normal no cambia los semáforos; una mejorada sí. **Es lo más importante de probar**: Treyarch no tiene ningún ejemplo igual.
 - [ ] Sale El Piloto grande con la Luna de Sangre, y al morir se apaga la Luna y siguen las rondas.
 - [ ] Llegan las perks, y en los aseos aparece el arma derecha, pegada a la pared y encima de la silueta. Si queda girada o descentrada, ajusta `gun` en el config.

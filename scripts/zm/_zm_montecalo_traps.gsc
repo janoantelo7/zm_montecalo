@@ -57,7 +57,7 @@ function init()
 
 	level.montecalo_traps_active = 0;
 
-	level thread setup_trap( "chicane_trap", "Torreta de la Chicane", undefined, "MOD_RIFLE_BULLET", undefined );
+	level thread setup_trap( "chicane_trap", "Trampa Electrica", "mc_trap_elec_loop", "MOD_ELECTROCUTED", undefined );
 	level thread setup_trap( "road_trap", "Barrera de Fuego", "mc_trap_fire_loop", "MOD_BURNED", "enter_carretera_heli" );
 }
 

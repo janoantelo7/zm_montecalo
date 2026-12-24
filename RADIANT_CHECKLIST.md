@@ -100,7 +100,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 4. Trampas: Torreta de la Chicane y Barrera de Fuego (`_zm_montecalo_traps.gsc`)
+## 4. Trampas: Barrera Eléctrica de la Chicane y Barrera de Fuego (`_zm_montecalo_traps.gsc`)
 
 > **Fase 3.2 (Issue #16):** todo esto lo coloca `tools/fase3/gen_fase3_2.py` en la capa `000_Global/10_Fase3_Trampa_Trials`. Guía: `docs/FASE3_2_GUIA.md`.
 
@@ -108,11 +108,12 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | :--- | :--- | :--- | :--- |
 | **Botón / Panel de compra** | `trigger_use` | `chicane_trap_trigger` | Se pueden colocar varios (uno a cada lado). Coste: `1000` pts. Requiere `power_on`. El generador pone 2, cada uno junto a una caja eléctrica roja nativa (`misc_model` `p7_electrical_box_tall_red`): **A** en la Recta junto a la puerta 5 y **B** a la salida norte de la chicane. |
 | **Piloto del panel** (24-dic) | `script_struct` | `chicane_trap_light` | Lucecita FX encima de cada panel: verde = lista, roja = sin corriente, activa o enfriándose. No es una entidad `light`. |
-| **Torreta** (24-dic, pedida por Álvaro; sin probar) | `script_model` `veh_t7_turret_sentry_gun_world` | `chicane_trap_gun` | Sustituye a la barrera eléctrica (`chicane_trap_damage` y `chicane_trap_arc` ya no existen). En el borde del pasillo de la chicane (`-444, -1060`). Dispara `25s` a los zombis a menos de `800` u. y a la vista; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos**. No daña a los jugadores y no tiene colisión. |
+| **Volumen de daño** | `trigger_multiple` (o `info_volume` / `trigger_radius`) | `chicane_trap_damage` | Uno solo. Cubre el pasillo en S del Paddock pegado a la barrera de plástico de la chicane, desde la puerta 5 (≈ `x -676..-60`, `y -1556..-772`). Mata a los zombis que lo tocan durante `25s`; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos** (como las trampas de Treyarch). A los jugadores dentro les da calambrazos de `15` de vida cada segundo que **nunca los tumban**. |
+| **Arcos eléctricos** (opcional) | `script_model` | `chicane_trap_arc` | Modelos FX nativos sin colisión (`p7_fxp_electric_arc_03` / `_04`). El script los esconde al empezar y los hace parpadear solo mientras la trampa está activa. Sin ellos la trampa funciona igual. |
 
-**Barrera de Fuego (24-dic, `place_giant_f5.py`):** trampa de volumen con el prefijo `road_trap` en el hueco de la **puerta 6** (Recta ↔ Carretera): `road_trap_trigger` ×2 (uno a cada lado, con caja roja), `road_trap_damage`, 4 `road_trap_fx` (llamas) y 2 `road_trap_light`. Pide electricidad **y** haber comprado la puerta 6. Al mini-jefe del kart no le afecta.
+**Barrera de Fuego (24-dic, `place_giant_f5.py`):** misma trampa con el prefijo `road_trap` en el hueco de la **puerta 6** (Recta ↔ Carretera): `road_trap_trigger` ×2 (uno a cada lado, con caja roja), `road_trap_damage`, 4 `road_trap_fx` (llamas) y 2 `road_trap_light`. Pide electricidad **y** haber comprado la puerta 6. Al mini-jefe del kart no le afecta.
 
-**Notifies:** `montecalo_trap_on` (id de la trampa, jugador que la compró) y `montecalo_trap_off` (id). Sin trigger, o sin volumen ni torreta, la trampa no existe (log `[Traps]` en modo desarrollador).
+**Notifies:** `montecalo_trap_on` (id de la trampa, jugador que la compró) y `montecalo_trap_off` (id). Sin trigger o sin volumen, la trampa no existe (log `[Traps]` en modo desarrollador).
 
 ---
 
@@ -157,7 +158,7 @@ Cinco pasos en orden tras `power_on`; cada uno activa su flag `eegg_step_<N>_don
 | **1 y 4** | 3 semáforos: zona de disparo | `trigger_damage` | `eegg_gp_light` | `script_int` `1..3` (1 Recta, 2 puente, 3 Curva Sur), `spawnflags 0` |
 | **1 y 4** | 3 semáforos: modelo | `script_model` `mc_prop_semaforo_off` | `eegg_gp_light_model` | Mismo `script_int`. El script cambia el modelo a `_red` y `_green` (los 3 van en el `.zone`). |
 | **2** | Terminal de Desafíos | `trigger_use` | `montecalo_trial_terminal` | El de la sección de Desafíos. 3 Desafíos distintos. |
-| **3** | Torreta de la chicane | `script_model` | `chicane_trap_gun` | Ver sección 4. 15 bajas en total. No cambiar el `targetname`: así se reconocen las bajas. La Torreta de Boxes no cuenta. |
+| **3** | Trampa de la chicane | `trigger_multiple` | `chicane_trap_damage` | Ver sección 4. 15 bajas en total. No cambiar el `targetname`: así se reconocen las bajas. |
 | **5** | Luna de Sangre + El Piloto reforzado | — | — | Usa los puntos de aparición de El Piloto (sección 9). |
 | **Recompensa** | Silueta de tiza | `misc_model` `mc_prop_wallbuy_thundergun` | — | Pared este de los aseos, visible desde la ronda 1. |
 | **Recompensa** | Sitio de la Thundergun | `script_struct` | `eegg_gp_thundergun` | `angles` = hacia donde apunta el cañón. El arma y el trigger de compra los crea el script. |
@@ -312,7 +313,9 @@ No hay que colocar nada a mano: `mc_bldg_box_west`, `mc_bldg_box_east` y `mc_env
 
 ---
 
-## 12. Taller de Boxes: Crafteo, Torreta y Nitro (`_zm_montecalo_craftables.gsc` / `_sentry.gsc` / `_overdrive.gsc`)
+## 12. Taller de Boxes: Crafteo, Torreta y Nitro (**retirado del mapa el 24-dic**)
+
+> **No está en el juego.** Álvaro lo retiró el 24-dic: no hay mesas, torreta ni piezas en el `.map`, y `zm_montecalo.gsc` ya no inicia `_zm_montecalo_craftables.gsc`, `_sentry.gsc` ni `_overdrive.gsc`. Los tres scripts siguen en el repo y en la zone. Para recuperarlo: volver a llamar a sus `init()` y colocar lo de esta sección.
 
 Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct`. Coloca **2-4 structs por pieza** repartidos por el mapa. Si a una receta le falta la mesa o algún punto de spawn de una pieza, esa receta entera se desactiva (log `[Craft]`) y el resto del mapa sigue igual.
 
@@ -329,8 +332,6 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 
 > **Modelo de la pieza:** si el struct tiene la clave `model` (p. ej. `p7_zm_..._part`), se usa ese modelo; si no, un placeholder (`p7_zm_power_up_carpenter`). Un modelo custom tiene que estar en la zone (`xmodel,<nombre>`). El trigger de recogida (radio 48, alto 64) lo crea el script: coloca el struct a la altura del suelo o de la mesa donde debe verse la pieza.
 
-> **Colocado (24-dic):** `tools/entorno/place_giant_f5.py` pone las 2 mesas y la torreta en el Paddock y 3 sitios por pieza (Bar, Recta, Curva Sur y Paddock; ninguno en la Carretera). `script_int` del struct = tamaño del modelo en %. Los modelos están en la zone.
-
 **Mesas y torreta:**
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
@@ -340,7 +341,7 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 | **Activación de la Torreta** | `trigger_use` | `montecalo_sentry_trigger` | Junto a la torreta. Coste `1000`, activa `45` s, recarga `60` s. Radio de detección `1200` u con línea de visión. Las bajas cuentan para quien la activó. |
 | **Mesa de Nitro** | `trigger_use` (+ modelo de mesa/bombona) | `craft_bench_overdrive` | Construida, la propia mesa vende **Nitro de Circuito**: coste `750`, `20` s de velocidad ×1.3, cooldown de `60` s por jugador. Se pierde al caer abatido. Sugerencia: Paddock. |
 
-**Flags:** `craft_sentry_built`, `craft_overdrive_built`, `sentry_active`. **Notifies:** `montecalo_craft_part_picked`, `montecalo_craft_built`. **Fogonazo:** `weapon/fx_muz_md_rifle_3p`, en las dos torretas (Boxes y chicane).
+**Flags:** `craft_sentry_built`, `craft_overdrive_built`, `sentry_active`. **Notifies:** `montecalo_craft_part_picked`, `montecalo_craft_built`. **Fogonazo de la torreta:** `weapon/fx_muz_md_rifle_3p`.
 
 ---
 
@@ -391,15 +392,14 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 ## 14c. Mejoras inspiradas en *The Giant* (24-dic, **sin probar en partida**)
 
-**No hay que colocar nada a mano en Radiant.** `tools/entorno/place_giant_f5.py` lo pone todo en la capa `000_Global/15_Mejoras_Giant` y `tools/fase2/gen_lighting.py` cambia las farolas. No se añade ninguna luz.
+**No hay que colocar nada a mano en Radiant.** `tools/entorno/place_giant_f5.py` lo pone todo en la capa `000_Global/15_Mejoras_Giant` y `tools/fase2/gen_lighting.py` cambia las farolas. La única luz nueva de este grupo es la de la gran hoguera (`mc_light_tyre_pyre`, `place_tyre_pyre.py`).
 
 | Elemento | Entidad / `targetname` | Qué hace |
 | :--- | :--- | :--- |
 | **Farolas con la electricidad** (5 de las 11 que ya había: `oeste_nw`, `norte_02`, `sur_sw`, `carretera_nw`, `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
 | **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
-| **Haces visibles** (5 farolas) | clave `volumetric 1` (`"volumetric": true` en el config) | Haz de luz. Pensado para la niebla iluminada, que se quitó: puede no notarse. |
 | **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, Luna de Sangre y extracción (`_zm_montecalo_pa.gsc`). |
-| **Sonido ambiente** (13) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas, generador y crujidos de metal. |
+| **Sonido ambiente** (12) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas y crujidos de metal. |
 | **Reverberación** (Bar, Cabina PaP y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_cabin`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
 | **Zombis rezagados** | Solo script (`_zm_montecalo_cleanup.gsc`) | Los que quedan muy lejos o en zonas sin jugadores reaparecen cerca. |
 
@@ -416,10 +416,10 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] La pista se ve igual de bien que antes de estas mejoras (la niebla nueva se quitó el 24-dic).
 - [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
 - [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse.
-- [ ] La Torreta de la Chicane se compra en las dos cajas rojas (1000), gira hacia los zombis, se ven los fogonazos, mata y se para a los 25 s. No da puntos ni hiere a jugadores. Necesita `-SyncMap ToBO3 -CompileMap` y `-Link -Deploy`.
-- [ ] Las piezas se recogen, las mesas construyen y la torreta gira y dispara hacia delante (si no, `SENTRY_YAW_OFFSET`).
-- [ ] La caja de la Carretera y las 4 armas nuevas se compran y miran hacia fuera de la pared.
-- [ ] Ningún mueble nuevo atasca a los zombis (mesas, torreta y generador en el Paddock).
+- [ ] La trampa eléctrica de la chicane (curva 5) se compra en las dos cajas rojas (1000), se ven los arcos, mata zombis durante 25 s y a los jugadores les hace daño sin tumbarlos.
+- [ ] La gran hoguera ilumina el suelo y la carpa de al lado sin quemar la imagen.
+- [ ] La caja de la Carretera y las 4 armas nuevas se compran. Esas 4, el subfusil y el fusil de la Curva Sur quedan pegados a la pared y mirando hacia fuera.
+- [ ] Ningún mueble nuevo atasca a los zombis (caja de la Carretera, cajas rojas y altavoces).
 - [ ] La megafonía se entiende y no molesta; el viento no tapa a los zombis.
 - [ ] El teletransporte limpia de zombis la llegada y no se pierden rondas por zombis rezagados.
 - [ ] Subida a meta: se puede correr pegado a la valla sur, bajo el arco y junto al cartel del cordón sin chocar con nada invisible. Igual en la valla norte. No hay que colocar nada en Radiant; sí compilar el `.map` con NavMesh y enlazar.
@@ -459,6 +459,6 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
 - `eegg_step_1_done` … `eegg_step_5_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
 - `trial_active` / `trial_cooldown` / `trial_reward_ready`: estado de los Desafíos del Circuito (`_zm_montecalo_trials.gsc`).
-- `craft_sentry_built` / `craft_overdrive_built` / `sentry_active`: Taller de Boxes (`_zm_montecalo_craftables.gsc`, `_sentry.gsc`, `_overdrive.gsc`).
+- `craft_sentry_built` / `craft_overdrive_built` / `sentry_active`: Taller de Boxes, retirado del mapa el 24-dic (`_zm_montecalo_craftables.gsc`, `_sentry.gsc`, `_overdrive.gsc`).
 - `music_ee_activated` / `lore_all_heard`: secretos de exploración (`_zm_montecalo_secrets.gsc`).
 - `dog_round`: Flag de `_zm_ai_dogs`, activo durante las rondas de perros (lo usa la Luna de Sangre).

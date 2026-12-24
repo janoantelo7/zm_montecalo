@@ -711,16 +711,20 @@ def main():
                     ('targetname', 'treasure_chest_use'), ('zombie_cost', '950')])
         rep.append('caja %s -> %s (%s,%s)' % (ch['name'], ch['zone'], fm(x), fm(y)))
 
-    # wallbuys pegados a una barrera
+    # wallbuys pegados a una pared fisica real (si el config trae pos/yaw exactos a ras de valla, usarlos)
     for w in CFG['wallbuys']:
-        f = masks[w['zone']] & ~grid.blk
-        near_wall = f & (np.roll(grid.blk, 2, 0) | np.roll(grid.blk, -2, 0) | np.roll(grid.blk, 2, 1) | np.roll(grid.blk, -2, 1))
-        x, y = nearest_cell(near_wall, *w['target'])
-        face = away_from_wall(grid, x, y)
-        z = zgr(grid, x, y)
+        if 'pos' in w and 'yaw' in w:
+            x, y, z = w['pos']
+            yaw_deg = float(w['yaw'])
+        else:
+            f = masks[w['zone']] & ~grid.blk
+            near_wall = f & (np.roll(grid.blk, 2, 0) | np.roll(grid.blk, -2, 0) | np.roll(grid.blk, 2, 1) | np.roll(grid.blk, -2, 1))
+            x, y = nearest_cell(near_wall, *w['target'])
+            yaw_deg = (away_from_wall(grid, x, y) - 90) % 360
+            z = zgr(grid, x, y)
         placed.append((x, y))
         new += ent([('classname', 'misc_prefab'), ('model', w['prefab']), ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))),
-                    ('angles', '0 %s 0' % fm((face - 90) % 360))])
+                    ('angles', '0 %s 0' % fm(yaw_deg))])
         rep.append('wallbuy %s -> %s (%s,%s)' % (w['name'], w['zone'], fm(x), fm(y)))
     # escopeta: pared sur del Bar, lejos de la puerta nueva
     (ax, ay), (bx2, by2) = BAR_SOUTH_FACE

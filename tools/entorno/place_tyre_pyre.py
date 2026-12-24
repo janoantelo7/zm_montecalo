@@ -95,6 +95,25 @@ def main():
         z = max([tz for tx, ty, tz in tops if math.hypot(tx - x, ty - y) < 18] or [ground(x, y)])
         ent('script_struct', (x, y, z + up), (0, yaw, 0), targetname='montecalo_pyre_fx', script_string='pyre_' + key)
 
+    # Luz calida real para que la gran hoguera ilumine el asfalto, los pianos y la carpa cercana
+    cx, cy = CFG['sim']['center']
+    top_z = max([tz for tx, ty, tz in tops if math.hypot(tx - cx, ty - cy) < 30] or [ground(cx, cy)])
+    ents.extend([
+        '{', 'guid "%s"' % guid(), 'layer "%s"' % LAYER, '"classname" "light"',
+        '"name" "mc_light_tyre_pyre"', '"origin" "%s"' % ' '.join(fm(v) for v in (cx, cy, top_z + 24)),
+        '"_color" "1.0 0.42 0.10"', '"stops" "9.6"', '"radius" "460"',
+        '"falloffdistance" "12"', '"bulbRadius" "0.01"',
+        '"PRIMARY_TYPE" "PRIMARY_OMNI"', '"PRIMARY_NOSHADOWMAP" "1"', '"ENABLE_FALLOFF" "1"',
+        '"spawnflags" "82"', '"def" "white_light"', '"animmode" "loop"', '"animscale" "1"',
+        '"dirSpan" "100 100 100"', '"exploderFade" "1"', '"shadowUpdate" "Never"',
+        '"client_server" "ClientSide"', '"def_tile" "1 1"', '"excludeDedicated" "Off"',
+        '"far_edge" "0.95"', '"fov_outer" "115"', '"fov_inner" "50"',
+        '"lightingstate1" "1"', '"lightingstate2" "1"', '"lightingstate3" "1"', '"lightingstate4" "1"',
+        '"penumbraRadius" "1.5"', '"roundness" "0.5"', '"shadowmapScale" "1"',
+        '"superellipse" "0.75 1 0.75 1"', '"volumetricSampleCount" "1"',
+        '}',
+    ])
+
     gs = [ground(*p) for p in POCKET]
     z0, z1 = round(min(gs) - 16), round(max(gs) + CFG['clip_top'] - (max(gs) - min(gs)))
     clip = poly_brush_text(0, 'gran_hoguera', [(x, y, z0) for x, y in POCKET] + [(x, y, z1) for x, y in POCKET])
