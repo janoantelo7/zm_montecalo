@@ -80,6 +80,10 @@
 #define KART_ANIM_RATE_MAX         1.10   // Tope en rondas altas (ronda 28+)
 #define KART_KILL_POINTS           500    // Puntos para cada jugador vivo
 
+// Version reforzada: jefe final del Easter Egg (spawn_kart_boss( true ))
+#define KART_EEGG_HEALTH_MULT      2.0    // Vida respecto al Piloto normal de esa ronda
+#define KART_EEGG_SCALE            1.15   // Tamano del kart y del piloto
+
 // Atropello: dano al jugador que este delante del kart mientras corre
 #define KART_RAM_RADIUS            56
 #define KART_RAM_HEIGHT            48
@@ -222,7 +226,9 @@ function private kart_round_spawn()
 // SPAWN
 //*****************************************************************************
 
-function spawn_kart_boss()
+// b_reinforced = true: version del Easter Egg (mas vida, mas grande y solo le
+// hacen dano los jugadores: la trampa de la chicane no lo elimina de golpe).
+function spawn_kart_boss( b_reinforced )
 {
 	if ( !isdefined( level.zombie_spawners ) || level.zombie_spawners.size == 0 )
 	{
@@ -257,6 +263,7 @@ function spawn_kart_boss()
 		ai.dontShow = true; // move_zombie_spawn_location no le hara Show()
 	}
 
+	ai.montecalo_kart_reinforced = IS_TRUE( b_reinforced );
 	ai thread kart_boss_setup( s_spot );
 	return ai;
 }
@@ -353,6 +360,10 @@ function private kart_boss_setup( s_spot )
 	self.health = KART_HEALTH_BUFFER;
 	self.maxhealth = KART_HEALTH_BUFFER;
 	self.montecalo_kart_hp = get_kart_boss_health();
+	if ( self.montecalo_kart_reinforced )
+	{
+		self.montecalo_kart_hp = Int( self.montecalo_kart_hp * KART_EEGG_HEALTH_MULT );
+	}
 	self.montecalo_kart_hp_max = self.montecalo_kart_hp;
 
 	if ( KART_HIDE_BRAIN )
@@ -382,6 +393,11 @@ function private kart_boss_setup( s_spot )
 	self ASMSetAnimationRate( get_kart_boss_anim_rate() );
 
 	self attach_kart_visuals();
+	if ( self.montecalo_kart_reinforced )
+	{
+		self.e_kart SetScale( KART_EEGG_SCALE );
+		self.e_pilot SetScale( KART_EEGG_SCALE );
+	}
 
 	util::wait_network_frame();
 	self start_kart_fx();
@@ -637,12 +653,22 @@ function kart_boss_damage_callback( inflictor, attacker, damage, flags, meansofd
 		return damage;
 	}
 
+	if ( IS_TRUE( self.montecalo_kart_reinforced ) && ( !isdefined( attacker ) || !IsPlayer( attacker ) ) )
+	{
+		self.health = KART_HEALTH_BUFFER;
+		return 0;
+	}
+
 	self.montecalo_kart_hp = self.montecalo_kart_hp - damage;
 
 	if ( self.montecalo_kart_hp <= 0 )
 	{
 		self.montecalo_kart_dying = true;
 		self.montecalo_kart_killer = attacker;
+		if ( IS_TRUE( self.montecalo_kart_reinforced ) )
+		{
+			level.montecalo_kart_reinforced_killed = true;
+		}
 		return self.health + 1;
 	}
 
