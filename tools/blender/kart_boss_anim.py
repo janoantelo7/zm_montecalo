@@ -18,6 +18,7 @@ import kart_boss_mesh as K
 FPS = 30
 # --- Ajustes ----------------------------------------------------------------
 DRIVE_FRAMES = 60               # duracion del bucle de marcha (2 s a velocidad 1)
+PILOT_LOOPS = 2                 # el bucle del piloto dura 2 del kart (4 s), para que no se note que se repite
 REV_REAR, REV_FRONT = 10, 11    # vueltas enteras por bucle; 10 traseras en 2 s = 198 u/s (KART_ANIM_SPEED del .gsc)
 STEER_TYRES = 22                # grados que giran las ruedas delanteras en curva
 STEER_WHEEL = 38                # grados que gira el volante en curva
@@ -26,6 +27,7 @@ KART_ROLL = 3.5                 # el chasis se tumba hacia fuera en curva
 VIBRATION = 0.16                # sacudida del chasis, en pulgadas
 LEAN = 9                        # el piloto se echa hacia dentro de la curva
 LOOK = 20                       # la cabeza mira hacia dentro de la curva
+POSSESSED = 1.0                 # sacudidas de cabeza de poseido: 0 = ninguna, 1 = violentas
 EJECT_DIST = 125                # distancia a la que cae el piloto (KART_EJECT_DIST del .gsc)
 
 KART_ANIMS = ("mc_xa_kart_drive", "mc_xa_kart_drive_l", "mc_xa_kart_drive_r", "mc_xa_kart_death")
@@ -112,6 +114,23 @@ def keys(t, *kv):
 def shake(p, *hz):
     """Sacudida que encaja en el bucle: `hz` son ciclos enteros por bucle, p va de 0 a 1."""
     return sum(math.sin(2 * math.pi * (h * p + .37 * i)) / (i + 1) for i, h in enumerate(hz))
+
+
+def possessed(t):
+    """Cabeza de poseido: (cabeceo, ladeo, giro) en grados. Bucle de 4 s, empieza y acaba en plena sacudida.
+
+    Sacude la cabeza de lado a lado, se le parte el cuello a un hombro y luego al otro, la agita de oreja a oreja
+    y la echa atras de golpe. Entre medias nunca deja de temblar."""
+    t %= 4.0
+    no = keys(t, (0, 1), (.70, 1), (.85, 0), (3.60, 0), (3.75, 1))                      # "no" frenetico
+    ears = keys(t, (1.75, 0), (1.87, 1), (2.50, 1), (2.62, 0))                          # de oreja a oreja
+    tilt = keys(t, (.76, 0), (.88, 1), (1.27, 1), (1.37, -1), (1.72, -1), (1.84, 0))    # cuello partido
+    back = keys(t, (2.58, 0), (2.70, 1), (3.22, 1), (3.32, -.65), (3.55, -.5), (3.70, 0))
+    w = 2 * math.pi * t
+    pitch = -30 * back + 7 * no * math.sin(3 * w) + 3.0 * math.sin(11 * w)
+    roll = 36 * tilt + 28 * ears * math.sin(5 * w) + 13 * no * math.sin(6 * w + .9) + 2.5 * math.sin(10 * w + 1)
+    yaw = 36 * no * math.sin(6 * w) - 14 * tilt + 10 * ears * math.sin(5 * w + 1.2) + 3.5 * math.sin(9 * w + 2)
+    return tuple(POSSESSED * a for a in (pitch, roll, yaw))
 
 
 def kart_base(p, s):
@@ -239,10 +258,14 @@ class Pilot:
         self.legs(m)
         return m
 
-    def drive(self, p, s):
+    def drive(self, t, s):
+        """Marcha, t en segundos. Recta y curvas empiezan en momentos distintos del ataque de posesion."""
+        p = t * FPS / DRIVE_FRAMES
         root, ch = kart_base(p, s)
-        lean = (1.6 * shake(p, 3, 7), -LEAN * s + 1.8 * shake(p, 2, 5), 5 * s,
-                3.0 * shake(p, 4, 9), 5 * s + 4.0 * shake(p, 2, 6), LOOK * s + 3.0 * shake(p, 1, 3))
+        hp, hr, hy = possessed(t + {0: 0, 1: 1.87, -1: 3.75}[s])
+        # los hombros acompanan un poco el tiron de la cabeza
+        lean = (1.6 * shake(p, 3, 7) + .10 * hp, -LEAN * s + 1.8 * shake(p, 2, 5) + .12 * hr, 5 * s + .08 * hy,
+                hp, 5 * s + hr, LOOK * s + hy)
         return self.seated(root, ch, lean, s)
 
     def pain(self, t):
@@ -257,7 +280,9 @@ class Pilot:
         root, ch = kart_base(t / 2, 0)
         k = keys(t, (0, 0), (.25, -.35), (.50, 1), (.68, .9), (1.0, 0))
         wind = keys(t, (0, 0), (.27, 1), (.50, 0))
-        m = self.seated(root, ch, (17 * k, -4 * k, 14 * k - 12 * wind, -12 * k, 6 * wind, -8 * k), 0)
+        fit = POSSESSED * keys(t, (0, 0), (.12, 1), (.80, 1), (1.0, 0))     # sigue sacudiendo la cabeza
+        m = self.seated(root, ch, (17 * k, -4 * k, 14 * k - 12 * wind, -12 * k,
+                                    6 * wind + 14 * fit * math.sin(t * 38), -8 * k + 20 * fit * math.sin(t * 38 + .9)), 0)
         grip = m["j_wrist_r"] @ self.p["j_wrist_r"]
         up, hit = ch @ Vector((-4, -15, 47)), ch @ Vector((16, -4, 36))
         side = ch @ Vector((13, 8, 27))
@@ -352,7 +377,7 @@ def build(kart_bones, pilot_bones):
         out[n] = [kart_drive(p, s) for p in loop]
     out["mc_xa_kart_death"] = [kart_death(t) for t in once(2.2)]
     for n, s in zip(PILOT_ANIMS[:3], (0, 1, -1)):
-        out[n] = [P.drive(p, s) for p in loop]
+        out[n] = [P.drive(i / FPS, s) for i in range(PILOT_LOOPS * DRIVE_FRAMES + 1)]
     for n, f, secs in (("pain", P.pain, .6), ("attack", P.attack, 1.0), ("eject", P.eject, 2.4), ("slump", P.slump, 1.3)):
         out["mc_xa_kart_pilot_" + n] = [f(t) for t in once(secs)]
     return {n: (("mc_prop_kart_boss", kart_bones) if n in KART_ANIMS else ("mc_char_kart_pilot", pilot_bones)) + (fr,)
