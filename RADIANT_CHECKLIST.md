@@ -394,6 +394,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | Elemento | Entidad / `targetname` | Qué hace |
 | :--- | :--- | :--- |
 | **Farolas con la electricidad** (5 de las 11 que ya había: `oeste_nw`, `norte_02`, `sur_sw`, `carretera_nw`, `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
+| **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
 | **Haces visibles** (5 farolas) | clave `volumetric 1` (`"volumetric": true` en el config) | Haz de luz dentro de la niebla iluminada. |
 | **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, Luna de Sangre y extracción (`_zm_montecalo_pa.gsc`). |
 | **Sonido ambiente** (13) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas, generador y crujidos de metal. |
@@ -410,6 +411,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 **Qué mirar en partida:**
 - [ ] Al morir y volver, se reaparece en la zona de los compañeros y no siempre en el Bar.
 - [ ] Antes de dar la luz, las 5 farolas están apagadas; al darla se encienden y suena el arranque. Se ve lo suficiente para llegar al interruptor.
+- [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 5. Para este cambio basta con `-Link -Deploy`.
 - [ ] La niebla no tapa la pista, y en Luna de Sangre se vuelve roja y al acabar vuelve a la normal.
 - [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
 - [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse. La de la chicane sigue igual.

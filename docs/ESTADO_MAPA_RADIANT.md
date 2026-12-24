@@ -139,7 +139,7 @@ Cada script reescribe solo su bloque (`BEGIN_/END_AUTO_MONTECALO_*`) o las entid
 
 **Niebla (24-dic):** bancos 1 (normal) y 2 (Luna de Sangre) definidos en `volume_worldfog` y `volume_litfog` por `place_giant_f5.py`. Sin probar en partida.
 
-**Electricidad:** el estado de luz inicial es el 2 (`set_lighting_state( 1 )`) y al dar la corriente pasa al 1. Las farolas con `"power": true` en `fase2_config.json` solo lucen en el estado 1.
+**Electricidad:** el estado de luz inicial es el 2 (`set_lighting_state( 1 )`) y al dar la corriente pasa al 1. Las farolas con `"power": true` en `fase2_config.json` solo lucen en el estado 1. Las luces que traen dentro los prefabs de perks tienen los cuatro `lightingstate` a `0`; las máquinas se iluminan con los FX de *The Giant* que activa `_zm_montecalo_perks.gsc` (sin probar en partida).
 
 ---
 
