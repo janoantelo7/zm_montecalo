@@ -288,11 +288,11 @@ class Pilot:
 
     def keep_above_ground(self, m, k):
         """Sube el cuerpo lo justo para que nada atraviese el suelo (k = peso, 0 mientras sigue en el kart)."""
-        pts = [("j_head", self.p["j_head"] + Vector((1, 0, 6)), 6.3), ("j_hips", self.p["j_hips"], 5.0),
-               ("j_chest", self.p["j_chest"], 5.6)]
+        pts = [("j_head", self.p["j_head"] + Vector((1, 0, 6)), 6.3), ("j_hips", self.p["j_hips"], 4.2),
+               ("j_chest", self.p["j_chest"], 4.9)]
         for s in "lr":
-            pts += [("j_elbow_" + s, self.p["j_elbow_" + s], 2.4), ("j_wrist_" + s, self.p["j_wrist_" + s], 2.0),
-                    ("j_knee_" + s, self.p["j_knee_" + s], 3.2), ("j_knee_" + s, self.p["ankle_" + s], 3.4)]
+            pts += [("j_elbow_" + s, self.p["j_elbow_" + s], 1.8), ("j_wrist_" + s, self.p["j_wrist_" + s], 1.4),
+                    ("j_knee_" + s, self.p["j_knee_" + s], 2.4), ("j_knee_" + s, self.p["ankle_" + s], 2.2)]
         up = max(0.0, max(r - (m[b] @ p).z for b, p, r in pts)) * k
         return {b: (x if b == "tag_origin" else T((0, 0, up)) @ x) for b, x in m.items()}
 
@@ -304,7 +304,7 @@ class Pilot:
         if 1.05 < t < 1.40:
             u = (t - 1.05) / .35
             z += 4 * 6 * u * (1 - u)
-        turn = keys(t, (0, 0), (.12, 18), (1.05, 262), (1.40, 276), (1.75, 270))
+        turn = keys(t, (0, 0), (.12, 18), (1.05, 262), (1.40, 281), (1.75, 277))
         hip = self.p["j_hips"]
         roll = keys(t, (0, 0), (.6, 14), (1.3, -8), (1.8, 0))
         root = T((x, 0, max(z, 5 - hip.z))) @ about(hip, rot(FWD, roll) @ rot(SIDE, turn))
@@ -316,10 +316,11 @@ class Pilot:
         for s, y in (("l", 1), ("r", -1)):
             w = flail * y
             rest = ease((t - 1.0) / .7)
-            arm = (Vector((.35 * (1 - rest) + .3 * w, y * (.9 + .1 * w), .55 * w + (.45 if y > 0 else -.35) * rest)),
-                   Vector((.5 * (1 - rest), y * .7, .5 * w + (.9 if y > 0 else -.5) * rest + .2)))
-            bend = (.55 if y > 0 else .12) * rest + (.45 + .35 * w) * (1 - rest)
-            leg = (Vector((bend, y * .30, -1)), Vector((-bend * (.9 if y > 0 else .3), y * .12, -1)))
+            arm = (Vector((.35 * (1 - rest) + .3 * w - .14 * rest, y * (.9 + .1 * w), .55 * w + (.45 if y > 0 else -.35) * rest)),
+                   Vector((.5 * (1 - rest) - .16 * rest, y * .7, .5 * w + (.9 if y > 0 else -.5) * rest + .2)))
+            air_bend = (.45 + .35 * w) * (1 - rest)             # tumbado: una pierna doblada y la otra estirada
+            leg = (Vector((air_bend + (.30 if y > 0 else -.09) * rest, y * .30, -1)),
+                   Vector((-.6 * air_bend - (.46 if y > 0 else .02) * rest, y * .12, -1)))
             self.limp(m, s, arm, leg, limp)
         return self.keep_above_ground(m, ease((t - .55) / .4))
 
