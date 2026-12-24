@@ -124,12 +124,15 @@ $TextureGenerators = @(
         )
     },
     @{
-        Name    = "Mural y damero del Bar (gen_bar_textures.py)"
+        Name    = "Mural, damero y falso techo del Bar (gen_bar_textures.py)"
         Script  = "tools\bar_interior\gen_bar_textures.py"
         Args    = @()
         Outputs = @(
             "mc_img_bar_mural_c.tif",
-            "mc_img_bar_checker_c.tif"
+            "mc_img_bar_checker_c.tif",
+            "mc_img_bar_ceiling_c.tif",
+            "mc_img_bar_ceiling_bath_c.tif",
+            "mc_img_bar_ceiling_n.tif"
         )
     },
     @{
@@ -141,6 +144,22 @@ $TextureGenerators = @(
             "mc_img_farola_housing_c.tif",
             "mc_img_farola_led_on_c.tif",
             "mc_img_farola_led_off_c.tif"
+        )
+    },
+    @{
+        # Necesita Blender (unos minutos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
+        Name    = "Torres y carteles del kartodromo (gen_circuit_props.py)"
+        Script  = "tools\blender\gen_circuit_props.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_circuit_trim_c.tif",
+            "mc_img_circuit_trim_n.tif",
+            "mc_img_circuit_trim_g.tif",
+            "mc_img_circuit_signs_c.tif",
+            "mc_img_circuit_signs_n.tif",
+            "mc_img_circuit_signs_g.tif",
+            "mc_img_flood_lens_on_c.tif",
+            "mc_img_flood_lens_off_c.tif"
         )
     },
     @{
@@ -203,6 +222,31 @@ $TextureGenerators = @(
             "mc_img_kartboss_helmet_n.tif",
             "mc_img_kartboss_helmet_g.tif",
             "mc_img_kartboss_eyes_c.tif"
+        )
+    },
+    @{
+        Name    = "Boxes viejos del Paddock (gen_paddock_tents.py)"
+        Script  = "tools\entorno\gen_paddock_tents.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_box_roof_c.tif",
+            "mc_img_box_roof_n.tif",
+            "mc_img_box_wall_n_c.tif",
+            "mc_img_box_wall_n_n.tif",
+            "mc_img_box_wall_s_c.tif",
+            "mc_img_box_wall_s_n.tif",
+            "mc_img_box_valance_c.tif",
+            "mc_img_box_valance_n.tif",
+            "mc_img_box_frame_c.tif",
+            "mc_img_box_frame_n.tif"
+        )
+    },
+    @{
+        Name    = "Arboles del fondo real (gen_vista.py)"
+        Script  = "tools\entorno\gen_vista.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_vista_trees_c.tif"
         )
     }
 )

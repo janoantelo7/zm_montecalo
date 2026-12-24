@@ -140,6 +140,7 @@ def build_props(ground):
     # 2) NEUMATICOS Y CONOS GUIANDO HACIA LA PISTA (bordes de start_zone)
     #    Spawns libres: x 1460..1652, y -1300..-1370
     # =========================================================================
+    # OJO: los p7_tire_rubber_worn salen de pie; ejecutar despues tools/entorno/place_ambientacion.py, que los tumba.
     # Pilas de neumaticos en borde de la explanada junto al Bar (lejos de spawns y puertas)
     for (tx, ty, stacks) in ((1705, -1380, 2), (1685, -1145, 2), (1645, -1045, 2)):
         for st in range(stacks):

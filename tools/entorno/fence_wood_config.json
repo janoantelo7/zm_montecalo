@@ -1,4 +1,5 @@
 {
+  "_nota_alturas": "24-dic-2026: todo el perimetro llega a la misma altura SOBRE EL SUELO JUGABLE (heights). Antes se media desde el pie del poste metalico original, que en el sur y el oeste queda enterrado, y alli la valla solo asomaba 35-90 u.",
   "_nota": "Valla de tablones de madera del perimetro (13-dic-2026, estilo aprobado por Alvaro en Blender sobre 1WALL2). Medidas en metros reales; el script las pasa a unidades de BO3 (x 39.37). Los postes salen de los postes metalicos de las vallas originales (mc_barr_fence_a/b/c en Documentos\\zm_montecalo_backups\\model_originals).",
   "seed": 42,
   "fences": [
@@ -8,12 +9,14 @@
   ],
   "track_center": [450, -1250],
   "max_bay_m": 6.0,
-  "boards": {"bottom_m": 0.10, "top_m": 1.40, "h_min_m": 0.15, "h_max_m": 0.20, "gap_min_m": 0.015, "gap_max_m": 0.05, "thick_m": 0.03, "offset_m": 0.10, "dark_ratio": 0.33},
-  "posts": {"size_m": 0.13, "top_min_m": 1.75, "top_max_m": 1.98, "lean_m": 0.04, "bury_m": 0.10},
-  "battens": {"width_m": 0.14, "thick_m": 0.03, "top_m": 1.42},
-  "z_brace": {"every": 2, "width_m": 0.15, "thick_m": 0.03, "low_m": 0.20, "high_m": 1.25},
+  "heights": {"boards_top_u": 112, "posts_top_min_u": 126, "posts_top_max_u": 138, "bottom_u": -5, "_nota": "unidades sobre el suelo. 112 = parte alta del dintel de las ventanas de zombis; bottom = cuanto se hunden los tablones para no dejar rendija"},
+  "boards": {"h_min_m": 0.15, "h_max_m": 0.20, "gap_min_m": 0.015, "gap_max_m": 0.05, "thick_m": 0.03, "offset_m": 0.10, "dark_ratio": 0.33},
+  "posts": {"size_m": 0.13, "lean_m": 0.04, "bury_m": 0.10},
+  "battens": {"width_m": 0.14, "thick_m": 0.03, "over_top_m": 0.02},
+  "z_brace": {"every": 2, "width_m": 0.15, "thick_m": 0.03, "from_bottom_m": 0.20, "from_top_m": 0.15},
   "wire": {"strands_below_top_m": [0.08, 0.30], "size_m": 0.012, "sag_m": 0.06, "segments": 6},
   "openings": {"use_fase2_breach_cuts": true, "extra_m": 0.0, "windows_prefix": "barricade_"},
+  "window": {"model": "mc_env_fence_window", "note": "marco de las 3 entradas de zombis, integrado en la valla sur; medidas en tools/fase2/place_fence_windows.py"},
   "uv_tile_units": 64,
   "materials": ["mc_mat_fence_wood", "mc_mat_fence_wood_dark", "mc_mat_fence_wire"],
   "map_layer": "000_Global/03_Barreras"

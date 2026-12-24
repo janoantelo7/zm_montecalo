@@ -39,13 +39,23 @@
 ## 3. Diseño de Nivel y Zonas (Layout)
 El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprables (*debris*) para controlar el flujo inicial:
 
-* **Valla perimetral (13-dic-2026):** todo el perímetro del circuito (norte, oeste y sur) es una **valla improvisada de tablones de madera envejecida** (tablones horizontales hasta ~1,40 m, postes de madera torcidos que sobresalen, refuerzos en Z y 2 hilos de espino), que encaja con las ventanas/barricadas de zombis de la valla sur. Sustituye a la malla metálica del modelo de *Assetto Corsa*; el muro bajo de hormigón con publicidad se mantiene. Generador: `tools/entorno/gen_fence_wood.py`.
+* **Valla perimetral (13-dic-2026, más alta desde el 24-dic):** todo el perímetro del circuito (norte, oeste y sur) es una **valla improvisada de tablones de madera envejecida** (tablones horizontales, postes de madera torcidos que sobresalen, refuerzos en Z y 2 hilos de espino). **Todo el perímetro llega a la misma altura: 112 u. (2,84 m) de tablones sobre el suelo y postes de 126-138 u.**, también en el sur y el oeste, donde antes asomaba mucho menos que en el norte. Las 3 entradas de zombis de la valla sur son **huecos abiertos en la propia valla** (postes gruesos, alféizar y dintel de tablones, tablas rotas), con los tablones que los zombis rompen y el jugador repara. Sustituye a la malla metálica del modelo de *Assetto Corsa*; el muro bajo de hormigón con publicidad se mantiene. Generador: `tools/entorno/gen_fence_wood.py`.
+* **Valla a media altura entre carriles (24-dic-2026):** las mini barreras azules del lado norte (la larga entre la recta norte y el césped, que sigue por detrás de los boxes, y la corta que cierra ese césped) son ahora una **valla de tablones de madera de 1,17 m** con postes de 1,45-1,57 m, un hilo de espino y una **barrera azul corrugada paralela de ~30 cm** (`mc_mat_plastic_blue`) adosada por el lado de la pista en ambos tramos. Se ve por encima, pero no se salta. Se quitaron también las barreras azules pegadas a la valla del perímetro. Las demás barreras de los carriles y los neumáticos siguen como estaban. Generador: `tools/entorno/gen_fence_low.py`.
+
+* **Entorno real (24-dic-2026):** el paisaje que rodea el circuito sale del LiDAR del IGN: el monte arbolado que sube unos 100 m detrás de la carretera de la Zona 5 y, al otro lado, la carretera nacional AC-432, el valle y las colinas. Es solo fondo: no se puede llegar a él y no cambia las zonas.
 
 * **Elementos identificativos del circuito real (PR #29, 15-dic-2026):** lo que hace reconocible Karting Montecalo dentro del mapa.
   * **Bar (zona de spawn):** reproduce el bar real. **Barra en L al fondo** (pared este, con brazo hacia el oeste) de chapa antideslizante y encimera roja, taburetes, mueble de botellas, nevera y estantería en la pared norte; en la pared del fondo un **mural** (damero blanco/negro + logo oficial de Karting Montecalo y lema "PURE RACE EXPERIENCE", material `mc_mat_bar_mural`, provisional hasta usar las texturas del Blender original) con 2 TVs; **3 mesas blancas con 2 sillas cada una junto a la cristalera** oeste, mirando al circuito; vigas rojas y suelo de cemento oscuro. Los jugadores aparecen en el centro libre del Bar, entre la barra y las mesas.
   * **Pianos azul y blanco:** los bordillos (*kerbs*) del trazado real, con las texturas del Blender original, ya se ven en partida. Son decorado sin colisión (se pisa el asfalto), así que no cambian el recorrido de los zombis.
   * **Cartel "Karting MonteCalo - Vimianzo, A Coruña":** el cartel enmarcado junto a la valla sureste vuelve a mostrar su lona por las dos caras (antes solo se veían el marco y los postes).
   * Detalle técnico (capas, coordenadas, scripts): `docs/ESTADO_MAPA_RADIANT.md` §1 (Bar y pianos) y §8 (cartel); qué comprobar en Radiant: `RADIANT_CHECKLIST.md` §10b.
+
+* **Lonas del kartódromo (22-dic-2026, modelos de Álvaro; retocado el 23-dic tras la prueba de Jano):** modelos propios de aspecto oxidado y abandonado.
+  * **Lonas de publicidad** en las vallas: Bar Montecalo, Neumáticos Costa da Morte, Grupo 935, Karting Montecalo, Taller El Piloto y Éter Cola.
+  * Las torres de focos, los carteles de zona, las flechas de curva y la torre de vigilancia se quitaron el 23-dic tras las pruebas de Jano (PR 52); sus modelos siguen en el repo, sin colocar.
+  * La línea de meta ya estaba en el mapa (va con los pianos).
+
+* **Ambientación zombies (24-dic-2026, pedida por Álvaro):** neumáticos enteros tirados por el suelo (se quitan los medios neumáticos de pie), botellas rotas, bidones y garrafas de gasolina vacíos, ropa y periódicos, manchas de aceite, sangre y quemado, 3 bidones ardiendo y una **hoguera de neumáticos** en la escapatoria de la esquina suroeste. Es solo decorado: no cambia zonas, puertas ni recorridos, y no añade luces. Detalle técnico: `docs/ESTADO_MAPA_RADIANT.md` §1 (capa 14).
 
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
@@ -56,8 +66,8 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
-* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista, cristales púrpuras incrustados en las barreras.
-* **Equipamiento:** **Juggernog** (contra el muro del fondo sur de la curva, en un rincón tipo Kino), armas de pared (Subfusil / Rifle de asalto).
+* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista (retirada del mapa el 23-dic, PR 52), cristales púrpuras incrustados en las barreras.
+* **Equipamiento:** **Juggernog** (en una caseta de madera contra la valla oeste), armas de pared (Subfusil / Rifle de asalto).
 
 ### Zona 3: Recta Principal y Boxes (Este)
 * **Ubicación:** Lado derecho paralelo a la carretera nacional.
@@ -65,6 +75,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 * **Equipamiento:** **Speed Cola** (brillando en verde junto al contenedor central), acceso hacia la parte norte.
 
 ### Zona 4: Paddock Central / Búnker del Grupo 935 (Centro)
+* **Boxes (24-dic-2026):** las 4 carpas son de lona vieja, sucia y remendada, con parches cosidos, costuras abiertas, postes oxidados y cajas abandonadas en el extremo oeste.
 * **Ubicación:** La antigua zona de la carpa blanca, ahora fortificada con muros amarillos de peligro biológico, antenas parabólicas, generadores y una estructura metálica elevada.
 * **Elementos Clave:**
   * **Interruptor de Electricidad:** Dentro de la caseta militar central.
@@ -90,13 +101,13 @@ Plano: `docs/img/fase2_zonas_final.png`.
 | 6 | Recta Principal ↔ Carretera / Helicóptero (hueco en la valla) | 1500 |
 | 7 | Spawn ↔ Paddock por el puente (atajo, añadido en la Fase 2) | 1500 |
 
-**Reparto actual:** Quick Revive (nicho de la pared norte dentro del Bar) y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola (muro interior) y **Stamin-Up** (muro norte, lado oeste) en la Recta Principal; Double Tap 2.0 (muro sur del Paddock), PaP, interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van pegadas a una pared, de espaldas a ella, sin estrechar el paso (el PaP se queda en abierto por su compuerta).
+**Reparto actual:** Quick Revive (nicho de la pared norte dentro del Bar) y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola y **Stamin-Up** (casetas contra la valla norte) en la Recta Principal; Double Tap 2.0 (dentro de la carpa este), PaP, interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van integradas en un muro, valla o lona, sin que se les vea la trasera.
 
 ---
 
 ## 4. Mecánicas de Juego
 * **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
-  * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`, junto al PaP). La Zona 5 (Carretera) no lleva perk: queda para la extracción. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
+  * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`). La Zona 5 (Carretera) no lleva perk: queda para la extracción. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
 * **Cristales de Éter Oscuro (Mecánica Única):**
   * Dispersos en 5-6 puntos clave del circuito.
   * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).

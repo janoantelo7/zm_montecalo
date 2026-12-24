@@ -1,0 +1,143 @@
+{
+ "_nota": "Ambientacion zombies (24-dic-2026). La lee place_ambientacion.py. x,y en unidades de Radiant; la altura y la inclinacion salen del suelo. pose: pie (por defecto) o tumbado.",
+ "layer": "000_Global/14_Ambientacion",
+ "tire_model": "p7_tire_rubber_worn",
+ "bonfire": {
+  "xy": [-1805, -2388],
+  "clip_half": 32,
+  "clip_height": 64,
+  "_nota": "Esquina sur-oeste, en el cesped de la escapatoria. Lejos del riser (-1996,-2380) y de los perros (-1988,-2252). Sin entidad light: solo FX.",
+  "fx": [
+   ["tyre_fire", 0, 0, 8],
+   ["kart_engine_fire", -9, 7, 20],
+   ["kart_engine_fire", 11, -6, 14],
+   ["kart_engine_embers", 0, 0, 22],
+   ["kart_engine_smoke", 0, 0, 46],
+   ["kart_engine_smoke", 6, -5, 62]
+  ]
+ },
+ "fire_barrels": [
+  {
+   "xy": [-1862, -560]
+  },
+  {
+   "xy": [-568, -716]
+  },
+  {
+   "xy": [300, -1893]
+  }
+ ],
+ "stains": [
+  {
+   "mat": "t7_decal_grunge_charred_stain_01",
+   "xy": [-1805, -2380],
+   "size": [150, 96],
+   "yaw": 15
+  },
+  {
+   "mat": "t7_decal_grunge_oil_stain_01",
+   "xy": [1470, -1590],
+   "size": [70, 50],
+   "yaw": 20
+  },
+  {
+   "mat": "t7_decal_grunge_oil_stain_02",
+   "xy": [-520, -45],
+   "size": [80, 60],
+   "yaw": 70
+  },
+  {
+   "mat": "t7_decal_blood_pool_01_dark",
+   "xy": [-355, -2095],
+   "size": [64, 56],
+   "yaw": 0
+  },
+  {
+   "mat": "t7_decal_blood_smear_01",
+   "xy": [1330, -1570],
+   "size": [110, 44],
+   "yaw": 20
+  },
+  {
+   "mat": "t7_decal_blood_pool_01_dark",
+   "xy": [-375, -32],
+   "size": [60, 60],
+   "yaw": 40
+  },
+  {
+   "mat": "t7_decal_blood_smear_02",
+   "xy": [505, -1375],
+   "size": [100, 44],
+   "yaw": 160
+  }
+ ],
+ "props": [
+  {"zona": "hoguera (esquina sur-oeste)", "model": "p7_barrel_metal_55gal_green_drk", "xy": [-1735, -2405], "spin": 205, "pose": "tumbado"},
+  {"zona": "hoguera (esquina sur-oeste)", "model": "mc_prop_jerrycan", "xy": [-1752, -2362], "spin": 20},
+  {"zona": "hoguera (esquina sur-oeste)", "model": "mc_prop_jerrycan", "xy": [-1776, -2338], "spin": 130, "pose": "tumbado"},
+  {"zona": "hoguera (esquina sur-oeste)", "model": "p7_tire_rubber_worn", "xy": [-1868, -2385], "spin": 40, "pose": "tumbado"},
+  {"zona": "hoguera (esquina sur-oeste)", "model": "mc_prop_bottle_broken", "xy": [-1852, -2340], "spin": 10},
+  {"zona": "hoguera (esquina sur-oeste)", "model": "mc_prop_bottle_broken_brown", "xy": [-1712, -2372], "spin": 80},
+  {"zona": "hoguera (esquina sur-oeste)", "model": "p7_debris_newspaper_02", "xy": [-1700, -2330], "spin": 60},
+  {"zona": "hoguera (esquina sur-oeste)", "model": "p7_pallet_wood_damaged", "xy": [-1660, -2385], "spin": 12},
+  {"zona": "escapatoria de la Curva Sur", "model": "mc_prop_jerrycan", "xy": [258, -1662], "spin": 75, "pose": "tumbado"},
+  {"zona": "escapatoria de la Curva Sur", "model": "p7_barrel_metal_55gal_blue", "xy": [150, -1662], "spin": 20, "pose": "tumbado"},
+  {"zona": "escapatoria de la Curva Sur", "model": "mc_prop_bottle_broken", "xy": [420, -1592], "spin": 0},
+  {"zona": "escapatoria de la Curva Sur", "model": "mc_prop_bottle_broken_brown", "xy": [196, -1690], "spin": 140},
+  {"zona": "escapatoria de la Curva Sur", "model": "p7_debris_newspaper_04", "xy": [460, -1600], "spin": 30},
+  {"zona": "triangulo central", "model": "p7_barrel_metal_55gal_blue_lt", "xy": [-745, -545], "spin": 160, "pose": "tumbado"},
+  {"zona": "triangulo central", "model": "mc_prop_jerrycan", "xy": [-790, -660], "spin": 200},
+  {"zona": "triangulo central", "model": "p7_tire_rubber_worn", "xy": [-720, -610], "spin": 0, "pose": "tumbado"},
+  {"zona": "triangulo central", "model": "mc_prop_bottle_broken_brown", "xy": [-800, -530], "spin": 50},
+  {"zona": "triangulo central", "model": "p7_debris_clothing_tshirts_01", "xy": [-960, -560], "spin": 70},
+  {"zona": "curva oeste", "model": "p7_barrel_metal_55gal_green_drk", "xy": [-1862, -560], "spin": 0},
+  {"zona": "curva oeste", "model": "p7_barrel_metal_55gal_blue", "xy": [-1838, -532], "spin": 75, "pose": "tumbado"},
+  {"zona": "curva oeste", "model": "p7_tire_rubber_worn", "xy": [-1800, -590], "spin": 30, "pose": "tumbado"},
+  {"zona": "curva oeste", "model": "mc_prop_bottle_broken", "xy": [-1770, -560], "spin": 95},
+  {"zona": "curva oeste", "model": "mc_prop_jerrycan", "xy": [-1690, -860], "spin": 310, "pose": "tumbado"},
+  {"zona": "parrilla y meta", "model": "p7_barrel_metal_55gal_blue_lt", "xy": [1448, -1602], "spin": 25, "pose": "tumbado"},
+  {"zona": "parrilla y meta", "model": "mc_prop_jerrycan", "xy": [1420, -1592], "spin": 340},
+  {"zona": "parrilla y meta", "model": "p7_tire_rubber_worn", "xy": [1402, -1614], "spin": 10, "pose": "tumbado"},
+  {"zona": "parrilla y meta", "model": "mc_prop_bottle_broken", "xy": [1522, -1560], "spin": 0},
+  {"zona": "parrilla y meta", "model": "mc_prop_bottle_broken_brown", "xy": [1550, -1556], "spin": 200},
+  {"zona": "parrilla y meta", "model": "p7_debris_newspaper_01", "xy": [1575, -1560], "spin": 20},
+  {"zona": "parrilla y meta", "model": "mc_prop_bottle_broken", "xy": [1728, -1334], "spin": 33},
+  {"zona": "parrilla y meta", "model": "mc_prop_jerrycan", "xy": [1735, -1395], "spin": 120, "pose": "tumbado"},
+  {"zona": "parrilla y meta", "model": "p7_debris_clothing_pants_01", "xy": [1345, -1585], "spin": 15},
+  {"zona": "recta sur", "model": "p7_tire_rubber_worn", "xy": [-300, -2085], "spin": 0, "pose": "tumbado"},
+  {"zona": "recta sur", "model": "mc_prop_bottle_broken", "xy": [-252, -2050], "spin": 60},
+  {"zona": "recta sur", "model": "p7_debris_clothing_piles_01", "xy": [-355, -2108], "spin": 100},
+  {"zona": "recta sur", "model": "p7_barrel_metal_55gal_blue", "xy": [300, -1893], "spin": 0},
+  {"zona": "recta sur", "model": "p7_tire_rubber_worn", "xy": [335, -1885], "spin": 0, "pose": "tumbado"},
+  {"zona": "recta sur", "model": "mc_prop_bottle_broken_brown", "xy": [268, -1880], "spin": 15},
+  {"zona": "recta sur", "model": "mc_prop_jerrycan", "xy": [-560, -2085], "spin": 280, "pose": "tumbado"},
+  {"zona": "recta sur", "model": "p7_debris_newspaper_03", "xy": [-540, -2120], "spin": 10},
+  {"zona": "recta norte", "model": "mc_prop_bottle_broken", "xy": [705, -560], "spin": 0},
+  {"zona": "recta norte", "model": "p7_tire_rubber_worn", "xy": [640, -520], "spin": 0, "pose": "tumbado"},
+  {"zona": "recta norte", "model": "p7_debris_newspaper_05", "xy": [575, -520], "spin": 45},
+  {"zona": "recta norte", "model": "mc_prop_jerrycan", "xy": [-160, -400], "spin": 250},
+  {"zona": "recta norte", "model": "p7_barrel_metal_55gal_green_drk", "xy": [-190, -388], "spin": 300, "pose": "tumbado"},
+  {"zona": "paddock", "model": "p7_barrel_metal_55gal_blue", "xy": [-568, -716], "spin": 0},
+  {"zona": "paddock", "model": "p7_tire_rubber_worn", "xy": [-532, -694], "spin": 0, "pose": "tumbado"},
+  {"zona": "paddock", "model": "p7_tire_rubber_worn", "xy": [-520, -668], "spin": 60, "pose": "tumbado"},
+  {"zona": "paddock", "model": "mc_prop_bottle_broken_brown", "xy": [-540, -728], "spin": 70},
+  {"zona": "paddock", "model": "p7_barrel_metal_55gal_blue_lt", "xy": [1010, -1430], "spin": 10, "pose": "tumbado"},
+  {"zona": "paddock", "model": "mc_prop_jerrycan", "xy": [960, -1418], "spin": 45},
+  {"zona": "paddock", "model": "mc_prop_bottle_broken", "xy": [930, -1425], "spin": 0},
+  {"zona": "paddock", "model": "p7_debris_clothing_tshirts_02", "xy": [520, -1385], "spin": 0},
+  {"zona": "paddock", "model": "mc_prop_bottle_broken_brown", "xy": [300, -700], "spin": 0},
+  {"zona": "paddock", "model": "p7_debris_newspaper_06", "xy": [400, -745], "spin": 75},
+  {"zona": "carretera nacional", "model": "mc_prop_jerrycan", "xy": [-385, -85], "spin": 20},
+  {"zona": "carretera nacional", "model": "p7_barrel_metal_55gal_green_drk", "xy": [-550, -55], "spin": 65, "pose": "tumbado"},
+  {"zona": "carretera nacional", "model": "p7_debris_clothing_dress_01", "xy": [-380, -40], "spin": 0},
+  {"zona": "carretera nacional", "model": "mc_prop_bottle_broken", "xy": [-345, -70], "spin": 0},
+  {"zona": "carretera nacional", "model": "mc_prop_jerrycan", "xy": [730, -300], "spin": 200, "pose": "tumbado"},
+  {"zona": "carretera nacional", "model": "mc_prop_bottle_broken", "xy": [902, -318], "spin": 0},
+  {"zona": "carretera nacional", "model": "p7_debris_newspaper_07", "xy": [860, -270], "spin": 0},
+  {"zona": "carretera nacional", "model": "p7_debris_clothing_pants_01", "xy": [1290, -395], "spin": 120},
+  {"zona": "carretera nacional", "model": "mc_prop_bottle_broken_brown", "xy": [1325, -385], "spin": 0},
+  {"zona": "carretera nacional", "model": "mc_prop_jerrycan", "xy": [-2230, -610], "spin": 0},
+  {"zona": "carretera nacional", "model": "p7_tire_rubber_worn", "xy": [-2180, -585], "spin": 0, "pose": "tumbado"},
+  {"zona": "carretera nacional", "model": "p7_debris_newspaper_08", "xy": [-2235, -560], "spin": 10}
+ ]
+}

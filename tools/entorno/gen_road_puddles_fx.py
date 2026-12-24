@@ -573,6 +573,7 @@ def collect_runoff_scene(xs, ys, g):
     flare_fx.append((fx + 4.2, fy + 3.2, fz + 2.0, 'flare_embers', 38.0))
     flare_fx.append((fx + 4.2, fy + 3.2, fz + 4.0, 'flare_smoke', 38.0))
 
+    # OJO: los neumaticos salen de pie; ejecutar despues place_ambientacion.py, que los tumba.
     # 5) 3 neumaticos sueltos (p7_tire_rubber_worn) junto a bordes norte/kart volcado
     for tx, ty, tp, tyaw, tr, dz in (
         (270.0, -1518.0,  0.0,  22.0,  0.0, 0.0),

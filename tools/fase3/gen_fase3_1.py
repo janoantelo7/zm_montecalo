@@ -12,8 +12,8 @@ Que coloca (capa `000_Global/09_Fase3_Mecanicas`):
   a) Cristales de Eter Oscuro: `script_model` con `targetname aether_crystal`,
      `script_int` (vida) y `script_count` (id del exploder de rotura). Pegados a una
      barrera, dentro de la zona pedida. -> _zm_montecalo_crystals.gsc
-  b) Torre de vigilancia: 4 patas + plataforma de brushes (en el worldspawn) con un
-     clip alrededor, y encima el foco `script_model` con `targetname
+  b) Torre de vigilancia: `misc_model` mc_mech_watchtower (tools/blender/gen_circuit_props.py)
+     con un clip alrededor, y en su peana el foco `script_model` con `targetname
      watchtower_spotlight` mirando a la pista. -> _zm_montecalo_power.gsc
   c) Compuerta del Pack-a-Punch: anillo cuadrado alrededor del PaP con un
      `script_brushmodel` de clip (DYNAMICPATH) y barreras de hormigon visuales
@@ -45,8 +45,6 @@ E_WORLD = '// === END_AUTO_MONTECALO_FASE3_1_WORLD ==='
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_FASE3_1_ENTS ==='
 E_ENTS = '// === END_AUTO_MONTECALO_FASE3_1_ENTS ==='
 G_PAP = '{1127C9B4-8853-4BC7-A81D-DD7CB0A50EBB}'
-MAT_LEG = 'core_wood_dark'
-MAT_DECK = 't7_metal_corrugated_01'
 
 # GUIDs propios (los de la Fase 2 empiezan por F2E0; estos por F3E1)
 _gid = [0]
@@ -138,25 +136,29 @@ def main():
         marks.append((x, y, (170, 60, 255)))
         rep.append('cristal %s -> %s (%s, %s, z %s), exploder fx_montecalo_crystal_break_%d' % (c['label'], c['zone'], fm(x), fm(y), fm(z), k + 1))
 
-    # b) torre de vigilancia + foco
+    # b) torre de vigilancia + foco (desactivable desde fase3_1_config.json)
     w = CFG3['watchtower']
-    hf, lg, H = w['half'], w['leg'], w['height']
-    ok = G2.free_spots(grid, masks[w['zone']], hf + 24)
-    tx, ty = G2.nearest_cell(ok, *w['target'])
-    tz = G2.zgr(grid, tx, ty)
-    sx, sy = ZL.CFG['seeds'][w['zone']]
-    look = yaw_of(sx - tx, sy - ty)
-    for (u, v) in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-        lx, ly = tx + u * (hf - lg / 2), ty + v * (hf - lg / 2)
-        world += brush(aabb(lx - lg / 2, ly - lg / 2, lx + lg / 2, ly + lg / 2, tz - 8, tz + H), MAT_LEG, layer=LAYER,
-                       comment='fase3_torre pata')
-    world += brush(aabb(tx - hf, ty - hf, tx + hf, ty + hf, tz + H, tz + H + 8), MAT_DECK, layer=LAYER, comment='fase3_torre plataforma')
-    world += brush(aabb(tx - hf - 4, ty - hf - 4, tx + hf + 4, ty + hf + 4, tz - 8, tz + H), 'clip', layer=LAYER, comment='fase3_torre clip')
-    new += ent([('classname', 'script_model'), ('model', w['spotlight_model']), ('targetname', 'watchtower_spotlight'),
-                ('origin', '%s %s %s' % (fm(tx), fm(ty), fm(tz + H + 8))), ('angles', '%s %s 0' % (fm(w['spotlight_pitch']), fm(look))),
-                ('client_server', 'ServerSide'), ('modelscale', '1'), ('shadow_casting', '1')])
-    marks.append((tx, ty, (255, 255, 255)))
-    rep.append('torre de vigilancia -> %s (%s, %s), altura %s, foco mirando a %s grados' % (w['zone'], fm(tx), fm(ty), H, fm(look)))
+    if w.get('enabled', True):
+        hf, ch, H = w['half'], w['clip_half'], w['height']
+        ok = G2.free_spots(grid, masks[w['zone']], hf + 24)
+        tx, ty = G2.nearest_cell(ok, *w['target'])
+        tz = G2.zgr(grid, tx, ty)
+        sx, sy = ZL.CFG['seeds'][w['zone']]
+        look = yaw_of(sx - tx, sy - ty)
+        # el modelo no tiene colision propia: la da este clip, girado igual que la torre
+        world += brush(oriented_box(rot(tx, ty, look, -ch, 0), rot(tx, ty, look, ch, 0), ch, tz - 24, tz + H), 'clip', layer=LAYER,
+                       comment='fase3_torre clip')
+        new += ent([('classname', 'misc_model'), ('model', w['model']), ('origin', '%s %s %s' % (fm(tx), fm(ty), fm(tz))),
+                    ('angles', '0 %s 0' % fm(look)), ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'),
+                    ('lightingstate4', '1'), ('modelscale', '1'), ('static', '1')])
+        px, py = rot(tx, ty, look, *w['spotlight_offset'][:2])
+        new += ent([('classname', 'script_model'), ('model', w['spotlight_model']), ('targetname', 'watchtower_spotlight'),
+                    ('origin', '%s %s %s' % (fm(px), fm(py), fm(tz + w['spotlight_offset'][2]))), ('angles', '%s %s 0' % (fm(w['spotlight_pitch']), fm(look))),
+                    ('client_server', 'ServerSide'), ('modelscale', '1'), ('shadow_casting', '1')])
+        marks.append((tx, ty, (255, 255, 255)))
+        rep.append('torre de vigilancia -> %s (%s, %s), altura %s, foco mirando a %s grados' % (w['zone'], fm(tx), fm(ty), H, fm(look)))
+    else:
+        rep.append('torre de vigilancia: desactivada en fase3_1_config.json')
 
     # c) compuerta del PaP (desactivable desde fase3_1_config.json cuando el PaP va en cabina por teletransporte)
     g = CFG3.get('pap_gate', {})

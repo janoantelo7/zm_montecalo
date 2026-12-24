@@ -82,6 +82,8 @@ MODELS = [
     ('mc_env_fence_wood_a', '05_entorno', None),
     ('mc_env_fence_wood_b', '05_entorno', None),
     ('mc_env_fence_wood_c', '05_entorno', None),
+    # Valla a media altura entre carriles (24-dic-2026, tools/entorno/gen_fence_low.py)
+    ('mc_env_fence_low', '05_entorno', None),
 ]
 BRIDGE = {
     # bloqueado: rampas + pilar central con clip; se pasa solo por debajo

@@ -1,0 +1,16 @@
+{
+  "_nota": "Lonas del kartodromo (22-dic-2026). Las torres de focos, los carteles de zona y las flechas de curva se quitaron el 23-dic tras la prueba de Jano (PR 52): los modelos siguen en el repo, sin colocar. Los modelos salen de tools/blender/gen_circuit_props.py y este archivo dice donde van; lo lee place_circuit_props.py. Unidades de Radiant. Si falta z, la pieza se apoya en el suelo. yaw = hacia donde mira la cara (+X del modelo); roll inclina la lona con la valla.",
+  "layer": "000_Global/13_Kartodromo",
+  "towers": [],
+  "tower_clip": {"half": 18, "height": 150},
+  "sign_clip": {"depth": 10, "height": 106, "widths": {"mc_sign_zone_": 100, "mc_sign_chevron_": 52}},
+  "tower_light": {"offset": [62, 0, 478], "radius": 800, "stops": 10.5, "color": "1.0 0.80 0.54", "fov_outer": 114, "fov_inner": 45, "_nota": "una sola luz por torre encendida, sin sombras, mismo color que las farolas; mas stops porque esta a 478 u. y no a 331"},
+  "props": [
+    {"model": "mc_sign_ad_banner_01", "xyz": [745.5, -454.3, 216.3], "yaw": 258.56, "roll": 5.64, "note": "Bar Montecalo: valla norte, Recta"},
+    {"model": "mc_sign_ad_banner_02", "xyz": [-31.6, -298.5, 181.5], "yaw": 258.35, "roll": 1.41, "note": "Neumaticos Costa da Morte: valla norte, Recta"},
+    {"model": "mc_sign_ad_banner_03", "xyz": [-839.3, -176.4, 164.9], "yaw": 265.67, "roll": 2.26, "note": "Grupo 935: valla norte, final de la Recta"},
+    {"model": "mc_sign_ad_banner_04", "xyz": [295.5, -2014.8, 168.1], "yaw": 105.4, "roll": -5.26, "note": "Karting Montecalo: valla sur, entre la salida y la Curva Sur"},
+    {"model": "mc_sign_ad_banner_05", "xyz": [-959.4, -2315.5, 52.9], "yaw": 102.37, "roll": -1.26, "note": "Taller El Piloto: valla sur, Curva Sur"},
+    {"model": "mc_sign_ad_banner_06", "xyz": [-2035.1, -1428.1, 71.5], "yaw": 353.76, "roll": -1.44, "note": "Eter Cola: valla oeste, Curva Sur"}
+  ]
+}
