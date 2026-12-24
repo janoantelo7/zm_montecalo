@@ -85,6 +85,16 @@ MODELS = [
     # Valla a media altura entre carriles (24-dic-2026, tools/entorno/gen_fence_low.py)
     ('mc_env_fence_low', '05_entorno', None),
 ]
+# Barreras que bloquean al andar pero se pueden saltar (24-dic-2026, pedido por Alvaro). El clip deja de subir
+# TOP_EXTRA y se queda a JUMP_TOP u. del suelo mas alto que pisa: por encima del escalon que se sube andando
+# (18 u.) y por debajo del salto (39 u.). Solo entran los trozos con el centro a menos de JUMP_RADIUS del eje.
+JUMP_TOP = 22.0
+JUMP_MIN, JUMP_MAX = 19.0, 34.0
+JUMP_RADIUS = 14.0
+JUMPABLE = {
+    # 1WALL al oeste de la carpa oeste: del extremo libre a la esquina de la carpa
+    'mc_barr_plastic_curves': [[(-186, -859), (-108, -862), (-30, -865), (40, -868), (130, -873)]],
+}
 BRIDGE = {
     # bloqueado: rampas + pilar central con clip; se pasa solo por debajo
     'blocked': ('mc_bldg_bridge', '02_edificios', 235.0),
@@ -330,6 +340,28 @@ def bridge_walkable_brushes():
     return res
 
 
+def jump_top(name, pts, cx, cy, tgrid):
+    """Techo del clip si el trozo es de una barrera saltable; None si no lo es."""
+    for axis in JUMPABLE.get(name, []):
+        for (ax, ay), (bx, by) in zip(axis, axis[1:]):
+            dx, dy = bx - ax, by - ay
+            k = max(0.0, min(1.0, ((cx - ax) * dx + (cy - ay) * dy) / (dx * dx + dy * dy)))
+            if math.hypot(ax + k * dx - cx, ay + k * dy - cy) > JUMP_RADIUS:
+                continue
+            # suelo junto a los dos lados del trozo (el jugador llega hasta 15 u. del clip)
+            x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+            y0, y1 = min(p[1] for p in pts) - 15, max(p[1] for p in pts) + 15
+            gs = [float(ground_z(tgrid[0], tgrid[1], tgrid[2], x0 + (x1 - x0) * i / 8.0, y0 + (y1 - y0) * j / 4.0))
+                  for i in range(9) for j in range(5)]
+            top = math.ceil(max(gs) + JUMP_TOP)
+            if top - max(gs) < JUMP_MIN or top - min(gs) > JUMP_MAX:
+                raise SystemExit('[CLIP] barrera saltable en (%.0f, %.0f): %.0f-%.0f u. sobre el suelo, fuera de %d-%d'
+                                 % (cx, cy, top - max(gs), top - min(gs), JUMP_MIN, JUMP_MAX))
+            print('[CLIP] saltable (%.0f, %.0f): %.1f-%.1f u. sobre el suelo' % (cx, cy, top - max(gs), top - min(gs)))
+            return top
+    return None
+
+
 def bridge_local(x, y):
     cx, cy, a = BRIDGE_AXIS
     c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
@@ -351,7 +383,7 @@ def under_bridge_deck(x, y, pad_w=14.0, pad_u=12.0):
     return (BRIDGE_DECK_U0 - pad_u <= u <= BRIDGE_DECK_U1 + pad_u) and abs(w) <= BRIDGE_HALF_W + pad_w
 
 
-def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR):
+def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR, jumps=None):
     with open(map_path, 'r', encoding='utf-8', newline='') as fh:
         map_text = fh.read().replace('\r\n', '\n')
     t_xs, t_ys, t_g = terrain_grid(map_text)
@@ -404,6 +436,11 @@ def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR):
             z0 = round(z0); z1 = round(z1)
             if z1 <= z0 + 2:
                 continue
+            low = jump_top(name, pts, cx, cy, (t_xs, t_ys, t_g))
+            if low is not None:
+                if jumps is not None:
+                    jumps.append((name, pts, z0, z1, low))
+                z1 = low
             brushes.append((name, [(p[0], p[1], z0) for p in pts] + [(p[0], p[1], z1) for p in pts]))
         stats.append((name, len(cells), len(brushes) - n0))
     if bridge_mode == 'walkable':
@@ -461,6 +498,27 @@ def inject(brushes, map_path=MAP_PATH):
     with open(map_path, 'w', encoding='utf-8', newline='') as fh:
         fh.write(text)
 
+
+def patch_jumpable(jumps, map_path=MAP_PATH):
+    """Baja en el .map solo los clips de JUMPABLE, sin reescribir ni renumerar el resto del bloque."""
+    with open(map_path, 'r', encoding='utf-8', newline='') as fh:
+        text = fh.read()
+    nl = '\r\n' if '\r\n' in text else '\n'
+    faces = lambda name, pts, z0, z1: nl.join(poly_brush_text(
+        0, name, [(p[0], p[1], z0) for p in pts] + [(p[0], p[1], z1) for p in pts]).split('\n')[4:-1])
+    done = 0
+    for name, pts, z0, z1, low in jumps:
+        old, new = faces(name, pts, z0, z1), faces(name, pts, z0, low)
+        if text.count(old) == 1:
+            text = text.replace(old, new)
+            done += 1
+        elif text.count(new) != 1:
+            raise SystemExit('[CLIP] no encuentro en el .map el clip saltable de %s en %s' % (name, pts[0]))
+    with open(map_path, 'w', encoding='utf-8', newline='') as fh:
+        fh.write(text)
+    print('[MAP] clips saltables: %d cambiados, %d ya estaban' % (done, len(jumps) - done))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -468,8 +526,14 @@ def main():
     ap.add_argument('--map', default=MAP_PATH)
     ap.add_argument('--model-dir', default=MODEL_DIR)
     ap.add_argument('--preview', default=os.path.join(HERE, 'fase1_clips_preview.png'))
+    ap.add_argument('--solo-saltables', action='store_true', help='solo baja los clips de JUMPABLE en el .map')
     a = ap.parse_args()
-    brushes, stats = build(a.bridge, map_path=a.map, model_dir=a.model_dir)
+    jumps = []
+    brushes, stats = build(a.bridge, map_path=a.map, model_dir=a.model_dir, jumps=jumps)
+    if a.solo_saltables:
+        if not a.dry_run:
+            patch_jumpable(jumps, map_path=a.map)
+        return
     for n, c, b in stats:
         print('[CLIP] %-28s celdas=%6d brushes=%4d' % (n, c, b))
     print('[CLIP] total brushes: %d' % len(brushes))

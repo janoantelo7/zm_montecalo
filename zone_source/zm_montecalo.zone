@@ -37,6 +37,12 @@ fx,fire/fx_embers_ground_blowing_sm
 fx,debris/fx_debris_ash_float_lg
 fx,dlc0/factory/fx_smk_ground_rubble_50x50_factory
 
+// FX de la gran hoguera de neumaticos del Paddock (_zm_montecalo_tyre_pyre.csc)
+fx,fire/fx_fire_window_100x100
+fx,fire/fx_fire_embers_150x150
+fx,smoke/fx_smk_window_100x100_black
+fx,smoke/fx_smk_barrel_30x30
+
 // FX Zona 5 (helicoptero estrellado y extraccion, _zm_montecalo_carretera.gsc)
 fx,fire/fx_fire_vehicle_sector
 fx,smoke/fx_smk_plume_4000_slow_black
@@ -83,6 +89,7 @@ xmodel,mc_prop_semaforo_green
 scriptparsetree,scripts/zm/zm_montecalo.gsc
 scriptparsetree,scripts/zm/zm_montecalo.csc
 scriptparsetree,scripts/zm/_zm_montecalo_zones.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_tyre_pyre.csc
 scriptparsetree,scripts/zm/_zm_montecalo_crystals.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_power.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_teleporter.gsc

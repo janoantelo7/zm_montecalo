@@ -1,0 +1,20 @@
+{
+ "_nota": "Gran hoguera de neumaticos del Paddock (24-dic-2026, pedida por Alvaro). x,y en unidades de Radiant. pocket: hueco sin salida entre la chicane y las dos barreras azules; la hoguera lo llena entero y un solo clip con esa planta lo cierra. Los neumaticos salen de tyre_pyre_poses.json (tools/blender/sim_tyre_pyre.py).",
+ "layer": "000_Global/14_Ambientacion",
+ "tire_model": "p7_tire_rubber_worn",
+ "pocket": [[-178, -1046], [152, -1117], [-62, -1284], [-142, -1284]],
+ "clip_top": 130,
+ "stain": {"mat": "t7_decal_grunge_charred_stain_01", "xy": [-66, -1160], "size": [330, 300], "yaw": 25},
+ "_fx_nota": "[clave de _zm_montecalo_tyre_pyre.csc, x, y, altura sobre los neumaticos que haya debajo, yaw]. flame_lg es una linea de llamas de 100 u. a lo largo de su eje Y. Sin entidades light: el resplandor es un FX, como en la hoguera pequena.",
+ "fx": [
+  ["flame_lg", -84, -1138, -12, 60], ["flame_lg", -40, -1160, -14, 150], ["flame_lg", -100, -1190, -14, 100],
+  ["flame_md", -66, -1146, 0, 0], ["flame_md", -20, -1140, -2, 90], ["flame_md", -112, -1150, -2, 45], ["flame_md", 24, -1138, -2, 0],
+  ["flame_base", -120, -1100, -8, 0], ["flame_base", -20, -1190, -8, 40], ["flame_base", -84, -1236, -8, 80], ["flame_base", 40, -1128, -8, 0], ["flame_base", -50, -1096, -8, 0],
+  ["embers_core", -60, -1215, -4, 0], ["embers_core", -124, -1180, -4, 0], ["embers_core", 0, -1170, -4, 0],
+  ["embers_air", -66, -1146, 30, 0],
+  ["smoke_col", -76, -1140, 34, 0], ["smoke_col", -40, -1156, 30, 120],
+  ["smoke_puff", -110, -1185, 16, 0], ["smoke_puff", 10, -1142, 16, 0],
+  ["glow", -66, -1150, 40, 0]
+ ],
+ "sim": {"seed": 24, "tyres": 190, "center": [-66, -1146], "drop_radius": 48, "drop_height": 110, "wall_inset": 6, "wall_tops": [10, 10, 5, 20], "core_layers": 14, "core_inset": 24, "core_step": 4.9, "tyre_radius": 13, "tyre_half": 3.2}
+}

@@ -72314,66 +72314,66 @@ layer "000_Global/01_Suelo_Jugable"
  guid "{F1C10571-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/01_Colisiones_Clip"
  ( -17 -874 105 ) ( 41 -874 105 ) ( 41 -862 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -17 -874 193 ) ( 41 -862 193 ) ( 41 -874 193 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -17 -874 105 ) ( 41 -874 193 ) ( 41 -874 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 41 -874 105 ) ( 41 -862 193 ) ( 41 -862 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 41 -862 105 ) ( -17 -862 193 ) ( -17 -862 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -17 -862 105 ) ( -17 -874 193 ) ( -17 -874 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -17 -874 151 ) ( 41 -862 151 ) ( 41 -874 151 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -17 -874 105 ) ( 41 -874 151 ) ( 41 -874 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 41 -874 105 ) ( 41 -862 151 ) ( 41 -862 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 41 -862 105 ) ( -17 -862 151 ) ( -17 -862 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -17 -862 105 ) ( -17 -874 151 ) ( -17 -874 105 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // fase1_clip 1394 (mc_barr_plastic_curves)
 {
  guid "{F1C10572-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/01_Colisiones_Clip"
  ( 39 -881 111 ) ( 81 -881 111 ) ( 81 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 39 -881 193 ) ( 81 -863 193 ) ( 81 -881 193 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 39 -881 111 ) ( 81 -881 193 ) ( 81 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 81 -881 111 ) ( 81 -863 193 ) ( 81 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 81 -863 111 ) ( 39 -863 193 ) ( 39 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 39 -863 111 ) ( 39 -881 193 ) ( 39 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 39 -881 154 ) ( 81 -863 154 ) ( 81 -881 154 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 39 -881 111 ) ( 81 -881 154 ) ( 81 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 81 -881 111 ) ( 81 -863 154 ) ( 81 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 81 -863 111 ) ( 39 -863 154 ) ( 39 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 39 -863 111 ) ( 39 -881 154 ) ( 39 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // fase1_clip 1395 (mc_barr_plastic_curves)
 {
  guid "{F1C10573-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/01_Colisiones_Clip"
  ( 79 -881 111 ) ( 145 -881 111 ) ( 145 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 79 -881 199 ) ( 145 -863 199 ) ( 145 -881 199 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 79 -881 111 ) ( 145 -881 199 ) ( 145 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 145 -881 111 ) ( 145 -863 199 ) ( 145 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 145 -863 111 ) ( 79 -863 199 ) ( 79 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 79 -863 111 ) ( 79 -881 199 ) ( 79 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 79 -881 159 ) ( 145 -863 159 ) ( 145 -881 159 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 79 -881 111 ) ( 145 -881 159 ) ( 145 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 145 -881 111 ) ( 145 -863 159 ) ( 145 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 145 -863 111 ) ( 79 -863 159 ) ( 79 -863 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 79 -863 111 ) ( 79 -881 159 ) ( 79 -881 111 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // fase1_clip 1396 (mc_barr_plastic_curves)
 {
  guid "{F1C10574-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/01_Colisiones_Clip"
  ( -185 -866 93 ) ( -127 -866 93 ) ( -127 -854 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -185 -866 174 ) ( -127 -854 174 ) ( -127 -866 174 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -185 -866 93 ) ( -127 -866 174 ) ( -127 -866 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -127 -866 93 ) ( -127 -854 174 ) ( -127 -854 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -127 -854 93 ) ( -185 -854 174 ) ( -185 -854 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -185 -854 93 ) ( -185 -866 174 ) ( -185 -866 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -185 -866 137 ) ( -127 -854 137 ) ( -127 -866 137 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -185 -866 93 ) ( -127 -866 137 ) ( -127 -866 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -127 -866 93 ) ( -127 -854 137 ) ( -127 -854 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -127 -854 93 ) ( -185 -854 137 ) ( -185 -854 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -185 -854 93 ) ( -185 -866 137 ) ( -185 -866 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // fase1_clip 1397 (mc_barr_plastic_curves)
 {
  guid "{F1C10575-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/01_Colisiones_Clip"
  ( -129 -873 93 ) ( -87 -873 93 ) ( -87 -855 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -129 -873 180 ) ( -87 -855 180 ) ( -87 -873 180 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -129 -873 93 ) ( -87 -873 180 ) ( -87 -873 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -87 -873 93 ) ( -87 -855 180 ) ( -87 -855 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -87 -855 93 ) ( -129 -855 180 ) ( -129 -855 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -129 -855 93 ) ( -129 -873 180 ) ( -129 -873 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -129 -873 140 ) ( -87 -855 140 ) ( -87 -873 140 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -129 -873 93 ) ( -87 -873 140 ) ( -87 -873 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -87 -873 93 ) ( -87 -855 140 ) ( -87 -855 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -87 -855 93 ) ( -129 -855 140 ) ( -129 -855 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -129 -855 93 ) ( -129 -873 140 ) ( -129 -873 93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // fase1_clip 1398 (mc_barr_plastic_curves)
 {
  guid "{F1C10576-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/01_Colisiones_Clip"
  ( -89 -873 99 ) ( -15 -873 99 ) ( -15 -855 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -89 -873 187 ) ( -15 -855 187 ) ( -15 -873 187 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -89 -873 99 ) ( -15 -873 187 ) ( -15 -873 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -15 -873 99 ) ( -15 -855 187 ) ( -15 -855 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -15 -855 99 ) ( -89 -855 187 ) ( -89 -855 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -89 -855 99 ) ( -89 -873 187 ) ( -89 -873 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -89 -873 146 ) ( -15 -855 146 ) ( -15 -873 146 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -89 -873 99 ) ( -15 -873 146 ) ( -15 -873 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -15 -873 99 ) ( -15 -855 146 ) ( -15 -855 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -15 -855 99 ) ( -89 -855 146 ) ( -89 -855 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -89 -855 99 ) ( -89 -873 146 ) ( -89 -873 99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // fase1_clip 1399 (mc_barr_plastic_curves)
 {
@@ -96499,6 +96499,68 @@ layer "000_Global/01_Suelo_Jugable"
  ( 1135 -1751 165 ) ( 1135 -1777 245 ) ( 1135 -1777 165 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // === END_AUTO_MONTECALO_FASE1_CLIPS ===
+// === BEGIN_AUTO_MONTECALO_TYRE_PYRE_WORLD ===
+// tyre_pyre clip (gran_hoguera)
+{
+ guid "{A3B20131-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -178 -1046 57 ) ( -62 -1284 57 ) ( 152 -1117 57 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -178 -1046 203 ) ( 152 -1117 203 ) ( -62 -1284 203 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -178 -1046 57 ) ( 152 -1117 57 ) ( 152 -1117 203 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 152 -1117 57 ) ( -62 -1284 57 ) ( -62 -1284 203 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -62 -1284 57 ) ( -142 -1284 57 ) ( -142 -1284 203 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -142 -1284 57 ) ( -178 -1046 57 ) ( -178 -1046 203 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+{
+ guid "{A3B20132-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_grunge_charred_stain_01
+  lightmap_gray
+  5 5 0 8
+  (
+	v -278.934 -1093.786 66.702 c 255 255 255 0 t 0 0 0 0
+	v -204.163 -1058.92 86.721 c 255 255 255 0 t 256 0 2 0
+	v -129.393 -1024.054 102.264 c 255 255 255 0 t 512 0 4 0
+	v -54.622 -989.188 111.261 c 255 255 255 0 t 768 0 6 0
+	v 20.148 -954.322 120.411 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v -247.237 -1161.759 61.704 c 255 255 255 0 t 0 -256 0 -2
+	v -172.467 -1126.893 79.885 c 255 255 255 67 t 256 -256 2 -2
+	v -97.696 -1092.027 99.174 c 255 255 255 189 t 512 -256 4 -2
+	v -22.926 -1057.161 107.481 c 255 255 255 147 t 768 -256 6 -2
+	v 51.844 -1022.295 118.412 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v -215.541 -1229.732 58.981 c 255 255 255 0 t 0 -512 0 -4
+	v -140.77 -1194.866 71.36 c 255 255 255 179 t 256 -512 2 -4
+	v -66 -1160 92.708 c 255 255 255 225 t 512 -512 4 -4
+	v 8.77 -1125.134 103.401 c 255 255 255 184 t 768 -512 6 -4
+	v 83.541 -1090.268 112.421 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v -183.844 -1297.705 60.794 c 255 255 255 0 t 0 -768 0 -6
+	v -109.074 -1262.839 81.066 c 255 255 255 168 t 256 -768 2 -6
+	v -34.304 -1227.973 94.277 c 255 255 255 171 t 512 -768 4 -6
+	v 40.467 -1193.107 103.996 c 255 255 255 106 t 768 -768 6 -6
+	v 115.237 -1158.241 109.427 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v -152.148 -1365.678 82.165 c 255 255 255 0 t 0 -1024 0 -8
+	v -77.378 -1330.812 92.426 c 255 255 255 0 t 256 -1024 2 -8
+	v -2.607 -1295.946 98.448 c 255 255 255 0 t 512 -1024 4 -8
+	v 72.163 -1261.08 104.328 c 255 255 255 0 t 768 -1024 6 -8
+	v 146.934 -1226.214 110.175 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Grunge"
+  decalEditorSort -1
+ }
+}
+// === END_AUTO_MONTECALO_TYRE_PYRE_WORLD ===
 // === BEGIN_BAR_INTERIOR ===
 // bar_brush (pared_sur_puerta_a)
 {
@@ -140776,6 +140838,3027 @@ layer "000_Global/03_Barreras"
 "static" "1"
 }
 // === END_AUTO_MONTECALO_FENCE_LOW ===
+// === BEGIN_AUTO_MONTECALO_TYRE_PYRE_ENTS ===
+{
+guid "{A3B20001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-100.98 -1256.02 85.655"
+"angles" "81.03 245.7 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20002-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-73.98 -1256.02 92.21"
+"angles" "86.92 249.84 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-114.48 -1232.52 80.754"
+"angles" "85.36 213.03 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-87.48 -1232.52 86.725"
+"angles" "86.28 234.44 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-60.48 -1232.52 92.519"
+"angles" "85.21 80.67 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-127.98 -1209.02 76.308"
+"angles" "83.42 338.82 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-100.98 -1209.02 81.529"
+"angles" "83.08 355.47 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20008-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-73.98 -1209.02 86.94"
+"angles" "81.75 5.99 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-46.98 -1209.02 92.625"
+"angles" "89 265.96 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2000A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-19.98 -1209.02 98.543"
+"angles" "81.85 289.6 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2000B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-114.48 -1185.52 80.601"
+"angles" "85.31 210.63 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2000C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-87.48 -1185.52 85.928"
+"angles" "83.84 303.42 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2000D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-60.48 -1185.52 91.515"
+"angles" "86.5 117.61 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2000E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-33.48 -1185.52 97.331"
+"angles" "87.61 195.05 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2000F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-6.48 -1185.52 102.637"
+"angles" "82.36 141.57 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20010-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "20.52 -1185.52 105.993"
+"angles" "82.89 293.76 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20011-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-127.98 -1162.02 83.156"
+"angles" "82.74 25.05 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20012-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-100.98 -1162.02 88.302"
+"angles" "84.62 59.33 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20013-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-73.98 -1162.02 93.751"
+"angles" "81.14 114.74 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20014-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-46.98 -1162.02 99.209"
+"angles" "85.8 309.34 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20015-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "34.02 -1162.02 107.298"
+"angles" "83.58 55.51 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20016-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-114.48 -1138.52 90.988"
+"angles" "86.93 352.55 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20017-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-87.48 -1138.52 96.256"
+"angles" "83.36 350.37 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20018-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "20.52 -1138.52 106.849"
+"angles" "87.41 273.9 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20019-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "47.52 -1138.52 108.541"
+"angles" "88.04 233.41 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2001A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "74.52 -1138.52 110.416"
+"angles" "88.26 285.97 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2001B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-127.98 -1115.02 93.469"
+"angles" "84.03 348.71 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2001C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-100.98 -1115.02 98.481"
+"angles" "84.34 90.14 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2001D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-73.98 -1115.02 102.479"
+"angles" "88.82 206.66 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2001E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-46.98 -1115.02 104.406"
+"angles" "85.48 314.54 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2001F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-19.98 -1115.02 105.433"
+"angles" "82.04 133.61 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20020-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "7.02 -1115.02 106.732"
+"angles" "86.63 162.23 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20021-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-141.48 -1091.52 95.708"
+"angles" "85.25 341.46 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20022-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-114.48 -1091.52 100.2"
+"angles" "81.19 193.48 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20023-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-87.48 -1091.52 103.09"
+"angles" "84.4 75.99 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20024-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-155.73 -1062.27 102.568"
+"angles" "60 71.35 226.91"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20025-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "66.75 -1111.57 116.534"
+"angles" "58.93 71.63 84.78"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20026-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "70.01 -1144.32 115.976"
+"angles" "89.16 235.35 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20027-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "43.01 -1144.32 114.258"
+"angles" "85.58 253.34 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20028-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "29.51 -1120.82 114.007"
+"angles" "87.85 263.55 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20029-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "29.51 -1167.82 113.181"
+"angles" "82.18 198.79 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2002A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "2.51 -1167.82 111.554"
+"angles" "84.16 197.51 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2002B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-51.49 -1120.82 110.353"
+"angles" "83.76 68.76 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2002C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "3.52 -1212.65 109.734"
+"angles" "52.15 315.87 4.44"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2002D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-91.99 -1097.32 108.897"
+"angles" "88.05 88.99 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2002E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-10.99 -1191.32 107.815"
+"angles" "89.33 6.98 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2002F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-118.99 -1097.32 105.414"
+"angles" "86.53 89.67 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20030-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-24.49 -1214.82 104.975"
+"angles" "88.55 249.03 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20031-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-151.95 -1088.13 101.409"
+"angles" "85.25 341.46 295.02"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20032-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-105.49 -1120.82 103.466"
+"angles" "83.77 176.13 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20033-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-64.99 -1238.32 99.575"
+"angles" "87.05 105.73 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20034-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-51.49 -1214.82 99.567"
+"angles" "89.22 274.39 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20035-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-132.49 -1120.82 98.75"
+"angles" "88.39 233.29 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20036-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-45.98 -1257.92 105.718"
+"angles" "42.13 313.6 291.86"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20037-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-118.99 -1144.32 96.342"
+"angles" "86.39 20.33 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20038-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-91.99 -1238.32 94.008"
+"angles" "86.45 79.45 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20039-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-105.49 -1167.82 93.804"
+"angles" "84.88 204.51 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2003A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-105.49 -1214.82 89.274"
+"angles" "84.63 146.42 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2003B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-118.99 -1238.32 88.133"
+"angles" "88.13 147.37 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2003C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-118.99 -1191.32 86.981"
+"angles" "82.71 47.65 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2003D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "42.93 -1179.65 115.936"
+"angles" "45.72 133.23 162.07"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2003E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-142.62 -1161.71 89.145"
+"angles" "325.18 187.43 65.04"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2003F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-23.9 -1237.96 109.687"
+"angles" "330.33 115.79 43.22"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20040-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-126.32 -1260.88 88.952"
+"angles" "313.73 50.22 150.49"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20041-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-54.58 -1100.99 114.24"
+"angles" "5.26 292.79 175.05"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20042-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-138.74 -1237.41 85.609"
+"angles" "356.47 9.03 272.04"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20043-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-145.73 -1191.42 84.484"
+"angles" "357.56 6.21 305.44"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20044-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-92.14 -1269.82 100.074"
+"angles" "275.59 308.02 261.81"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20045-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-10.51 -1098.46 117.719"
+"angles" "295.64 250.02 60.43"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20046-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "40.09 -1128.28 120.548"
+"angles" "83.54 76.89 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20047-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "26.59 -1151.78 119.439"
+"angles" "85.28 203.06 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20048-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "13.09 -1128.28 119.169"
+"angles" "86.64 73.18 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20049-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "13.09 -1175.28 118.302"
+"angles" "87.56 335.35 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2004A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-126.42 -1085 112.422"
+"angles" "73.63 295.72 60.45"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2004B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "15.56 -1201.48 117.955"
+"angles" "293.13 82.25 68.91"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2004C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-13.91 -1175.28 115.783"
+"angles" "88.76 47.62 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2004D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-81.41 -1104.78 115.705"
+"angles" "89.7 138.61 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2004E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-67.91 -1128.28 114.703"
+"angles" "84.88 288.67 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2004F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-108.41 -1104.78 112.584"
+"angles" "84.09 221.02 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20050-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-27.41 -1198.78 111.133"
+"angles" "86.77 290.56 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20051-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-151.77 -1089.69 108.098"
+"angles" "274.75 161.47 224.64"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20052-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-40.91 -1222.28 109.487"
+"angles" "83.8 247.98 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20053-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-121.91 -1128.28 106.398"
+"angles" "89.66 219.03 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20054-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-46.19 -1248.74 112.255"
+"angles" "323.33 148.83 313.39"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20055-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-67.91 -1222.28 104.583"
+"angles" "85.33 302.64 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20056-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-81.41 -1245.78 104.457"
+"angles" "81.35 257.01 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20057-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-108.41 -1151.78 104.172"
+"angles" "84.28 262.22 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20058-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-108.31 -1070.75 118.481"
+"angles" "74.85 304.87 327.76"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20059-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-94.91 -1222.28 99.802"
+"angles" "89.56 202.87 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2005A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-108.41 -1245.78 98.867"
+"angles" "82.13 97.32 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2005B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-121.91 -1175.28 97.405"
+"angles" "85.29 269.28 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2005C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-108.41 -1198.78 96.66"
+"angles" "84.12 16.67 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2005D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-127.83 -1213.82 92.911"
+"angles" "355.29 17.52 41.39"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2005E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-139.43 -1210.86 91.654"
+"angles" "353.57 351.13 14.52"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2005F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "44.88 -1141.44 126.667"
+"angles" "89.34 53.01 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20060-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "17.88 -1141.44 125.375"
+"angles" "85.41 240.09 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20061-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "4.38 -1164.94 124.424"
+"angles" "84.15 72.4 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20062-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-9.12 -1141.44 124.382"
+"angles" "85.69 349.15 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20063-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "36.78 -1113.52 127.66"
+"angles" "311.21 116.85 252.49"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20064-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-49.62 -1117.94 123.458"
+"angles" "89.92 20.56 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20065-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-22.62 -1164.94 122.366"
+"angles" "81.69 95.72 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20066-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-148.46 -1072.81 117.466"
+"angles" "11.9 272.39 303.19"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20067-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-76.62 -1117.94 121.706"
+"angles" "86.89 281.09 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20068-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-9.12 -1188.44 121.563"
+"angles" "87.3 302.89 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20069-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-149.25 -1106.49 111.444"
+"angles" "28.21 90.72 183.84"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2006A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-103.62 -1117.94 118.15"
+"angles" "81.06 275.17 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2006B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-36.12 -1188.44 117.153"
+"angles" "85.87 147.28 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2006C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "31.46 -1184.23 127.857"
+"angles" "71.56 64.16 326.67"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2006D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-104.55 -1095.24 122.711"
+"angles" "50.65 275.86 8.57"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2006E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-49.62 -1211.94 114.155"
+"angles" "82.37 320.8 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2006F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-63.12 -1235.44 114.122"
+"angles" "83.35 341.25 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20070-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-117.12 -1141.44 112.146"
+"angles" "81.47 331.46 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20071-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-18.13 -1113.37 128.063"
+"angles" "329.83 74.44 130.42"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20072-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "35.62 -1107.92 131.599"
+"angles" "311.21 116.85 22.77"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20073-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-103.62 -1164.94 110.019"
+"angles" "87.53 214.45 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20074-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-76.62 -1211.94 109.708"
+"angles" "88.01 231.18 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20075-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-90.12 -1235.44 109.499"
+"angles" "89.65 236.45 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20076-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-123.58 -1266.57 103.941"
+"angles" "86.78 16.43 89.14"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20077-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-103.62 -1211.94 105.454"
+"angles" "83.76 238.98 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20078-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-60.47 -1098.32 128.798"
+"angles" "38.53 309.36 313.16"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20079-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "42.76 -1143.41 132.658"
+"angles" "83.56 286.41 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2007A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-117.12 -1188.44 104.026"
+"angles" "81.08 174.01 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2007B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-102.44 -1077.49 127.726"
+"angles" "285.15 124.87 206.94"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2007C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-78.86 -1092.58 128.619"
+"angles" "67.45 317.84 5.07"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2007D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "15.76 -1143.41 131.525"
+"angles" "85.97 225.46 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2007E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "30.84 -1101.9 133.772"
+"angles" "48.79 296.85 317.56"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2007F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-10.14 -1109.37 131.179"
+"angles" "30.27 252.85 98.47"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20080-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "2.26 -1166.91 130.592"
+"angles" "83.47 261.96 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20081-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-51.74 -1119.91 129.697"
+"angles" "83.47 104.33 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20082-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-86.83 -1258.72 115.082"
+"angles" "44.13 92.14 348.16"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20083-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-17.09 -1235.98 127.235"
+"angles" "46.34 309.67 302.41"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20084-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "9.77 -1110.85 133.01"
+"angles" "42.03 205.31 5.05"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20085-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-0.04 -1205.14 128.912"
+"angles" "271.39 131.61 155.98"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20086-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-24.74 -1166.91 128.46"
+"angles" "84.62 278.88 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20087-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-124.07 -1235.45 104.95"
+"angles" "347.09 113.29 262.07"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20088-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-78.74 -1119.91 127.857"
+"angles" "89.4 247.1 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20089-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-131.75 -1088.69 124.506"
+"angles" "53.83 328.13 110.17"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2008A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-57.97 -1239.4 121.486"
+"angles" "276.65 161.25 341.44"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2008B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-105.74 -1119.91 124.461"
+"angles" "82.55 180.86 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2008C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-38.24 -1190.41 123.564"
+"angles" "88.6 236.03 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2008D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-155.29 -1123.74 114.874"
+"angles" "48.1 185.89 113.65"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2008E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-147.33 -1122.69 116.547"
+"angles" "48.1 185.89 172.43"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2008F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-144.1 -1140.53 113.335"
+"angles" "34.53 286.26 39.67"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20090-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "26.51 -1182.08 134.746"
+"angles" "71.56 64.16 140.98"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20091-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-51.74 -1213.91 121.251"
+"angles" "83.49 312.99 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20092-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-74.79 -1079.68 133.451"
+"angles" "66.86 307.88 17.24"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20093-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-157.52 -1090.12 122.872"
+"angles" "60.75 252.13 237.04"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20094-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-65.24 -1190.41 119.411"
+"angles" "83.89 45.91 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20095-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-78.74 -1213.91 117.209"
+"angles" "84.09 207.12 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20096-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-27.76 -1210.35 127.741"
+"angles" "32.81 156.07 35.29"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20097-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-105.74 -1166.91 117.035"
+"angles" "81.53 247.58 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20098-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-92.24 -1237.41 116.982"
+"angles" "83.97 84.8 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20099-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-126.4 -1256.42 110.56"
+"angles" "273.22 196.42 233.16"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2009A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-92.24 -1190.41 115.443"
+"angles" "87.85 97.82 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2009B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "8.71 -1155.39 137.435"
+"angles" "88.81 215.86 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2009C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-127.69 -1107.24 126.872"
+"angles" "26.92 320.67 2.56"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2009D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "14.19 -1207.14 136.457"
+"angles" "274.34 148.7 304.71"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2009E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-31.79 -1131.89 136.523"
+"angles" "85.38 183.14 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2009F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-148.83 -1168.06 109.999"
+"angles" "340.43 7.74 108.98"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A0-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-18.29 -1155.39 136.404"
+"angles" "85.79 281.73 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A1-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-105.74 -1213.91 113.337"
+"angles" "82.68 100.07 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A2-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-58.79 -1131.89 135.128"
+"angles" "84.26 175.67 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A3-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-141.17 -1189.7 107.915"
+"angles" "21.07 167.45 158.53"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A4-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-45.29 -1155.39 134.129"
+"angles" "83.14 7.7 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A5-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-9.19 -1195.18 135.186"
+"angles" "272.62 133.02 71"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A6-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-31.79 -1178.89 132.892"
+"angles" "81.59 41.24 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A7-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-123.09 -1114.56 128.442"
+"angles" "26.92 320.67 196.98"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A8-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-85.79 -1131.89 132.237"
+"angles" "86.35 52.63 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200A9-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-105.03 -1088.17 136.529"
+"angles" "285.15 124.87 129.79"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200AA-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "15.44 -1180.88 140.452"
+"angles" "288.44 244.15 63.67"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200AB-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-14.14 -1093.63 141.472"
+"angles" "74.04 45.71 81.25"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200AC-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-72.29 -1155.39 130.747"
+"angles" "88.51 352.99 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200AD-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-133.28 -1222.48 111.279"
+"angles" "292.51 332.98 280.87"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200AE-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-58.58 -1081.8 140.334"
+"angles" "44.48 167.9 218.09"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200AF-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-58.79 -1178.89 129.22"
+"angles" "89.96 220.59 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B0-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-45.29 -1202.39 129.187"
+"angles" "81.45 125.48 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B1-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-112.79 -1131.89 128.914"
+"angles" "83.86 140.19 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B2-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "30.21 -1133.2 143.98"
+"angles" "328.61 94.26 27.65"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B3-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-103.92 -1072.76 140.12"
+"angles" "74.8 304.95 354.19"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B4-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-99.29 -1155.39 127.242"
+"angles" "81.69 42.75 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B5-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-137.74 -1155.12 120.332"
+"angles" "27.84 132.95 266.86"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B6-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-33.47 -1226.37 134.936"
+"angles" "18.04 44.62 123.07"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B7-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "5.67 -1144.32 143.737"
+"angles" "88.92 61.26 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B8-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-37.56 -1117.83 142.683"
+"angles" "61.84 290.01 191.15"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200B9-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-85.79 -1178.89 125.617"
+"angles" "83.82 161.28 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200BA-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-72.29 -1202.39 125.509"
+"angles" "82.75 116.44 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200BB-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-21.33 -1144.32 142.962"
+"angles" "81.39 300.68 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200BC-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-85.79 -1225.89 124.809"
+"angles" "85.15 124.58 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200BD-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-7.83 -1167.82 142.701"
+"angles" "87.4 43.55 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200BE-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "26.42 -1153.82 145.658"
+"angles" "302.49 313.85 50.09"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200BF-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-135.18 -1176.07 117.922"
+"angles" "35.64 178.03 282.41"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C0-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-99.29 -1202.39 122.015"
+"angles" "83.64 281.92 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C1-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-3.08 -1203.63 142.259"
+"angles" "87.38 313.01 239.59"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C2-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-34.83 -1167.82 140.497"
+"angles" "88.33 27.86 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C3-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-148.98 -1107.98 131.309"
+"angles" "293.05 327.43 7.28"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C4-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-88.83 -1120.82 140"
+"angles" "83.43 167.57 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C5-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-22.7 -1096.87 146.676"
+"angles" "290.35 210.53 218.55"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C6-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-75.33 -1144.32 138.775"
+"angles" "87.46 64.7 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C7-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-55.38 -1232.98 135.891"
+"angles" "306.41 293.19 35.14"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C8-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-129.14 -1152.72 127.653"
+"angles" "328.53 318.85 168.89"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200C9-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "4.95 -1107.39 149.499"
+"angles" "284.21 223.9 190.14"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200CA-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-8.63 -1129.32 148.595"
+"angles" "58.86 279.12 271.01"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200CB-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-120.05 -1201.19 121.117"
+"angles" "358.39 319.12 282.08"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200CC-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-48.33 -1191.32 136.365"
+"angles" "86.96 271.37 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200CD-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-102.33 -1144.32 135.733"
+"angles" "85.41 5.05 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200CE-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-104.92 -1073.59 146.998"
+"angles" "74.8 304.95 328.65"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200CF-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-21.36 -1232.3 144.374"
+"angles" "41.5 151.39 221.79"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D0-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-112.73 -1179.3 126.272"
+"angles" "329.81 228 132.41"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D1-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-129.77 -1188.93 121.084"
+"angles" "324.35 358.03 270.36"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D2-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-75.51 -1110.76 147.082"
+"angles" "326.52 36.33 304.44"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D3-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-142.22 -1132.58 131.593"
+"angles" "288.75 333.53 290.16"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D4-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-61.83 -1214.82 134.629"
+"angles" "81.13 139.06 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D5-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-88.83 -1167.82 134.232"
+"angles" "82.58 34.36 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D6-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-19.75 -1158.97 148.962"
+"angles" "87.58 236.43 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D7-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-125.44 -1222.35 123.052"
+"angles" "314.16 277.64 250.74"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D8-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-75.33 -1191.32 133.092"
+"angles" "81.56 227.22 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200D9-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-60.25 -1135.47 147.918"
+"angles" "87.4 31.38 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200DA-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "25.92 -1118.27 153.893"
+"angles" "21.56 193.97 49.54"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200DB-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-26.98 -1101.33 151.751"
+"angles" "290.29 207.57 239.91"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200DC-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-88.83 -1214.82 131.457"
+"angles" "82.7 151.19 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200DD-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-50.73 -1114.24 151.699"
+"angles" "33.15 292.7 339.42"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200DE-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-73.45 -1104.83 151.22"
+"angles" "326.53 36.34 170.05"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200DF-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-33.25 -1182.47 145.983"
+"angles" "81.48 139.14 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E0-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-87.25 -1135.47 145.48"
+"angles" "86.01 189.35 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E1-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "14.75 -1140.02 155.654"
+"angles" "295.29 155.76 186.5"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E2-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-73.75 -1158.97 144.242"
+"angles" "89.31 46.97 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E3-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-7.44 -1154.87 155.914"
+"angles" "82.52 253 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E4-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-107.12 -1126.5 145.87"
+"angles" "42.49 344.07 4.84"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E5-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-60.25 -1182.47 143.093"
+"angles" "81.88 144.69 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E6-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "5.85 -1117.81 157.62"
+"angles" "75.87 346.99 251.56"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E7-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-51.14 -1108.33 156.19"
+"angles" "33.73 295.61 335.15"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E8-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-35.24 -1214.35 147.569"
+"angles" "306.21 123.37 142.98"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200E9-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-77.8 -1090.81 155.968"
+"angles" "34.32 217.75 111.17"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200EA-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-34.44 -1154.87 154.842"
+"angles" "86.79 165.04 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200EB-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-100.75 -1158.97 141.517"
+"angles" "81.95 315.97 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200EC-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-73.75 -1205.97 140.489"
+"angles" "82.34 318.2 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200ED-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-87.25 -1182.47 140.304"
+"angles" "88.67 207.55 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200EE-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-109.07 -1116.68 150.721"
+"angles" "42.57 343.24 130.99"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200EF-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-61.44 -1154.87 152.83"
+"angles" "89.69 86.61 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F0-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-56.14 -1104.37 159.499"
+"angles" "33.75 295.59 156.5"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F1-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-37.95 -1127.06 159.822"
+"angles" "41.3 279.59 76.09"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F2-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-11.08 -1120.33 161.763"
+"angles" "328.31 177.64 58.84"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F3-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-47.94 -1178.37 151.855"
+"angles" "88.76 151.83 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F4-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-118.54 -1156.53 142.441"
+"angles" "34.83 356.77 114.91"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F5-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-128.7 -1133.73 145.689"
+"angles" "343.53 345.29 217.08"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F6-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-90.03 -1113.73 157.057"
+"angles" "17.15 214.23 26.75"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F7-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-132.11 -1178.76 135.804"
+"angles" "76.81 312.76 30.11"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F8-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "8.6 -1108.94 164.938"
+"angles" "285.9 156.33 265.49"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200F9-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-29.2 -1148.12 161.785"
+"angles" "85.53 169.8 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200FA-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-88.44 -1154.87 150.478"
+"angles" "88.95 87.49 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200FB-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "7.74 -1135.68 164.582"
+"angles" "72.69 41.53 195.9"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200FC-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-56.53 -1095.31 163.717"
+"angles" "43.74 304.79 207.71"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200FD-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-74.94 -1178.37 149.414"
+"angles" "85.99 261.94 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200FE-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-61.44 -1201.87 149.321"
+"angles" "85.16 321.36 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B200FF-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-56.2 -1148.12 160.494"
+"angles" "87.32 358.15 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20100-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-33.17 -1105.39 165.716"
+"angles" "309.26 330.68 89.15"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20101-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-26.94 -1181.25 160.999"
+"angles" "31.16 137.82 290.03"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20102-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-42.7 -1171.62 159.766"
+"angles" "88.2 327.01 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20103-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-36.42 -1196.97 157.216"
+"angles" "11.51 82.3 170.15"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20104-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-88.44 -1201.87 146.944"
+"angles" "85.24 137.48 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20105-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-83.2 -1148.12 158.635"
+"angles" "86.11 59.14 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20106-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-22.88 -1154.1 168.313"
+"angles" "86.33 51.44 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20107-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-108.26 -1180.69 147.314"
+"angles" "72.46 49.59 55.48"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20108-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-69.7 -1171.62 157.733"
+"angles" "83.3 116.7 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20109-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-68.66 -1126.21 167.141"
+"angles" "323.67 49.78 216.97"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2010A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-49.88 -1154.1 167.219"
+"angles" "88.96 230.37 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2010B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-83.2 -1195.12 155.288"
+"angles" "86.99 180.33 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2010C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-28.94 -1130.59 175.248"
+"angles" "43.08 277.45 14.45"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2010D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-108.02 -1160.43 157.913"
+"angles" "86.14 191.91 21.49"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2010E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-76.88 -1154.1 165.699"
+"angles" "83.26 119.84 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2010F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-26.51 -1121.9 176.038"
+"angles" "43.07 277.44 274.79"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20110-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-87.61 -1137.68 168.536"
+"angles" "312.17 129.34 161.84"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20111-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-63.38 -1177.6 165.014"
+"angles" "86.33 335.16 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20112-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-24.52 -1141.95 177.225"
+"angles" "46.02 278.86 182.19"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20113-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-101.22 -1135.03 167.769"
+"angles" "47.83 309.35 137.47"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20114-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-76.88 -1201.1 163.302"
+"angles" "89.2 21.29 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20115-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-55.44 -1171.86 172.867"
+"angles" "88.65 303.56 0"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20116-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-54.28 -1148.07 180.455"
+"angles" "53.11 256.96 229.29"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20117-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-34.5 -1162.04 184.007"
+"angles" "52.28 106.19 301.78"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20118-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-82.53 -1195.83 169.856"
+"angles" "89.2 21.29 280.64"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B20119-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-61.34 -1167.3 179.882"
+"angles" "82.7 273.57 180"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2011A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-81.8 -1200.95 176.442"
+"angles" "89.2 21.29 160.12"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2011B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"origin" "-53.09 -1168.19 191.861"
+"angles" "71.42 53.07 225.16"
+"model" "p7_tire_rubber_worn"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B2011C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-84 -1138 156.536"
+"angles" "0 60 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_lg"
+}
+{
+guid "{A3B2011D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-40 -1160 177.861"
+"angles" "0 150 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_lg"
+}
+{
+guid "{A3B2011E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-100 -1190 141.288"
+"angles" "0 100 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_lg"
+}
+{
+guid "{A3B2011F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-66 -1146 180.455"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_md"
+}
+{
+guid "{A3B20120-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-20 -1140 175.225"
+"angles" "0 90 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_md"
+}
+{
+guid "{A3B20121-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-112 -1150 155.913"
+"angles" "0 45 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_md"
+}
+{
+guid "{A3B20122-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "24 -1138 162.582"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_md"
+}
+{
+guid "{A3B20123-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-120 -1100 120.442"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_base"
+}
+{
+guid "{A3B20124-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-20 -1190 152.999"
+"angles" "0 40 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_base"
+}
+{
+guid "{A3B20125-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-84 -1236 116.809"
+"angles" "0 80 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_base"
+}
+{
+guid "{A3B20126-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "40 -1128 145.893"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_base"
+}
+{
+guid "{A3B20127-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-50 -1096 155.717"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_flame_base"
+}
+{
+guid "{A3B20128-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-60 -1215 145.321"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_embers_core"
+}
+{
+guid "{A3B20129-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-124 -1180 143.314"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_embers_core"
+}
+{
+guid "{A3B2012A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "0 -1170 151.914"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_embers_core"
+}
+{
+guid "{A3B2012B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-66 -1146 210.455"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_embers_air"
+}
+{
+guid "{A3B2012C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-76 -1140 202.536"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_smoke_col"
+}
+{
+guid "{A3B2012D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-40 -1156 221.861"
+"angles" "0 120 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_smoke_col"
+}
+{
+guid "{A3B2012E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-110 -1185 163.314"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_smoke_puff"
+}
+{
+guid "{A3B2012F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "10 -1142 180.582"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_smoke_puff"
+}
+{
+guid "{A3B20130-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"origin" "-66 -1150 220.455"
+"angles" "0 0 0"
+"targetname" "montecalo_pyre_fx"
+"script_string" "pyre_glow"
+}
+// === END_AUTO_MONTECALO_TYRE_PYRE_ENTS ===
 // === BEGIN_AUTO_MONTECALO_NORTH_ROAD_ENTS ===
 {
 guid "{C6000001-F5B3-11F1-9084-50BBB5EE4073}"
