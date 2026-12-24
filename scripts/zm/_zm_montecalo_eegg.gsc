@@ -21,7 +21,7 @@
 // --- Ajustes (cambiar aqui, no en el codigo) --------------------------------
 #define EEGG_LIGHT_COUNT           3
 #define EEGG_TRIALS_NEEDED         3      // Desafios distintos en el terminal
-#define EEGG_TRAP_KILLS            15     // Bajas con la trampa de la chicane
+#define EEGG_TRAP_KILLS            15     // Bajas con la torreta de la chicane
 #define EEGG_TRAP_KILLS_NOTICE     5      // Aviso cada tantas bajas
 #define EEGG_DENIED_COOLDOWN_MS    3000   // Entre avisos de "necesita mas potencia"
 #define EEGG_FINALE_DELAY          4      // Segundos entre los semaforos verdes y la Luna
@@ -30,7 +30,7 @@
 #define EEGG_LIGHT_TRIGGER         "eegg_gp_light"        // trigger_damage, script_int 1..3
 #define EEGG_LIGHT_MODEL           "eegg_gp_light_model"  // script_model, mismo script_int
 #define EEGG_TRIAL_TERMINAL        "montecalo_trial_terminal"
-#define EEGG_TRAP_VOLUME           "chicane_trap_damage"
+#define EEGG_TRAP_GUN              "chicane_trap_gun"
 
 #define EEGG_MODEL_RED             "mc_prop_semaforo_red"
 #define EEGG_MODEL_GREEN           "mc_prop_semaforo_green"
@@ -47,7 +47,7 @@
 //   1. Disparar con cualquier arma a los 3 semaforos ocultos (Recta, puente y
 //      Curva Sur), en cualquier orden: se ponen en rojo.
 //   2. Completar 3 Desafios DISTINTOS en el terminal de la Recta.
-//   3. Sobrecargar la chicane: 15 zombis eliminados con su trampa electrica.
+//   3. Sobrecargar la chicane: 15 zombis eliminados por su torreta.
 //   4. Disparar a los 3 semaforos con un arma mejorada (Pack-a-Punch): verde.
 //   5. Cae la Luna de Sangre y sale El Piloto reforzado: hay que eliminarlo.
 //
@@ -343,19 +343,20 @@ function private step_trials()
 
 //*****************************************************************************
 // PASO 3 - Sobrecarga de la chicane (_zm_montecalo_traps.gsc)
-// La trampa mata usando su propio volumen como atacante, asi que basta con mirar
-// quien ha matado al zombi. Las bajas se acumulan entre activaciones.
+// La torreta es la atacante de sus bajas, asi que basta con mirar quien ha matado
+// al zombi. La Torreta de Boxes no cuenta: su atacante es el jugador. Las bajas se
+// acumulan entre activaciones.
 //*****************************************************************************
 
 function private step_trap_kills()
 {
-	if ( !isdefined( GetEnt( EEGG_TRAP_VOLUME, "targetname" ) ) )
+	if ( !isdefined( GetEnt( EEGG_TRAP_GUN, "targetname" ) ) )
 	{
-		log( "No hay trampa de la chicane ('" + EEGG_TRAP_VOLUME + "')" );
+		log( "No hay torreta en la chicane ('" + EEGG_TRAP_GUN + "')" );
 		return false;
 	}
 
-	IPrintLnBold( "La parrilla necesita energia: alimenta la barrera electrica de la chicane" );
+	IPrintLnBold( "La parrilla necesita energia: pon a trabajar la torreta de la chicane" );
 
 	level.montecalo_eegg_trap_kills = 0;
 	n_next_notice = EEGG_TRAP_KILLS_NOTICE;
@@ -383,7 +384,7 @@ function private on_zombie_death( e_attacker )
 		return;
 	}
 
-	if ( !isdefined( e_attacker.targetname ) || e_attacker.targetname != EEGG_TRAP_VOLUME )
+	if ( !isdefined( e_attacker.targetname ) || e_attacker.targetname != EEGG_TRAP_GUN )
 	{
 		return;
 	}

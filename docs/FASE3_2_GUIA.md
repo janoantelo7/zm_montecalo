@@ -1,32 +1,33 @@
-# Fase 3.2 (Issue #16): trampa eléctrica de la chicane y terminal de Desafíos
+# Fase 3.2 (Issue #16): torreta de la chicane y terminal de Desafíos
 
 Guía paso a paso para Álvaro (aplicar en Radiant y compilar) y Jano (probar en partida). Los scripts (`_zm_montecalo_traps.gsc` y `_zm_montecalo_trials.gsc`) ya estaban en `main`. En esta fase se han retocado (ver más abajo) y se ha añadido el generador `tools/fase3/gen_fase3_2.py`, que coloca las entidades en el `.map`.
 
+> **24-dic-2026:** la trampa eléctrica se ha cambiado por una **torreta automática** (pedida por Álvaro). Sin probar en partida.
+
 ![Vista previa](../tools/fase3/fase3_2_preview.png)
 
-En el dibujo: amarillo = volumen de la trampa, naranja = barrera de plástico de la chicane, rojo = paneles de compra, azul claro = arcos eléctricos, blanco = terminal de Desafíos y verde claro = zona del reto "Control de curva".
+En el dibujo: amarillo = pasillo que vigila la torreta, naranja = barrera de plástico de la chicane, rojo = paneles de compra, azul claro = torreta, blanco = terminal de Desafíos y verde claro = zona del reto "Control de curva".
 
 ## Qué coloca el generador
 
 Todo va en la capa nueva `000_Global/10_Fase3_Trampa_Trials`, así se puede ocultar o borrar de una vez.
 
-### Trampa eléctrica de la chicane
+### Torreta de la chicane
 
-La chicane es el pasillo en S del Paddock que va pegado a la barrera de plástico curva (`mc_barr_plastic_chicane`), nada más cruzar la **puerta 5** desde la Recta. Es estrecho y los zombis que vienen de la Recta hacia el Paddock pasan por ahí: es el sitio ideal para una trampa.
+La chicane es el pasillo en S del Paddock que va pegado a la barrera de plástico curva (`mc_barr_plastic_chicane`), nada más cruzar la **puerta 5** desde la Recta. Es estrecho y los zombis que vienen de la Recta hacia el Paddock pasan por ahí: es el sitio ideal para una torreta.
 
 | Qué | Dónde | Entidad |
 | :--- | :--- | :--- |
-| Volumen de daño | Pasillo de la chicane, desde la puerta 5 (≈ `x -676..-60`, `y -1556..-772`, unos 130 m²) | `trigger_multiple` `chicane_trap_damage`, 32 cajas de 32 u. que siguen el pasillo, de suelo−16 a suelo+128 |
+| Torreta | Borde del pasillo (`-444, -1060`), el punto que más pasillo ve (86 %) | `script_model` `chicane_trap_gun` (`veh_t7_turret_sentry_gun_world`), sin colisión |
 | Panel A | Recta, junto a la puerta 5 (≈ `-764, -1276`) | caja eléctrica roja `p7_electrical_box_tall_red` (`misc_model`) + `trigger_use` `chicane_trap_trigger` |
 | Panel B | Salida norte de la chicane, en la horquilla del Paddock (≈ `-460, -668`) | ídem |
-| 6 arcos eléctricos | Repartidos por el pasillo, a 40 u. del suelo | `script_model` `chicane_trap_arc` (`p7_fxp_electric_arc_03` / `_04`, sin colisión) |
 
 Cómo funciona en partida:
 1. Sin electricidad, los paneles dicen que falta la corriente.
 2. Con `power_on`, cualquier jugador con 1000 puntos la activa desde cualquiera de los dos paneles.
-3. Durante 25 s los arcos parpadean, tiembla un poco la pantalla, salen chispas (si está el exploder opcional) y **muere todo zombi o perro que pise el pasillo**.
-4. Las bajas de la trampa **no dan puntos** ni cuentan para los Desafíos, igual que las trampas de Treyarch. Así no se puede usar para farmear puntos.
-5. Los jugadores que crucen reciben un calambrazo de 15 de vida por segundo, pero **nunca los tumba**: es un aviso, no un castigo.
+3. Durante 25 s **dispara sola** al zombi o perro más cercano a menos de 800 u. que tenga a la vista, con fogonazos. Mata a un zombi normal con 5 o 6 balas en cualquier ronda.
+4. Sus bajas **no dan puntos** ni cuentan para los Desafíos, igual que las trampas de Treyarch. Sí cuentan para el paso 3 del Easter Egg.
+5. A los jugadores no les hace daño.
 6. Después hay 45 s de enfriamiento y vuelve a estar disponible.
 
 ### Desafíos del Circuito (Trials)
@@ -45,9 +46,9 @@ Todas las posiciones son una propuesta. Para moverlas, cambia `target` (o `termi
 ## Cambios en los scripts
 
 - **`_zm_montecalo_traps.gsc`**
-  - Arcos eléctricos `chicane_trap_arc`: se esconden al cargar y parpadean solo mientras la trampa está activa.
+  - Torreta `chicane_trap_gun`: usa el combate de `_zm_montecalo_sentry.gsc` (`sentry_combat()`).
   - Las bajas ya no se atribuyen al jugador que compró la trampa (antes le daban puntos de baja y contaban para los Desafíos, lo que permitía farmear).
-  - Calambrazo a los jugadores dentro (15 de vida por segundo, nunca los tumba). Se desactiva poniendo `TRAP_PLAYER_DAMAGE` a `0`.
+  - Daño a los jugadores dentro del volumen (15 de vida por segundo, nunca los tumba): solo en la Barrera de Fuego. Se desactiva poniendo `TRAP_PLAYER_DAMAGE` a `0`.
   - Avisa en el log de desarrollador si falta alguna entidad, y lanza los notifies `montecalo_trap_on` (id, jugador) / `montecalo_trap_off` (id).
 - **`_zm_montecalo_trials.gsc`**: el reto "Control de curva" dice dónde hay que hacer las bajas, usando el `script_string` de la zona ("15 bajas desde la curva de la Juggernog en 60s"). Antes decía "la zona marcada", pero no había nada que la marcara.
 
@@ -82,8 +83,7 @@ Se puede repetir las veces que haga falta: borra lo que puso la vez anterior y l
 
 1. Abre el `.map`. En la ventana de capas aparece `000_Global/10_Fase3_Trampa_Trials`.
 2. Mira que las dos cajas rojas y el kiosco quedan de pie, pegados a la barrera y con la cara hacia la pista. Si alguno mira a la pared, gíralo en Radiant (tecla de rotación, 180°) o cambia su `angles`.
-3. Mira que los arcos eléctricos no quedan enterrados. Si se ven demasiado grandes o pequeños, cambia su `modelscale`, o `arc_z` en el config.
-4. *(Opcional)* Chispas reales: coloca un exploder con nombre `fx_montecalo_trap_active` en mitad de la chicane, con un FX de chispas eléctricas del Model/FX Browser. Si no lo pones, la trampa va igual (los arcos ya dan la señal visual).
+3. Mira que la torreta queda apoyada en el suelo, pegada al borde del pasillo y mirando hacia él.
 
 ## Compilar (PC de Álvaro)
 
@@ -91,13 +91,13 @@ Lo de siempre (ver `docs/ESTADO_MAPA_RADIANT.md` §7): **compilar el mapa con Na
 
 ## Probar en partida (Jano)
 
-Trampa:
+Torreta:
 - [ ] Antes de encender la luz, los paneles A y B dicen que falta la electricidad.
 - [ ] Con luz y 1000 pts, se activa desde cualquiera de los dos paneles. El otro panel pasa a "activa" y no cobra.
-- [ ] Los zombis y perros que entran en el pasillo mueren al momento durante 25 s, y fuera del pasillo no.
-- [ ] Las bajas de la trampa no suman puntos.
-- [ ] Al cruzar el pasillo con la trampa activa, el jugador recibe calambrazos pero no cae (probar también sin Juggernog).
-- [ ] Los arcos solo se ven mientras está activa, y parpadean.
+- [ ] Gira hacia los zombis y perros, dispara y los mata durante 25 s. Si dispara de lado, ajustar `SENTRY_YAW_OFFSET`.
+- [ ] Sus bajas no suman puntos.
+- [ ] Al cruzar el pasillo con la torreta activa, el jugador no recibe daño ni se engancha con ella.
+- [ ] Se ven los fogonazos y se oyen los disparos.
 - [ ] Enfriamiento de 45 s y luego se puede volver a comprar.
 
 Desafíos:
@@ -110,5 +110,3 @@ Desafíos:
 ## Pendiente de decidir
 
 - **Sitio del terminal:** ahora en la Recta (ver arriba). Si preferís el Paddock o el spawn, se cambia `terminal_zone` y `terminal_target` en el config.
-- **Calambrazo a jugadores:** ahora está activado (sin tumbar). Si molesta, `TRAP_PLAYER_DAMAGE 0`.
-- **Sonido propio de la trampa:** ahora solo suena la caja registradora al comprar. Hace falta elegir un alias de sonido eléctrico que exista en las Mod Tools.

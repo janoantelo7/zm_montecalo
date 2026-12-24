@@ -100,7 +100,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 4. Trampas: Barrera Eléctrica de la Chicane y Barrera de Fuego (`_zm_montecalo_traps.gsc`)
+## 4. Trampas: Torreta de la Chicane y Barrera de Fuego (`_zm_montecalo_traps.gsc`)
 
 > **Fase 3.2 (Issue #16):** todo esto lo coloca `tools/fase3/gen_fase3_2.py` en la capa `000_Global/10_Fase3_Trampa_Trials`. Guía: `docs/FASE3_2_GUIA.md`.
 
@@ -108,12 +108,11 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | :--- | :--- | :--- | :--- |
 | **Botón / Panel de compra** | `trigger_use` | `chicane_trap_trigger` | Se pueden colocar varios (uno a cada lado). Coste: `1000` pts. Requiere `power_on`. El generador pone 2, cada uno junto a una caja eléctrica roja nativa (`misc_model` `p7_electrical_box_tall_red`): **A** en la Recta junto a la puerta 5 y **B** a la salida norte de la chicane. |
 | **Piloto del panel** (24-dic) | `script_struct` | `chicane_trap_light` | Lucecita FX encima de cada panel: verde = lista, roja = sin corriente, activa o enfriándose. No es una entidad `light`. |
-| **Volumen de daño** | `trigger_multiple` (o `info_volume` / `trigger_radius`) | `chicane_trap_damage` | Uno solo. Cubre el pasillo en S del Paddock pegado a la barrera de plástico de la chicane, desde la puerta 5 (≈ `x -676..-60`, `y -1556..-772`). Mata a los zombis que lo tocan durante `25s`; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos** (como las trampas de Treyarch). A los jugadores dentro les da calambrazos de `15` de vida cada segundo que **nunca los tumban**. |
-| **Arcos eléctricos** (opcional) | `script_model` | `chicane_trap_arc` | Modelos FX nativos sin colisión (`p7_fxp_electric_arc_03` / `_04`). El script los esconde al empezar y los hace parpadear solo mientras la trampa está activa. Sin ellos la trampa funciona igual. |
+| **Torreta** (24-dic, pedida por Álvaro; sin probar) | `script_model` `veh_t7_turret_sentry_gun_world` | `chicane_trap_gun` | Sustituye a la barrera eléctrica (`chicane_trap_damage` y `chicane_trap_arc` ya no existen). En el borde del pasillo de la chicane (`-444, -1060`). Dispara `25s` a los zombis a menos de `800` u. y a la vista; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos**. No daña a los jugadores y no tiene colisión. |
 
-**Barrera de Fuego (24-dic, `place_giant_f5.py`):** misma trampa con el prefijo `road_trap` en el hueco de la **puerta 6** (Recta ↔ Carretera): `road_trap_trigger` ×2 (uno a cada lado, con caja roja), `road_trap_damage`, 4 `road_trap_fx` (llamas) y 2 `road_trap_light`. Pide electricidad **y** haber comprado la puerta 6. Al mini-jefe del kart no le afecta.
+**Barrera de Fuego (24-dic, `place_giant_f5.py`):** trampa de volumen con el prefijo `road_trap` en el hueco de la **puerta 6** (Recta ↔ Carretera): `road_trap_trigger` ×2 (uno a cada lado, con caja roja), `road_trap_damage`, 4 `road_trap_fx` (llamas) y 2 `road_trap_light`. Pide electricidad **y** haber comprado la puerta 6. Al mini-jefe del kart no le afecta.
 
-**Notifies:** `montecalo_trap_on` (id de la trampa, jugador que la compró) y `montecalo_trap_off` (id). Sin trigger o sin volumen, la trampa no existe (log `[Traps]` en modo desarrollador).
+**Notifies:** `montecalo_trap_on` (id de la trampa, jugador que la compró) y `montecalo_trap_off` (id). Sin trigger, o sin volumen ni torreta, la trampa no existe (log `[Traps]` en modo desarrollador).
 
 ---
 
@@ -158,7 +157,7 @@ Cinco pasos en orden tras `power_on`; cada uno activa su flag `eegg_step_<N>_don
 | **1 y 4** | 3 semáforos: zona de disparo | `trigger_damage` | `eegg_gp_light` | `script_int` `1..3` (1 Recta, 2 puente, 3 Curva Sur), `spawnflags 0` |
 | **1 y 4** | 3 semáforos: modelo | `script_model` `mc_prop_semaforo_off` | `eegg_gp_light_model` | Mismo `script_int`. El script cambia el modelo a `_red` y `_green` (los 3 van en el `.zone`). |
 | **2** | Terminal de Desafíos | `trigger_use` | `montecalo_trial_terminal` | El de la sección de Desafíos. 3 Desafíos distintos. |
-| **3** | Trampa de la chicane | `trigger_multiple` | `chicane_trap_damage` | Ver sección 4. 15 bajas en total. No cambiar el `targetname`: así se reconocen las bajas. |
+| **3** | Torreta de la chicane | `script_model` | `chicane_trap_gun` | Ver sección 4. 15 bajas en total. No cambiar el `targetname`: así se reconocen las bajas. La Torreta de Boxes no cuenta. |
 | **5** | Luna de Sangre + El Piloto reforzado | — | — | Usa los puntos de aparición de El Piloto (sección 9). |
 | **Recompensa** | Silueta de tiza | `misc_model` `mc_prop_wallbuy_thundergun` | — | Pared este de los aseos, visible desde la ronda 1. |
 | **Recompensa** | Sitio de la Thundergun | `script_struct` | `eegg_gp_thundergun` | `angles` = hacia donde apunta el cañón. El arma y el trigger de compra los crea el script. |
@@ -338,7 +337,7 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 | **Activación de la Torreta** | `trigger_use` | `montecalo_sentry_trigger` | Junto a la torreta. Coste `1000`, activa `45` s, recarga `60` s. Radio de detección `1200` u con línea de visión. Las bajas cuentan para quien la activó. |
 | **Mesa de Nitro** | `trigger_use` (+ modelo de mesa/bombona) | `craft_bench_overdrive` | Construida, la propia mesa vende **Nitro de Circuito**: coste `750`, `20` s de velocidad ×1.3, cooldown de `60` s por jugador. Se pierde al caer abatido. Sugerencia: Paddock. |
 
-**Flags:** `craft_sentry_built`, `craft_overdrive_built`, `sentry_active`. **Notifies:** `montecalo_craft_part_picked`, `montecalo_craft_built`. **FX opcional:** si se define `level._effect["montecalo_sentry_flash"]`, se usa como fogonazo de la torreta.
+**Flags:** `craft_sentry_built`, `craft_overdrive_built`, `sentry_active`. **Notifies:** `montecalo_craft_part_picked`, `montecalo_craft_built`. **Fogonazo:** `weapon/fx_muz_md_rifle_3p`, en las dos torretas (Boxes y chicane).
 
 ---
 
@@ -414,7 +413,8 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 5. Para este cambio basta con `-Link -Deploy`.
 - [ ] La niebla no tapa la pista, y en Luna de Sangre se vuelve roja y al acabar vuelve a la normal.
 - [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
-- [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse. La de la chicane sigue igual.
+- [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse.
+- [ ] La Torreta de la Chicane se compra en las dos cajas rojas (1000), gira hacia los zombis, se ven los fogonazos, mata y se para a los 25 s. No da puntos ni hiere a jugadores. Necesita `-SyncMap ToBO3 -CompileMap` y `-Link -Deploy`.
 - [ ] Las piezas se recogen, las mesas construyen y la torreta gira y dispara hacia delante (si no, `SENTRY_YAW_OFFSET`).
 - [ ] La caja de la Carretera y las 4 armas nuevas se compran y miran hacia fuera de la pared.
 - [ ] Ningún mueble nuevo atasca a los zombis (mesas, torreta y generador en el Paddock).
