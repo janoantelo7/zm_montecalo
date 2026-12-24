@@ -18,8 +18,8 @@ Que hace este script:
   d) 7 escombros comprables (zombie_debris): trigger + clip + barricadas que salen
      volando. La 7 esta arriba de la rampa oeste del puente (Bar -> Paddock).
   e) Puntos de aparicion de zombis (riser) y de perros por zona, y el spawner de perros.
-  f) Perks (Quick Revive, Jugg, Speed, Double Tap 2, Stamin-Up nueva) pegadas a paredes
-     ("wall": true en fase2_config.json, ver wall_spot), PaP en abierto (compuerta Fase 3),
+  f) Perks (Quick Revive, Jugg, Speed, Double Tap 2, Stamin-Up nueva) y PaP. Las que llevan
+     "nook" van contra una valla o lona: ejecutar despues place_perk_nooks.py (casetas),
      3 cajas misteriosas (start_chest en el Paddock), wallbuys de subfusil y fusil
      y escopeta movida en la pared sur del Bar.
 
@@ -37,6 +37,7 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
 import zonelib as ZL                     # noqa: E402
 import gen_bar_interior as BAR           # noqa: E402
+import place_perk_nooks as NOOKS         # noqa: E402
 from gen_bridge import (                 # noqa: E402
     BRIDGE_AXIS,
     BRIDGE_DECK_U0,
@@ -286,40 +287,6 @@ def away_from_wall(grid, x, y, rmax=200.0):
     near = d <= d.min() + 24 ** 2
     cx, cy = bx[near].mean(), by[near].mean()
     return yaw_of(x - cx, y - cy)
-
-
-def wall_spot(grid, zmask, target, dmin=24.0, dmax=40.0, front=160.0, avoid=()):
-    """Sitio pegado a una pared para una maquina (perk): a dmin..dmax u. de la barrera
-    mas cercana, dentro de su zona, con al menos `front` u. libres delante (para no
-    estrechar el paso ni el NavMesh) y lejos de los puntos `avoid` [(x, y, r)].
-    Devuelve (x, y, face) con face = yaw que da la espalda a la pared."""
-    allm = np.ones_like(grid.blk)
-    ok = zmask & free_spots(grid, allm, dmin) & ~free_spots(grid, allm, dmax)
-    js, is_ = np.nonzero(ok)
-    if len(js) == 0:
-        raise RuntimeError('sin sitio junto a pared')
-    px = ZL.X0 + (is_ + .5) * ZL.C; py = ZL.Y0 + (js + .5) * ZL.C
-    for k in np.argsort((px - target[0]) ** 2 + (py - target[1]) ** 2):
-        x, y = float(px[k]), float(py[k])
-        if any((x - ax) ** 2 + (y - ay) ** 2 < r * r for (ax, ay, r) in avoid):
-            continue
-        face = away_from_wall(grid, x, y)
-        if face is None:
-            continue
-        fx, fy = math.cos(math.radians(face)), math.sin(math.radians(face))
-        clear = True
-        for s in range(8, int(front) + 1, 8):
-            j, i = ZL.cell(x + fx * s, y + fy * s)
-            if not (0 <= j < ZL.NY and 0 <= i < ZL.NX) or grid.blk[j, i]:
-                clear = False; break
-        if clear:
-            return x, y, face
-    raise RuntimeError('sin sitio junto a pared con %s u. libres delante' % front)
-
-
-def perk_avoid(placed, door_pts):
-    """Puntos a evitar al colocar una perk: otras maquinas (120 u.) y puertas (140 u.)."""
-    return [(x, y, 120.0) for (x, y) in placed] + [(x, y, 140.0) for (x, y) in door_pts]
 
 
 def zgr(grid, x, y):
@@ -713,20 +680,19 @@ def main():
     # f) perks y PaP
     placed = []
     for g, p in CFG['perks'].items():
-        if p.get('fixed_pos'):
+        if p.get('nook'):
+            # integrada en una valla o lona (ver place_perk_nooks.py)
+            x, y, z, yaw = NOOKS.machine_pose(p['nook'], grid.ground)
+        elif p.get('fixed_pos'):
             x, y, z = p['fixed_pos']
             yaw = float(p.get('fixed_yaw', 0.0)) % 360
         else:
             zmask = masks[p['zone']]
-            if p.get('wall'):
-                # pegada a una pared, de espaldas a ella (ver wall_spot)
-                x, y, face = wall_spot(grid, zmask, p['target'], avoid=perk_avoid(placed, door_pts))
-            else:
-                ok_cells = free_spots(grid, zmask, 40)
-                x, y = nearest_cell(ok_cells, *p['target'])
-                face = away_from_wall(grid, x, y)
-                if face is None:
-                    sx, sy = CFG['seeds'][p['zone']]; face = yaw_of(sx - x, sy - y)
+            ok_cells = free_spots(grid, zmask, 40)
+            x, y = nearest_cell(ok_cells, *p['target'])
+            face = away_from_wall(grid, x, y)
+            if face is None:
+                sx, sy = CFG['seeds'][p['zone']]; face = yaw_of(sx - x, sy - y)
             yaw = (face + p.get('yaw_off', 90)) % 360
             z = zgr(grid, x, y)
         placed.append((x, y))

@@ -204,11 +204,11 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + `player_respawn_point` + 8 `initial_spawn_points` | ✅ Dentro del Bar (cuadrícula 2×4 en centro libre entre barra y mesas, `z=223`, `gen_bar_interior.py`). |
 | **Arma de pared inicial** (escopeta) | `start_zone` | Prefab de wallbuy | ✅ Pared sur del Bar, por fuera. |
 | **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Nicho de pared norte **dentro del Bar** (`2067.2, -818.7, 222`, `yaw 348.16`, 2026-12-18). |
-| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Muro del fondo sur de la curva (reubicada 2026-12-16). |
+| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Caseta contra la valla oeste (`-2028.1, -1629.7`, 2026-12-24). |
 | **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | `spawnable_weapon_smg_standard` / `spawnable_weapon_ar_standard` | ✅ Pegados a barreras. |
-| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Muro interior de la recta, lado Paddock (reubicada 2026-12-16). |
-| **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Muro norte de la recta, lado oeste (reubicada 2026-12-16). |
-| **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Muro sur del Paddock, al oeste del PaP (reubicada 2026-12-16). |
+| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Caseta contra la valla norte, junto a la puerta 6 (`131.6, -366.2`, 2026-12-24). |
+| **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Caseta contra la valla norte, lado oeste (`-1173.8, -203.1`, 2026-12-24). |
+| **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Dentro de la carpa este, contra la lona sur (`739.6, -1164.9`, 2026-12-24). |
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
