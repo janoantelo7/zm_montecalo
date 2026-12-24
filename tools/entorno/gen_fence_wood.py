@@ -5,8 +5,8 @@ Sustituye la valla de malla metalica del perimetro por una valla de tablones de
 madera envejecida, con el estilo que aprobo Alvaro el 13-dic-2026 en Blender
 (prueba sobre 1WALL2):
 
-  - tablones HORIZONTALES de alto desigual hasta ~1,40 m, por el lado de fuera,
-  - postes de madera algo torcidos que sobresalen (1,75-1,98 m),
+  - tablones HORIZONTALES de alto desigual, por el lado de fuera, hasta 112 u. (2,84 m) sobre el suelo,
+  - postes de madera algo torcidos que sobresalen (126-138 u.),
   - un liston vertical en el centro de cada tramo y una "Z" (2 listones + diagonal)
     en tramos alternos, por el lado de la pista,
   - 2 hilos de espino entre las puntas de los postes, algo combados.
@@ -17,15 +17,23 @@ asi que la valla nueva sigue exactamente el mismo trazado. Deja libres los hueco
 `cuts` con `breach` de tools/fase2/fase2_config.json (las 3 ventanas sur y las puertas
 que atraviesan la valla).
 
+Alturas (24-dic-2026): se miden desde el SUELO JUGABLE (Terrain Patches del .map), no desde el pie del
+poste original. Asi el norte (que arranca encima del muro azul y blanco) y el sur y el oeste (cuyo muro
+esta enterrado) acaban a la misma altura. Si cambia el terreno, hay que volver a lanzar este script.
+
+Entradas de zombis: `mc_env_fence_window` es el marco de las 3 ventanas (postes, alfeizar de tablones,
+dintel, tablas rotas y espino), en el plano de la valla. Los clips y el prefab de los tablones que se
+reparan los coloca tools/fase2/place_fence_windows.py.
+
 No necesita Blender ni el addon pv_blender_cod: escribe los XMODEL_BIN con
 tools/entorno/xbin_write.py (comprobado byte a byte contra modelos del addon).
 
 Que hace (idempotente):
   1. Texturas TIF 512x512 (madera, madera oscura, alambre) en <BO3>\\texture_assets\\zm_montecalo\\
-  2. 3 XModels `mc_env_fence_wood_a/b/c` (origen 0,0,0, como las barreras) en
+  2. 3 XModels `mc_env_fence_wood_a/b/c` (origen 0,0,0, como las barreras) y `mc_env_fence_window` en
      <BO3>\\model_export\\zm_montecalo\\05_entorno\\ y copia en el repo.
   3. Imagenes, materiales y xmodels en source_data\\zm_montecalo_assets.gdt (fusiona por nombre).
-  4. 3 misc_model en el .map (bloque BEGIN/END_AUTO_MONTECALO_FENCE_WOOD, capa 03_Barreras)
+  4. 3 misc_model de valla + 3 de ventana en el .map (bloque BEGIN/END_AUTO_MONTECALO_FENCE_WOOD, capa 03_Barreras)
      y copia el .map al repo. Con --no-map no toca el .map.
 
 Despues (ver docs/ESTADO_MAPA_RADIANT.md): cut_barriers.py (quita malla y postes metalicos
@@ -45,6 +53,9 @@ sys.path.insert(0, HERE)
 from xbin_mesh import parse                     # noqa: E402
 from xbin_dump import load                      # noqa: E402
 from xbin_write import write_xmodel_bin, material_names  # noqa: E402
+from place_kerbs import terrain_grid, ground_z         # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'tools', 'fase2'))
+import place_fence_windows as FW                       # noqa: E402
 
 M = 39.37                     # 1 m en unidades de BO3
 FOLDER = '05_entorno'
@@ -215,23 +226,26 @@ def free_spans(a, b, ops, extra, step=2.0):
 # --------------------------------------------------------------------------- valla
 
 
-def build_fence(posts, cfg, ops, rnd):
+def build_fence(posts, cfg, ops, rnd, ground):
+    H = cfg['heights']
     B, P, BT, Z, W = cfg['boards'], cfg['posts'], cfg['battens'], cfg['z_brace'], cfg['wire']
     mesh = Mesh(cfg['uv_tile_units'])
     cen = cfg['track_center']
     extra = cfg['openings']['extra_m'] * M
     tops = []
     hits = set()
-    for (p, z) in posts:
-        top = z + rnd.uniform(P['top_min_m'], P['top_max_m']) * M
+    gs = [ground(p[0], p[1]) for p, _ in posts]      # suelo jugable en cada poste
+    for (p, z), g in zip(posts, gs):
+        top = g + rnd.uniform(H['posts_top_min_u'], H['posts_top_max_u'])
         tops.append(top)
         lean = (rnd.uniform(-1, 1) * P['lean_m'] * M, rnd.uniform(-1, 1) * P['lean_m'] * M, 0.0)
         if blocked(p[0], p[1], ops, extra) is not None:
             continue
-        stick(mesh, (p[0], p[1], z - P['bury_m'] * M), add((p[0], p[1], top), lean), P['size_m'] * M, P['size_m'] * M, 1, rnd)
+        stick(mesh, (p[0], p[1], min(z, g) - P['bury_m'] * M), add((p[0], p[1], top), lean), P['size_m'] * M, P['size_m'] * M, 1, rnd)
     nbays = 0
     for i in range(len(posts) - 1):
-        (a, za), (b, zb) = posts[i], posts[i + 1]
+        (a, ba), (b, bb) = posts[i], posts[i + 1]    # ba, bb = pie del poste original (tope del muro)
+        za, zb = gs[i], gs[i + 1]
         L = math.hypot(b[0] - a[0], b[1] - a[1])
         if L > cfg['max_bay_m'] * M:
             continue
@@ -251,14 +265,22 @@ def build_fence(posts, cfg, ops, rnd):
 
         def T(t):
             return tops[i] + (tops[i + 1] - tops[i]) * t
+        # borde de abajo respecto al suelo: el muro donde asoma (norte); si no, un poco enterrado
+        dips = [ground(*P2(k / 8.0)) - Zt(k / 8.0) for k in range(9)]
+        low = min(ba - za, bb - zb)
+        if low < 8.0:
+            low = min(dips) + H['bottom_u']
+        high = H['boards_top_u']
         nbays += 1
         for (t0, t1, op0, op1) in spans:
             if (t1 - t0) * L < 6.0:
                 continue
             # tablones horizontales (lado de fuera)
-            zz = B['bottom_m'] * M
-            while zz < B['top_m'] * M:
+            # (de arriba abajo, para que el borde de arriba quede a la misma altura en todo el perimetro)
+            zt = high + rnd.uniform(-0.03, 0.03) * M
+            while zt > low + 1.0:
                 hgt = rnd.uniform(B['h_min_m'], B['h_max_m']) * M
+                zz = zt - hgt
                 e0 = rnd.uniform(-0.12, 0.05) * M if (t0 == 0.0) else 0.0
                 e1 = rnd.uniform(-0.12, 0.05) * M if (t1 == 1.0) else 0.0
                 tilt = rnd.uniform(-0.03, 0.03) * M
@@ -268,7 +290,7 @@ def build_fence(posts, cfg, ops, rnd):
                 mi = 1 if rnd.random() < B['dark_ratio'] else 0
                 slab(mesh, pa, pb, Zt(t0) + tilt, Zt(t1) - tilt, zz, zz + hgt,
                      (-B['offset_m'] * M + rnd.uniform(-0.01, 0.01) * M) * sgn, B['thick_m'] * M, mi, rnd)
-                zz += hgt + rnd.uniform(B['gap_min_m'], B['gap_max_m']) * M
+                zt = zz - rnd.uniform(B['gap_min_m'], B['gap_max_m']) * M
             # poste de remate junto a una puerta (las ventanas ya tienen su marco)
             for (tt, op) in ((t0, op0), (t1, op1)):
                 if op is not None and not op['window']:
@@ -292,22 +314,74 @@ def build_fence(posts, cfg, ops, rnd):
         hw = BT['width_m'] * M / 2.0
         c = P2(0.5)
         slab(mesh, (c[0] - ux * hw, c[1] - uy * hw), (c[0] + ux * hw, c[1] + uy * hw), Zt(0.5), Zt(0.5),
-             0.05 * M, (BT['top_m'] + rnd.uniform(-0.05, 0.05)) * M, bo, BT['thick_m'] * M, 0, rnd)
+             low, high + (BT['over_top_m'] + rnd.uniform(-0.05, 0.05)) * M, bo, BT['thick_m'] * M, 0, rnd)
         if i % Z['every'] == 0:
             for t in (0.06, 0.94):
                 c = P2(t)
                 slab(mesh, (c[0] - ux * hw, c[1] - uy * hw), (c[0] + ux * hw, c[1] + uy * hw), Zt(t), Zt(t),
-                     0.05 * M, (BT['top_m'] + 0.03) * M, bo, BT['thick_m'] * M, 0, rnd)
+                     low, high + (BT['over_top_m'] + 0.03) * M, bo, BT['thick_m'] * M, 0, rnd)
             do = bo + (BT['thick_m'] + Z['thick_m']) / 2.0 * M * sgn
             pa, pb = P2(0.10), P2(0.90)
             pa = (pa[0] - uy * do, pa[1] + ux * do)
             pb = (pb[0] - uy * do, pb[1] + ux * do)
+            zl, zh = low + Z['from_bottom_m'] * M, high - Z['from_top_m'] * M
             if rnd.random() < 0.5:
-                z0, z1 = Zt(0.10) + Z['low_m'] * M, Zt(0.90) + Z['high_m'] * M
-            else:
-                z0, z1 = Zt(0.10) + Z['high_m'] * M, Zt(0.90) + Z['low_m'] * M
+                zl, zh = zh, zl
+            z0, z1 = Zt(0.10) + zl, Zt(0.90) + zh
             stick(mesh, (pa[0], pa[1], z0), (pb[0], pb[1], z1), Z['thick_m'] * M, Z['width_m'] * M, 1, rnd)
     return mesh, nbays, hits
+
+# --------------------------------------------------------------------------- entrada de zombis
+
+
+def build_window(cfg, rnd):
+    """Marco de una entrada de zombis en el sistema del prefab (+X valla, +Y fuera, z=0 suelo).
+    Nada invade el hueco util (x -32..32, z 34..98) ni el sitio de los tablones reparables (y > 13)."""
+    W = cfg['wire']
+    mesh = Mesh(cfg['uv_tile_units'])
+    y, oh, po = FW.WALL_Y, FW.OPEN_HALF, FW.POST_OUT
+    top = cfg['heights']['boards_top_u']
+    ptop = {}
+
+    def plank(x0, x1, z0, z1, yy, th, mi, tilt=0.0):
+        slab(mesh, (x0, 0.0), (x1, 0.0), tilt, -tilt, z0, z1, yy, th, mi, rnd)
+    for sg in (-1, 1):                                   # postes dobles, mas gruesos que los de la valla
+        xc = sg * (oh + po) / 2.0
+        ptop[sg] = cfg['heights']['posts_top_max_u'] + rnd.uniform(-2, 4)
+        stick(mesh, (xc, y, -16.0), (xc + sg * 1.0, y, ptop[sg]), po - oh, 10.0, 1, rnd)
+        plank(xc - 3.5, xc + 3.5, 2.0, top + 6.0, y - 5.6, 1.2, 0)
+    z = -6.0                                             # alfeizar: los mismos tablones de la valla
+    k = 0
+    while z < FW.SILL_H - 4.0:
+        h = min(rnd.uniform(6.2, 7.6), FW.SILL_H - 3.0 - z)
+        plank(-oh - 2, oh + 2, z, z + h, y + 1.5 + rnd.uniform(-0.3, 0.3), 1.2, k % 2, rnd.uniform(-0.4, 0.4))
+        z += h + rnd.uniform(0.5, 1.4)
+        k += 1
+    plank(-oh - 1, oh + 1, FW.SILL_H - 3.0, FW.SILL_H, y, 9.0, 1)
+    plank(-oh - 6, oh + 6, FW.LINTEL_Z, top - 1.0, y, 8.0, 1)      # dintel
+    plank(-po - 3, po + 2, top - 9.5, top - 2.0, y - 6.4, 1.2, 0, 0.8)
+    for sg in (-1, 1):                                   # jabalcones en las esquinas de arriba
+        stick(mesh, (sg * (oh + 1), y - 1, 84.0), (sg * 27.0, y - 1, FW.LINTEL_Z + 1), 3.0, 4.0, 1, rnd)
+    for sg, zz, ln, h in ((-1, 44, 6, 6.5), (-1, 61, 4, 5.5), (1, 39, 5, 6), (1, 55, 7, 6.8), (1, 74, 3.5, 5)):
+        # tablas rotas: el hueco parece abierto a golpes en la propia valla (terminan en pico)
+        x0, x1 = sg * (oh + 2), sg * (oh - ln)
+        c = [(x0, y - 2, zz), (x1, y - 2, zz + h * 0.55), (x1, y - 0.8, zz + h * 0.55), (x0, y - 0.8, zz),
+             (x0, y - 2, zz + h), (x1, y - 2, zz + h * 0.9), (x1, y - 0.8, zz + h * 0.9), (x0, y - 0.8, zz + h)]
+        mesh.box(c, (1.0, 0.0, 0.0), 0, (rnd.random(), rnd.random()))
+    for dz in W['strands_below_top_m']:                  # el espino sigue por encima de la entrada
+        N, xl = W['segments'], (oh + po) / 2.0
+        pts = []
+        for s in range(N + 1):
+            t = s / float(N)
+            pts.append((-xl + 2 * xl * t, y, ptop[-1] + (ptop[1] - ptop[-1]) * t - dz * M - W['sag_m'] * M * math.sin(math.pi * t)))
+        for p0, p1 in zip(pts, pts[1:]):
+            stick(mesh, p0, p1, W['size_m'] * M, W['size_m'] * M, 2, rnd)
+    return mesh
+
+
+def windows():
+    f2 = json.load(open(os.path.join(REPO, 'tools', 'fase2', 'fase2_config.json'), encoding='utf-8-sig'))
+    return [c for c in f2['cuts'] if c['kind'] == 'barricade']
 
 # --------------------------------------------------------------------------- texturas
 
@@ -491,18 +565,26 @@ def update_gdt(models, mats):
 # --------------------------------------------------------------------------- .map
 
 
-def update_map(models, layer):
+def update_map(models, layer, win_model, ground):
     text = open(MAP_BO3, encoding='utf-8', newline='').read()
     nl = '\r\n' if '\r\n' in text else '\n'
-    text = re.sub(re.escape(B_MARK) + r'.*?' + re.escape(E_MARK) + r'\r?\n', '', text, flags=re.S)
+    items = [(m, m, '0 0 0', None) for m in models]
+    for c in windows():
+        x, y, yaw = FW.pose(c)
+        items.append((win_model, c['label'], '%.2f %.2f %.2f' % (x, y, ground(x, y)), '0 %s 0' % yaw))
     lines = [B_MARK]
-    for k, m in enumerate(models):
-        lines += ['// fence_wood %s' % m, '{', 'guid "{%s}"' % str(uuid.uuid5(uuid.NAMESPACE_DNS, 'zm_montecalo.' + m)).upper(),
+    for m, key, origin, angles in items:
+        lines += ['// fence_wood %s' % key, '{', 'guid "{%s}"' % str(uuid.uuid5(uuid.NAMESPACE_DNS, 'zm_montecalo.' + key)).upper(),
                   'layer "%s"' % layer, '"classname" "misc_model"', '"model" "%s"' % m,
                   '"lightingstate1" "1"', '"lightingstate2" "1"', '"lightingstate3" "1"', '"lightingstate4" "1"',
-                  '"modelscale" "1"', '"origin" "0 0 0"', '"static" "1"', '}']
+                  '"modelscale" "1"', '"origin" "%s"' % origin] + (['"angles" "%s"' % angles] if angles else []) + ['"static" "1"', '}']
     lines.append(E_MARK)
-    text = text.rstrip('\r\n') + nl + nl.join(lines) + nl
+    # se queda en su sitio del archivo (diff pequeno); si no estaba, al final
+    pat = re.compile(re.escape(B_MARK) + r'.*?' + re.escape(E_MARK), re.S)
+    if pat.search(text):
+        text = pat.sub(lambda _: nl.join(lines), text, count=1)
+    else:
+        text = text.rstrip('\r\n') + nl + nl.join(lines) + nl
     with open(MAP_BO3, 'w', encoding='utf-8', newline='') as fh:
         fh.write(text)
     shutil.copy2(MAP_BO3, MAP_REPO)
@@ -539,32 +621,44 @@ def main():
     cfg = json.load(open(os.path.join(HERE, 'fence_wood_config.json'), encoding='utf-8-sig'))
     ops = openings(cfg)
     mats = cfg['materials']
+    tg = terrain_grid(open(MAP_BO3, encoding='utf-8').read())
+
+    def ground(x, y):
+        return float(ground_z(tg[0], tg[1], tg[2], x, y))
+
+    def save(name, mesh):
+        for root in (BO3, REPO):
+            d = os.path.join(root, 'model_export', 'zm_montecalo', FOLDER)
+            os.makedirs(d, exist_ok=True)
+            write_xmodel_bin(os.path.join(d, name + '.XMODEL_BIN'), mesh.verts, mesh.tris, mats, name,
+                             'Generated by tools/entorno/gen_fence_wood.py (zm_montecalo)')
     models = []
     for k, f in enumerate(cfg['fences']):
         rnd = random.Random(cfg['seed'] + k)
         posts = load_posts(f['source'])
-        mesh, nbays, hits = build_fence(posts, cfg, ops, rnd)
+        mesh, nbays, hits = build_fence(posts, cfg, ops, rnd, ground)
         print('[VALLA] %s <- %s: %d postes, %d tramos, %d verts, %d tris, huecos: %s'
               % (f['model'], f['source'], len(posts), nbays, len(mesh.verts), len(mesh.tris), ', '.join(sorted(hits)) or '-'))
         if a.obj:
             os.makedirs(a.obj, exist_ok=True)
             write_obj(os.path.join(a.obj, f['model'] + '.obj'), mesh)
         if not a.dry_run:
-            for root in (BO3, REPO):
-                d = os.path.join(root, 'model_export', 'zm_montecalo', FOLDER)
-                os.makedirs(d, exist_ok=True)
-                write_xmodel_bin(os.path.join(d, f['model'] + '.XMODEL_BIN'), mesh.verts, mesh.tris, mats, f['model'],
-                                 'Generated by tools/entorno/gen_fence_wood.py (zm_montecalo)')
+            save(f['model'], mesh)
         models.append(f['model'])
+    win = cfg['window']['model']
+    wmesh = build_window(cfg, random.Random(cfg['seed'] + 100))
+    print('[VENTANA] %s: %d verts, %d tris' % (win, len(wmesh.verts), len(wmesh.tris)))
+    if not a.dry_run:
+        save(win, wmesh)
     texs = make_textures(a.dry_run)
     print('[TEX] %s' % ', '.join(t + '.tif' for t in texs))
     if a.dry_run:
         print('dry-run: no escribo nada')
         return
-    print('[GDT] %d assets en %s' % (update_gdt(models, mats), GDT))
+    print('[GDT] %d assets en %s' % (update_gdt(models + [win], mats), GDT))
     if not a.no_map:
-        update_map(models, cfg['map_layer'])
-        print('[MAP] misc_model de %s en %s (copiado al repo)' % (', '.join(models), MAP_BO3))
+        update_map(models, cfg['map_layer'], win, ground)
+        print('[MAP] misc_model de %s en %s (copiado al repo)' % (', '.join(models + [win]), MAP_BO3))
 
 
 if __name__ == '__main__':

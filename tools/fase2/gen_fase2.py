@@ -36,6 +36,7 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'fase1'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
 import zonelib as ZL                     # noqa: E402
+import place_fence_windows as FW         # noqa: E402
 import gen_bar_interior as BAR           # noqa: E402
 from gen_bridge import (                 # noqa: E402
     BRIDGE_AXIS,
@@ -556,22 +557,11 @@ def main():
     for c in CFG['cuts']:
         if c['kind'] != 'barricade':
             continue
-        sa, sb = c['a'], c['b']
-        mx, my = (sa[0] + sb[0]) / 2.0, (sa[1] + sb[1]) / 2.0
-        mz = zgr(grid, mx, my)
-        L = math.hypot(sb[0] - sa[0], sb[1] - sa[1])
-        ux, uy = (sb[0] - sa[0]) / L, (sb[1] - sa[1]) / L
-        # Dos postes laterales (10 u ancho cada uno) + alfeizar bajo (0..34 u) + dintel (98..112 u)
-        p_l0, p_l1 = (mx - ux * 52, my - uy * 52), (mx - ux * 40, my - uy * 40)
-        p_r0, p_r1 = (mx + ux * 40, my + uy * 40), (mx + ux * 52, my + uy * 52)
-        p_s0, p_s1 = (mx - ux * 42, my - uy * 42), (mx + ux * 42, my + uy * 42)
-        for tag, qa, qb, bz0, bz1 in (
-            ('poste_izq', p_l0, p_l1, mz - 16, mz + 112),
-            ('poste_der', p_r0, p_r1, mz - 16, mz + 112),
-            ('alfeizar', p_s0, p_s1, mz - 16, mz + 34),
-            ('dintel', p_s0, p_s1, mz + 98, mz + 112),
-        ):
-            br = brush(oriented_box(qa, qb, 5, bz0, bz1), 'core_wood_dark',
+        # Desde el 24-dic van en el plano de la valla: aqui solo los clips; el marco visible es
+        # mc_env_fence_window (gen_fence_wood.py). Medidas en place_fence_windows.py.
+        wx, wy, _ = FW.pose(c)
+        for tag, qa, qb, bz0, bz1 in FW.frame_boxes(c, zgr(grid, wx, wy)):
+            br = brush(oriented_box(qa, qb, 5, bz0, bz1), 'clip',
                        comment='fase2_barricade_%s_%s' % (c['label'], tag))
             # Marcar como detail para que no interfiera con el traverse del prefab (despues de layer)
             br.insert(4, '  contents detail;')
@@ -603,10 +593,8 @@ def main():
     for c in CFG['cuts']:
         if c['kind'] != 'barricade':
             continue
-        sa, sb = c['a'], c['b']
-        mx, my = (sa[0] + sb[0]) / 2.0, (sa[1] + sb[1]) / 2.0
+        mx, my, byaw = FW.pose(c)
         mz = zgr(grid, mx, my)
-        byaw = c['yaw']
         sstr = c.get('script_string', 'start_south_barricades')
         new += ent([
             ('classname', 'misc_prefab'),
@@ -616,9 +604,7 @@ def main():
             ('script_string', sstr),
         ])
         # Spawner exterior de zombis detras de la barricada (+Y local = exterior, cerca para terreno suave)
-        ex = -math.sin(math.radians(byaw))
-        ey = math.cos(math.radians(byaw))
-        rx, ry = mx + ex * 90.0, my + ey * 90.0
+        rx, ry = FW.riser(c)
         rz = zgr(grid, rx, ry)
         new += ent([
             ('classname', 'script_struct'),
