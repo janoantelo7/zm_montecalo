@@ -56,6 +56,8 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
   * La línea de meta ya estaba en el mapa (va con los pianos).
 
 * **Ambientación zombies (24-dic-2026, pedida por Álvaro):** neumáticos enteros tirados por el suelo (se quitan los medios neumáticos de pie), botellas rotas, bidones y garrafas de gasolina vacíos, ropa y periódicos, manchas de aceite, sangre y quemado, 3 bidones ardiendo y una **hoguera de neumáticos** en la escapatoria de la esquina suroeste. Es solo decorado: no cambia zonas, puertas ni recorridos, y no añade luces. Detalle técnico: `docs/ESTADO_MAPA_RADIANT.md` §1 (capa 14).
+* **Gran hoguera de neumáticos del Paddock (24-dic-2026, pedida por Álvaro):** una montaña de casi 300 neumáticos ardiendo, de unos 2,5 m de alto, con llamas y columna de humo negro, en el hueco sin salida entre la chicane y las dos barreras azules, junto a los boxes. Es decorado: no hace daño y no se puede entrar ni subir. La hoguera pequeña de la escapatoria suroeste se mantiene.
+* **Barrera azul saltable (24-dic-2026, pedida por Álvaro):** la mini barrera azul al oeste de los boxes bloquea al andar, pero el jugador puede saltarla. Los zombis la rodean. Las dos orillas son del Paddock, así que no se salta ninguna puerta de pago.
 
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).

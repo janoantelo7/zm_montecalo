@@ -85,6 +85,13 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] Los zombis la rodean sin quedarse atascados, sobre todo en la unión de la valla corta con la larga y detrás de los boxes.
 - [ ] Se ve y se dispara bien por encima.
 
+**Barrera azul saltable y gran hoguera del Paddock (24-dic):** no hay que colocar nada a mano, ya está en el `.map`. Copiar `map_source` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -CompileMap -Link -Deploy`. No cambia ninguna luz de Radiant, pero conviene repetir la luz (`-ledSilent`) para que los neumáticos nuevos entren en el horneado. En partida:
+- [ ] La barrera azul al oeste de los boxes (de `x -186` a `x 130`, `y ≈ -865`) para al jugador andando y corriendo, y se pasa con un salto normal desde los dos lados.
+- [ ] Los zombis la rodean como antes y no se quedan parados cuando el jugador salta de un lado a otro.
+- [ ] La hoguera (`-60, -1150`) arde por la cima y los costados y echa humo negro; no se ven neumáticos flotando.
+- [ ] No se puede entrar ni subir a la hoguera, y nadie se queda atascado en el hueco que tapa.
+- [ ] El humo no molesta para ver a los zombis en la curva de al lado y no bajan los FPS.
+
 ---
 
 ## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)
@@ -356,6 +363,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Motas y polillas en farolas/Bar** (x13 + x3, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"light_motes"` o `"light_moths"` | Reproduce `dlc0/factory/fx_dust_motes_150x150_factory` bajo las 11 farolas activas y fachada sur del Bar, y `animals/fx_moth_light_source_white` en 3 farolas clave. |
 | **Bengala roja en escapatoria Z1** (x2, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"flare_embers"` y `"flare_smoke"` | Reproduce `fire/fx_fire_embers_rubble_10x10` y `smoke/fx_smk_line_25_black` en la punta de la bengala junto a las cajas de armas y su luz `runoff_flare_red_light`. |
 | **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
+| **Gran hoguera del Paddock** (x21, generado por `place_tyre_pyre.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_pyre_fx` | `"pyre_flame_lg"`, `"pyre_flame_md"`, `"pyre_flame_base"`, `"pyre_embers_core"`, `"pyre_embers_air"`, `"pyre_smoke_col"`, `"pyre_smoke_puff"` y `"pyre_glow"` | Los enciende cada cliente (`_zm_montecalo_tyre_pyre.csc`). Mover o quitar en `tyre_pyre_config.json`, no a mano. |
 | **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
 | **Atmósfera viva estilo *The Giant*** (x33 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
 
