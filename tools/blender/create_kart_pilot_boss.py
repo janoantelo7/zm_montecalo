@@ -253,6 +253,9 @@ def main():
     body, pose = K.import_mesh(os.path.join(ZOM, "c_zom_der_zombie_body1_lod0.xmodel_bin"), "body",
                                None, lambda t, d, r: "mp40pouch" not in d["objs"][t[0]],
                                ["mc_mat_kartboss_suit", "mc_mat_kartboss_chest"], A.SKIN_FROM_ZOMBIE)
+    if "--anims-only" in argv:
+        X.export_anims({"mc_prop_kart_boss": A.kart_skeleton(), "mc_char_kart_pilot": A.pilot_skeleton(pose)})
+        return
     hp = os.path.join(ZOM, "c_zom_der_head_1_lod0.xmodel_bin")
     # cabeza y cuello van por separado para la comprobacion del casco; luego se unen al cuerpo
     head, _ = K.import_mesh(hp, "head", pose, lambda t, d, r: max(r[q[0]].z for q in t[2]) > 60.6,

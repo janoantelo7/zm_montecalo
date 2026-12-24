@@ -17,8 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def find_blender():
     if os.environ.get("BLENDER_EXE"):
         return os.environ["BLENDER_EXE"]
+    bo3_common = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
     found = glob.glob(r"C:\Program Files\Blender Foundation\*\blender.exe") \
-        + glob.glob(r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe")
+        + glob.glob(r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe") \
+        + glob.glob(os.path.join(bo3_common, "Blender", "blender.exe"))
     if not found:
         sys.exit("No encuentro blender.exe. Instala Blender o define BLENDER_EXE con su ruta.")
     return max(found, key=lambda p: [int(n) for n in re.findall(r"\d+", os.path.basename(os.path.dirname(p)))])

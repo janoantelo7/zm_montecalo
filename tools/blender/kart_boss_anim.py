@@ -116,21 +116,52 @@ def shake(p, *hz):
     return sum(math.sin(2 * math.pi * (h * p + .37 * i)) / (i + 1) for i, h in enumerate(hz))
 
 
-def possessed(t):
-    """Cabeza de poseido: (cabeceo, ladeo, giro) en grados. Bucle de 4 s, empieza y acaba en plena sacudida.
+def snap(x, k=2.4):
+    """Onda periodica en [-1, 1] con latigazos bruscos en vez de un vaiven suave."""
+    return math.tanh(k * math.sin(x)) / math.tanh(k)
 
-    Sacude la cabeza de lado a lado, se le parte el cuello a un hombro y luego al otro, la agita de oreja a oreja
-    y la echa atras de golpe. Entre medias nunca deja de temblar."""
+
+def clamp(v, lo, hi):
+    return max(lo, min(hi, v))
+
+
+def possessed(t):
+    """Cabeza de poseido: (cabeceo, ladeo, giro) en grados. Bucle de 4 s sin costuras.
+
+    Alterna 4 ataques violentos sin pausa: latigazos freneticos de lado a lado, cuello partido a un hombro y
+    al otro con temblor bloqueado, cabezazo hacia el cielo y golpe contra el volante, y giro erratico de
+    oreja a oreja. Todos los armonicos son ciclos enteros por bucle de 4 s."""
     t %= 4.0
-    no = keys(t, (0, 1), (.70, 1), (.85, 0), (3.60, 0), (3.75, 1))                      # "no" frenetico
-    ears = keys(t, (1.75, 0), (1.87, 1), (2.50, 1), (2.62, 0))                          # de oreja a oreja
-    tilt = keys(t, (.76, 0), (.88, 1), (1.27, 1), (1.37, -1), (1.72, -1), (1.84, 0))    # cuello partido
-    back = keys(t, (2.58, 0), (2.70, 1), (3.22, 1), (3.32, -.65), (3.55, -.5), (3.70, 0))
-    w = 2 * math.pi * t
-    pitch = -30 * back + 7 * no * math.sin(3 * w) + 3.0 * math.sin(11 * w)
-    roll = 36 * tilt + 28 * ears * math.sin(5 * w) + 13 * no * math.sin(6 * w + .9) + 2.5 * math.sin(10 * w + 1)
-    yaw = 36 * no * math.sin(6 * w) - 14 * tilt + 10 * ears * math.sin(5 * w + 1.2) + 3.5 * math.sin(9 * w + 2)
-    return tuple(POSSESSED * a for a in (pitch, roll, yaw))
+    w4 = 2 * math.pi * t / 4.0                                                          # 1 ciclo = 4 s exactos
+    thrash = keys(t, (0, 1), (.80, 1), (.92, 0), (3.48, 0), (3.60, 1), (4.0, 1))        # latigazos freneticos
+    tilt = keys(t, (.88, 0), (.96, 1), (1.32, 1), (1.41, -1), (1.78, -1), (1.88, 0))    # cuello partido doble
+    back = keys(t, (1.85, 0), (1.95, 1), (2.32, 1), (2.41, -.78), (2.60, -.72), (2.72, 0))  # al cielo y al volante
+    whirl = keys(t, (2.65, 0), (2.75, 1), (3.42, 1), (3.55, 0))                         # sacudida erratica en 8
+    hold = abs(tilt)
+
+    # Latigazos bruscos (snap) + temblor continuo irregular para romper la sensacion mecanica
+    trem_p = 5.5 * math.sin(19 * w4) + 2.5 * math.sin(29 * w4 + .7)
+    trem_r = 6.5 * math.sin(23 * w4 + 1.1) + 9.5 * hold * math.sin(27 * w4 + .4)
+    trem_y = 7.5 * math.sin(21 * w4 + 2.0) + 10.5 * hold * math.sin(26 * w4 + 1.5)
+
+    pitch = (-56 * back
+             + 15 * tilt
+             + 24 * thrash * snap(10 * w4 + .4, 2.0)
+             + 36 * whirl * snap(13 * w4 + math.pi / 2, 1.9)
+             + trem_p)
+    roll = (64 * tilt
+            + 42 * thrash * snap(15 * w4 + .85, 2.1)
+            + 34 * abs(back) * snap(14 * w4 + .5, 2.2)
+            + 58 * whirl * snap(13 * w4, 2.2)
+            + trem_r)
+    yaw = (66 * thrash * snap(15 * w4, 2.4)
+           - 34 * tilt
+           + 48 * abs(back) * snap(14 * w4 + 1.3, 2.3)
+           + 46 * whirl * snap(11 * w4 + .6, 2.0)
+           + trem_y)
+    return (clamp(POSSESSED * pitch, -62, 50),
+            clamp(POSSESSED * roll, -68, 68),
+            clamp(POSSESSED * yaw, -76, 76))
 
 
 def kart_base(p, s):
@@ -259,30 +290,36 @@ class Pilot:
         return m
 
     def drive(self, t, s):
-        """Marcha, t en segundos. Recta y curvas empiezan en momentos distintos del ataque de posesion."""
+        """Marcha, t en segundos. Recta y curvas arrancan en golpes distintos del ataque de posesion."""
         p = t * FPS / DRIVE_FRAMES
         root, ch = kart_base(p, s)
-        hp, hr, hy = possessed(t + {0: 0, 1: 1.87, -1: 3.75}[s])
-        # los hombros acompanan un poco el tiron de la cabeza
-        lean = (1.6 * shake(p, 3, 7) + .10 * hp, -LEAN * s + 1.8 * shake(p, 2, 5) + .12 * hr, 5 * s + .08 * hy,
-                hp, 5 * s + hr, LOOK * s + hy)
+        hp, hr, hy = possessed(t + {0: 0.0, 1: 0.90, -1: 1.86}[s])
+        # Los hombros y el tronco se sacuden con la cabeza sin arrancar las manos del volante
+        tp = 2.4 * shake(p, 3, 7) + clamp(.20 * hp, -8.0, 12.0)
+        tr = -LEAN * s + 2.6 * shake(p, 2, 5) + .24 * hr
+        ty = 5 * s + .18 * hy
+        lean = (tp, tr, ty, hp, clamp(5 * s + hr, -70, 70), clamp(LOOK * s + hy, -84, 84))
         return self.seated(root, ch, lean, s)
 
     def pain(self, t):
-        """Latigazo hacia atras al recibir dano. 0,6 s, sin soltar el volante."""
+        """Latigazo violento hacia atras al recibir dano. 0,6 s, sin soltar el volante."""
         root, ch = kart_base(t / 2, 0)
-        k = keys(t, (0, 0), (.10, 1), (.22, .75), (.60, 0))
-        j = math.sin(t * 38) * k
-        return self.seated(root, ch, (-11 * k, 7 * k + 2 * j, -6 * k, -24 * k, 12 * k + 5 * j, 16 * k), .25 * k)
+        k = keys(t, (0, 0), (.09, 1), (.24, .80), (.60, 0))
+        j = snap(t * 36, 2.2) * k
+        return self.seated(root, ch, (-12 * k, 9 * k + 4 * j, -8 * k,
+                                      -46 * k + 10 * j, 34 * k + 18 * j, 38 * k - 16 * j), .25 * k)
 
     def attack(self, t):
-        """Embestida: se echa encima del volante y lanza un zarpazo con la derecha. 1 s."""
+        """Embestida: se echa encima del volante con espasmos de cabeza y lanza zarpazo con la derecha. 1 s."""
         root, ch = kart_base(t / 2, 0)
         k = keys(t, (0, 0), (.25, -.35), (.50, 1), (.68, .9), (1.0, 0))
         wind = keys(t, (0, 0), (.27, 1), (.50, 0))
-        fit = POSSESSED * keys(t, (0, 0), (.12, 1), (.80, 1), (1.0, 0))     # sigue sacudiendo la cabeza
-        m = self.seated(root, ch, (17 * k, -4 * k, 14 * k - 12 * wind, -12 * k,
-                                    6 * wind + 14 * fit * math.sin(t * 38), -8 * k + 20 * fit * math.sin(t * 38 + .9)), 0)
+        fit = POSSESSED * keys(t, (0, 0), (.08, 1), (.86, 1), (1.0, 0))     # convulsion violenta de cabeza al atacar
+        hp = -20 * k + 26 * fit * snap(t * 24 + .5, 2.0)
+        hr = 14 * wind + 46 * fit * snap(t * 28, 2.3)
+        hy = -10 * k + 54 * fit * snap(t * 28 + .95, 2.4)
+        m = self.seated(root, ch, (17 * k, -4 * k + .18 * hr, 14 * k - 12 * wind + .12 * hy,
+                                   clamp(hp, -55, 45), clamp(hr, -65, 65), clamp(hy, -72, 72)), 0)
         grip = m["j_wrist_r"] @ self.p["j_wrist_r"]
         up, hit = ch @ Vector((-4, -15, 47)), ch @ Vector((16, -4, 36))
         side = ch @ Vector((13, 8, 27))
