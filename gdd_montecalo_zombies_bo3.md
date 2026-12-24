@@ -63,7 +63,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
 * **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista (retirada del mapa el 23-dic, PR 52), cristales púrpuras incrustados en las barreras.
-* **Equipamiento:** **Juggernog** (contra el muro del fondo sur de la curva, en un rincón tipo Kino), armas de pared (Subfusil / Rifle de asalto).
+* **Equipamiento:** **Juggernog** (en una caseta de madera contra la valla oeste), armas de pared (Subfusil / Rifle de asalto).
 
 ### Zona 3: Recta Principal y Boxes (Este)
 * **Ubicación:** Lado derecho paralelo a la carretera nacional.
@@ -97,13 +97,13 @@ Plano: `docs/img/fase2_zonas_final.png`.
 | 6 | Recta Principal ↔ Carretera / Helicóptero (hueco en la valla) | 1500 |
 | 7 | Spawn ↔ Paddock por el puente (atajo, añadido en la Fase 2) | 1500 |
 
-**Reparto actual:** Quick Revive (nicho de la pared norte dentro del Bar) y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola (muro interior) y **Stamin-Up** (muro norte, lado oeste) en la Recta Principal; Double Tap 2.0 (muro sur del Paddock), PaP, interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van pegadas a una pared, de espaldas a ella, sin estrechar el paso (el PaP se queda en abierto por su compuerta).
+**Reparto actual:** Quick Revive (nicho de la pared norte dentro del Bar) y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola y **Stamin-Up** (casetas contra la valla norte) en la Recta Principal; Double Tap 2.0 (dentro de la carpa este), PaP, interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van integradas en un muro, valla o lona, sin que se les vea la trasera.
 
 ---
 
 ## 4. Mecánicas de Juego
 * **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
-  * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`, junto al PaP). La Zona 5 (Carretera) no lleva perk: queda para la extracción. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
+  * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`). La Zona 5 (Carretera) no lleva perk: queda para la extracción. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
 * **Cristales de Éter Oscuro (Mecánica Única):**
   * Dispersos en 5-6 puntos clave del circuito.
   * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).
