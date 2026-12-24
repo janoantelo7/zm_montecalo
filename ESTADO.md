@@ -19,10 +19,12 @@
   - **Fase 5 (`place_giant_f5.py`, capa `15_Mejoras_Giant`, SIN PROBAR):** reaparición por zona, Taller, secretos, 4 armas de pared, `chest_carretera`, trampa de fuego en la puerta 6, megafonía, sonido, niebla, reverberación y 5 farolas que esperan a la electricidad. **Se ejecuta la última.** Pruebas: `RADIANT_CHECKLIST.md` §14c.
 - **Terreno, charcos, vallas y Fase 2–3 (`01–11`, `03_Barreras`, `04_Charcos_FX`):** 180 Terrain Patches 17×17, carretera NO, valla de madera a 112 u. + 3 barricadas sur integradas, `mc_env_fence_low` con **barrera azul corrugada paralela** en ambos tramos y en el lado interior de la valla sur (`valla_sur_interior`), 5 zonas + `pap_cabin_zone`, 7 puertas, perks en casetas, 17 farolas + 7 focos, karts, Cristales, trampa chicane, Trials, extracción y `.mkv`.
 
+- **Easter Egg "Gran Premio" (issue #39, `15_Easter_Egg`, `gen_eegg_gran_premio.py`):** 3 semáforos, Desafíos, trampa de la chicane, El Piloto reforzado y Thundergun en los aseos. Compila y enlaza junto a las mejoras de *The Giant*; **sin probar en partida**. Guía: `docs/EASTER_EGG.md`.
+
 ## Qué falta / siguiente paso
 - **Compilar, iluminar, enlazar y probar las mejoras de *The Giant*** (§14c). Aplazado: más ventanas, prefabs y FPS.
 - **Mini-jefe "El Piloto" (Issue #61, asignado a `alvaroantelo96`):** terminar animaciones del zombi en kart (`feature/modelo-piloto-kart`).
-- **Probar en partida completa** las mecánicas de Fase 3, definir pasos finales del Easter Egg y opcionalmente sustituir `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
+- **Probar en partida completa** las mecánicas de Fase 3 y el Easter Egg, y opcionalmente sustituir `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
 
 ## Reglas de ahorro de contexto para este repo
 1. **Lee primero este `ESTADO.md`**; abre `docs/ESTADO_MAPA_RADIANT.md`, `RADIANT_CHECKLIST.md` o `gdd_montecalo_zombies_bo3.md` solo si la tarea toca esa parte.

@@ -1,0 +1,15 @@
+{
+  "_ayuda": "Posiciones del Easter Egg (issue #39). Cambia aqui y vuelve a ejecutar gen_eegg_gran_premio.py; no lo muevas a mano en Radiant. yaw = hacia donde mira el semaforo.",
+  "lights": [
+    { "id": 1, "label": "Recta, en una farola apagada", "origin": [-960, -165, 277.8], "yaw": 265 },
+    { "id": 2, "label": "Puente oxidado, bajo el tablero", "bridge_u": 130, "yaw": 265 },
+    { "id": 3, "label": "Curva Sur, en una farola apagada", "origin": [-2020, -2120, 158.7], "yaw": 15 }
+  ],
+  "trigger_half": 20,
+  "trigger_half_z": 11,
+  "gun": {
+    "_ayuda": "s,t = sistema local del Bar (gen_bar_interior.W2). wall_gap = separacion del arma a la pared.",
+    "s": 526.6, "t": 225, "height": 52, "wall_gap": 7, "barrel_shift": -10
+  },
+  "tube": { "s": 460, "t": 225, "z": 344 }
+}

@@ -48,7 +48,7 @@ Todas las posiciones son una propuesta. Para moverlas, cambia `target` (o `termi
   - Arcos eléctricos `chicane_trap_arc`: se esconden al cargar y parpadean solo mientras la trampa está activa.
   - Las bajas ya no se atribuyen al jugador que compró la trampa (antes le daban puntos de baja y contaban para los Desafíos, lo que permitía farmear).
   - Calambrazo a los jugadores dentro (15 de vida por segundo, nunca los tumba). Se desactiva poniendo `TRAP_PLAYER_DAMAGE` a `0`.
-  - Avisa en el log de desarrollador si falta alguna entidad, y lanza los notifies `montecalo_chicane_trap_on` / `_off`.
+  - Avisa en el log de desarrollador si falta alguna entidad, y lanza los notifies `montecalo_trap_on` (id, jugador) / `montecalo_trap_off` (id).
 - **`_zm_montecalo_trials.gsc`**: el reto "Control de curva" dice dónde hay que hacer las bajas, usando el `script_string` de la zona ("15 bajas desde la curva de la Juggernog en 60s"). Antes decía "la zona marcada", pero no había nada que la marcara.
 
 Sin ternarios y con los `PrintLn` dentro de `/# #/`, como pide `AGENTS.md`.
