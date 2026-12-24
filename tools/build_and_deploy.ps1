@@ -254,7 +254,16 @@ $TextureGenerators = @(
 # Args) ha cambiado desde la ultima vez: la huella queda en <Name del script>.stamp
 # junto a los .wav.
 $SoundAssetsDir = Join-Path $ModToolsRoot "sound_assets\$MapName"
+# Frases de los personajes: la lista de .wav sale del CSV de alias
+$VoxAliasCsv = Join-Path $RepoRoot "sound\aliases\zm_montecalo_vox_aliases.csv"
+$VoxOutputs = @(Import-Csv -LiteralPath $VoxAliasCsv | ForEach-Object { $_.FileSpec -replace '^zm_montecalo\\', '' } | Select-Object -Unique)
 $SoundGenerators = @(
+    @{
+        Name    = "Dialogos de los personajes (extract_player_vox.py)"
+        Script  = "tools\sonido\extract_player_vox.py"
+        Args    = @()
+        Outputs = $VoxOutputs
+    },
     @{
         Name    = "Motor del mini-jefe kart (gen_kart_engine.py)"
         Script  = "tools\sonido\gen_kart_engine.py"
@@ -505,7 +514,7 @@ function Invoke-SoundPrebuild {
             continue
         }
         if ($missing.Count -gt 0) {
-            Write-Host "Generando sonidos que faltan ($($gen.Name)): $($missing -join ', ')" -ForegroundColor Yellow
+            Write-Host "Generando sonidos que faltan ($($gen.Name)): $($missing.Count) ($(($missing | Select-Object -First 5) -join ', ')...)" -ForegroundColor Yellow
         } else {
             Write-Host "El generador ha cambiado desde la ultima vez: regenerando $($gen.Name)" -ForegroundColor Yellow
         }

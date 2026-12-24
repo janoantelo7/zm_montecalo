@@ -12,6 +12,9 @@ gfx_map,maps/zm/zm_montecalo.d3dbsp
 // Audio
 sound,zm_montecalo
 
+// Tabla de frases de los personajes (load_player_vox en zm_montecalo.gsc)
+stringtable,gamedata/audio/zm/zm_montecalo_vox.csv
+
 // FX ambiente (humo y fuego en motores de karts destruidos)
 fx,smoke/fx_smk_line_25_black
 fx,fire/fx_fire_barrel_30x30

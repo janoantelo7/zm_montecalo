@@ -144,6 +144,7 @@ Plano: `docs/img/fase2_zonas_final.png`.
   * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, focos blancos de las torres de vigilancia).
 * **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el golpe metálico de las Copas Pistón al romperse.
   * *Implementado (24-dic-2026, pendiente de prueba):* viento, fuego, farolas, generador, crujidos y truenos propios, eco en el Bar, la Cabina y las carpas, y **megafonía del kartódromo** con voces provisionales de Windows, a la espera de voces grabadas.
+  * *Diálogos (24-dic-2026, pendiente de prueba):* Dempsey, Nikolai, Richtofen y Takeo hablan con sus frases de Der Eisendrache en castellano (bajas, perks, caja, munición, potenciadores...).
 * **La electricidad se nota:** 5 de las 11 farolas activas están apagadas hasta dar la corriente. No se añade ninguna luz nueva, como pidió Jano.
 
 ---
