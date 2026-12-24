@@ -17,7 +17,7 @@
 #define CRAFT_PART_SPIN_TIME    4      // segundos por vuelta del modelo de la pieza
 #define CRAFT_BUILD_TIME        2.5    // segundos de "construyendo" en la mesa
 #define CRAFT_PICKUP_SOUND      "zmb_craftable_pickup"   // alias de los craftables de BO3
-#define CRAFT_BUILD_SOUND       "zmb_perks_packa_ready"
+#define CRAFT_BUILD_SOUND       "mc_craft_build"
 
 //*****************************************************************************
 // CRAFTABLES - Motor generico de piezas y mesas del Taller de Boxes
@@ -226,6 +226,10 @@ function private spawn_part( s_recipe, s_part, s_spot )
 	}
 
 	e_model = util::spawn_model( str_model, s_spot.origin, v_angles );
+	if ( isdefined( s_spot.script_int ) && s_spot.script_int > 0 )
+	{
+		e_model SetScale( s_spot.script_int / 100.0 );   // script_int del struct = tamano en %
+	}
 	e_model thread part_spin();
 
 	e_trig = zm_montecalo_util::spawn_use_trigger( s_spot.origin, CRAFT_PART_TRIG_RADIUS, CRAFT_PART_TRIG_HEIGHT, "Pulsa ^3&&1^7 para recoger: " + s_part.str_name );

@@ -35,6 +35,9 @@
 
 #using scripts\zm\zm_usermap;
 
+// Gran hoguera de neumaticos del Paddock
+#using scripts\zm\_zm_montecalo_tyre_pyre;
+
 // Modulo cliente de Montecalo (Luna de Sangre, relampagos, feedback)
 #using scripts\zm\_zm_montecalo_fx;
 #using scripts\zm\_zm_montecalo_kart_boss;

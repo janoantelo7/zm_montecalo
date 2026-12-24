@@ -95,6 +95,13 @@
 #define KART_ANIM_RATE_PER_ROUND   0.005  // Escalado suave desde la ronda 12
 #define KART_ANIM_RATE_MAX         0.95   // Tope en rondas altas (ronda 32+)
 #define KART_KILL_POINTS           500    // Puntos para cada jugador vivo
+// Thundergun: sin esto lo mataria de un disparo (dano = vida del actor + 666)
+#define KART_THUNDERGUN_NEAR       0.25   // Fraccion de su vida, disparo de cerca
+#define KART_THUNDERGUN_FAR        0.05   // Fraccion de su vida, solo empujon
+
+// Version reforzada: jefe final del Easter Egg (spawn_kart_boss( true ))
+#define KART_EEGG_HEALTH_MULT      2.0    // Vida respecto al Piloto normal de esa ronda
+#define KART_EEGG_SCALE            1.15   // Tamano del kart y del piloto
 
 // Atropello: dano al jugador que este delante del kart mientras corre
 #define KART_RAM_RADIUS            56
@@ -267,7 +274,9 @@ function private kart_round_spawn()
 // SPAWN
 //*****************************************************************************
 
-function spawn_kart_boss()
+// b_reinforced = true: version del Easter Egg (mas vida, mas grande y solo le
+// hacen dano los jugadores: la trampa de la chicane no lo elimina de golpe).
+function spawn_kart_boss( b_reinforced )
 {
 	if ( !isdefined( level.zombie_spawners ) || level.zombie_spawners.size == 0 )
 	{
@@ -302,6 +311,7 @@ function spawn_kart_boss()
 		ai.dontShow = true; // move_zombie_spawn_location no le hara Show()
 	}
 
+	ai.montecalo_kart_reinforced = IS_TRUE( b_reinforced );
 	ai thread kart_boss_setup( s_spot );
 	return ai;
 }
@@ -398,6 +408,10 @@ function private kart_boss_setup( s_spot )
 	self.health = KART_HEALTH_BUFFER;
 	self.maxhealth = KART_HEALTH_BUFFER;
 	self.montecalo_kart_hp = get_kart_boss_health();
+	if ( self.montecalo_kart_reinforced )
+	{
+		self.montecalo_kart_hp = Int( self.montecalo_kart_hp * KART_EEGG_HEALTH_MULT );
+	}
 	self.montecalo_kart_hp_max = self.montecalo_kart_hp;
 
 	if ( KART_HIDE_BRAIN )
@@ -423,10 +437,19 @@ function private kart_boss_setup( s_spot )
 	self.health = KART_HEALTH_BUFFER;
 	self.maxhealth = KART_HEALTH_BUFFER;
 
+	// Despues del spawn: _zm_spawner asigna la version de los zombis normales
+	self.thundergun_fling_func = &kart_thundergun_near;
+	self.thundergun_knockdown_func = &kart_thundergun_far;
+
 	self zombie_utility::set_zombie_run_cycle_override_value( "sprint" );
 	self ASMSetAnimationRate( get_kart_boss_anim_rate() );
 
 	self attach_kart_visuals();
+	if ( self.montecalo_kart_reinforced )
+	{
+		self.e_kart SetScale( KART_EEGG_SCALE );
+		self.e_pilot SetScale( KART_EEGG_SCALE );
+	}
 
 	util::wait_network_frame();
 	self start_kart_fx();
@@ -842,12 +865,22 @@ function kart_boss_damage_callback( inflictor, attacker, damage, flags, meansofd
 		return damage;
 	}
 
+	if ( IS_TRUE( self.montecalo_kart_reinforced ) && ( !isdefined( attacker ) || !IsPlayer( attacker ) ) )
+	{
+		self.health = KART_HEALTH_BUFFER;
+		return 0;
+	}
+
 	self.montecalo_kart_hp = self.montecalo_kart_hp - damage;
 
 	if ( self.montecalo_kart_hp <= 0 )
 	{
 		self.montecalo_kart_dying = true;
 		self.montecalo_kart_killer = attacker;
+		if ( IS_TRUE( self.montecalo_kart_reinforced ) )
+		{
+			level.montecalo_kart_reinforced_killed = true;
+		}
 		return self.health + 1;
 	}
 
@@ -855,6 +888,18 @@ function kart_boss_damage_callback( inflictor, attacker, damage, flags, meansofd
 	self.health = KART_HEALTH_BUFFER;
 	self try_pain_anim();
 	return 0;
+}
+
+// Llamadas por _zm_weap_thundergun (self = cerebro del kart). El dano pasa por
+// kart_boss_damage_callback como cualquier otro.
+function private kart_thundergun_near( e_player )
+{
+	self DoDamage( Int( self.montecalo_kart_hp_max * KART_THUNDERGUN_NEAR ), e_player.origin, e_player );
+}
+
+function private kart_thundergun_far( e_player, b_gib )
+{
+	self DoDamage( Int( self.montecalo_kart_hp_max * KART_THUNDERGUN_FAR ), e_player.origin, e_player );
 }
 
 function private kart_boss_death_think()

@@ -2,8 +2,17 @@
 #using scripts\shared\flag_shared;
 #using scripts\shared\util_shared;
 #using scripts\zm\_zm_zonemgr;
+#using scripts\zm\zm_usermap;
 
 #insert scripts\shared\shared.gsh;
+
+// FX de maquina encendida de The Giant: los usa zm_usermap::perk_init(), que no los
+// precarga. Vienen en zm_levelcommon, no hace falta anadirlos a la zone.
+#precache( "fx", "zombie/fx_perk_quick_revive_factory_zmb" );
+#precache( "fx", "zombie/fx_perk_juggernaut_factory_zmb" );
+#precache( "fx", "zombie/fx_perk_sleight_of_hand_factory_zmb" );
+#precache( "fx", "zombie/fx_perk_stamin_up_factory_zmb" );
+#precache( "fx", "zombie/fx_perk_doubletap2_factory_zmb" );
 
 #namespace zm_montecalo_perks;
 
@@ -17,6 +26,12 @@
 //   2. Comprobar al empezar la partida que cada maquina colocada en Radiant
 //      esta dentro de la zona correcta y avisar en pantalla si falta alguna,
 //      si sobra alguna que no esta en el GDD o si esta en otra zona.
+//   3. Hacer que las maquinas se iluminen al dar la corriente. Treyarch lanza el
+//      FX de cada maquina 3 s despues de encenderla (zm_perks::perk_fx), pero
+//      zm_usermap.gsc nunca llama a perk_init(), que es quien elige los FX de
+//      The Giant. Tiene que ir DESPUES de zm_usermap::main(), porque
+//      zm_perks::init() escribe antes los FX genericos. En solitario, Quick
+//      Revive ya arranca encendida, como en todos los mapas de Treyarch.
 //
 // Tabla del GDD (seccion 3 y 4):
 //   Quick Revive  -> start_zone           (Zona 1, spawn)
@@ -29,12 +44,15 @@
 // Uso: llamar a zm_montecalo_perks::init() DESPUES de zm_usermap::main().
 //*****************************************************************************
 
-// 1 = muestra avisos en pantalla al empezar la partida. Poner 0 al publicar.
-#define montecalo_PERK_CHECK 1
+// 1 = muestra avisos en pantalla al empezar la partida (solo para depurar)
+#define montecalo_PERK_CHECK 0
 
 function init()
 {
 	register_gdd_perks();
+
+	// FX de luz de las maquinas (ver punto 3 de la cabecera)
+	zm_usermap::perk_init();
 
 	if ( montecalo_PERK_CHECK )
 	{

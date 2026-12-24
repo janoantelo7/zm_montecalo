@@ -8,20 +8,28 @@
 
 #insert scripts\shared\shared.gsh;
 
+#precache( "fx", "electric/fx_elec_sparks_burst_xlg_os" );
+#precache( "fx", "dlc0/factory/fx_teleporter_elec_strike_sparks_os" );
+
 #namespace zm_montecalo_crystals;
 
 #define CRYSTAL_DEFAULT_HP        100
-#define CRYSTAL_BASE_POINTS       500     // puntos para el jugador que lo rompe
-#define CRYSTAL_POINTS_PER_STEP   100     // extra por cada cristal ya destruido
-#define CRYSTAL_TEAM_POINTS       250     // puntos para cada jugador (recompensa "oleada")
+#define CRYSTAL_BASE_POINTS       500     // puntos para el jugador que la rompe
+#define CRYSTAL_POINTS_PER_STEP   100     // extra por cada copa ya destruida
+#define CRYSTAL_TEAM_POINTS       250     // puntos para cada jugador (premio de equipo)
 #define CRYSTAL_ROLL_POINTS       40      // % puntos propios
 #define CRYSTAL_ROLL_POWERUP      35      // % power-up (el resto: oleada de equipo)
 
 //*****************************************************************************
-// CRYSTALS - Cristales de Eter Oscuro destructibles
+// COPAS PISTON - trofeos destructibles (oro, plata y bronce)
 //
-// Radiant: script_int = vida (def. 100), script_count = id 1..63 para el FX
-// de rotura (exploder "fx_montecalo_crystal_break_<id>").
+// Sustituyen a los cristales de Eter Oscuro. El modulo, la flag
+// "crystals_destroyed" y el targetname "aether_crystal" conservan el nombre
+// antiguo para no romper el .map ni los demas scripts.
+//
+// Radiant: script_int = vida (def. 100), script_count = id 1..63 para el
+// temblor en el cliente. El FX de rotura lo lanza este script: no hacen falta
+// exploders en Radiant.
 //*****************************************************************************
 
 function init()
@@ -30,6 +38,9 @@ function init()
 	{
 		level flag::init( "crystals_destroyed" );
 	}
+
+	level._effect[ "mc_crystal_burst" ]  = "electric/fx_elec_sparks_burst_xlg_os";
+	level._effect[ "mc_crystal_strike" ] = "dlc0/factory/fx_teleporter_elec_strike_sparks_os";
 
 	level.montecalo_crystals_total = 0;
 	level.montecalo_crystals_remaining = 0;
@@ -45,7 +56,7 @@ function private watch_crystals()
 	a_crystals = GetEntArray( "aether_crystal", "targetname" );
 	if ( !isdefined( a_crystals ) || a_crystals.size == 0 )
 	{
-		// Sin cristales colocados en Radiant (p.ej. blockout temprano) el paso
+		// Sin copas colocadas en Radiant (p.ej. blockout temprano) el paso
 		// del Easter Egg quedaria bloqueado: lo marcamos como completado.
 		level flag::set( "crystals_destroyed" );
 		return;
@@ -95,11 +106,13 @@ function private crystal_think()
 	n_fx_id = self.montecalo_fx_id;
 	// El sonido va en la posicion y no en la entidad: si se reproduce en self,
 	// el Delete() de la linea siguiente lo corta antes de oirse.
-	PlaySoundAtPosition( "zmb_perks_packa_ready", v_origin );
+	PlaySoundAtPosition( "mc_crystal_break", v_origin );
+	PlayFX( level._effect[ "mc_crystal_burst" ], v_origin + ( 0, 0, 20 ) );
+	PlayFX( level._effect[ "mc_crystal_strike" ], v_origin );
 	self Delete();
 
 	// Contadores ANTES de las recompensas: GSC es cooperativo (un solo hilo a la
-	// vez) pero asi dos cristales rotos en el mismo frame no repiten progreso.
+	// vez) pero asi dos copas rotas en el mismo frame no repiten progreso.
 	level.montecalo_crystals_remaining--;
 	level.montecalo_crystals_destroyed++;
 	n_destroyed = level.montecalo_crystals_destroyed;
@@ -108,21 +121,21 @@ function private crystal_think()
 	level thread zm_montecalo_fx::crystal_break( n_fx_id );
 	grant_crystal_reward( e_breaker, v_origin, n_destroyed, b_last );
 
-	IPrintLnBold( "Cristal de Eter Oscuro destruido (" + n_destroyed + "/" + level.montecalo_crystals_total + ")" );
+	IPrintLnBold( "Copa Piston destruida (" + n_destroyed + "/" + level.montecalo_crystals_total + ")" );
 
 	if ( b_last )
 	{
 		level flag::set( "crystals_destroyed" );
-		IPrintLnBold( "Todos los cristales de Eter Oscuro destruidos!" );
+		IPrintLnBold( "Las " + level.montecalo_crystals_total + " Copas Piston destruidas!" );
 	}
 }
 
 //*****************************************************************************
 // RECOMPENSAS
-//   40% puntos para quien lo rompe (crecen con el progreso)
+//   40% puntos para quien la rompe (crecen con el progreso)
 //   35% power-up (full_ammo / double_points / insta_kill / carpenter; nuke raro)
-//   25% "oleada de Eter": puntos para todo el equipo
-//   Ultimo cristal: siempre suelta Max Ammo y completa el paso de cristales del EE.
+//   25% "premio de equipo": puntos para todo el equipo
+//   Ultima copa: siempre suelta Max Ammo.
 //*****************************************************************************
 
 function private grant_crystal_reward( e_player, v_origin, n_destroyed, b_last )
@@ -141,7 +154,7 @@ function private grant_crystal_reward( e_player, v_origin, n_destroyed, b_last )
 		{
 			n_points = CRYSTAL_BASE_POINTS + ( CRYSTAL_POINTS_PER_STEP * ( n_destroyed - 1 ) );
 			e_player zm_score::add_to_player_score( n_points );
-			IPrintLnBold( "+" + n_points + " puntos del Eter" );
+			IPrintLnBold( "+" + n_points + " puntos por la Copa Piston" );
 		}
 		return;
 	}
@@ -159,7 +172,7 @@ function private grant_crystal_reward( e_player, v_origin, n_destroyed, b_last )
 			e_other zm_score::add_to_player_score( CRYSTAL_TEAM_POINTS );
 		}
 	}
-	IPrintLnBold( "Oleada de Eter: +" + CRYSTAL_TEAM_POINTS + " puntos para todo el equipo" );
+	IPrintLnBold( "Premio de equipo: +" + CRYSTAL_TEAM_POINTS + " puntos para todos" );
 }
 
 function private pick_powerup()

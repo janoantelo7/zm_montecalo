@@ -10,14 +10,14 @@
 
 // --- Cancion secreta -----------------------------------------------------------
 #define MUSIC_EE_TARGETNAME      "montecalo_music_ee"
-#define MUSIC_EE_ALIAS           ""      // alias de la cancion (vacio = fallback nativo)
-#define MUSIC_EE_CONFIRM_SOUND   "zmb_perks_packa_ready"
+#define MUSIC_EE_ALIAS           "mc_secret_song"   // caja de musica provisional (gen_ambience.py)
+#define MUSIC_EE_CONFIRM_SOUND   "mc_secret_found"
 #define MUSIC_EE_FALLBACK_SOUND  "zmb_perks_packa_ready"
 #define MUSIC_EE_POINTS          1000
 
 // --- Radios de lore ------------------------------------------------------------
 #define RADIO_TARGETNAME         "montecalo_lore_radio"
-#define RADIO_STATIC_SOUND       ""      // alias de estatica (vacio = sin sonido)
+#define RADIO_STATIC_SOUND       "mc_radio_static"
 #define RADIO_LINE_DELAY         3.5     // segundos entre frases
 #define RADIO_HUD_Y              130
 

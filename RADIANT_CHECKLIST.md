@@ -39,13 +39,19 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 2. Cristales de Éter Oscuro (`_zm_montecalo_crystals.gsc`)
+## 2. Copas Pistón (`_zm_montecalo_crystals.gsc`)
+
+> **24-dic (Álvaro):** los cristales de Éter Oscuro pasan a ser tres trofeos con forma de pistón (oro, plata y bronce). La mecánica no cambia. El script, la flag `crystals_destroyed` y el `targetname` `aether_crystal` conservan el nombre antiguo.
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por cristal ya roto), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% oleada de `+250` pts para todo el equipo. El último cristal siempre suelta Max Ammo. Al destruir todos, se activa `crystals_destroyed` (paso 1 del Easter Egg). |
+| **Copas destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por copa ya rota), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% premio de equipo de `+250` pts para todo el equipo. La última copa siempre suelta Max Ammo. Al destruir todas, se activa `crystals_destroyed` (el Easter Egg "Gran Premio" no la usa). |
 
-**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca 3 cristales (2 en `curva_sur_zone`, 1 en `recta_meta_zone`) pegados a barreras, con `script_count` 1, 2 y 3. Modelo provisional: `p7_sin_rock_park_01_cluster_a` (roca nativa con colisión; las Mod Tools no traen ningún xmodel de cristal). Se cambia en `crystal_model` de `tools/fase3/fase3_1_config.json`, y el modelo nuevo tiene que tener **colisión**: sin ella las balas lo atraviesan y el cristal no se puede romper. Ver `docs/FASE3_1_GUIA.md`.
+**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca las 3 copas junto a las barreras y apoyadas en el suelo: `mc_prop_copa_piston_bronce` (-892, -2012) y `mc_prop_copa_piston_plata` (-1892, -1204, apartada 48 u. del punto de salida de zombis) en `curva_sur_zone`, y `mc_prop_copa_piston_oro` (-804, -404) en `recta_meta_zone`, con `script_count` 1, 2 y 3. El modelo de cada una se cambia en `model` de `tools/fase3/fase3_1_config.json`. Tienen **colisión de bala** (`BulletCollisionLOD High`), sin la que no se podrían romper; los jugadores las atraviesan.
+
+**Modelos:** `tools/blender/gen_piston_cup.py` (necesita Blender). Los `XMODEL_BIN` están en el repo; las 12 texturas `mc_img_copa_*` las genera `build_and_deploy.ps1` si faltan.
+
+**Para probarlo:** pasos de §14c. En partida: las tres se ven metálicas (ni negras ni blancas), no flotan, se rompen a tiros con sonido de metal, sale `Copa Piston destruida (n/3)` y la tercera suelta Max Ammo. Ver `docs/FASE3_1_GUIA.md`.
 
 ---
 
@@ -85,19 +91,28 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] Los zombis la rodean sin quedarse atascados, sobre todo en la unión de la valla corta con la larga y detrás de los boxes.
 - [ ] Se ve y se dispara bien por encima.
 
+**Barrera azul saltable y gran hoguera del Paddock (24-dic):** no hay que colocar nada a mano, ya está en el `.map`. Copiar `map_source` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -CompileMap -Link -Deploy`. No cambia ninguna luz de Radiant, pero conviene repetir la luz (`-ledSilent`) para que los neumáticos nuevos entren en el horneado. En partida:
+- [ ] La barrera azul al oeste de los boxes (de `x -186` a `x 130`, `y ≈ -865`) para al jugador andando y corriendo, y se pasa con un salto normal desde los dos lados.
+- [ ] Los zombis la rodean como antes y no se quedan parados cuando el jugador salta de un lado a otro.
+- [ ] La hoguera (`-60, -1150`) arde por la cima y los costados y echa humo negro; no se ven neumáticos flotando.
+- [ ] No se puede entrar ni subir a la hoguera, y nadie se queda atascado en el hueco que tapa.
+- [ ] El humo no molesta para ver a los zombis en la curva de al lado y no bajan los FPS.
+
 ---
 
-## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)
+## 4. Trampas: Torreta de la Chicane y Barrera de Fuego (`_zm_montecalo_traps.gsc`)
 
 > **Fase 3.2 (Issue #16):** todo esto lo coloca `tools/fase3/gen_fase3_2.py` en la capa `000_Global/10_Fase3_Trampa_Trials`. Guía: `docs/FASE3_2_GUIA.md`.
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
 | **Botón / Panel de compra** | `trigger_use` | `chicane_trap_trigger` | Se pueden colocar varios (uno a cada lado). Coste: `1000` pts. Requiere `power_on`. El generador pone 2, cada uno junto a una caja eléctrica roja nativa (`misc_model` `p7_electrical_box_tall_red`): **A** en la Recta junto a la puerta 5 y **B** a la salida norte de la chicane. |
-| **Volumen de daño** | `trigger_multiple` (o `info_volume` / `trigger_radius`) | `chicane_trap_damage` | Uno solo. Cubre el pasillo en S del Paddock pegado a la barrera de plástico de la chicane, desde la puerta 5 (≈ `x -676..-60`, `y -1556..-772`). Mata a los zombis que lo tocan durante `25s`; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos** (como las trampas de Treyarch). A los jugadores dentro les da calambrazos de `15` de vida cada segundo que **nunca los tumban**. |
-| **Arcos eléctricos** (opcional) | `script_model` | `chicane_trap_arc` | Modelos FX nativos sin colisión (`p7_fxp_electric_arc_03` / `_04`). El script los esconde al empezar y los hace parpadear solo mientras la trampa está activa. Sin ellos la trampa funciona igual. |
+| **Piloto del panel** (24-dic) | `script_struct` | `chicane_trap_light` | Lucecita FX encima de cada panel: verde = lista, roja = sin corriente, activa o enfriándose. No es una entidad `light`. |
+| **Torreta** (24-dic, pedida por Álvaro; sin probar) | `script_model` `veh_t7_turret_sentry_gun_world` | `chicane_trap_gun` | Sustituye a la barrera eléctrica (`chicane_trap_damage` y `chicane_trap_arc` ya no existen). En el borde del pasillo de la chicane (`-444, -1060`). Dispara `25s` a los zombis a menos de `800` u. y a la vista; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos**. No daña a los jugadores y no tiene colisión. |
 
-**Notifies:** `montecalo_chicane_trap_on` (con el jugador que la compró), `montecalo_chicane_trap_off`. Sin trigger o sin volumen, la trampa no existe (log `[Traps]` en modo desarrollador).
+**Barrera de Fuego (24-dic, `place_giant_f5.py`):** trampa de volumen con el prefijo `road_trap` en el hueco de la **puerta 6** (Recta ↔ Carretera): `road_trap_trigger` ×2 (uno a cada lado, con caja roja), `road_trap_damage`, 4 `road_trap_fx` (llamas) y 2 `road_trap_light`. Pide electricidad **y** haber comprado la puerta 6. Al mini-jefe del kart no le afecta.
+
+**Notifies:** `montecalo_trap_on` (id de la trampa, jugador que la compró) y `montecalo_trap_off` (id). Sin trigger, o sin volumen ni torreta, la trampa no existe (log `[Traps]` en modo desarrollador).
 
 ---
 
@@ -106,7 +121,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
 | **Trigger de Extracción** (radio) | `trigger_use` | `heli_exfil_trigger` | Junto a la puerta del helicóptero estrellado. Requiere `power_on`. Coste `25000`. Inicia aguante de 90 s + embarque de 15 s (ver flujo abajo). |
-| **Área de extracción / aterrizaje** | `trigger_multiple` | `heli_exfil_zone` | Quién cuenta como "a bordo" (y el área del paso 4 del Easter Egg). Si no existe, radio de 700 u. alrededor de `heli_exfil_trigger`. |
+| **Área de extracción / aterrizaje** | `trigger_multiple` | `heli_exfil_zone` | Quién cuenta como "a bordo". Si no existe, radio de 700 u. alrededor de `heli_exfil_trigger`. |
 | **Punto de aterrizaje** *(Fase 3.3)* | `script_struct` | `heli_exfil_land` | Donde apoyan los patines del helicóptero de rescate. Sin él, el helicóptero de rescate no aparece (la extracción funciona igual). |
 | **Helicóptero de rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el centro de los patines) | `heli_exfil_rescue` | Construido aparcado en el cielo (fuera del NavMesh). El script lo esconde, lo vuelve no sólido y lo baja a `heli_exfil_land` en los últimos 10 s del aguante. |
 | **Rotor del rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el eje del mástil) | `heli_exfil_rescue_rotor` | Se mueve con el cuerpo y gira 360° cada 0,5 s. |
@@ -131,21 +146,25 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 6. Easter Egg (`_zm_montecalo_eegg.gsc`)
+## 6. Easter Egg "Gran Premio" (`_zm_montecalo_eegg.gsc`, issue #39)
 
-Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_step_<N>_done`. Si falta una entidad, el Easter Egg se detiene con un log `[EEGG]` en consola y el mapa sigue funcionando.
+Cinco pasos en orden tras `power_on`; cada uno activa su flag `eegg_step_<N>_done`. Si falta una entidad, el Easter Egg se detiene con un log `[EEGG]` en consola y el mapa sigue funcionando. Pasos, compilación y pruebas en `docs/EASTER_EGG.md`.
 
-| Paso | Elemento | Tipo de Entidad | `targetname` | Propiedades | Detalles |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | Cristales de Éter Oscuro | `script_model` | `aether_crystal` | Ver sección 2 | Se completa con el flag `crystals_destroyed` (al romper el último cristal). Nada nuevo que colocar. |
-| **2** | Interruptor de electricidad | Prefab `power_switch` | *(del prefab)* | — | Se completa con el flag `power_on`. Nada nuevo que colocar. |
-| **3** | Baliza 1 | `trigger_use` | `eegg_beacon` | `script_int` = `1` | **Nueva.** Hay que activarlas en orden 1 → 2 → 3; fuera de orden suena "sin dinero" y no pasa nada. Coloca un modelo (antena/baliza) junto a cada trigger. |
-| **3** | Baliza 2 | `trigger_use` | `eegg_beacon` | `script_int` = `2` | **Nueva.** |
-| **3** | Baliza 3 | `trigger_use` | `eegg_beacon` | `script_int` = `3` | **Nueva.** Si falta alguna (o su `script_int`), el Easter Egg se detiene en este paso. |
-| **4** | Área del helicóptero | `trigger_use` + (opcional) `trigger_multiple` | `heli_exfil_trigger` / `heli_exfil_zone` | Ver sección 5 | Reutiliza el área de la extracción. Empieza en la **siguiente** ronda: al terminarla debe haber ≥1 jugador vivo (no caído) en el área; si no, se repite. Sin `heli_exfil_trigger`, el Easter Egg se detiene. |
-| **Recompensa** | Punto de power-up *(opcional)* | `script_struct` | `eegg_reward_drop` | — | Al completar el Easter Egg (`_zm_montecalo_eegg_reward.gsc`) suelta aquí un power-up `free_perk` (o `full_ammo` si no está registrado). Si no existe, solo se hace log. Colócalo en un sitio accesible y con nav mesh, p. ej. junto al helicóptero. |
+**Todo lo coloca `tools/fase3/gen_eegg_gran_premio.py`** (capa `000_Global/15_Easter_Egg`, posiciones en `eegg_gran_premio_config.json`). No hay que poner nada a mano.
 
-**Flags:** `eegg_step_1_done` … `eegg_step_4_done`, `eegg_complete`. **Notifies:** `montecalo_eegg_beacon_activated`, `montecalo_eegg_beacons_done`, `montecalo_eegg_complete`. **Recompensa** (`_zm_montecalo_eegg_reward.gsc`, vía `level.montecalo_eegg_reward_func`): a cada jugador válido +5000 puntos, munición máxima y todas las perks registradas que no tenga (Perkaholic).
+| Paso | Elemento | Tipo de Entidad | `targetname` | Detalles |
+| :--- | :--- | :--- | :--- | :--- |
+| **1 y 4** | 3 semáforos: zona de disparo | `trigger_damage` | `eegg_gp_light` | `script_int` `1..3` (1 Recta, 2 puente, 3 Curva Sur), `spawnflags 0` |
+| **1 y 4** | 3 semáforos: modelo | `script_model` `mc_prop_semaforo_off` | `eegg_gp_light_model` | Mismo `script_int`. El script cambia el modelo a `_red` y `_green` (los 3 van en el `.zone`). |
+| **2** | Terminal de Desafíos | `trigger_use` | `montecalo_trial_terminal` | El de la sección de Desafíos. 3 Desafíos distintos. |
+| **3** | Torreta de la chicane | `script_model` | `chicane_trap_gun` | Ver sección 4. 15 bajas en total. No cambiar el `targetname`: así se reconocen las bajas. La Torreta de Boxes no cuenta. |
+| **5** | Luna de Sangre + El Piloto reforzado | — | — | Usa los puntos de aparición de El Piloto (sección 9). |
+| **Recompensa** | Silueta de tiza | `misc_model` `mc_prop_wallbuy_thundergun` | — | Pared este de los aseos, visible desde la ronda 1. |
+| **Recompensa** | Sitio de la Thundergun | `script_struct` | `eegg_gp_thundergun` | `angles` = hacia donde apunta el cañón. El arma y el trigger de compra los crea el script. |
+| **Recompensa** | Fluorescente de los aseos | `script_struct` | `eegg_gp_tube` | Chispas y zumbido. |
+| **Recompensa** | Punto de power-up *(opcional, sin colocar)* | `script_struct` | `eegg_reward_drop` | Suelta un `free_perk` (o `full_ammo`). |
+
+**Notifies:** `montecalo_eegg_light_hit`, `montecalo_eegg_trap_kill`, `montecalo_eegg_complete`. **Sonidos:** `mc_eegg_light_red`, `mc_eegg_light_green`, `mc_eegg_tube` (`tools/sonido/gen_eegg_sounds.py`).
 
 ---
 
@@ -164,7 +183,7 @@ Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_s
 **Comandos de desarrollo** (solo con `developer 1`, en la consola del juego):
 - `/set montecalo_dev_points 50000`: da puntos a todos los jugadores.
 - `/set montecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
-- `/set montecalo_dev_crystals 1`: activa `crystals_destroyed`.
+- `/set montecalo_dev_crystals 1`: activa `crystals_destroyed` (da por rotas las Copas Pistón).
 - `/set montecalo_dev_exfil_fast 1`: el aguante de la extracción dura 20 s en vez de 90 (lo lee `_zm_montecalo_ending.gsc` al pagar).
 
 ---
@@ -178,17 +197,16 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 | Exploder (`script_exploder` / nombre) | Cuándo se dispara | Notas |
 | :--- | :--- | :--- |
 | `fx_montecalo_blood_moon` | Servidor, durante rondas de perros | Niebla/humo rojo-verde (ya existente). |
-| `fx_montecalo_lightning` | Cliente: relámpagos aleatorios (3-8 s en Luna de Sangre, 18-40 s normal) | Flash de luz + destello verde/púrpura en el horizonte. |
-| `fx_montecalo_crystal_break_<id>` | Al romper el cristal con `script_count` = `<id>` | Un exploder por cristal (p. ej. `_1`, `_2`, `_3`), en su posición. |
-| `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
+| ~~`fx_montecalo_lightning`~~ | — | **Ya no se usa (24-dic):** el relámpago cambia el cielo por script (`zm_factory_lightning_ukko`) y suena `mc_amb_thunder`. |
+| ~~`fx_montecalo_crystal_break_<id>`~~, ~~`fx_montecalo_trap_active`~~ | — | **Ya no se usan (24-dic):** esos FX los lanza el script en la posición de la copa o de la trampa. |
 | `fx_montecalo_exfil_flares` *(no crear, ver §5b)* | Durante el aguante y el embarque de la extracción | Bengalas en las 4 esquinas de la zona de aterrizaje (`light/fx_light_flashing_red_factory_zmb`). Se detiene si falla. |
 | `fx_montecalo_exfil_landing` *(no crear, ver §5b)* | Cuando el helicóptero de rescate se posa (estado 3) | Polvo del rotor en el centro del aterrizaje (`dirt/fx_dust_swirl_debris_500`). Se detiene al despegar o fallar. |
 
 **Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
 
-**Banco de niebla:** definir un **segundo banco de niebla (banco 2)** en la configuración de niebla del mapa (rojiza, densa). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
+**Sin niebla de mundo (24-dic):** `volume_worldfog`, `volume_litfog` y los 2 `volume_exposure` de `place_giant_f5.py` se quitaron porque en partida la pista quedaba tapada por un gris uniforme. La Luna de Sangre se queda sin su banco de niebla. No volver a ponerlos sin probarlos antes en el juego. Salen del `.led`: tras quitarlos hay que repetir la pasada de luz (`-ledSilent`) o siguen viéndose.
 
-**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado). Mantener idénticos en `.gsc` y `.csc`.
+**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado), `montecalo_power` (1 bit: electricidad dada). Mantener idénticos en `.gsc` y `.csc`.
 
 ## 9. Mini-jefe "El Piloto" (zombi en kart, `_zm_montecalo_kart_boss.gsc`)
 
@@ -224,9 +242,11 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Caseta contra la valla norte, junto a la puerta 6 (`131.6, -366.2`, 2026-12-24). |
 | **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Caseta contra la valla norte, lado oeste (`-1173.8, -203.1`, 2026-12-24). |
 | **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Dentro de la carpa este, contra la lona sur (`739.6, -1164.9`, 2026-12-24). |
-| **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. |
+| **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. **24-dic:** la estantería de al lado (`place_giant_f2.py`) se ha movido 32 u. al oeste (`567.8 -970`) porque lo tapaba; falta verlo en partida. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
-| **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
+| **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone`, `carretera_heli_zone` | Igual que la inicial, `chest_curva`, `chest_recta` y `chest_carretera` | ✅ (`chest_carretera` desde el 24-dic) |
+| **Armas de pared nuevas** (24-dic) | Bar, Recta, Paddock, Carretera | `spawnable_weapon_frag_grenade`, `_smg_fastfire`, `_ar_longburst`, `_ar_marksman` | ✅ `place_giant_f5.py`, pendiente de prueba |
+| **Reaparición por zona** (24-dic) | Las 5 zonas | `player_respawn_point` con `script_noteworthy` = zona, y 4 structs `<zona>_respawns` | ✅ `place_giant_f5.py`. El de `start_zone` tenía `start_room`, que no es ninguna zona. |
 | **Pack-a-Punch** | `pap_cabin_zone` | Prefab de PaP | ✅ Encima del Bar (`2082.71, -983.36, 374`, `yaw 348.16`) dentro de la Cabina de Dirección de Carrera (`tools/pap_cabin/gen_pap_cabin.py`), accesible por teletransporte de doble enlace tras `power_on`. |
 | **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
 
@@ -309,6 +329,8 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 
 > **Modelo de la pieza:** si el struct tiene la clave `model` (p. ej. `p7_zm_..._part`), se usa ese modelo; si no, un placeholder (`p7_zm_power_up_carpenter`). Un modelo custom tiene que estar en la zone (`xmodel,<nombre>`). El trigger de recogida (radio 48, alto 64) lo crea el script: coloca el struct a la altura del suelo o de la mesa donde debe verse la pieza.
 
+> **Colocado (24-dic):** `tools/entorno/place_giant_f5.py` pone las 2 mesas y la torreta en el Paddock y 3 sitios por pieza (Bar, Recta, Curva Sur y Paddock; ninguno en la Carretera). `script_int` del struct = tamaño del modelo en %. Los modelos están en la zone.
+
 **Mesas y torreta:**
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
@@ -318,7 +340,7 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 | **Activación de la Torreta** | `trigger_use` | `montecalo_sentry_trigger` | Junto a la torreta. Coste `1000`, activa `45` s, recarga `60` s. Radio de detección `1200` u con línea de visión. Las bajas cuentan para quien la activó. |
 | **Mesa de Nitro** | `trigger_use` (+ modelo de mesa/bombona) | `craft_bench_overdrive` | Construida, la propia mesa vende **Nitro de Circuito**: coste `750`, `20` s de velocidad ×1.3, cooldown de `60` s por jugador. Se pierde al caer abatido. Sugerencia: Paddock. |
 
-**Flags:** `craft_sentry_built`, `craft_overdrive_built`, `sentry_active`. **Notifies:** `montecalo_craft_part_picked`, `montecalo_craft_built`. **FX opcional:** si se define `level._effect["montecalo_sentry_flash"]`, se usa como fogonazo de la torreta.
+**Flags:** `craft_sentry_built`, `craft_overdrive_built`, `sentry_active`. **Notifies:** `montecalo_craft_part_picked`, `montecalo_craft_built`. **Fogonazo:** `weapon/fx_muz_md_rifle_3p`, en las dos torretas (Boxes y chicane).
 
 ---
 
@@ -334,16 +356,18 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 
 Solo suena una radio a la vez; se pueden volver a escuchar. Cada cinta nueva muestra "Cinta de Lore X/N descubierta" (N = radios válidas colocadas). Con todas: flag `lore_all_heard`. Una radio sin `script_int`, duplicada o sin texto en `build_lore_tapes()` se ignora con log.
 
-**Audio pendiente** (alias custom, opcionales): `MUSIC_EE_ALIAS` (canción; hasta definirlo suena un sonido nativo) y `RADIO_STATIC_SOUND` (estática; vacío = silencio), ambos `#define` al inicio del script.
+> **Colocado (24-dic, `place_giant_f5.py`):** 3 ositos (Bar, Curva Sur y Recta) y las 4 radios (Bar, Recta, Paddock y junto al helicóptero).
+
+**Audio:** `mc_secret_song` es una caja de música **provisional** hecha por script, y `mc_radio_static` la estática. Para poner una canción de verdad (con derechos), basta con sustituir el WAV en `sound_assets\zm_montecalo\` y quitarlo de `gen_ambience.py`.
 
 ---
 
 ## 14. HUD del Circuito (`_zm_montecalo_hud.gsc`)
 
-No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_volume` de zonas, los contadores de cristales (`_zm_montecalo_crystals.gsc`), la Luna de Sangre (`_zm_montecalo_rounds.gsc`), los Desafíos (`_zm_montecalo_trials.gsc`), el Nitro (`_zm_montecalo_overdrive.gsc`) y la Extracción (`_zm_montecalo_ending.gsc`).
+No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_volume` de zonas, los contadores de las Copas Pistón (`_zm_montecalo_crystals.gsc`), la Luna de Sangre (`_zm_montecalo_rounds.gsc`), los Desafíos (`_zm_montecalo_trials.gsc`), el Nitro (`_zm_montecalo_overdrive.gsc`) y la Extracción (`_zm_montecalo_ending.gsc`).
 
 - **Zona actual (por jugador):** esquina superior izquierda (`y=12`, con indicador `[NITRO]` activo) + banner centrado arriba (`y=22`) con fundido suave al entrar en una zona nueva (`Curva Sur`, `Curvas Técnicas`, `Recta de Meta`, `Paddock Central`, `Carretera`).
-- **Progreso de Cristales / Electricidad / PaP:** esquina superior izquierda (`y=30`).
+- **Electricidad / PaP:** esquina superior izquierda (`y=30`).
 - **Aviso de Luna de Sangre:** indicador pulsante en rojo (`y=46`) durante las rondas de perros.
 - **Estado de Desafíos / Trials:** esquina superior izquierda (`y=62`: activo, recompensa lista en el terminal, recargando o total completados) + marcador centrado (`y=102`, progreso `X/N`) y cuenta atrás nativa `SetTimer` debajo (`y=118`) mientras dura un reto.
 - **Cuenta atrás de Extracción:** banner y temporizador nativo `MM:SS` (`SetTimer`) centrados arriba (`y=64`/`y=80`), dorado en fase de aguante y verde en fase de embarque (sin solaparse con los subtítulos de radio en `y=130`).
@@ -359,8 +383,70 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Motas y polillas en farolas/Bar** (x13 + x3, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"light_motes"` o `"light_moths"` | Reproduce `dlc0/factory/fx_dust_motes_150x150_factory` bajo las 11 farolas activas y fachada sur del Bar, y `animals/fx_moth_light_source_white` en 3 farolas clave. |
 | **Bengala roja en escapatoria Z1** (x2, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"flare_embers"` y `"flare_smoke"` | Reproduce `fire/fx_fire_embers_rubble_10x10` y `smoke/fx_smk_line_25_black` en la punta de la bengala junto a las cajas de armas y su luz `runoff_flare_red_light`. |
 | **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
+| **Gran hoguera del Paddock** (x21, generado por `place_tyre_pyre.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_pyre_fx` | `"pyre_flame_lg"`, `"pyre_flame_md"`, `"pyre_flame_base"`, `"pyre_embers_core"`, `"pyre_embers_air"`, `"pyre_smoke_col"`, `"pyre_smoke_puff"` y `"pyre_glow"` | Los enciende cada cliente (`_zm_montecalo_tyre_pyre.csc`). Mover o quitar en `tyre_pyre_config.json`, no a mano. |
 | **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
 | **Atmósfera viva estilo *The Giant*** (x33 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
+
+---
+
+## 14c. Mejoras inspiradas en *The Giant* (24-dic, **sin probar en partida**)
+
+**No hay que colocar nada a mano en Radiant.** `tools/entorno/place_giant_f5.py` lo pone todo en la capa `000_Global/15_Mejoras_Giant` y `tools/fase2/gen_lighting.py` cambia las farolas. No se añade ninguna luz.
+
+| Elemento | Entidad / `targetname` | Qué hace |
+| :--- | :--- | :--- |
+| **Farolas con la electricidad** (5 de las 11 que ya había: `oeste_nw`, `norte_02`, `sur_sw`, `carretera_nw`, `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
+| **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
+| **Haces visibles** (5 farolas) | clave `volumetric 1` (`"volumetric": true` en el config) | Haz de luz dentro de la niebla iluminada. |
+| **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, Luna de Sangre y extracción (`_zm_montecalo_pa.gsc`). |
+| **Sonido ambiente** (13) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas, generador y crujidos de metal. |
+| **Reverberación** (Bar, Cabina PaP y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_cabin`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
+| **Zombis rezagados** | Solo script (`_zm_montecalo_cleanup.gsc`) | Los que quedan muy lejos o en zonas sin jugadores reaparecen cerca. |
+
+**Para probarlo**, con la prueba del kart terminada y esta rama puesta en la carpeta del mapa:
+1. Cerrar Radiant y copiar a la raíz de BO3 los 7 modelos nuevos (4 del Easter Egg y 3 Copas Pistón): `Copy-Item model_export\zm_montecalo\05_entorno\mc_prop_semaforo_*, model_export\zm_montecalo\05_entorno\mc_prop_wallbuy_thundergun* ..\..\model_export\zm_montecalo\05_entorno\` y `New-Item -ItemType Directory -Force ..\..\model_export\zm_montecalo\04_props; Copy-Item model_export\zm_montecalo\04_props\mc_prop_copa_piston_* ..\..\model_export\zm_montecalo\04_props\`.
+2. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (copia el `.map` del repo a la raíz de BO3, registra los modelos y compila). Sirve también para el Easter Egg (§6), la gran hoguera con la barrera saltable (§3) y las Copas Pistón (§2). Las texturas de las copas las hace Blender la primera vez.
+3. Hornear la luz con `-ledSilent +low +localprobes` (pulsar **No** al guardar): sin esto no cambian ni las farolas ni la niebla iluminada.
+4. `tools\build_and_deploy.ps1 -Link -Deploy` (genera solo los sonidos nuevos).
+
+**Qué mirar en partida:**
+- [ ] Al morir y volver, se reaparece en la zona de los compañeros y no siempre en el Bar.
+- [ ] Antes de dar la luz, las 5 farolas están apagadas; al darla se encienden y suena el arranque. Se ve lo suficiente para llegar al interruptor.
+- [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 5. Para este cambio basta con `-Link -Deploy`.
+- [ ] La pista se ve igual de bien que antes de estas mejoras (la niebla nueva se quitó el 24-dic).
+- [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
+- [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse.
+- [ ] La Torreta de la Chicane se compra en las dos cajas rojas (1000), gira hacia los zombis, se ven los fogonazos, mata y se para a los 25 s. No da puntos ni hiere a jugadores. Necesita `-SyncMap ToBO3 -CompileMap` y `-Link -Deploy`.
+- [ ] Las piezas se recogen, las mesas construyen y la torreta gira y dispara hacia delante (si no, `SENTRY_YAW_OFFSET`).
+- [ ] La caja de la Carretera y las 4 armas nuevas se compran y miran hacia fuera de la pared.
+- [ ] Ningún mueble nuevo atasca a los zombis (mesas, torreta y generador en el Paddock).
+- [ ] La megafonía se entiende y no molesta; el viento no tapa a los zombis.
+- [ ] El teletransporte limpia de zombis la llegada y no se pierden rondas por zombis rezagados.
+- [ ] Subida a meta: se puede correr pegado a la valla sur, bajo el arco y junto al cartel del cordón sin chocar con nada invisible. Igual en la valla norte. No hay que colocar nada en Radiant; sí compilar el `.map` con NavMesh y enlazar.
+- [ ] Las vallas y las puertas de pago siguen cerrando: no se puede salir del mapa ni cambiar de zona sin pagar.
+
+**Aplazado:** más ventanas de zombis (hay que recortar la valla de madera y su barrera azul recién hechas), convertir el decorado en prefabs y optimizar por FPS (hace falta medir en partida).
+
+---
+
+## 14d. Diálogos de los personajes (24-dic, **sin probar en partida**)
+
+**En Radiant no hay que colocar nada.** Las zonas comunes de las Mod Tools no traen las voces de Dempsey, Nikolai, Richtofen y Takeo, y `zm_usermap.gsc` no carga ninguna tabla de frases: por eso estaban mudos.
+
+| Pieza | Archivo |
+|---|---|
+| Qué frase suena en cada momento, con qué probabilidad (%) y espera (s) | `gamedata/audio/zm/zm_montecalo_vox.csv` |
+| Carga de la tabla | `load_player_vox()` en `zm_montecalo.gsc` |
+| Alias `vox_plr_<personaje>_<frase>_<n>` | `sound/aliases/zm_montecalo_vox_aliases.csv` (lo genera `extract_player_vox.py --write-aliases`; rehacerlo si se añade una frase nueva a la tabla) |
+| Audios | `sound_assets\zm_montecalo\vox\*.wav`: `-Link` los saca de `zone\snd\<idioma>\zm_castle.<idioma>.sabs` del juego. **No se suben a Git.** |
+
+**Requisitos en cada PC:** `ffmpeg` (`winget install Gyan.FFmpeg`) o `uv`, y el banco de Der Eisendrache en el juego. Sin el banco el mapa compila, pero los personajes siguen mudos. El mapa pesa unos 220 MB más.
+
+**Para probarlo:** `tools\build_and_deploy.ps1 -Link -Deploy` (no hace falta `-CompileMap`, `-UpdateGdt` ni luces). En partida:
+- [ ] Hablan al comprar una perk, coger un potenciador, abrir la caja, quedarse sin munición o sin dinero, encender la electricidad y en las rachas de bajas.
+- [ ] Se quejan al recibir daño.
+- [ ] La voz se oye por encima de los disparos sin molestar (volumen: `VolMin`/`VolMax` en `extract_player_vox.py`).
+- [ ] En cooperativo, cada jugador tiene su voz y se oye a los compañeros cerca.
 
 ---
 
@@ -371,7 +457,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
 - `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
-- `eegg_step_1_done` … `eegg_step_4_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
+- `eegg_step_1_done` … `eegg_step_5_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
 - `trial_active` / `trial_cooldown` / `trial_reward_ready`: estado de los Desafíos del Circuito (`_zm_montecalo_trials.gsc`).
 - `craft_sentry_built` / `craft_overdrive_built` / `sentry_active`: Taller de Boxes (`_zm_montecalo_craftables.gsc`, `_sentry.gsc`, `_overdrive.gsc`).
 - `music_ee_activated` / `lore_all_heard`: secretos de exploración (`_zm_montecalo_secrets.gsc`).

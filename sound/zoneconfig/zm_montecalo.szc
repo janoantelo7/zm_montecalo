@@ -26,9 +26,23 @@
  "Specs" : [ ] 
 },
 {
+ "Type" : "ALIAS",
+ "Name" : "zm_montecalo_vox_aliases",
+ "Filename" : "zm_montecalo_vox_aliases.csv",
+ "Specs" : [ ] 
+},
+{
  "Type" : "AMBIENT",
  "Name" : "ambient_mod",
  "Filename" : "ambient_mod.csv",
+ "Specs" : [
+  "mpl_mod"
+  ]
+},
+{
+ "Type" : "AMBIENT",
+ "Name" : "zm_montecalo_ambient",
+ "Filename" : "zm_montecalo_ambient.csv",
  "Specs" : [
   "mpl_mod"
   ]

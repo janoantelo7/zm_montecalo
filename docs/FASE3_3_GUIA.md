@@ -1,6 +1,6 @@
 # Fase 3.3 (Issue #17): extracción en helicóptero
 
-Guía paso a paso para Álvaro (aplicar en Radiant y compilar) y Jano (probar en partida). Esta fase cubre **solo la extracción**. El Easter Egg (`_zm_montecalo_eegg*.gsc`) no se toca hasta que lo decidáis vosotros dos (ver "Relación con el Easter Egg" al final).
+Guía paso a paso para Álvaro (aplicar en Radiant y compilar) y Jano (probar en partida). Esta fase cubre **solo la extracción**.
 
 ## La idea
 
@@ -123,8 +123,7 @@ Con el estrellado basta con poner su nombre en `wreck.model` del config y repeti
 ## Relación con el Easter Egg
 
 - **La extracción no depende del Easter Egg.** Se puede hacer en cualquier partida, con o sin Easter Egg.
-- El paso 4 del Easter Egg que ya está en `main` ("aguantar una ronda junto al helicóptero") usa la misma zona: llama a `has_exfil_area()` y `is_player_in_exfil_area()` de `_zm_montecalo_ending.gsc`. Esas dos funciones no han cambiado. Con esta fase, "junto al helicóptero" pasa a ser **dentro de los sacos terreros de la zona de aterrizaje** (`heli_exfil_zone`), no junto al estrellado. Si preferís que el paso 4 sea junto al estrellado, se decide cuando se hable del Easter Egg.
-- El punto de recompensa del Easter Egg (`eegg_reward_drop`) no lo coloca este generador.
+- El Easter Egg definitivo (24-dic, `docs/EASTER_EGG.md`) ya no usa la zona del helicóptero.
 
 ## Pendiente de decidir
 

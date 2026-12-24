@@ -129,7 +129,9 @@ function private add_trial( str_id, str_name, str_desc, n_goal, n_time, func_fil
 	level.montecalo_trials[ level.montecalo_trials.size ] = s_trial;
 }
 
-// Elige un reto al azar evitando repetir el inmediatamente anterior.
+// Elige un reto al azar evitando repetir el inmediatamente anterior. Durante el
+// paso 2 del Easter Egg (level.montecalo_eegg_trials_done definido) solo salen
+// los que aun no se han superado, para no depender de la suerte.
 function private pick_trial_index()
 {
 	n_total = level.montecalo_trials.size;
@@ -139,6 +141,23 @@ function private pick_trial_index()
 	}
 
 	a_candidates = [];
+
+	if ( isdefined( level.montecalo_eegg_trials_done ) )
+	{
+		for ( i = 0; i < n_total; i++ )
+		{
+			if ( !isdefined( level.montecalo_eegg_trials_done[ level.montecalo_trials[ i ].str_id ] ) )
+			{
+				a_candidates[ a_candidates.size ] = i;
+			}
+		}
+
+		if ( a_candidates.size > 0 )
+		{
+			return array::random( a_candidates );
+		}
+	}
+
 	for ( i = 0; i < n_total; i++ )
 	{
 		if ( i != level.montecalo_trial_last_index )
@@ -474,7 +493,7 @@ function private get_reward_points()
 
 function private grant_reward( e_claimer, n_points )
 {
-	e_claimer PlaySound( "zmb_perks_packa_ready" );
+	e_claimer PlaySound( "mc_reward" );
 
 	foreach ( e_player in GetPlayers() )
 	{

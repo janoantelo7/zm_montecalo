@@ -1,5 +1,5 @@
 """
-gen_fase3_1.py  (Fase 3.1 - Issue #15: cristales, torre con foco y compuerta del PaP)
+gen_fase3_1.py  (Fase 3.1 - Issue #15: Copas Piston, torre con foco y compuerta del PaP)
 ====================================================================================
 Edita `<BO3_ROOT>/map_source/zm/zm_montecalo.map` de forma idempotente (se puede
 ejecutar las veces que haga falta: borra lo que genero la vez anterior y lo vuelve
@@ -9,7 +9,7 @@ Requisitos: haber ejecutado antes la Fase 2 (usa las zonas de tools/fase2/zoneli
 y tener el .map CERRADO en Radiant.
 
 Que coloca (capa `000_Global/09_Fase3_Mecanicas`):
-  a) Cristales de Eter Oscuro: `script_model` con `targetname aether_crystal`,
+  a) Copas Piston (antes cristales de Eter Oscuro): `script_model` con `targetname aether_crystal`,
      `script_int` (vida) y `script_count` (id del exploder de rotura). Pegados a una
      barrera, dentro de la zona pedida. -> _zm_montecalo_crystals.gsc
   b) Torre de vigilancia: `misc_model` mc_mech_watchtower (tools/blender/gen_circuit_props.py)
@@ -70,6 +70,23 @@ def ent(kv, brushes=None):
     return out
 
 
+CUP_HALF = 18.0         # medio hueco de una Copa Piston (asas incluidas)
+SPAWN_CLEAR = 48.0      # distancia minima a los puntos por donde salen zombis y perros
+
+
+def away_from_spawns(ok, text):
+    """Quita de la mascara las celdas pegadas a un spawner: el zombi saldria a traves de la copa."""
+    ok = ok.copy()
+    px = ZL.X0 + (np.arange(ok.shape[1]) + .5) * ZL.C
+    py = (ZL.Y0 + (np.arange(ok.shape[0]) + .5) * ZL.C)[:, None]
+    for m in re.finditer(r'^\{\n(?:(?![{}]).*\n)*?\}', text, re.M):
+        kv = dict(re.findall(r'^"([^"]+)" "([^"]*)"', m.group(0), re.M))
+        if 'spawner' in kv.get('targetname', '') and 'origin' in kv:
+            x, y = [float(v) for v in kv['origin'].split()[:2]]
+            ok &= (px - x) ** 2 + (py - y) ** 2 >= SPAWN_CLEAR ** 2
+    return ok
+
+
 def near_wall_cells(grid, mask):
     f = mask & ~grid.blk
     return f & (np.roll(grid.blk, 2, 0) | np.roll(grid.blk, -2, 0) | np.roll(grid.blk, 2, 1) | np.roll(grid.blk, -2, 1))
@@ -95,9 +112,8 @@ def main():
     ap.add_argument('--png', default=os.path.join(HERE, 'fase3_1_preview.png'))
     a = ap.parse_args()
 
-    if not CFG3.get('crystal_model'):
-        sys.exit('[FASE3.1] Falta "crystal_model" en tools/fase3/fase3_1_config.json. '
-                 'Elige un xmodel nativo con colision en el Model Browser de Radiant (busca "crystal").')
+    if not all(c.get('model') for c in CFG3['crystals']):
+        sys.exit('[FASE3.1] A alguna copa de "crystals" le falta "model" en tools/fase3/fase3_1_config.json.')
 
     with open(a.map, 'r', encoding='utf-8', newline='') as fh:
         raw = fh.read()
@@ -122,19 +138,20 @@ def main():
     new = [B_ENTS]
     marks = []      # (x, y, color) para el dibujo
 
-    # a) cristales
+    # a) Copas Piston
     for k, c in enumerate(CFG3['crystals']):
         x, y = G2.nearest_cell(near_wall_cells(grid, masks[c['zone']]), *c['target'])
+        x, y = G2.nearest_cell(away_from_spawns(G2.free_spots(grid, masks[c['zone']], CUP_HALF), text), x, y)   # separada de la barrera: que las asas no la atraviesen
         face = G2.away_from_wall(grid, x, y)
         if face is None:
             face = 0.0
         z = G2.zgr(grid, x, y) + c.get('z_off', 0)
-        new += ent([('classname', 'script_model'), ('model', CFG3['crystal_model']), ('targetname', 'aether_crystal'),
+        new += ent([('classname', 'script_model'), ('model', c['model']), ('targetname', 'aether_crystal'),
                     ('script_int', str(c.get('hp', 100))), ('script_count', str(k + 1)),
                     ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))), ('angles', '0 %s 0' % fm(face)),
                     ('client_server', 'ServerSide'), ('modelscale', '1'), ('shadow_casting', '1')])
         marks.append((x, y, (170, 60, 255)))
-        rep.append('cristal %s -> %s (%s, %s, z %s), exploder fx_montecalo_crystal_break_%d' % (c['label'], c['zone'], fm(x), fm(y), fm(z), k + 1))
+        rep.append('copa %s -> %s (%s, %s, z %s) -> %s' % (c['label'], c['zone'], fm(x), fm(y), fm(z), c['model']))
 
     # b) torre de vigilancia + foco (desactivable desde fase3_1_config.json)
     w = CFG3['watchtower']
