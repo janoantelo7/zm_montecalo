@@ -19,6 +19,9 @@
     {"name": "larga", "note": "1WALL0: entre la recta norte y el cesped, y por detras de los boxes", "blue_side": 1, "blue_offset_u": 4.5, "axis": [[-1172, -452], [-1144, -454], [-941, -457], [-845, -462], [-776, -468], [-635, -487], [-497, -510], [454, -681], [708, -729], [790, -747], [941, -785], [1001, -801], [1088, -836], [1140, -860], [1176, -878], [1230, -910], [1269, -937], [1293, -958], [1316, -982], [1337, -1006], [1353, -1031], [1369, -1061]]},
     {"name": "corta", "note": "1WALL26: cierra el cesped norte por abajo y se une a la larga", "blue_side": -1, "blue_offset_u": 6.2, "axis": [[-468, -612], [-444, -607], [-408, -603], [-361, -600], [-320, -599], [-192, -604], [-51, -613], [-38, -592]]}
   ],
+  "blue_only_barriers": [
+    {"name": "valla_sur_interior", "note": "Barrera azul pegada por dentro a la valla de madera sur (desde los neumaticos hasta la primera ventana de zombis)", "blue_side": 1, "blue_offset_u": 1.5, "axis": [[-1495.0, -2425.4], [-1252.3, -2372.5], [-1009.5, -2319.4], [-766.8, -2265.7], [-524.1, -2210.9], [-281.4, -2154.7], [-38.6, -2096.5], [204.1, -2035.9], [446.8, -1972.5], [689.5, -1905.8], [932.3, -1835.4], [1175.0, -1760.9]]}
+  ],
   "remove_radius_u": 24,
   "remove_axes": {
     "_nota": "Tramos que se quitan de cada modelo de barrera (gen_fence_low.py y cut_barriers.py). 1WALL11/17/18 van pegadas a la valla alta del perimetro.",

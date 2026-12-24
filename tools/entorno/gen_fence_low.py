@@ -183,6 +183,8 @@ def build(cfg, ground):
     rnd = random.Random(cfg['seed'])
     bays = 0
     length = 0.0
+    for fence in cfg.get('blue_only_barriers', []):
+        add_blue_barrier(mesh, fence, cfg, ground)
     for fence in cfg['fences']:
         add_blue_barrier(mesh, fence, cfg, ground)
         ps = posts_on(fence['axis'], cfg)
