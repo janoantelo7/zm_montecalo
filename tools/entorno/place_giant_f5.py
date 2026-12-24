@@ -68,7 +68,7 @@ RADIOS = [(1, 'start_zone', (2250, -900)), (2, 'recta_meta_zone', (300, -470)),
 
 CHEST = ('chest_carretera', 'carretera_heli_zone', (-1700, 60))
 WALLBUYS = [('frag_grenade', 'start_zone', (2330, -1010)), ('smg_fastfire', 'recta_meta_zone', (-650, -250)),
-            ('ar_cqb', 'paddock_central_zone', (440, -950)), ('ar_marksman', 'carretera_heli_zone', (-600, -90))]
+            ('ar_longburst', 'paddock_central_zone', (440, -950)), ('ar_marksman', 'carretera_heli_zone', (-600, -90))]
 
 DOOR6 = ((291, -340), (445, -371))
 SPEAKER_POLES = ((-1975, -1240), (-260, -190), (740, -375), (520, -2035), (-1100, 265), (2620, -385), (1480, -1730))

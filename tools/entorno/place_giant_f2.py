@@ -357,8 +357,8 @@ def build_phase2_entities(xs, ys, g, surf, f2_cfg, amb_cfg, start_idx):
     # 5) MOBILIARIO DE TALLER OXIDADO EN BOXES (pegado a paredes muertas, sin tapar paso/perks)
     #    - Carpa Oeste: cajas viejas en S=17..95, T=53..84; TP en (311,-927) -> S~195, T~+84
     #      => Pared sur interior S=210..355, T=-74 esta 100% despejada!
-    #    - Carpa Este: power_switch y Double Tap 2 en pared sur (T=-90, S=580..710)
-    #      => Pared norte interior S=440..620, T=+94 esta 100% despejada!
+    #    - Carpa Este: Double Tap 2 en pared sur; power_switch en la pared norte (S=510..550, T=+104).
+    #      => En la pared norte (T=+94) no poner nada entre S=498 y S=562.
     # -------------------------------------------------------------------------
     # Carpa Oeste (pared sur interior, mirando hacia +T / norte)
     ws_x, ws_y = box_xy(245.0, -74.0)
@@ -369,7 +369,9 @@ def build_phase2_entities(xs, ys, g, surf, f2_cfg, amb_cfg, start_idx):
                     scale=0.92, cat='workshop', label='box_w_desk', slope=False)
 
     # Carpa Este (pared norte interior, mirando hacia -T / sur, frente a Double Tap 2)
-    es_x, es_y = box_xy(485.0, 94.0)
+    # S=453: el interruptor ocupa S~510..550 en esta misma pared y la estanteria mide +-44;
+    # con S=485 lo tapaba por la izquierda.
+    es_x, es_y = box_xy(453.0, 94.0)
     add_ground_prop('p7_shelf_industrial_vintage_96', es_x, es_y, yaw=BOX_YAW % 360.0,
                     scale=0.88, cat='workshop', label='box_e_shelf', slope=False)
     ed_x, ed_y = box_xy(580.0, 90.0)

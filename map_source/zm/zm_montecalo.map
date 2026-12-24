@@ -161699,7 +161699,7 @@ guid "{F2B10001-0080-11F1-9084-50BBB5EE4073}"
 layer "000_Global/14_Ambientacion"
 "classname" "misc_model"
 "model" "p7_shelf_industrial_vintage_96"
-"origin" "599.208 -976.339 165.356"
+"origin" "567.844 -969.99 163.707"
 "angles" "0 348.557 0"
 "modelscale" "0.88"
 "lightingstate1" "1"
@@ -163858,8 +163858,8 @@ guid "{F5A1003F-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/15_Mejoras_Giant"
 "classname" "misc_model"
 "model" "p7_zm_der_radio_receiver"
-"origin" "548 -996 163.18"
-"angles" "0 255.96 0"
+"origin" "524 -996 161.29"
+"angles" "0 244.29 0"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -163878,12 +163878,12 @@ layer "000_Global/15_Mejoras_Giant"
 {
  guid "{F5A10040-F5B1-11F1-9084-50BBB5EE4073}"
  layer "000_Global/15_Mejoras_Giant"
- ( 514 -1030 155.18 ) ( 582 -1030 155.18 ) ( 582 -962 155.18 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 514 -1030 211.18 ) ( 582 -962 211.18 ) ( 582 -1030 211.18 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 514 -1030 155.18 ) ( 582 -1030 211.18 ) ( 582 -1030 155.18 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 582 -1030 155.18 ) ( 582 -962 211.18 ) ( 582 -962 155.18 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 582 -962 155.18 ) ( 514 -962 211.18 ) ( 514 -962 155.18 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 514 -962 155.18 ) ( 514 -1030 211.18 ) ( 514 -1030 155.18 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 490 -1030 153.29 ) ( 558 -1030 153.29 ) ( 558 -962 153.29 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 490 -1030 209.29 ) ( 558 -962 209.29 ) ( 558 -1030 209.29 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 490 -1030 153.29 ) ( 558 -1030 209.29 ) ( 558 -1030 153.29 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 558 -1030 153.29 ) ( 558 -962 209.29 ) ( 558 -962 153.29 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 558 -962 153.29 ) ( 490 -962 209.29 ) ( 490 -962 153.29 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 490 -962 153.29 ) ( 490 -1030 209.29 ) ( 490 -1030 153.29 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 {
@@ -163977,7 +163977,7 @@ layer "000_Global/15_Mejoras_Giant"
 guid "{F5A10049-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/15_Mejoras_Giant"
 "classname" "misc_prefab"
-"model" "_prefabs/zm/zm_core/spawnable_weapon_ar_cqb.map"
+"model" "_prefabs/zm/zm_core/spawnable_weapon_ar_longburst.map"
 "origin" "436 -956 155.05"
 "angles" "0 168.23 0"
 }
