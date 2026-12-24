@@ -1,40 +1,64 @@
-#using scripts\shared\array_shared;
 #using scripts\shared\flag_shared;
-#using scripts\shared\laststand_shared;
 #using scripts\shared\util_shared;
+#using scripts\shared\ai\zombie_utility;
+#using scripts\zm\_zm_spawner;
 #using scripts\zm\_zm_utility;
-#using scripts\zm\_zm_montecalo_ending;
+#using scripts\zm\_zm_weapons;
+#using scripts\zm\_zm_montecalo_kart_boss;
+#using scripts\zm\_zm_montecalo_rounds;
 
 #insert scripts\shared\shared.gsh;
 
+#precache( "model", "mc_prop_semaforo_off" );
+#precache( "model", "mc_prop_semaforo_red" );
+#precache( "model", "mc_prop_semaforo_green" );
+#precache( "model", "tag_origin" );
+
 #namespace zm_montecalo_eegg;
 
-#define EEGG_BEACON_TARGETNAME   "eegg_beacon"
-#define EEGG_BEACON_COUNT        3
-#define EEGG_LOG_PREFIX          "[EEGG] "
+#define EEGG_LOG_PREFIX            "[EEGG] "
+
+// --- Ajustes (cambiar aqui, no en el codigo) --------------------------------
+#define EEGG_LIGHT_COUNT           3
+#define EEGG_TRIALS_NEEDED         3      // Desafios distintos en el terminal
+#define EEGG_TRAP_KILLS            15     // Bajas con la trampa de la chicane
+#define EEGG_TRAP_KILLS_NOTICE     5      // Aviso cada tantas bajas
+#define EEGG_DENIED_COOLDOWN_MS    3000   // Entre avisos de "necesita mas potencia"
+#define EEGG_FINALE_DELAY          4      // Segundos entre los semaforos verdes y la Luna
+
+// --- Radiant (los coloca tools/fase3/gen_eegg_gran_premio.py) ---------------
+#define EEGG_LIGHT_TRIGGER         "eegg_gp_light"        // trigger_damage, script_int 1..3
+#define EEGG_LIGHT_MODEL           "eegg_gp_light_model"  // script_model, mismo script_int
+#define EEGG_TRIAL_TERMINAL        "montecalo_trial_terminal"
+#define EEGG_TRAP_VOLUME           "chicane_trap_damage"
+
+#define EEGG_MODEL_RED             "mc_prop_semaforo_red"
+#define EEGG_MODEL_GREEN           "mc_prop_semaforo_green"
+
+// WAV generados por tools/sonido/gen_eegg_sounds.py
+#define EEGG_SND_RED               "mc_eegg_light_red"
+#define EEGG_SND_GREEN             "mc_eegg_light_green"
 
 //*****************************************************************************
-// EASTER EGG - Sistema de pasos reutilizable
+// EASTER EGG "GRAN PREMIO DE MONTECALO" (issue #39)
 //
-// Cada paso es una funcion con nombre, su propio flag de nivel
-// ("eegg_step_<N>_done", N empieza en 1) y un mensaje de log. Los pasos se
-// ejecutan en orden: cada uno espera a que termine el anterior.
+// Estilo Kino der Toten: sin cronometros ni mantener pulsado, todo se hace
+// jugando. Con la electricidad apagada no reacciona nada. Pasos:
+//   1. Disparar con cualquier arma a los 3 semaforos ocultos (Recta, puente y
+//      Curva Sur), en cualquier orden: se ponen en rojo.
+//   2. Completar 3 Desafios DISTINTOS en el terminal de la Recta.
+//   3. Sobrecargar la chicane: 15 zombis eliminados con su trampa electrica.
+//   4. Disparar a los 3 semaforos con un arma mejorada (Pack-a-Punch): verde.
+//   5. Cae la Luna de Sangre y sale El Piloto reforzado: hay que eliminarlo.
 //
-// Contrato de una funcion de paso:
+// Cada paso es una funcion con su flag "eegg_step_<N>_done". Contrato:
 //   - Se llama sobre "level" y BLOQUEA hasta que el paso se cumple.
 //   - Devuelve true si el paso se ha completado.
 //   - Devuelve false si falta algo de Radiant: el Easter Egg se detiene
 //     (log en consola) pero el mapa sigue funcionando con normalidad.
 //
-// Pasos actuales:
-//   1. Destruir todos los cristales de Eter Oscuro (flag "crystals_destroyed").
-//   2. Activar la electricidad (flag "power_on").
-//   3. Activar las 3 balizas (trigger_use "eegg_beacon", script_int 1..3, en orden).
-//   4. Sobrevivir 1 ronda completa con alguien junto al helicoptero
-//      (misma area que la extraccion de _zm_montecalo_ending.gsc).
-//
-// Al terminar: flag "eegg_complete" + level notify "montecalo_eegg_complete".
-// Gancho opcional: level.montecalo_eegg_reward_func = &mi_modulo::recompensa;
+// Al terminar: flag "eegg_complete" + level notify "montecalo_eegg_complete" y
+// recompensa (level.montecalo_eegg_reward_func). La partida NO acaba.
 //
 // Uso: zm_montecalo_eegg::init() DESPUES de zm_usermap::main() y manage_zones().
 //*****************************************************************************
@@ -43,15 +67,18 @@ function init()
 {
 	level.montecalo_eegg_steps = [];
 
-	register_step( "destruir_cristales", &step_destroy_crystals, "Paso 1: cristales de Eter Oscuro destruidos" );
-	register_step( "activar_electricidad", &step_power_on, "Paso 2: electricidad activada" );
-	register_step( "activar_balizas", &step_beacons, "Paso 3: las 3 balizas estan activas" );
-	register_step( "sobrevivir_helicoptero", &step_survive_heli_round, "Paso 4: ronda superada junto al helicoptero" );
+	register_step( "semaforos_rojos", &step_lights_red, "Paso 1: los 3 semaforos estan en rojo" );
+	register_step( "desafios", &step_trials, "Paso 2: desafios distintos completados" );
+	register_step( "sobrecarga_chicane", &step_trap_kills, "Paso 3: chicane sobrecargada" );
+	register_step( "semaforos_verdes", &step_lights_green, "Paso 4: los 3 semaforos estan en verde" );
+	register_step( "luna_y_piloto", &step_finale, "Paso 5: El Piloto reforzado ha caido" );
 
 	if ( !level flag::exists( "eegg_complete" ) )
 	{
 		level flag::init( "eegg_complete" );
 	}
+
+	zm_spawner::register_zombie_death_event_callback( &on_zombie_death );
 
 	level thread run_steps();
 }
@@ -84,6 +111,9 @@ function private run_steps()
 	level endon( "end_game" );
 
 	level flag::wait_till( "initial_blackscreen_passed" );
+
+	// Sin electricidad los semaforos no responden (sin ningun aviso en pantalla)
+	level flag::wait_till( "power_on" );
 
 	log( "Easter Egg iniciado (" + level.montecalo_eegg_steps.size + " pasos)" );
 
@@ -121,206 +151,303 @@ function private log( str_msg )
 #/
 }
 
-// Espera un flag de forma segura: si nadie lo ha creado, devuelve false.
-function private wait_for_flag( str_flag )
-{
-	if ( !level flag::exists( str_flag ) )
-	{
-		log( "El flag '" + str_flag + "' no existe" );
-		return false;
-	}
+//*****************************************************************************
+// PASOS 1 Y 4 - Semaforos ocultos
+// Radiant: por cada semaforo, un trigger_damage "eegg_gp_light" y un
+// script_model "eegg_gp_light_model" con el mismo script_int (1..3).
+//*****************************************************************************
 
-	level flag::wait_till( str_flag );
-	return true;
+function private step_lights_red()
+{
+	return run_lights( false );
 }
 
-//*****************************************************************************
-// PASO 1 - Cristales de Eter Oscuro (_zm_montecalo_crystals.gsc)
-// "crystals_destroyed" se activa al romper el ultimo cristal (o directamente si el
-// mapa no tiene cristales colocados).
-//*****************************************************************************
-
-function private step_destroy_crystals()
+function private step_lights_green()
 {
-	return wait_for_flag( "crystals_destroyed" );
+	IPrintLnBold( "La sobrecarga llega a los semaforos... les falta potencia para dar la salida" );
+	return run_lights( true );
 }
 
-//*****************************************************************************
-// PASO 2 - Electricidad (_zm_montecalo_power.gsc / prefab power_switch)
-//*****************************************************************************
-
-function private step_power_on()
+// b_green = false: cualquier arma los pone en rojo.
+// b_green = true: solo un arma del Pack-a-Punch los pone en verde.
+function private run_lights( b_green )
 {
-	return wait_for_flag( "power_on" );
-}
-
-//*****************************************************************************
-// PASO 3 - Balizas
-// Radiant: trigger_use, targetname "eegg_beacon", script_int 1..3.
-// Hay que activarlas en orden (1 -> 2 -> 3).
-//*****************************************************************************
-
-function private step_beacons()
-{
-	a_beacons = get_beacons();
-	if ( !isdefined( a_beacons ) )
+	a_triggers = get_lights( EEGG_LIGHT_TRIGGER );
+	a_models = get_lights( EEGG_LIGHT_MODEL );
+	if ( !isdefined( a_triggers ) || !isdefined( a_models ) )
 	{
 		return false;
 	}
 
-	for ( i = 1; i <= EEGG_BEACON_COUNT; i++ )
+	level.montecalo_eegg_lights_hit = 0;
+
+	for ( i = 1; i <= EEGG_LIGHT_COUNT; i++ )
 	{
-		a_beacons[ i ] SetCursorHint( "HINT_NOICON" );
-		a_beacons[ i ] SetHintString( "" );
+		a_triggers[ i ] thread light_think( a_models[ i ], b_green );
 	}
 
-	level.montecalo_eegg_next_beacon = 1;
-
-	for ( i = 1; i <= EEGG_BEACON_COUNT; i++ )
+	while ( level.montecalo_eegg_lights_hit < EEGG_LIGHT_COUNT )
 	{
-		a_beacons[ i ] thread beacon_think( i );
+		level waittill( "montecalo_eegg_light_hit" );
 	}
 
-	while ( level.montecalo_eegg_next_beacon <= EEGG_BEACON_COUNT )
-	{
-		level waittill( "montecalo_eegg_beacon_activated" );
-	}
-
-	level notify( "montecalo_eegg_beacons_done" );
 	return true;
 }
 
-// Devuelve un array indexado por script_int (1..EEGG_BEACON_COUNT) o undefined
-// si falta alguna baliza.
-function private get_beacons()
+// Devuelve un array indexado por script_int (1..EEGG_LIGHT_COUNT) o undefined
+// si falta alguno.
+function private get_lights( str_targetname )
 {
-	a_ents = GetEntArray( EEGG_BEACON_TARGETNAME, "targetname" );
-	if ( !isdefined( a_ents ) || a_ents.size == 0 )
+	a_lights = [];
+	foreach ( e_light in GetEntArray( str_targetname, "targetname" ) )
 	{
-		log( "No hay ningun trigger_use '" + EEGG_BEACON_TARGETNAME + "' en el mapa" );
-		return undefined;
+		if ( isdefined( e_light.script_int ) )
+		{
+			a_lights[ e_light.script_int ] = e_light;
+		}
 	}
 
-	a_beacons = [];
-	foreach ( e_beacon in a_ents )
+	for ( i = 1; i <= EEGG_LIGHT_COUNT; i++ )
 	{
-		if ( !isdefined( e_beacon.script_int ) )
+		if ( !isdefined( a_lights[ i ] ) )
 		{
-			log( "Baliza en " + e_beacon.origin + " sin script_int: se ignora" );
-			continue;
-		}
-
-		n_id = e_beacon.script_int;
-		if ( n_id < 1 || n_id > EEGG_BEACON_COUNT )
-		{
-			log( "Baliza con script_int " + n_id + " fuera de rango (1.." + EEGG_BEACON_COUNT + "): se ignora" );
-			continue;
-		}
-
-		if ( isdefined( a_beacons[ n_id ] ) )
-		{
-			log( "Baliza " + n_id + " duplicada: se usa la primera" );
-			continue;
-		}
-
-		a_beacons[ n_id ] = e_beacon;
-	}
-
-	for ( i = 1; i <= EEGG_BEACON_COUNT; i++ )
-	{
-		if ( !isdefined( a_beacons[ i ] ) )
-		{
-			log( "Falta la baliza con script_int " + i );
+			log( "Falta '" + str_targetname + "' con script_int " + i );
 			return undefined;
 		}
 	}
 
-	return a_beacons;
+	return a_lights;
 }
 
-function private beacon_think( n_id )
+// self = trigger_damage del semaforo
+function private light_think( e_model, b_green )
 {
 	level endon( "end_game" );
-	level endon( "montecalo_eegg_beacons_done" );
+
+	n_next_denied = 0;
 
 	while ( true )
 	{
-		self waittill( "trigger", e_player );
+		self waittill( "damage", n_damage, e_attacker, v_dir, v_point, str_mod, str_tag, str_model, str_part, w_weapon );
 
-		if ( !zm_utility::is_player_valid( e_player ) )
+		if ( !isdefined( e_attacker ) || !IsPlayer( e_attacker ) )
 		{
 			continue;
 		}
 
-		if ( level.montecalo_eegg_next_beacon != n_id )
+		if ( !b_green )
 		{
-			e_player PlaySound( "zmb_no_cha_ching" );
-			continue;
+			break;
 		}
 
-		break;
+		if ( !isdefined( w_weapon ) || w_weapon == level.weaponNone )
+		{
+			w_weapon = e_attacker GetCurrentWeapon();
+		}
+
+		if ( zm_weapons::is_weapon_upgraded( w_weapon ) )
+		{
+			break;
+		}
+
+		if ( GetTime() >= n_next_denied )
+		{
+			n_next_denied = GetTime() + EEGG_DENIED_COOLDOWN_MS;
+			e_attacker PlaySound( "zmb_no_cha_ching" );
+		}
 	}
 
-	self PlaySound( "zmb_perks_packa_ready" );
-	self TriggerEnable( false );
+	if ( b_green )
+	{
+		e_model SetModel( EEGG_MODEL_GREEN );
+		e_model PlaySound( EEGG_SND_GREEN );
+	}
+	else
+	{
+		e_model SetModel( EEGG_MODEL_RED );
+		e_model PlaySound( EEGG_SND_RED );
+	}
+	play_sparks( e_model.origin );
 
-	level.montecalo_eegg_next_beacon++;
-	IPrintLnBold( "Baliza " + n_id + "/" + EEGG_BEACON_COUNT + " activada" );
-	level notify( "montecalo_eegg_beacon_activated" );
+	level.montecalo_eegg_lights_hit++;
+	log( "Semaforo " + self.script_int + " (" + level.montecalo_eegg_lights_hit + "/" + EEGG_LIGHT_COUNT + ")" );
+	level notify( "montecalo_eegg_light_hit" );
+}
+
+// Chispazo breve. Va sobre una entidad propia para poder cortarlo aunque el FX
+// sea en bucle. Tambien lo usa la recompensa para el fluorescente de los aseos.
+function play_sparks( v_origin )
+{
+	level thread sparks_think( v_origin );
+}
+
+function private sparks_think( v_origin )
+{
+	if ( !isdefined( level._effect[ "elec_sparks_wind" ] ) )
+	{
+		return;
+	}
+
+	e_fx = Spawn( "script_model", v_origin );
+	e_fx SetModel( "tag_origin" );
+	util::wait_network_frame();
+	PlayFXOnTag( level._effect[ "elec_sparks_wind" ], e_fx, "tag_origin" );
+	wait( 1.5 );
+	e_fx Delete();
 }
 
 //*****************************************************************************
-// PASO 4 - Sobrevivir 1 ronda junto al helicoptero (_zm_montecalo_ending.gsc)
-// A partir de la siguiente ronda, al terminarla debe haber >= 1 jugador vivo
-// (no caido) en el area de extraccion. Si no, se repite en la siguiente.
+// PASO 2 - Desafios distintos (_zm_montecalo_trials.gsc)
+// Mientras level.montecalo_eegg_trials_done existe, el terminal no vuelve a
+// ofrecer un Desafio que ya este apuntado en el.
 //*****************************************************************************
 
-function private step_survive_heli_round()
+function private step_trials()
 {
-	if ( !zm_montecalo_ending::has_exfil_area() )
+	a_terminals = GetEntArray( EEGG_TRIAL_TERMINAL, "targetname" );
+	if ( a_terminals.size == 0 || !isdefined( level.montecalo_trials ) || level.montecalo_trials.size == 0 )
 	{
-		log( "Falta heli_exfil_trigger: no se puede comprobar el area del helicoptero" );
+		log( "No hay terminal de Desafios ('" + EEGG_TRIAL_TERMINAL + "')" );
 		return false;
 	}
 
-	IPrintLnBold( "Las balizas guian al helicoptero... resiste una ronda a su lado" );
-
-	while ( true )
+	// Si faltase el volumen de "Control de curva" habria menos Desafios
+	n_needed = EEGG_TRIALS_NEEDED;
+	if ( level.montecalo_trials.size < n_needed )
 	{
-		level waittill( "start_of_round" );
-		log( "Ronda de helicoptero iniciada" );
+		n_needed = level.montecalo_trials.size;
+	}
 
-		level waittill( "end_of_round" );
+	level.montecalo_eegg_trials_done = [];
+	n_done = 0;
 
-		if ( any_player_at_heli() )
+	IPrintLnBold( "Semaforos en rojo: demuestra tu nivel en el terminal de la Recta" );
+
+	while ( n_done < n_needed )
+	{
+		level waittill( "montecalo_trial_completed", str_id );
+
+		if ( !isdefined( str_id ) || isdefined( level.montecalo_eegg_trials_done[ str_id ] ) )
 		{
-			return true;
+			continue;
 		}
 
-		log( "Nadie junto al helicoptero al terminar la ronda: se repite" );
-		IPrintLnBold( "Nadie resistio junto al helicoptero. Intentalo en la siguiente ronda" );
+		level.montecalo_eegg_trials_done[ str_id ] = true;
+		n_done++;
+		log( "Desafio '" + str_id + "' (" + n_done + "/" + n_needed + ")" );
 	}
+
+	level.montecalo_eegg_trials_done = undefined;
+	return true;
 }
 
-function private any_player_at_heli()
+//*****************************************************************************
+// PASO 3 - Sobrecarga de la chicane (_zm_montecalo_traps.gsc)
+// La trampa mata usando su propio volumen como atacante, asi que basta con mirar
+// quien ha matado al zombi. Las bajas se acumulan entre activaciones.
+//*****************************************************************************
+
+function private step_trap_kills()
 {
-	foreach ( e_player in GetPlayers() )
+	if ( !isdefined( GetEnt( EEGG_TRAP_VOLUME, "targetname" ) ) )
 	{
-		if ( !zm_utility::is_player_valid( e_player ) )
-		{
-			continue;
-		}
+		log( "No hay trampa de la chicane ('" + EEGG_TRAP_VOLUME + "')" );
+		return false;
+	}
 
-		if ( e_player laststand::player_is_in_laststand() )
-		{
-			continue;
-		}
+	IPrintLnBold( "La parrilla necesita energia: alimenta la barrera electrica de la chicane" );
 
-		if ( zm_montecalo_ending::is_player_in_exfil_area( e_player ) )
+	level.montecalo_eegg_trap_kills = 0;
+	n_next_notice = EEGG_TRAP_KILLS_NOTICE;
+
+	while ( level.montecalo_eegg_trap_kills < EEGG_TRAP_KILLS )
+	{
+		level waittill( "montecalo_eegg_trap_kill" );
+
+		if ( level.montecalo_eegg_trap_kills >= n_next_notice && level.montecalo_eegg_trap_kills < EEGG_TRAP_KILLS )
 		{
-			return true;
+			IPrintLnBold( "Sobrecarga de la chicane: " + level.montecalo_eegg_trap_kills + "/" + EEGG_TRAP_KILLS );
+			n_next_notice = n_next_notice + EEGG_TRAP_KILLS_NOTICE;
 		}
 	}
 
-	return false;
+	level.montecalo_eegg_trap_kills = undefined;
+	return true;
+}
+
+// Callback de _zm_spawner para cada zombi muerto (self = zombi). Sin esperas.
+function private on_zombie_death( e_attacker )
+{
+	if ( !isdefined( level.montecalo_eegg_trap_kills ) || !isdefined( e_attacker ) )
+	{
+		return;
+	}
+
+	if ( !isdefined( e_attacker.targetname ) || e_attacker.targetname != EEGG_TRAP_VOLUME )
+	{
+		return;
+	}
+
+	level.montecalo_eegg_trap_kills++;
+	level notify( "montecalo_eegg_trap_kill" );
+}
+
+//*****************************************************************************
+// PASO 5 - Luna de Sangre y El Piloto reforzado
+// Sin cronometro. No es una ronda de perros: solo la ambientacion.
+//*****************************************************************************
+
+function private step_finale()
+{
+	wait( EEGG_FINALE_DELAY );
+	wait_for_live_round();
+
+	zm_montecalo_rounds::blood_moon_hold();
+	wait( 3 );
+	IPrintLnBold( "Semaforo en verde... El Piloto vuelve a por su ultima carrera!" );
+
+	level.montecalo_kart_reinforced_killed = false;
+
+	// Si no hay sitio para sacarlo, o desaparece sin que nadie lo elimine, sale otro
+	while ( !IS_TRUE( level.montecalo_kart_reinforced_killed ) )
+	{
+		wait_for_live_round();
+
+		ai_boss = zm_montecalo_kart_boss::spawn_kart_boss( true );
+		while ( isdefined( ai_boss ) && IsAlive( ai_boss ) )
+		{
+			wait( 0.25 );
+		}
+
+		if ( !IS_TRUE( level.montecalo_kart_reinforced_killed ) )
+		{
+			wait( 3 );
+		}
+	}
+
+	zm_montecalo_rounds::blood_moon_release();
+	return true;
+}
+
+// Espera a que haya una ronda normal en marcha: ni perros ni la pausa entre
+// rondas, para que El Piloto no altere el cambio de ronda.
+function private wait_for_live_round()
+{
+	while ( true )
+	{
+		b_dogs = level flag::exists( "dog_round" ) && level flag::get( "dog_round" );
+
+		n_left = zombie_utility::get_current_zombie_count();
+		if ( isdefined( level.zombie_total ) )
+		{
+			n_left = n_left + level.zombie_total;
+		}
+
+		if ( !b_dogs && n_left > 0 )
+		{
+			return;
+		}
+
+		wait( 1 );
+	}
 }

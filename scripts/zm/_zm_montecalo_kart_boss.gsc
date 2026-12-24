@@ -79,6 +79,9 @@
 #define KART_ANIM_RATE_PER_ROUND   0.005  // Escalado suave desde la ronda 12
 #define KART_ANIM_RATE_MAX         1.10   // Tope en rondas altas (ronda 28+)
 #define KART_KILL_POINTS           500    // Puntos para cada jugador vivo
+// Thundergun: sin esto lo mataria de un disparo (dano = vida del actor + 666)
+#define KART_THUNDERGUN_NEAR       0.25   // Fraccion de su vida, disparo de cerca
+#define KART_THUNDERGUN_FAR        0.05   // Fraccion de su vida, solo empujon
 
 // Version reforzada: jefe final del Easter Egg (spawn_kart_boss( true ))
 #define KART_EEGG_HEALTH_MULT      2.0    // Vida respecto al Piloto normal de esa ronda
@@ -389,6 +392,10 @@ function private kart_boss_setup( s_spot )
 	self.health = KART_HEALTH_BUFFER;
 	self.maxhealth = KART_HEALTH_BUFFER;
 
+	// Despues del spawn: _zm_spawner asigna la version de los zombis normales
+	self.thundergun_fling_func = &kart_thundergun_near;
+	self.thundergun_knockdown_func = &kart_thundergun_far;
+
 	self zombie_utility::set_zombie_run_cycle_override_value( "sprint" );
 	self ASMSetAnimationRate( get_kart_boss_anim_rate() );
 
@@ -675,6 +682,18 @@ function kart_boss_damage_callback( inflictor, attacker, damage, flags, meansofd
 	// Insta-Kill / Nuke ponen health = 1 antes de hacer dano: lo reponemos
 	self.health = KART_HEALTH_BUFFER;
 	return 0;
+}
+
+// Llamadas por _zm_weap_thundergun (self = cerebro del kart). El dano pasa por
+// kart_boss_damage_callback como cualquier otro.
+function private kart_thundergun_near( e_player )
+{
+	self DoDamage( Int( self.montecalo_kart_hp_max * KART_THUNDERGUN_NEAR ), e_player.origin, e_player );
+}
+
+function private kart_thundergun_far( e_player, b_gib )
+{
+	self DoDamage( Int( self.montecalo_kart_hp_max * KART_THUNDERGUN_FAR ), e_player.origin, e_player );
 }
 
 function private kart_boss_death_think()

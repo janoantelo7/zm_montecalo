@@ -106,7 +106,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
 | **Trigger de Extracción** (radio) | `trigger_use` | `heli_exfil_trigger` | Junto a la puerta del helicóptero estrellado. Requiere `power_on`. Coste `25000`. Inicia aguante de 90 s + embarque de 15 s (ver flujo abajo). |
-| **Área de extracción / aterrizaje** | `trigger_multiple` | `heli_exfil_zone` | Quién cuenta como "a bordo" (y el área del paso 4 del Easter Egg). Si no existe, radio de 700 u. alrededor de `heli_exfil_trigger`. |
+| **Área de extracción / aterrizaje** | `trigger_multiple` | `heli_exfil_zone` | Quién cuenta como "a bordo". Si no existe, radio de 700 u. alrededor de `heli_exfil_trigger`. |
 | **Punto de aterrizaje** *(Fase 3.3)* | `script_struct` | `heli_exfil_land` | Donde apoyan los patines del helicóptero de rescate. Sin él, el helicóptero de rescate no aparece (la extracción funciona igual). |
 | **Helicóptero de rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el centro de los patines) | `heli_exfil_rescue` | Construido aparcado en el cielo (fuera del NavMesh). El script lo esconde, lo vuelve no sólido y lo baja a `heli_exfil_land` en los últimos 10 s del aguante. |
 | **Rotor del rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el eje del mástil) | `heli_exfil_rescue_rotor` | Se mueve con el cuerpo y gira 360° cada 0,5 s. |
@@ -131,21 +131,25 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 6. Easter Egg (`_zm_montecalo_eegg.gsc`)
+## 6. Easter Egg "Gran Premio" (`_zm_montecalo_eegg.gsc`, issue #39)
 
-Cadena de 4 pasos en orden; cada uno espera al anterior y activa su flag `eegg_step_<N>_done`. Si falta una entidad, el Easter Egg se detiene con un log `[EEGG]` en consola y el mapa sigue funcionando.
+Cinco pasos en orden tras `power_on`; cada uno activa su flag `eegg_step_<N>_done`. Si falta una entidad, el Easter Egg se detiene con un log `[EEGG]` en consola y el mapa sigue funcionando. Pasos, compilación y pruebas en `docs/EASTER_EGG.md`.
 
-| Paso | Elemento | Tipo de Entidad | `targetname` | Propiedades | Detalles |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | Cristales de Éter Oscuro | `script_model` | `aether_crystal` | Ver sección 2 | Se completa con el flag `crystals_destroyed` (al romper el último cristal). Nada nuevo que colocar. |
-| **2** | Interruptor de electricidad | Prefab `power_switch` | *(del prefab)* | — | Se completa con el flag `power_on`. Nada nuevo que colocar. |
-| **3** | Baliza 1 | `trigger_use` | `eegg_beacon` | `script_int` = `1` | **Nueva.** Hay que activarlas en orden 1 → 2 → 3; fuera de orden suena "sin dinero" y no pasa nada. Coloca un modelo (antena/baliza) junto a cada trigger. |
-| **3** | Baliza 2 | `trigger_use` | `eegg_beacon` | `script_int` = `2` | **Nueva.** |
-| **3** | Baliza 3 | `trigger_use` | `eegg_beacon` | `script_int` = `3` | **Nueva.** Si falta alguna (o su `script_int`), el Easter Egg se detiene en este paso. |
-| **4** | Área del helicóptero | `trigger_use` + (opcional) `trigger_multiple` | `heli_exfil_trigger` / `heli_exfil_zone` | Ver sección 5 | Reutiliza el área de la extracción. Empieza en la **siguiente** ronda: al terminarla debe haber ≥1 jugador vivo (no caído) en el área; si no, se repite. Sin `heli_exfil_trigger`, el Easter Egg se detiene. |
-| **Recompensa** | Punto de power-up *(opcional)* | `script_struct` | `eegg_reward_drop` | — | Al completar el Easter Egg (`_zm_montecalo_eegg_reward.gsc`) suelta aquí un power-up `free_perk` (o `full_ammo` si no está registrado). Si no existe, solo se hace log. Colócalo en un sitio accesible y con nav mesh, p. ej. junto al helicóptero. |
+**Todo lo coloca `tools/fase3/gen_eegg_gran_premio.py`** (capa `000_Global/15_Easter_Egg`, posiciones en `eegg_gran_premio_config.json`). No hay que poner nada a mano.
 
-**Flags:** `eegg_step_1_done` … `eegg_step_4_done`, `eegg_complete`. **Notifies:** `montecalo_eegg_beacon_activated`, `montecalo_eegg_beacons_done`, `montecalo_eegg_complete`. **Recompensa** (`_zm_montecalo_eegg_reward.gsc`, vía `level.montecalo_eegg_reward_func`): a cada jugador válido +5000 puntos, munición máxima y todas las perks registradas que no tenga (Perkaholic).
+| Paso | Elemento | Tipo de Entidad | `targetname` | Detalles |
+| :--- | :--- | :--- | :--- | :--- |
+| **1 y 4** | 3 semáforos: zona de disparo | `trigger_damage` | `eegg_gp_light` | `script_int` `1..3` (1 Recta, 2 puente, 3 Curva Sur), `spawnflags 0` |
+| **1 y 4** | 3 semáforos: modelo | `script_model` `mc_prop_semaforo_off` | `eegg_gp_light_model` | Mismo `script_int`. El script cambia el modelo a `_red` y `_green` (los 3 van en el `.zone`). |
+| **2** | Terminal de Desafíos | `trigger_use` | `montecalo_trial_terminal` | El de la sección de Desafíos. 3 Desafíos distintos. |
+| **3** | Trampa de la chicane | `trigger_multiple` | `chicane_trap_damage` | Ver sección 4. 15 bajas en total. No cambiar el `targetname`: así se reconocen las bajas. |
+| **5** | Luna de Sangre + El Piloto reforzado | — | — | Usa los puntos de aparición de El Piloto (sección 9). |
+| **Recompensa** | Silueta de tiza | `misc_model` `mc_prop_wallbuy_thundergun` | — | Pared este de los aseos, visible desde la ronda 1. |
+| **Recompensa** | Sitio de la Thundergun | `script_struct` | `eegg_gp_thundergun` | `angles` = hacia donde apunta el cañón. El arma y el trigger de compra los crea el script. |
+| **Recompensa** | Fluorescente de los aseos | `script_struct` | `eegg_gp_tube` | Chispas y zumbido. |
+| **Recompensa** | Punto de power-up *(opcional, sin colocar)* | `script_struct` | `eegg_reward_drop` | Suelta un `free_perk` (o `full_ammo`). |
+
+**Notifies:** `montecalo_eegg_light_hit`, `montecalo_eegg_trap_kill`, `montecalo_eegg_complete`. **Sonidos:** `mc_eegg_light_red`, `mc_eegg_light_green`, `mc_eegg_tube` (`tools/sonido/gen_eegg_sounds.py`).
 
 ---
 
@@ -368,7 +372,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
 - `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
-- `eegg_step_1_done` … `eegg_step_4_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
+- `eegg_step_1_done` … `eegg_step_5_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
 - `trial_active` / `trial_cooldown` / `trial_reward_ready`: estado de los Desafíos del Circuito (`_zm_montecalo_trials.gsc`).
 - `craft_sentry_built` / `craft_overdrive_built` / `sentry_active`: Taller de Boxes (`_zm_montecalo_craftables.gsc`, `_sentry.gsc`, `_overdrive.gsc`).
 - `music_ee_activated` / `lore_all_heard`: secretos de exploración (`_zm_montecalo_secrets.gsc`).

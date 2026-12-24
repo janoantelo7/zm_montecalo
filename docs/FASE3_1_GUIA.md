@@ -17,7 +17,7 @@ Todo va en la capa nueva `000_Global/09_Fase3_Mecanicas`, así se puede ocultar 
 **Número de cristales: 3** (decidido por Álvaro el 13-dic).
 
 Cómo funciona en partida:
-1. Al romper los 3 cristales se activa `crystals_destroyed` (Paso 1 del Easter Egg). El último cristal siempre suelta Max Ammo.
+1. Al romper los 3 cristales se activa `crystals_destroyed`. El último cristal siempre suelta Max Ammo.
 2. Cuando hay electricidad (`power_on`), el foco empieza a barrer 90° de arco a izquierda y derecha de donde mira.
 3. Con `power_on`, la compuerta del Pack-a-Punch se hunde 136 u. en el suelo en 2,5 s y los zombis ya pueden pasar (no requiere romper los cristales).
 

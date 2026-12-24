@@ -117,12 +117,15 @@ function main()
 	// Recompensa del Easter Egg: registra el gancho antes de lanzar el Easter Egg
 	zm_montecalo_eegg_reward::init();
 
-	// Easter Egg: despues de los modulos cuyos flags usa (crystals_destroyed, exfil)
+	// Easter Egg: despues de los modulos que usa (Desafios, trampa, rondas y El Piloto)
 	zm_montecalo_eegg::init();
 }
 
 function custom_add_weapons()
 {
 	zm_weapons::load_weapon_spec_from_table("gamedata/weapons/zm/zm_levelcommon_weapons.csv", 1);
+
+	// La Thundergun es la recompensa del Easter Egg: fuera de la caja misteriosa
+	zm_montecalo_eegg_reward::remove_gun_from_box();
 }
 
