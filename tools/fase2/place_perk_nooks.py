@@ -46,7 +46,7 @@ BACK = 27.0
 PANEL = 4.0
 HALF_IN = 42.0      # media anchura interior (el nicho del Bar tiene 38)
 POST = 6.0
-ROOF_Z = 126.0
+ROOF_Z = 130.0      # el dintel baja hasta 127; colisiones: Speed Cola 124 u., Juggernog 120, Stamin-Up 108
 FLOOR_FRONT = 30.0  # la tarima acaba a ras del frontal de la maquina
 
 WOOD = 'core_wood_dark'
@@ -139,7 +139,7 @@ def build_nook(br, nook, ground):
         br.box(f, a, b, front - POST, front, base, z + ROOF_Z, WOOD)                            # poste
         a, b = sorted((s * (HALF_IN + 2), s * (out - 1)))
         br.box(f, a, b, back, front - POST, base, z + ROOF_Z, WOOD)                             # lateral
-    br.box(f, -out, out, front, front + 2.0, z + ROOF_Z - 8, z + ROOF_Z + 2, RED)               # dintel rojo, como en el Bar
+    br.box(f, -out, out, front, front + 2.0, z + ROOF_Z - 3, z + ROOF_Z + 2, RED)               # dintel rojo, como en el Bar
     br.box(f, -out - 5, out + 5, w - 2.0, front + 10.0, z + ROOF_Z, z + ROOF_Z + 7, ROOF, z1_back=z + ROOF_Z + 2)
 
 
