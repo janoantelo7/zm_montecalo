@@ -234,6 +234,52 @@ $SoundGenerators = @(
             "mc_kart_engine_start.wav",
             "mc_kart_engine_death.wav"
         )
+    },
+    @{
+        Name    = "Ambiente y mecanicas (gen_ambience.py)"
+        Script  = "tools\sonido\gen_ambience.py"
+        Args    = @()
+        Outputs = @(
+            "mc_amb_wind_loop.wav",
+            "mc_amb_fire_loop.wav",
+            "mc_amb_hum_loop.wav",
+            "mc_amb_generator_loop.wav",
+            "mc_trap_elec_loop.wav",
+            "mc_trap_fire_loop.wav",
+            "mc_amb_metal_1.wav",
+            "mc_amb_metal_2.wav",
+            "mc_amb_thunder_1.wav",
+            "mc_amb_thunder_2.wav",
+            "mc_tp_link_start.wav",
+            "mc_tp_link_done.wav",
+            "mc_tp_travel.wav",
+            "mc_crystal_break.wav",
+            "mc_gate_open.wav",
+            "mc_power_on.wav",
+            "mc_trap_start.wav",
+            "mc_trap_ready.wav",
+            "mc_trap_denied.wav",
+            "mc_reward.wav",
+            "mc_craft_build.wav",
+            "mc_nitro.wav",
+            "mc_secret_found.wav",
+            "mc_radio_static.wav",
+            "mc_secret_song.wav"
+        )
+    },
+    @{
+        Name    = "Voces provisionales de megafonia (gen_pa_voices.py)"
+        Script  = "tools\sonido\gen_pa_voices.py"
+        Args    = @()
+        Outputs = @(
+            "mc_pa_power.wav",
+            "mc_pa_teleport.wav",
+            "mc_pa_trap.wav",
+            "mc_pa_kart.wav",
+            "mc_pa_blood_moon.wav",
+            "mc_pa_exfil.wav",
+            "mc_pa_heli.wav"
+        )
     }
 )
 
@@ -442,6 +488,15 @@ function Invoke-SoundPrebuild {
         foreach ($csvFile in (Get-ChildItem -LiteralPath $RepoAliasDir -Filter "*.csv")) {
             Copy-Item -LiteralPath $csvFile.FullName -Destination (Join-Path $Bo3AliasDir $csvFile.Name) -Force
             Write-Ok "Alias copiados: $($csvFile.Name) -> $Bo3AliasDir"
+        }
+    }
+    # 2c. Salas de reverberacion propias -> share\raw\sound\ambients\ (las lee la entrada AMBIENT del .szc)
+    $RepoAmbientDir = Join-Path $RepoRoot "sound\ambients"
+    $Bo3AmbientDir = Join-Path $ModToolsRoot "share\raw\sound\ambients"
+    if (Test-PathSafe $RepoAmbientDir) {
+        foreach ($csvFile in (Get-ChildItem -LiteralPath $RepoAmbientDir -Filter "*.csv")) {
+            Copy-Item -LiteralPath $csvFile.FullName -Destination (Join-Path $Bo3AmbientDir $csvFile.Name) -Force
+            Write-Ok "Ambientes copiados: $($csvFile.Name) -> $Bo3AmbientDir"
         }
     }
     $mapRel = "usermaps\$MapName"

@@ -27,6 +27,7 @@
 #define SENTRY_SCAN_INTERVAL     0.25   // espera entre escaneos sin objetivo
 #define SENTRY_TURN_TIME         0.2    // segundos para girar hacia el objetivo
 #define SENTRY_YAW_OFFSET        0      // corrige el eje del modelo si no mira a +X
+#define SENTRY_USE_PITCH         0      // 0 = solo gira en horizontal (el modelo lleva las patas)
 #define SENTRY_BURST_SHOTS       5
 #define SENTRY_SHOT_INTERVAL     0.1
 #define SENTRY_BURST_PAUSE       0.3
@@ -214,7 +215,12 @@ function private get_aim_point( e_ai )
 function private aim_at( e_gun, v_eye, e_target )
 {
 	v_angles = VectorToAngles( get_aim_point( e_target ) - v_eye );
-	e_gun RotateTo( ( v_angles[0], v_angles[1] + SENTRY_YAW_OFFSET, 0 ), SENTRY_TURN_TIME );
+	n_pitch = 0;
+	if ( SENTRY_USE_PITCH )
+	{
+		n_pitch = v_angles[0];
+	}
+	e_gun RotateTo( ( n_pitch, v_angles[1] + SENTRY_YAW_OFFSET, 0 ), SENTRY_TURN_TIME );
 	wait( SENTRY_TURN_TIME );
 }
 

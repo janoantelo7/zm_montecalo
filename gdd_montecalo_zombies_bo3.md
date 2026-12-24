@@ -115,6 +115,8 @@ Plano: `docs/img/fase2_zonas_final.png`.
 * **Trampas del Mapa:**
   * *Barrera Eléctrica en la Recta:* Al activarse (1000 pts), electrifica un tramo estrecho de la pista entre los neumáticos.
   * *Implementado (Fase 3.2, Issue #16, pendiente de prueba):* la barrera está en la **chicane** (el pasillo en S del Paddock junto a la barrera de plástico, nada más cruzar la puerta 5 desde la Recta). Requiere electricidad, dura 25 s y luego 45 s de enfriamiento. Se compra en dos cajas eléctricas rojas, una en la Recta y otra a la salida norte de la chicane. Mientras está activa parpadean arcos eléctricos. Mata a todo zombi que pase, pero sin dar puntos, y a los jugadores solo les da calambrazos que no los tumban. Posiciones en `docs/FASE3_2_GUIA.md`.
+  * *Barrera de Fuego (24-dic-2026, pendiente de prueba):* segunda trampa en el hueco de la puerta 6, entre la Recta y la Carretera. Mismo precio y tiempos. No afecta al mini-jefe.
+* **Mejoras tomadas de The Giant (24-dic-2026, aprobadas por Álvaro, pendientes de prueba):** se reaparece en la zona del equipo; los zombis rezagados vuelven cerca de los jugadores; el teletransporte limpia de zombis la salida y la llegada; el Taller de Boxes (torreta y Nitro), la canción secreta y las radios ya están colocados; caja misteriosa y arma de pared también en la Carretera, y armas nuevas en el Bar, la Recta y el Paddock. El Easter Egg principal queda fuera de esta tanda.
 * **Desafíos del Circuito (Trials):** terminal de cronometraje (kiosco) en la Recta Principal. 500 pts por reto aleatorio (Tiro limpio, Cuerpo a cuerpo, Control de curva en la curva de la Juggernog, Vuelta rápida). Recompensa en puntos para todo el equipo y un power-up. Sin electricidad. *(Fase 3.2, pendiente de prueba.)*
 * **Enemigos:** Zombis estándar, Perros Infernales (*Hellhounds*) en rondas especiales (con niebla roja/verde intensificada) y un mini-jefe a partir de la ronda 12.
 * **Mini-jefe "El Piloto" (zombi en kart):** *decisión (2026-12-20, Álvaro y Jano), sustituye al Panzer/Mangler.* Un piloto zombi con casco y mono de carreras que te persigue montado en un kart oxidado que echa humo y fuego por el escape.
@@ -133,6 +135,8 @@ Plano: `docs/img/fase2_zonas_final.png`.
 * **Iluminación (Radiant):**
   * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, cristales púrpuras, focos blancos de las torres de vigilancia).
 * **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el zumbido característico de los cristales de Éter Oscuro.
+  * *Implementado (24-dic-2026, pendiente de prueba):* viento, fuego, farolas, generador, crujidos y truenos propios, eco en el Bar, la Cabina y las carpas, y **megafonía del kartódromo** con voces provisionales de Windows, a la espera de voces grabadas.
+* **La electricidad se nota:** 5 de las 11 farolas activas están apagadas hasta dar la corriente. No se añade ninguna luz nueva, como pidió Jano.
 
 ---
 

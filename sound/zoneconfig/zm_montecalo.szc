@@ -33,5 +33,13 @@
   "mpl_mod"
   ]
 },
+{
+ "Type" : "AMBIENT",
+ "Name" : "zm_montecalo_ambient",
+ "Filename" : "zm_montecalo_ambient.csv",
+ "Specs" : [
+  "mpl_mod"
+  ]
+},
 ]
 }

@@ -87,17 +87,20 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)
+## 4. Trampas: Barrera Eléctrica de la Chicane y Barrera de Fuego (`_zm_montecalo_traps.gsc`)
 
 > **Fase 3.2 (Issue #16):** todo esto lo coloca `tools/fase3/gen_fase3_2.py` en la capa `000_Global/10_Fase3_Trampa_Trials`. Guía: `docs/FASE3_2_GUIA.md`.
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
 | :--- | :--- | :--- | :--- |
 | **Botón / Panel de compra** | `trigger_use` | `chicane_trap_trigger` | Se pueden colocar varios (uno a cada lado). Coste: `1000` pts. Requiere `power_on`. El generador pone 2, cada uno junto a una caja eléctrica roja nativa (`misc_model` `p7_electrical_box_tall_red`): **A** en la Recta junto a la puerta 5 y **B** a la salida norte de la chicane. |
+| **Piloto del panel** (24-dic) | `script_struct` | `chicane_trap_light` | Lucecita FX encima de cada panel: verde = lista, roja = sin corriente, activa o enfriándose. No es una entidad `light`. |
 | **Volumen de daño** | `trigger_multiple` (o `info_volume` / `trigger_radius`) | `chicane_trap_damage` | Uno solo. Cubre el pasillo en S del Paddock pegado a la barrera de plástico de la chicane, desde la puerta 5 (≈ `x -676..-60`, `y -1556..-772`). Mata a los zombis que lo tocan durante `25s`; luego `45s` de enfriamiento. Las bajas **no dan puntos ni cuentan para los Desafíos** (como las trampas de Treyarch). A los jugadores dentro les da calambrazos de `15` de vida cada segundo que **nunca los tumban**. |
 | **Arcos eléctricos** (opcional) | `script_model` | `chicane_trap_arc` | Modelos FX nativos sin colisión (`p7_fxp_electric_arc_03` / `_04`). El script los esconde al empezar y los hace parpadear solo mientras la trampa está activa. Sin ellos la trampa funciona igual. |
 
-**Notifies:** `montecalo_chicane_trap_on` (con el jugador que la compró), `montecalo_chicane_trap_off`. Sin trigger o sin volumen, la trampa no existe (log `[Traps]` en modo desarrollador).
+**Barrera de Fuego (24-dic, `place_giant_f5.py`):** misma trampa con el prefijo `road_trap` en el hueco de la **puerta 6** (Recta ↔ Carretera): `road_trap_trigger` ×2 (uno a cada lado, con caja roja), `road_trap_damage`, 4 `road_trap_fx` (llamas) y 2 `road_trap_light`. Pide electricidad **y** haber comprado la puerta 6. Al mini-jefe del kart no le afecta.
+
+**Notifies:** `montecalo_trap_on` (id de la trampa, jugador que la compró) y `montecalo_trap_off` (id). Sin trigger o sin volumen, la trampa no existe (log `[Traps]` en modo desarrollador).
 
 ---
 
@@ -178,17 +181,16 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 | Exploder (`script_exploder` / nombre) | Cuándo se dispara | Notas |
 | :--- | :--- | :--- |
 | `fx_montecalo_blood_moon` | Servidor, durante rondas de perros | Niebla/humo rojo-verde (ya existente). |
-| `fx_montecalo_lightning` | Cliente: relámpagos aleatorios (3-8 s en Luna de Sangre, 18-40 s normal) | Flash de luz + destello verde/púrpura en el horizonte. |
-| `fx_montecalo_crystal_break_<id>` | Al romper el cristal con `script_count` = `<id>` | Un exploder por cristal (p. ej. `_1`, `_2`, `_3`), en su posición. |
-| `fx_montecalo_trap_active` | Mientras la trampa eléctrica está activa (25 s) | Chispas/arcos en la chicane. Se detiene al terminar. |
+| ~~`fx_montecalo_lightning`~~ | — | **Ya no se usa (24-dic):** el relámpago cambia el cielo por script (`zm_factory_lightning_ukko`) y suena `mc_amb_thunder`. |
+| ~~`fx_montecalo_crystal_break_<id>`~~, ~~`fx_montecalo_trap_active`~~ | — | **Ya no se usan (24-dic):** esos FX los lanza el script en la posición del cristal o de la trampa. |
 | `fx_montecalo_exfil_flares` *(no crear, ver §5b)* | Durante el aguante y el embarque de la extracción | Bengalas en las 4 esquinas de la zona de aterrizaje (`light/fx_light_flashing_red_factory_zmb`). Se detiene si falla. |
 | `fx_montecalo_exfil_landing` *(no crear, ver §5b)* | Cuando el helicóptero de rescate se posa (estado 3) | Polvo del rotor en el centro del aterrizaje (`dirt/fx_dust_swirl_debris_500`). Se detiene al despegar o fallar. |
 
 **Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
 
-**Banco de niebla:** definir un **segundo banco de niebla (banco 2)** en la configuración de niebla del mapa (rojiza, densa). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
+**Banco de niebla (hecho el 24-dic, falta verlo en partida):** `place_giant_f5.py` coloca un `volume_worldfog` (banco 1 `zm_factory_afog`, banco 2 `zm_factory_dogs_afog`) y un `volume_litfog` (`zm_factory_volumetric` / `zm_factory_dogs_volumetric`). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
 
-**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado). Mantener idénticos en `.gsc` y `.csc`.
+**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado), `montecalo_power` (1 bit: electricidad dada). Mantener idénticos en `.gsc` y `.csc`.
 
 ## 9. Mini-jefe "El Piloto" (zombi en kart, `_zm_montecalo_kart_boss.gsc`)
 
@@ -223,7 +225,9 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Dentro de la carpa este, contra la lona sur (`739.6, -1164.9`, 2026-12-24). |
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
-| **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
+| **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone`, `carretera_heli_zone` | Igual que la inicial, `chest_curva`, `chest_recta` y `chest_carretera` | ✅ (`chest_carretera` desde el 24-dic) |
+| **Armas de pared nuevas** (24-dic) | Bar, Recta, Paddock, Carretera | `spawnable_weapon_frag_grenade`, `_smg_fastfire`, `_ar_cqb`, `_ar_marksman` | ✅ `place_giant_f5.py`, pendiente de prueba |
+| **Reaparición por zona** (24-dic) | Las 5 zonas | `player_respawn_point` con `script_noteworthy` = zona, y 4 structs `<zona>_respawns` | ✅ `place_giant_f5.py`. El de `start_zone` tenía `start_room`, que no es ninguna zona. |
 | **Pack-a-Punch** | `pap_cabin_zone` | Prefab de PaP | ✅ Encima del Bar (`2082.71, -983.36, 374`, `yaw 348.16`) dentro de la Cabina de Dirección de Carrera (`tools/pap_cabin/gen_pap_cabin.py`), accesible por teletransporte de doble enlace tras `power_on`. |
 | **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
 
@@ -306,6 +310,8 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 
 > **Modelo de la pieza:** si el struct tiene la clave `model` (p. ej. `p7_zm_..._part`), se usa ese modelo; si no, un placeholder (`p7_zm_power_up_carpenter`). Un modelo custom tiene que estar en la zone (`xmodel,<nombre>`). El trigger de recogida (radio 48, alto 64) lo crea el script: coloca el struct a la altura del suelo o de la mesa donde debe verse la pieza.
 
+> **Colocado (24-dic):** `tools/entorno/place_giant_f5.py` pone las 2 mesas y la torreta en el Paddock y 3 sitios por pieza (Bar, Recta, Curva Sur y Paddock; ninguno en la Carretera). `script_int` del struct = tamaño del modelo en %. Los modelos están en la zone.
+
 **Mesas y torreta:**
 
 | Elemento | Tipo de Entidad | `targetname` | Detalles |
@@ -331,7 +337,9 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 
 Solo suena una radio a la vez; se pueden volver a escuchar. Cada cinta nueva muestra "Cinta de Lore X/N descubierta" (N = radios válidas colocadas). Con todas: flag `lore_all_heard`. Una radio sin `script_int`, duplicada o sin texto en `build_lore_tapes()` se ignora con log.
 
-**Audio pendiente** (alias custom, opcionales): `MUSIC_EE_ALIAS` (canción; hasta definirlo suena un sonido nativo) y `RADIO_STATIC_SOUND` (estática; vacío = silencio), ambos `#define` al inicio del script.
+> **Colocado (24-dic, `place_giant_f5.py`):** 3 ositos (Bar, Curva Sur y Recta) y las 4 radios (Bar, Recta, Paddock y junto al helicóptero).
+
+**Audio:** `mc_secret_song` es una caja de música **provisional** hecha por script, y `mc_radio_static` la estática. Para poner una canción de verdad (con derechos), basta con sustituir el WAV en `sound_assets\zm_montecalo\` y quitarlo de `gen_ambience.py`.
 
 ---
 
@@ -358,6 +366,42 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
 | **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
 | **Atmósfera viva estilo *The Giant*** (x33 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
+
+---
+
+## 14c. Mejoras inspiradas en *The Giant* (24-dic, **sin probar en partida**)
+
+**No hay que colocar nada a mano en Radiant.** `tools/entorno/place_giant_f5.py` lo pone todo en la capa `000_Global/15_Mejoras_Giant` y `tools/fase2/gen_lighting.py` cambia las farolas. No se añade ninguna luz.
+
+| Elemento | Entidad / `targetname` | Qué hace |
+| :--- | :--- | :--- |
+| **Farolas con la electricidad** (5 de las 11 que ya había: `oeste_nw`, `norte_02`, `sur_sw`, `carretera_nw`, `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
+| **Haces visibles** (5 farolas) | clave `volumetric 1` (`"volumetric": true` en el config) | Haz de luz dentro de la niebla iluminada. |
+| **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, Luna de Sangre y extracción (`_zm_montecalo_pa.gsc`). |
+| **Sonido ambiente** (13) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas, generador y crujidos de metal. |
+| **Reverberación** (Bar, Cabina PaP y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_cabin`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
+| **Exposición interior** (Bar y Cabina) | `volume_exposure` | Ajusta el brillo al entrar. Si el Bar queda peor que antes, borrar estos 2 volúmenes en el generador. |
+| **Zombis rezagados** | Solo script (`_zm_montecalo_cleanup.gsc`) | Los que quedan muy lejos o en zonas sin jugadores reaparecen cerca. |
+
+**Para probarlo**, con la prueba del kart terminada y esta rama puesta en la carpeta del mapa:
+1. Cerrar Radiant.
+2. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -CompileMap` (copia el `.map` del repo a la raíz de BO3 y lo compila; no hay GDT ni modelos nuevos).
+3. Hornear la luz con `-ledSilent +low +localprobes` (pulsar **No** al guardar): sin esto no cambian ni las farolas ni la niebla iluminada.
+4. `tools\build_and_deploy.ps1 -Link -Deploy` (genera solo los sonidos nuevos).
+
+**Qué mirar en partida:**
+- [ ] Al morir y volver, se reaparece en la zona de los compañeros y no siempre en el Bar.
+- [ ] Antes de dar la luz, las 5 farolas están apagadas; al darla se encienden y suena el arranque. Se ve lo suficiente para llegar al interruptor.
+- [ ] La niebla no tapa la pista, y en Luna de Sangre se vuelve roja y al acabar vuelve a la normal.
+- [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
+- [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse. La de la chicane sigue igual.
+- [ ] Las piezas se recogen, las mesas construyen y la torreta gira y dispara hacia delante (si no, `SENTRY_YAW_OFFSET`).
+- [ ] La caja de la Carretera y las 4 armas nuevas se compran y miran hacia fuera de la pared.
+- [ ] Ningún mueble nuevo atasca a los zombis (mesas, torreta y generador en el Paddock).
+- [ ] La megafonía se entiende y no molesta; el viento no tapa a los zombis.
+- [ ] El teletransporte limpia de zombis la llegada y no se pierden rondas por zombis rezagados.
+
+**Aplazado:** más ventanas de zombis (hay que recortar la valla de madera y su barrera azul recién hechas), convertir el decorado en prefabs y optimizar por FPS (hace falta medir en partida).
 
 ---
 

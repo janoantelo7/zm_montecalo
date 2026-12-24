@@ -1,0 +1,4 @@
+Name,Loadspec,DefaultRoom,Reverb,ReverbDryLevel,ReverbWetLevel,EntityContextType0,EntityContextValue0,EntityContextType1,EntityContextValue1,EntityContextType2,EntityContextValue2,GlobalContextType,GlobalContextValue,Loop,Duck
+mc_room_bar,mpl_mod,no,global_smallroom,1,0.55,ringoff_plr,indoor,water,over,,,ringoff_plr,indoor,,
+mc_room_cabin,mpl_mod,no,global_smallroom,1,0.7,ringoff_plr,indoor,water,over,,,ringoff_plr,indoor,,
+mc_room_tent,mpl_mod,no,global_partialroom,1,0.5,ringoff_plr,outdoor,water,over,,,ringoff_plr,outdoor,,

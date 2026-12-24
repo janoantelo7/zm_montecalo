@@ -29,8 +29,8 @@
 // Uso: llamar a zm_montecalo_perks::init() DESPUES de zm_usermap::main().
 //*****************************************************************************
 
-// 1 = muestra avisos en pantalla al empezar la partida. Poner 0 al publicar.
-#define montecalo_PERK_CHECK 1
+// 1 = muestra avisos en pantalla al empezar la partida (solo para depurar)
+#define montecalo_PERK_CHECK 0
 
 function init()
 {

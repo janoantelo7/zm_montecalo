@@ -8,6 +8,9 @@
 
 #insert scripts\shared\shared.gsh;
 
+#precache( "fx", "electric/fx_elec_sparks_burst_xlg_os" );
+#precache( "fx", "dlc0/factory/fx_teleporter_elec_strike_sparks_os" );
+
 #namespace zm_montecalo_crystals;
 
 #define CRYSTAL_DEFAULT_HP        100
@@ -20,8 +23,9 @@
 //*****************************************************************************
 // CRYSTALS - Cristales de Eter Oscuro destructibles
 //
-// Radiant: script_int = vida (def. 100), script_count = id 1..63 para el FX
-// de rotura (exploder "fx_montecalo_crystal_break_<id>").
+// Radiant: script_int = vida (def. 100), script_count = id 1..63 para el
+// temblor en el cliente. El FX de rotura lo lanza este script: no hacen falta
+// exploders en Radiant.
 //*****************************************************************************
 
 function init()
@@ -30,6 +34,9 @@ function init()
 	{
 		level flag::init( "crystals_destroyed" );
 	}
+
+	level._effect[ "mc_crystal_burst" ]  = "electric/fx_elec_sparks_burst_xlg_os";
+	level._effect[ "mc_crystal_strike" ] = "dlc0/factory/fx_teleporter_elec_strike_sparks_os";
 
 	level.montecalo_crystals_total = 0;
 	level.montecalo_crystals_remaining = 0;
@@ -95,7 +102,9 @@ function private crystal_think()
 	n_fx_id = self.montecalo_fx_id;
 	// El sonido va en la posicion y no en la entidad: si se reproduce en self,
 	// el Delete() de la linea siguiente lo corta antes de oirse.
-	PlaySoundAtPosition( "zmb_perks_packa_ready", v_origin );
+	PlaySoundAtPosition( "mc_crystal_break", v_origin );
+	PlayFX( level._effect[ "mc_crystal_burst" ], v_origin + ( 0, 0, 20 ) );
+	PlayFX( level._effect[ "mc_crystal_strike" ], v_origin );
 	self Delete();
 
 	// Contadores ANTES de las recompensas: GSC es cooperativo (un solo hilo a la

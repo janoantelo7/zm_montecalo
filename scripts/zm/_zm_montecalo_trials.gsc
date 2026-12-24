@@ -474,7 +474,7 @@ function private get_reward_points()
 
 function private grant_reward( e_claimer, n_points )
 {
-	e_claimer PlaySound( "zmb_perks_packa_ready" );
+	e_claimer PlaySound( "mc_reward" );
 
 	foreach ( e_player in GetPlayers() )
 	{

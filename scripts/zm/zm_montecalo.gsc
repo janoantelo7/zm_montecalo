@@ -53,6 +53,8 @@
 
 // Modulos custom de Montecalo
 #using scripts\zm\_zm_montecalo_fx;
+#using scripts\zm\_zm_montecalo_cleanup;
+#using scripts\zm\_zm_montecalo_pa;
 #using scripts\zm\_zm_montecalo_zones;
 #using scripts\zm\_zm_montecalo_crystals;
 #using scripts\zm\_zm_montecalo_power;
@@ -83,6 +85,9 @@ function main()
 
 	zm_usermap::main();
 
+	// Al volver a mejorar un arma en el Pack-a-Punch se cambia de accesorio (como en The Giant)
+	zm_pap_util::enable_swap_attachments();
+
 	// Configuracion de Zonas del circuito (despues de zm_usermap::main())
 	level.zones = [];
 	level.zone_manager_init_func = &zm_montecalo_zones::zone_init;
@@ -93,6 +98,7 @@ function main()
 
 	// Inicializacion de modulos gameplay de Montecalo
 	zm_montecalo_rounds::init();
+	zm_montecalo_cleanup::init();      // Recicla los zombis rezagados
 	zm_montecalo_kart_boss::init();    // Mini-jefe "El Piloto" (zombi en kart), tras rounds
 	zm_montecalo_crystals::init();
 	zm_montecalo_power::init();
@@ -113,6 +119,9 @@ function main()
 
 	// HUD del circuito (zona actual, cristales/PaP, Luna de Sangre, desafios y extraccion)
 	zm_montecalo_hud::init();
+
+	// Megafonia: despues de los modulos cuyos avisos anuncia
+	zm_montecalo_pa::init();
 
 	// Recompensa del Easter Egg: registra el gancho antes de lanzar el Easter Egg
 	zm_montecalo_eegg_reward::init();

@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-24 (rama `feat/ambientacion-entorno-giant`: LiDAR RGB + matorral real, barrera azul interior en valla sur, deterioro/plaquetas rotas en Bar y Baño, y ambientación completa en 4 fases inspirada en *The Giant*).
+> **Actualizado:** 2026-12-24 (mejoras de *The Giant* en scripts, sonido y mapa, sin probar en partida).
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15).
@@ -16,10 +16,11 @@
   - **Fase 2 (`place_giant_f2.py`):** 138 props 3D sin estorbar *training* (69 micro-escombros, 14 cristales rotos, 22 madera/palés/sacos, 20 bajantes/conductos/cajas eléctricas/tablón en muros, 5 muebles de taller oxidados en boxes y 8 tramos de alambre de espino `p7_barbed_wire`).
   - **Fase 3 (`place_giant_f3.py`, `_zm_montecalo_fx.gsc`, `.zone`):** 33 FX ambientales (5 goteras con física en huecos del falso techo del Bar/Baño, polvo bajo plafones/focos, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza y humo) + 15 **FXAnim** (10 papeles al viento, 4 cadenas colgando, 1 cable chispeando).
   - **Fase 4 (`place_giant_f4.py`):** +12 `reflection_probe` locales rectangulares (`17` en total: Bar, Baño, Cabina PaP, carpas de Boxes y 7 sectores exteriores), horneadas con `-ledSilent +low +localprobes`.
+  - **Fase 5 (`place_giant_f5.py`, capa `15_Mejoras_Giant`, SIN PROBAR):** reaparición por zona, Taller, secretos, 4 armas de pared, `chest_carretera`, trampa de fuego en la puerta 6, megafonía, sonido, niebla, reverberación y 5 farolas que esperan a la electricidad. **Se ejecuta la última.** Pruebas: `RADIANT_CHECKLIST.md` §14c.
 - **Terreno, charcos, vallas y Fase 2–3 (`01–11`, `03_Barreras`, `04_Charcos_FX`):** 180 Terrain Patches 17×17, carretera NO, valla de madera a 112 u. + 3 barricadas sur integradas, `mc_env_fence_low` con **barrera azul corrugada paralela** en ambos tramos y en el lado interior de la valla sur (`valla_sur_interior`), 5 zonas + `pap_cabin_zone`, 7 puertas, perks en casetas, 17 farolas + 7 focos, karts, Cristales, trampa chicane, Trials, extracción y `.mkv`.
 
 ## Qué falta / siguiente paso
-- **Abrir y fusionar PR** de `feat/ambientacion-entorno-giant` a `main`; limpiar ramas remotas ya mergeadas en `origin`.
+- **Compilar, iluminar, enlazar y probar las mejoras de *The Giant*** (§14c). Aplazado: más ventanas, prefabs y FPS.
 - **Mini-jefe "El Piloto" (Issue #61, asignado a `alvaroantelo96`):** terminar animaciones del zombi en kart (`feature/modelo-piloto-kart`).
 - **Probar en partida completa** las mecánicas de Fase 3, definir pasos finales del Easter Egg y opcionalmente sustituir `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
 
