@@ -331,7 +331,9 @@ def build_terrain(v):
     du = np.roll(P, -1, 1) - np.roll(P, 1, 1)
     dv = np.gradient(P, axis=0)
     N = np.cross(dv, du)
-    N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9)
+    norm = np.linalg.norm(N, axis=-1, keepdims=True)
+    bad = norm[..., 0] < 1e-9
+    N = np.where(bad[..., None], np.array([0.0, 0.0, 1.0]), N / np.maximum(norm, 1e-9))
     N[N[..., 2] < 0] *= -1
     sx, sy, f = v.source(x, y)
     forest = v.real.is_forest(sx, sy)
