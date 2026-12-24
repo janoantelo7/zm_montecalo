@@ -73,6 +73,18 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] No queda ninguna torre de focos, torre de vigilancia, cartel de zona ni flecha de curva, ni clips o luces sueltos donde estaban.
 - [ ] Las 6 lonas quedan pegadas a la valla y se leen desde la pista.
 
+**Vallas altas y entradas de zombis integradas (24-dic):** no hay que colocar nada a mano. Copiar `map_source` y `model_export` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -UpdateGdt -CompileMap`, luz (`-ledSilent`) y `-Link`. En partida:
+- [ ] La valla llega a la misma altura en el norte, el oeste y el sur, y no se puede saltar.
+- [ ] En las 3 entradas de la valla sur los zombis arrancan los tablones, saltan el alféizar y entran a la pista sin quedarse atascados.
+- [ ] Los tablones se reparan desde dentro y el jugador no puede salir por el hueco.
+- [ ] Las lonas 04, 05 y 06 (sur y oeste) quedan a media valla, como las del norte.
+
+**Valla de madera a media altura en el lado norte (24-dic):** no hay que colocar nada a mano; el modelo `mc_env_fence_low` y sus clips ya están en el `.map` (capas `000_Global/03_Barreras` y `01_Colisiones_Clip`). Copiar `map_source` y `model_export` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -UpdateGdt -CompileMap`, luz (`-ledSilent`) y `-Link`. En partida:
+- [ ] La valla separa la recta norte del césped y sigue por detrás de los boxes; ya no hay barreras azules en ese recorrido ni pegadas a la valla del perímetro.
+- [ ] No se puede saltar, y no queda ninguna pared invisible donde estaban las barreras quitadas.
+- [ ] Los zombis la rodean sin quedarse atascados, sobre todo en la unión de la valla corta con la larga y detrás de los boxes.
+- [ ] Se ve y se dispara bien por encima.
+
 ---
 
 ## 4. Trampa Eléctrica de la Chicane (`_zm_montecalo_traps.gsc`)
@@ -204,16 +216,16 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Spawns de jugador** (x8) | `start_zone` | `info_player_start` + `player_respawn_point` + 8 `initial_spawn_points` | ✅ Dentro del Bar (cuadrícula 2×4 en centro libre entre barra y mesas, `z=223`, `gen_bar_interior.py`). |
 | **Arma de pared inicial** (escopeta) | `start_zone` | Prefab de wallbuy | ✅ Pared sur del Bar, por fuera. |
 | **Quick Revive** | `start_zone` | Prefab de perk `vending_revive` | ✅ Nicho de pared norte **dentro del Bar** (`2067.2, -818.7, 222`, `yaw 348.16`, 2026-12-18). |
-| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Muro del fondo sur de la curva (reubicada 2026-12-16). |
+| **Juggernog** | `curva_sur_zone` | Prefab de perk `vending_jugg` | ✅ Caseta contra la valla oeste (`-2028.1, -1629.7`, 2026-12-24). |
 | **Wallbuys de subfusil / fusil de asalto** | `curva_sur_zone` | `spawnable_weapon_smg_standard` / `spawnable_weapon_ar_standard` | ✅ Pegados a barreras. |
-| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Muro interior de la recta, lado Paddock (reubicada 2026-12-16). |
-| **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Muro norte de la recta, lado oeste (reubicada 2026-12-16). |
-| **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Muro sur del Paddock, al oeste del PaP (reubicada 2026-12-16). |
+| **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Caseta contra la valla norte, junto a la puerta 6 (`131.6, -366.2`, 2026-12-24). |
+| **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Caseta contra la valla norte, lado oeste (`-1173.8, -203.1`, 2026-12-24). |
+| **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Dentro de la carpa este, contra la lona sur (`739.6, -1164.9`, 2026-12-24). |
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone` | Igual que la inicial, `chest_curva` y `chest_recta` | ✅ |
 | **Pack-a-Punch** | `pap_cabin_zone` | Prefab de PaP | ✅ Encima del Bar (`2082.71, -983.36, 374`, `yaw 348.16`) dentro de la Cabina de Dirección de Carrera (`tools/pap_cabin/gen_pap_cabin.py`), accesible por teletransporte de doble enlace tras `power_on`. |
-| **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). |
+| **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
 
 ---
 
@@ -227,7 +239,31 @@ No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve
 | **Pianos azul y blanco** | `000_Global/01_Pianos`, `mc_graybox_kerbs` (`tools/entorno/place_kerbs.py`, `origin 0 0 3.5`) | Nada extra: sin colisión, no afecta al NavMesh. **Re-ejecutar `place_kerbs.py` tras regenerar `01_Suelo_Jugable`.** | Se ven por encima del asfalto y el césped en todo el trazado, sin parpadeo (*z-fighting*). |
 | **Cartel "Karting MonteCalo - Vimianzo, A Coruña"** | `000_Global/02_Edificios`, `mc_bldg_cartel_cordon` (lona añadida con `tools/entorno/fix_cartel_cordon.py`) | Copiar `model_export/zm_montecalo/02_edificios/mc_bldg_cartel_cordon.XMODEL_BIN` del repo a `<BO3>\model_export\zm_montecalo\02_edificios\` (material `mc_mat_cartel_cordon`). | La lona se ve por las dos caras, no solo el marco y los postes. |
 
+## 10c. Fondo real del LiDAR (`000_Global/14_Fondo_Real`, 24-dic)
+
+Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no hay que colocar nada a mano.
+
+**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif` (lo hace el script si falta), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo) y **enlazar**.
+
+| Qué comprobar | Dónde mirar |
+| :--- | :--- |
+| Monte con bosque detrás de la carretera de la Zona 5 | Desde el puente y la Recta, hacia el norte del mapa |
+| Carretera nacional, valle y colinas | Desde el puente y la terraza del Bar, hacia el sur del mapa |
+| Sin rendijas donde acaba el suelo jugable | Zona 5 y vallas sur y oeste |
+| El helicóptero de rescate no atraviesa árboles | Extracción completa |
+| FPS y tiempo de compilación | Comparar con `main` desde el puente |
+| La luz del circuito no cambia | Curva sur y paddock |
+
 ---
+
+### Boxes viejos (carpas del Paddock, 24-dic-2026)
+
+No hay que colocar nada a mano: `mc_bldg_box_west`, `mc_bldg_box_east` y `mc_env_box_crates` ya están en el `.map`. Para verlos en cada PC:
+
+1. Copiar esos 3 `.XMODEL_BIN` de `model_export/zm_montecalo/02_edificios/` del repo a `<BO3>\model_export\zm_montecalo\02_edificios\`, y el `.map` a `<BO3>\map_source\zm\`.
+2. Generar las texturas: `& $py tools\entorno\gen_paddock_tents.py --only-textures`.
+3. `gdtdb /update`, compilar el mapa (BSP + NavMesh), iluminar y linkear.
+4. Probar en partida: rotos y costuras se ven por las dos caras, no se ve la trasera del interruptor, los zombis cruzan las carpas de oeste a este y no se atascan en las cajas, y el teletransporte se usa sin estorbos.
 
 ## 11. Desafíos del Circuito / Trials (`_zm_montecalo_trials.gsc`)
 
@@ -319,6 +355,8 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Bruma baja rasante** (x16, generado por `gen_road_puddles_fx.py`, capa `04_Charcos_FX`) | `script_struct` | `montecalo_ambient_fx` | `"ground_fog_slow"`, `"ground_fog_wind"` o `"ground_fog_factory"` | Reproduce `fog/fx_fog_ground_flat_rolling_slow_sm`, `fog/fx_fog_ground_light_wind_150x150` o `dlc0/factory/fx_fog_ground_light_md_factory` en curvas, quitamiedos, Bar, carpas y carretera exterior. |
 | **Motas y polillas en farolas/Bar** (x13 + x3, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"light_motes"` o `"light_moths"` | Reproduce `dlc0/factory/fx_dust_motes_150x150_factory` bajo las 11 farolas activas y fachada sur del Bar, y `animals/fx_moth_light_source_white` en 3 farolas clave. |
 | **Bengala roja en escapatoria Z1** (x2, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"flare_embers"` y `"flare_smoke"` | Reproduce `fire/fx_fire_embers_rubble_10x10` y `smoke/fx_smk_line_25_black` en la punta de la bengala junto a las cajas de armas y su luz `runoff_flare_red_light`. |
+| **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
+| **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
 
 ---
 

@@ -192,15 +192,28 @@ $TextureGenerators = @(
         )
     },
     @{
-        Name    = "Carpas pagoda Paddock (gen_paddock_tents.py)"
+        Name    = "Boxes viejos del Paddock (gen_paddock_tents.py)"
         Script  = "tools\entorno\gen_paddock_tents.py"
         Args    = @("--only-textures")
         Outputs = @(
-            "mc_img_tent_roof_c.tif",
-            "mc_img_tent_wall_c.tif",
-            "mc_img_tent_wall_torn_c.tif",
-            "mc_img_tent_valance_c.tif",
-            "mc_img_tent_frame_c.tif"
+            "mc_img_box_roof_c.tif",
+            "mc_img_box_roof_n.tif",
+            "mc_img_box_wall_n_c.tif",
+            "mc_img_box_wall_n_n.tif",
+            "mc_img_box_wall_s_c.tif",
+            "mc_img_box_wall_s_n.tif",
+            "mc_img_box_valance_c.tif",
+            "mc_img_box_valance_n.tif",
+            "mc_img_box_frame_c.tif",
+            "mc_img_box_frame_n.tif"
+        )
+    },
+    @{
+        Name    = "Arboles del fondo real (gen_vista.py)"
+        Script  = "tools\entorno\gen_vista.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_vista_trees_c.tif"
         )
     }
 )
