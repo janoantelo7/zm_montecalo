@@ -59,3 +59,8 @@ __pycache__/
 .idea/
 # Bancos de sonido generados por snd_convert.exe (-Link)
 sound/zone/
+
+# Mini-jefe El Piloto: cada PC genera modelos y animaciones con tools/blender/gen_kart_boss.py
+# (malla de zombi de las Mod Tools; las UV del kart dependen de la version de Blender)
+model_export/zm_montecalo/06_mini_jefe/
+xanim_export/

@@ -17,8 +17,8 @@ La chicane es el pasillo en S del Paddock que va pegado a la barrera de plástic
 | Qué | Dónde | Entidad |
 | :--- | :--- | :--- |
 | Volumen de daño | Pasillo de la chicane, desde la puerta 5 (≈ `x -676..-60`, `y -1556..-772`, unos 130 m²) | `trigger_multiple` `chicane_trap_damage`, 32 cajas de 32 u. que siguen el pasillo, de suelo−16 a suelo+128 |
-| Panel A | Recta, junto a la puerta 5 (≈ `-764, -1276`) | caja eléctrica roja `p7_electrical_box_tall_red` (`misc_model`) + `trigger_use` `chicane_trap_trigger` |
-| Panel B | Salida norte de la chicane, en la horquilla del Paddock (≈ `-460, -668`) | ídem |
+| Panel A | Recta, junto a la puerta 5 (≈ `-756, -1276`) | caja eléctrica roja `p7_electrical_box_tall_red` (`misc_model`) + `trigger_use` `chicane_trap_trigger` |
+| Panel B | Salida norte de la chicane, en la horquilla del Paddock (≈ `-420, -660`) | ídem |
 | 6 arcos eléctricos | Repartidos por el pasillo, a 40 u. del suelo | `script_model` `chicane_trap_arc` (`p7_fxp_electric_arc_03` / `_04`, sin colisión) |
 
 Cómo funciona en partida:
@@ -33,7 +33,7 @@ Cómo funciona en partida:
 
 | Qué | Dónde | Entidad |
 | :--- | :--- | :--- |
-| Terminal de cronometraje | Recta Principal, pegado a la barrera central (≈ `-412, -476`) | kiosco `p7_cai_sign_inteactive_kiosk` (`misc_model`) + `trigger_use` `montecalo_trial_terminal` |
+| Terminal de cronometraje | Recta Principal, pegado a la barrera central (≈ `-404, -476`) | kiosco `p7_cai_sign_inteactive_kiosk` (`misc_model`) + `trigger_use` `montecalo_trial_terminal` |
 | Zona del reto "Control de curva" | La curva de la Juggernog (Curva Sur oeste), radio 300 u. alrededor de `-1700, -1650` | `trigger_multiple` `montecalo_trial_zone` con `script_string` = `la curva de la Juggernog` |
 
 He puesto el terminal en la Recta porque en el GDD la Recta es la zona de boxes, y se abre pronto (puerta 2, 750 pts). Así los Desafíos sirven para ganar puntos desde las primeras rondas. El Paddock ya tiene PaP, interruptor, caja y Double Tap.
@@ -48,7 +48,7 @@ Todas las posiciones son una propuesta. Para moverlas, cambia `target` (o `termi
   - Arcos eléctricos `chicane_trap_arc`: se esconden al cargar y parpadean solo mientras la trampa está activa.
   - Las bajas ya no se atribuyen al jugador que compró la trampa (antes le daban puntos de baja y contaban para los Desafíos, lo que permitía farmear).
   - Calambrazo a los jugadores dentro (15 de vida por segundo, nunca los tumba). Se desactiva poniendo `TRAP_PLAYER_DAMAGE` a `0`.
-  - Avisa en el log de desarrollador si falta alguna entidad, y lanza los notifies `montecalo_chicane_trap_on` / `_off`.
+  - Avisa en el log de desarrollador si falta alguna entidad, y lanza los notifies `montecalo_trap_on` (id, jugador) / `montecalo_trap_off` (id).
 - **`_zm_montecalo_trials.gsc`**: el reto "Control de curva" dice dónde hay que hacer las bajas, usando el `script_string` de la zona ("15 bajas desde la curva de la Juggernog en 60s"). Antes decía "la zona marcada", pero no había nada que la marcara.
 
 Sin ternarios y con los `PrintLn` dentro de `/# #/`, como pide `AGENTS.md`.

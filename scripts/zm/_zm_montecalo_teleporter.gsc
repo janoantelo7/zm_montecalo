@@ -1,4 +1,5 @@
 #using scripts\codescripts\struct;
+#using scripts\shared\ai\zombie_utility;
 #using scripts\shared\array_shared;
 #using scripts\shared\flag_shared;
 #using scripts\shared\hud_util_shared;
@@ -36,6 +37,8 @@
 #define TP_CABIN_STAY_SEC       35
 #define TP_COOLDOWN_SEC         45
 #define TP_GROUP_RADIUS         125
+#define TP_NUKE_RADIUS          300     // zombis que mueren al salir y al volver (como The Giant)
+#define TP_NUKE_MAX             20
 #define TP_LOG_PREFIX           "[TELEPORTER] "
 
 function init()
@@ -228,7 +231,7 @@ function private watch_main_trigger( e_main )
 		{
 			if ( isdefined( level.montecalo_tp_main_fx ) )
 			{
-				PlaySoundAtPosition( "zmb_perks_packa_upgrade", level.montecalo_tp_main_fx.origin );
+				PlaySoundAtPosition( "mc_tp_link_start", level.montecalo_tp_main_fx.origin );
 				PlayFX( level._effect[ "mc_tp_strike" ], level.montecalo_tp_main_fx.origin );
 			}
 			set_tp_state( "linking" );
@@ -266,12 +269,12 @@ function private watch_link_trigger( e_link )
 			level notify( "montecalo_tp_linked" );
 			if ( isdefined( level.montecalo_tp_link_fx ) )
 			{
-				PlaySoundAtPosition( "zmb_perks_packa_ready", level.montecalo_tp_link_fx.origin );
+				PlaySoundAtPosition( "mc_tp_link_done", level.montecalo_tp_link_fx.origin );
 				PlayFX( level._effect[ "mc_tp_strike" ], level.montecalo_tp_link_fx.origin );
 			}
 			if ( isdefined( level.montecalo_tp_main_fx ) )
 			{
-				PlaySoundAtPosition( "zmb_perks_packa_ready", level.montecalo_tp_main_fx.origin );
+				PlaySoundAtPosition( "mc_tp_link_done", level.montecalo_tp_main_fx.origin );
 			}
 			set_tp_state( "ready" );
 			IPrintLnBold( "Teletransportador enlazado! Usa el pad de la carpa oeste" );
@@ -320,7 +323,7 @@ function private execute_teleport_to_cabin( e_activator )
 		v_pad = level.montecalo_tp_main_fx.origin;
 	}
 
-	PlaySoundAtPosition( "zmb_perks_packa_upgrade", v_pad );
+	PlaySoundAtPosition( "mc_tp_travel", v_pad );
 	PlayFX( level._effect[ "mc_tp_beam" ], v_pad );
 	PlayFX( level._effect[ "mc_tp_strike" ], v_pad );
 
@@ -343,6 +346,8 @@ function private execute_teleport_to_cabin( e_activator )
 		e_p thread do_screen_flash( ( 0.72, 0.94, 1.0 ) );
 		Earthquake( 0.30, 0.55, e_p.origin, 220 );
 	}
+
+	level thread teleport_nuke( v_pad );
 
 	wait( 0.35 );
 
@@ -368,7 +373,7 @@ function private execute_teleport_to_cabin( e_activator )
 
 	if ( isdefined( level.montecalo_tp_cabin_fx ) )
 	{
-		PlaySoundAtPosition( "zmb_perks_packa_ready", level.montecalo_tp_cabin_fx.origin );
+		PlaySoundAtPosition( "mc_tp_travel", level.montecalo_tp_cabin_fx.origin );
 		PlayFX( level._effect[ "mc_tp_beam" ], level.montecalo_tp_cabin_fx.origin );
 	}
 
@@ -408,10 +413,16 @@ function private execute_teleport_to_cabin( e_activator )
 		}
 	}
 
+	// Limpiar el receptor antes de que lleguen los jugadores
+	if ( isdefined( level.montecalo_tp_link_fx ) )
+	{
+		level thread teleport_nuke( level.montecalo_tp_link_fx.origin );
+	}
+
 	// Regresar todos los jugadores de la cabina al pad del Bar
 	if ( isdefined( level.montecalo_tp_cabin_fx ) )
 	{
-		PlaySoundAtPosition( "zmb_perks_packa_upgrade", level.montecalo_tp_cabin_fx.origin );
+		PlaySoundAtPosition( "mc_tp_travel", level.montecalo_tp_cabin_fx.origin );
 		PlayFX( level._effect[ "mc_tp_strike" ], level.montecalo_tp_cabin_fx.origin );
 	}
 
@@ -443,7 +454,7 @@ function private execute_teleport_to_cabin( e_activator )
 
 	if ( isdefined( level.montecalo_tp_link_fx ) )
 	{
-		PlaySoundAtPosition( "zmb_perks_packa_ready", level.montecalo_tp_link_fx.origin );
+		PlaySoundAtPosition( "mc_tp_travel", level.montecalo_tp_link_fx.origin );
 		PlayFX( level._effect[ "mc_tp_beam" ], level.montecalo_tp_link_fx.origin );
 	}
 
@@ -458,6 +469,33 @@ function private execute_teleport_to_cabin( e_activator )
 
 	set_tp_state( "unlinked" );
 	IPrintLnBold( "Teletransportador listo para enlazar en la carpa oeste" );
+}
+
+// Mata a los zombis cercanos al pad para que nadie salga o llegue rodeado.
+// No afecta al mini-jefe del kart ni da puntos.
+function private teleport_nuke( v_origin )
+{
+	a_zombies = GetAISpeciesArray( level.zombie_team, "all" );
+	a_zombies = util::get_array_of_closest( v_origin, a_zombies, undefined, TP_NUKE_MAX, TP_NUKE_RADIUS );
+
+	foreach ( e_zombie in a_zombies )
+	{
+		if ( !isdefined( e_zombie ) || !IsAlive( e_zombie ) || IS_TRUE( e_zombie.montecalo_is_kart_boss ) )
+		{
+			continue;
+		}
+		if ( zm_utility::is_magic_bullet_shield_enabled( e_zombie ) )
+		{
+			continue;
+		}
+
+		if ( !IS_TRUE( e_zombie.isdog ) )
+		{
+			e_zombie zombie_utility::zombie_head_gib();
+		}
+		e_zombie DoDamage( e_zombie.health + 666, e_zombie.origin );
+		wait( RandomFloatRange( 0.05, 0.1 ) );
+	}
 }
 
 function private pick_dest( a_dests, n_idx )

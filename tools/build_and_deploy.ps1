@@ -192,6 +192,50 @@ $TextureGenerators = @(
         )
     },
     @{
+        # Ademas de las texturas genera los modelos y las animaciones, que no estan en el repo
+        # (el piloto deriva del zombi de las Mod Tools). Necesita Blender y tarda unos minutos.
+        Name    = "Mini-jefe El Piloto (gen_kart_boss.py)"
+        Script  = "tools\blender\gen_kart_boss.py"
+        Args    = @()
+        Outputs = @(
+            "..\..\model_export\$MapName\06_mini_jefe\mc_prop_kart_boss.XMODEL_BIN",
+            "..\..\model_export\$MapName\06_mini_jefe\mc_char_kart_pilot.XMODEL_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_drive.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_drive_l.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_drive_r.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_death.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_drive.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_drive_l.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_drive_r.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_pain.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_attack.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_eject.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_slump.XANIM_BIN",
+            "mc_img_kartboss_body_c.tif",
+            "mc_img_kartboss_body_n.tif",
+            "mc_img_kartboss_body_g.tif",
+            "mc_img_kartboss_mech_c.tif",
+            "mc_img_kartboss_mech_n.tif",
+            "mc_img_kartboss_mech_g.tif",
+            "mc_img_kartboss_wheel_c.tif",
+            "mc_img_kartboss_wheel_n.tif",
+            "mc_img_kartboss_wheel_g.tif",
+            "mc_img_kartboss_suit_c.tif",
+            "mc_img_kartboss_suit_n.tif",
+            "mc_img_kartboss_suit_g.tif",
+            "mc_img_kartboss_chest_c.tif",
+            "mc_img_kartboss_chest_n.tif",
+            "mc_img_kartboss_chest_g.tif",
+            "mc_img_kartboss_head_c.tif",
+            "mc_img_kartboss_head_n.tif",
+            "mc_img_kartboss_head_g.tif",
+            "mc_img_kartboss_helmet_c.tif",
+            "mc_img_kartboss_helmet_n.tif",
+            "mc_img_kartboss_helmet_g.tif",
+            "mc_img_kartboss_eyes_c.tif"
+        )
+    },
+    @{
         Name    = "Boxes viejos del Paddock (gen_paddock_tents.py)"
         Script  = "tools\entorno\gen_paddock_tents.py"
         Args    = @("--only-textures")
@@ -216,6 +260,36 @@ $TextureGenerators = @(
             "mc_img_vista_trees_c.tif",
             "mc_img_vista_terrain_c.tif"
         )
+    },
+    @{
+        # Necesita Blender (segundos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
+        Name    = "Copas Piston (gen_piston_cup.py)"
+        Script  = "tools\blender\gen_piston_cup.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_copa_oro_c.tif",
+            "mc_img_copa_oro_s.tif",
+            "mc_img_copa_plata_c.tif",
+            "mc_img_copa_plata_s.tif",
+            "mc_img_copa_bronce_c.tif",
+            "mc_img_copa_bronce_s.tif",
+            "mc_img_copa_metal_n.tif",
+            "mc_img_copa_metal_g.tif",
+            "mc_img_copa_peana_c.tif",
+            "mc_img_copa_peana_s.tif",
+            "mc_img_copa_peana_n.tif",
+            "mc_img_copa_peana_g.tif"
+        )
+    },
+    @{
+        Name    = "Semaforos y silueta del Easter Egg (gen_eegg_gran_premio.py)"
+        Script  = "tools\fase3\gen_eegg_gran_premio.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_semaforo_red_c.tif",
+            "mc_img_semaforo_green_c.tif",
+            "mc_img_wallbuy_thundergun_c.tif"
+        )
     }
 )
 
@@ -224,7 +298,16 @@ $TextureGenerators = @(
 # Args) ha cambiado desde la ultima vez: la huella queda en <Name del script>.stamp
 # junto a los .wav.
 $SoundAssetsDir = Join-Path $ModToolsRoot "sound_assets\$MapName"
+# Frases de los personajes: la lista de .wav sale del CSV de alias
+$VoxAliasCsv = Join-Path $RepoRoot "sound\aliases\zm_montecalo_vox_aliases.csv"
+$VoxOutputs = @(Import-Csv -LiteralPath $VoxAliasCsv | ForEach-Object { $_.FileSpec -replace '^zm_montecalo\\', '' } | Select-Object -Unique)
 $SoundGenerators = @(
+    @{
+        Name    = "Dialogos de los personajes (extract_player_vox.py)"
+        Script  = "tools\sonido\extract_player_vox.py"
+        Args    = @()
+        Outputs = $VoxOutputs
+    },
     @{
         Name    = "Motor del mini-jefe kart (gen_kart_engine.py)"
         Script  = "tools\sonido\gen_kart_engine.py"
@@ -233,6 +316,62 @@ $SoundGenerators = @(
             "mc_kart_engine_loop.wav",
             "mc_kart_engine_start.wav",
             "mc_kart_engine_death.wav"
+        )
+    },
+    @{
+        Name    = "Ambiente y mecanicas (gen_ambience.py)"
+        Script  = "tools\sonido\gen_ambience.py"
+        Args    = @()
+        Outputs = @(
+            "mc_amb_wind_loop.wav",
+            "mc_amb_fire_loop.wav",
+            "mc_amb_hum_loop.wav",
+            "mc_amb_generator_loop.wav",
+            "mc_trap_elec_loop.wav",
+            "mc_trap_fire_loop.wav",
+            "mc_amb_metal_1.wav",
+            "mc_amb_metal_2.wav",
+            "mc_amb_thunder_1.wav",
+            "mc_amb_thunder_2.wav",
+            "mc_tp_link_start.wav",
+            "mc_tp_link_done.wav",
+            "mc_tp_travel.wav",
+            "mc_crystal_break.wav",
+            "mc_gate_open.wav",
+            "mc_power_on.wav",
+            "mc_trap_start.wav",
+            "mc_trap_ready.wav",
+            "mc_trap_denied.wav",
+            "mc_reward.wav",
+            "mc_craft_build.wav",
+            "mc_nitro.wav",
+            "mc_secret_found.wav",
+            "mc_radio_static.wav",
+            "mc_secret_song.wav"
+        )
+    },
+    @{
+        Name    = "Voces provisionales de megafonia (gen_pa_voices.py)"
+        Script  = "tools\sonido\gen_pa_voices.py"
+        Args    = @()
+        Outputs = @(
+            "mc_pa_power.wav",
+            "mc_pa_teleport.wav",
+            "mc_pa_trap.wav",
+            "mc_pa_kart.wav",
+            "mc_pa_blood_moon.wav",
+            "mc_pa_exfil.wav",
+            "mc_pa_heli.wav"
+        )
+    },
+    @{
+        Name    = "Semaforos y fluorescente del Easter Egg (gen_eegg_sounds.py)"
+        Script  = "tools\sonido\gen_eegg_sounds.py"
+        Args    = @()
+        Outputs = @(
+            "mc_eegg_light_red.wav",
+            "mc_eegg_light_green.wav",
+            "mc_eegg_tube.wav"
         )
     }
 )
@@ -419,7 +558,7 @@ function Invoke-SoundPrebuild {
             continue
         }
         if ($missing.Count -gt 0) {
-            Write-Host "Generando sonidos que faltan ($($gen.Name)): $($missing -join ', ')" -ForegroundColor Yellow
+            Write-Host "Generando sonidos que faltan ($($gen.Name)): $($missing.Count) ($(($missing | Select-Object -First 5) -join ', ')...)" -ForegroundColor Yellow
         } else {
             Write-Host "El generador ha cambiado desde la ultima vez: regenerando $($gen.Name)" -ForegroundColor Yellow
         }
@@ -442,6 +581,15 @@ function Invoke-SoundPrebuild {
         foreach ($csvFile in (Get-ChildItem -LiteralPath $RepoAliasDir -Filter "*.csv")) {
             Copy-Item -LiteralPath $csvFile.FullName -Destination (Join-Path $Bo3AliasDir $csvFile.Name) -Force
             Write-Ok "Alias copiados: $($csvFile.Name) -> $Bo3AliasDir"
+        }
+    }
+    # 2c. Salas de reverberacion propias -> share\raw\sound\ambients\ (las lee la entrada AMBIENT del .szc)
+    $RepoAmbientDir = Join-Path $RepoRoot "sound\ambients"
+    $Bo3AmbientDir = Join-Path $ModToolsRoot "share\raw\sound\ambients"
+    if (Test-PathSafe $RepoAmbientDir) {
+        foreach ($csvFile in (Get-ChildItem -LiteralPath $RepoAmbientDir -Filter "*.csv")) {
+            Copy-Item -LiteralPath $csvFile.FullName -Destination (Join-Path $Bo3AmbientDir $csvFile.Name) -Force
+            Write-Ok "Ambientes copiados: $($csvFile.Name) -> $Bo3AmbientDir"
         }
     }
     $mapRel = "usermaps\$MapName"
@@ -850,6 +998,15 @@ if ($Link) {
     Write-Section "3. Enlazando zonas ($($Languages -join ', '))"
     if (-not (Test-Path $LinkerExe)) {
         throw "No se encuentra linker_modtools.exe en: $LinkerExe"
+    }
+    # Animtrees propios (.atr): se dejan tambien en share\raw\animtrees, donde los guardan los
+    # ejemplos de la comunidad, por si el Linker no los busca en la carpeta del usermap.
+    $RepoAnimtrees = Join-Path $RepoRoot "animtrees"
+    if (Test-PathSafe $RepoAnimtrees) {
+        $Bo3Animtrees = Join-Path $ModToolsRoot "share\raw\animtrees"
+        New-Item -ItemType Directory -Path $Bo3Animtrees -Force | Out-Null
+        Copy-Item -Path (Join-Path $RepoAnimtrees "*.atr") -Destination $Bo3Animtrees -Force
+        Write-Ok "Animtrees copiados -> $Bo3Animtrees"
     }
     Invoke-SoundPrebuild
     foreach ($lang in $Languages) {

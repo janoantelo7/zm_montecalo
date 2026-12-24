@@ -53,6 +53,8 @@
 
 // Modulos custom de Montecalo
 #using scripts\zm\_zm_montecalo_fx;
+#using scripts\zm\_zm_montecalo_cleanup;
+#using scripts\zm\_zm_montecalo_pa;
 #using scripts\zm\_zm_montecalo_zones;
 #using scripts\zm\_zm_montecalo_crystals;
 #using scripts\zm\_zm_montecalo_power;
@@ -64,9 +66,6 @@
 #using scripts\zm\_zm_montecalo_kart_boss;
 #using scripts\zm\_zm_montecalo_perks;
 #using scripts\zm\_zm_montecalo_trials;
-#using scripts\zm\_zm_montecalo_craftables;
-#using scripts\zm\_zm_montecalo_sentry;
-#using scripts\zm\_zm_montecalo_overdrive;
 #using scripts\zm\_zm_montecalo_secrets;
 #using scripts\zm\_zm_montecalo_hud;
 #using scripts\zm\_zm_montecalo_eegg_reward;
@@ -83,6 +82,12 @@ function main()
 
 	zm_usermap::main();
 
+	// Frases de los personajes (matar, recargar sin municion, perks, caja...): zm_usermap no las carga
+	level thread load_player_vox();
+
+	// Al volver a mejorar un arma en el Pack-a-Punch se cambia de accesorio (como en The Giant)
+	zm_pap_util::enable_swap_attachments();
+
 	// Configuracion de Zonas del circuito (despues de zm_usermap::main())
 	level.zones = [];
 	level.zone_manager_init_func = &zm_montecalo_zones::zone_init;
@@ -93,6 +98,7 @@ function main()
 
 	// Inicializacion de modulos gameplay de Montecalo
 	zm_montecalo_rounds::init();
+	zm_montecalo_cleanup::init();      // Recicla los zombis rezagados
 	zm_montecalo_kart_boss::init();    // Mini-jefe "El Piloto" (zombi en kart), tras rounds
 	zm_montecalo_crystals::init();
 	zm_montecalo_power::init();
@@ -103,26 +109,33 @@ function main()
 	zm_montecalo_perks::init();
 	zm_montecalo_trials::init();
 
-	// Taller de Boxes: el motor de crafteo ANTES de los modulos que registran recetas
-	zm_montecalo_craftables::init();
-	zm_montecalo_sentry::init();
-	zm_montecalo_overdrive::init();
-
 	// Secretos de exploracion (cancion secreta + radios de lore)
 	zm_montecalo_secrets::init();
 
-	// HUD del circuito (zona actual, cristales/PaP, Luna de Sangre, desafios y extraccion)
+	// HUD del circuito (zona actual, electricidad/PaP, Luna de Sangre, desafios y extraccion)
 	zm_montecalo_hud::init();
+
+	// Megafonia: despues de los modulos cuyos avisos anuncia
+	zm_montecalo_pa::init();
 
 	// Recompensa del Easter Egg: registra el gancho antes de lanzar el Easter Egg
 	zm_montecalo_eegg_reward::init();
 
-	// Easter Egg: despues de los modulos cuyos flags usa (crystals_destroyed, exfil)
+	// Easter Egg: despues de los modulos que usa (Desafios, trampa, rondas y El Piloto)
 	zm_montecalo_eegg::init();
+}
+
+// Tabla de frases. Los audios (alias vox_plr_*) los saca del juego tools/sonido/extract_player_vox.py
+function load_player_vox()
+{
+	zm_audio::loadPlayerVoiceCategories( "gamedata/audio/zm/zm_montecalo_vox.csv" );
 }
 
 function custom_add_weapons()
 {
 	zm_weapons::load_weapon_spec_from_table("gamedata/weapons/zm/zm_levelcommon_weapons.csv", 1);
+
+	// La Thundergun es la recompensa del Easter Egg: fuera de la caja misteriosa
+	zm_montecalo_eegg_reward::remove_gun_from_box();
 }
 

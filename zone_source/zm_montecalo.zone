@@ -3,6 +3,7 @@
 
 xmodel,skybox_default_day
 material,luts_t7_default
+material,luts_t7_zm_factory
 	
 // BSP
 col_map,maps/zm/zm_montecalo.d3dbsp
@@ -10,6 +11,9 @@ gfx_map,maps/zm/zm_montecalo.d3dbsp
 
 // Audio
 sound,zm_montecalo
+
+// Tabla de frases de los personajes (load_player_vox en zm_montecalo.gsc)
+stringtable,gamedata/audio/zm/zm_montecalo_vox.csv
 
 // FX ambiente (humo y fuego en motores de karts destruidos)
 fx,smoke/fx_smk_line_25_black
@@ -36,6 +40,12 @@ fx,fire/fx_embers_ground_blowing_sm
 fx,debris/fx_debris_ash_float_lg
 fx,dlc0/factory/fx_smk_ground_rubble_50x50_factory
 
+// FX de la gran hoguera de neumaticos del Paddock (_zm_montecalo_tyre_pyre.csc)
+fx,fire/fx_fire_window_100x100
+fx,fire/fx_fire_embers_150x150
+fx,smoke/fx_smk_window_100x100_black
+fx,smoke/fx_smk_barrel_30x30
+
 // FX Zona 5 (helicoptero estrellado y extraccion, _zm_montecalo_carretera.gsc)
 fx,fire/fx_fire_vehicle_sector
 fx,smoke/fx_smk_plume_4000_slow_black
@@ -50,16 +60,49 @@ fx,dlc0/factory/fx_teleporter_elec_strike_os
 fx,dlc0/light/fx_light_green_teleporter_controller_factory
 fx,dlc0/light/fx_light_red_teleporter_controller_factory
 
+// FX de trampas y rotura de las Copas Piston (_zm_montecalo_traps.gsc, _zm_montecalo_crystals.gsc)
+fx,electric/fx_elec_sparks_burst_sm_circuit_os
+fx,electric/fx_elec_sparks_burst_xlg_os
+fx,dlc0/factory/fx_teleporter_elec_strike_sparks_os
+
+// Farolas que se encienden con la electricidad (_zm_montecalo_power.gsc cambia el modelo)
+xmodel,mc_env_farola_on
+xmodel,mc_env_farola_off
+
+// Piezas del Taller de Boxes: el modelo lo elige el script_struct craft_part_spawn (place_giant_f5.py)
+xmodel,p7_hybrid_battery_36
+xmodel,wpn_t7_minigun_world_mounted
+xmodel,p7_camera_security_01
+xmodel,p7_zm_zod_nitrous_tank
+xmodel,p7_propane_blow_torch
+xmodel,p7_pipe_metal_hp_4_valve_01_yellow
+
 // Mini-jefe "El Piloto" (zombi en kart, _zm_montecalo_kart_boss.gsc)
-// El kart se crea por script (no basta con que este colocado en Radiant)
-// y el piloto usa una animacion nativa de zombi con el animtree "generic".
-xmodel,mc_prop_kart_destroyed
-xmodel,c_zom_der_zombie_head1
-xanim,ai_zombie_base_boardtear_aligned_m_1_hold
+// Modelos propios creados por script (tools/blender/create_kart_pilot_boss.py)
+xmodel,mc_prop_kart_boss
+xmodel,mc_char_kart_pilot
+rawfile,animtrees/zm_montecalo_kart.atr
+xanim,mc_xa_kart_drive
+xanim,mc_xa_kart_drive_l
+xanim,mc_xa_kart_drive_r
+xanim,mc_xa_kart_death
+xanim,mc_xa_kart_pilot_drive
+xanim,mc_xa_kart_pilot_drive_l
+xanim,mc_xa_kart_pilot_drive_r
+xanim,mc_xa_kart_pilot_pain
+xanim,mc_xa_kart_pilot_attack
+xanim,mc_xa_kart_pilot_eject
+xanim,mc_xa_kart_pilot_slump
+
+// Easter Egg "Gran Premio" (_zm_montecalo_eegg.gsc cambia el modelo de los semaforos)
+xmodel,mc_prop_semaforo_off
+xmodel,mc_prop_semaforo_red
+xmodel,mc_prop_semaforo_green
 
 scriptparsetree,scripts/zm/zm_montecalo.gsc
 scriptparsetree,scripts/zm/zm_montecalo.csc
 scriptparsetree,scripts/zm/_zm_montecalo_zones.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_tyre_pyre.csc
 scriptparsetree,scripts/zm/_zm_montecalo_crystals.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_power.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_teleporter.gsc
@@ -68,6 +111,7 @@ scriptparsetree,scripts/zm/_zm_montecalo_ending.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_carretera.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_rounds.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.csc
 scriptparsetree,scripts/zm/_zm_montecalo_perks.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_trials.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_util.gsc
@@ -78,6 +122,8 @@ scriptparsetree,scripts/zm/_zm_montecalo_secrets.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_hud.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg_reward.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_cleanup.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_pa.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_fx.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_fx.csc
 

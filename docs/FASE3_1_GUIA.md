@@ -1,5 +1,7 @@
 # Fase 3.1 (Issue #15): cristales, focos y compuerta del Pack-a-Punch
 
+> **24-dic:** los cristales son ahora **Copas Pistón** (modelos propios de oro, plata y bronce). Esta guía es la original de la Fase 3.1; lo vigente (modelos, posiciones y pruebas) está en `RADIANT_CHECKLIST.md` §2.
+
 Guía paso a paso para Álvaro (aplicar en Radiant y compilar) y Jano (probar en partida). Los scripts (`_zm_montecalo_crystals.gsc` y `_zm_montecalo_power.gsc`) ya estaban en `main`. Lo que faltaba era colocar las entidades en el `.map`, y eso lo hace ahora el generador `tools/fase3/gen_fase3_1.py`.
 
 ## Qué coloca el generador
@@ -17,7 +19,7 @@ Todo va en la capa nueva `000_Global/09_Fase3_Mecanicas`, así se puede ocultar 
 **Número de cristales: 3** (decidido por Álvaro el 13-dic).
 
 Cómo funciona en partida:
-1. Al romper los 3 cristales se activa `crystals_destroyed` (Paso 1 del Easter Egg). El último cristal siempre suelta Max Ammo.
+1. Al romper los 3 cristales se activa `crystals_destroyed`. El último cristal siempre suelta Max Ammo.
 2. Cuando hay electricidad (`power_on`), el foco empieza a barrer 90° de arco a izquierda y derecha de donde mira.
 3. Con `power_on`, la compuerta del Pack-a-Punch se hunde 136 u. en el suelo en 2,5 s y los zombis ya pueden pasar (no requiere romper los cristales).
 

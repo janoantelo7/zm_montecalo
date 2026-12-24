@@ -39,6 +39,8 @@
 ## 3. Diseño de Nivel y Zonas (Layout)
 El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprables (*debris*) para controlar el flujo inicial:
 
+* **Numeración de curvas:** las 10 curvas del circuito se nombran por su número según el plano de Álvaro. Plano y posición de cada una en Radiant: [`docs/CURVAS.md`](docs/CURVAS.md).
+
 * **Valla perimetral (13-dic-2026, más alta desde el 24-dic):** todo el perímetro del circuito (norte, oeste y sur) es una **valla improvisada de tablones de madera envejecida** (tablones horizontales, postes de madera torcidos que sobresalen, refuerzos en Z y 2 hilos de espino). **Todo el perímetro llega a la misma altura: 112 u. (2,84 m) de tablones sobre el suelo y postes de 126-138 u.**, también en el sur y el oeste, donde antes asomaba mucho menos que en el norte. Las 3 entradas de zombis de la valla sur son **huecos abiertos en la propia valla** (postes gruesos, alféizar y dintel de tablones, tablas rotas), con los tablones que los zombis rompen y el jugador repara. Sustituye a la malla metálica del modelo de *Assetto Corsa*; el muro bajo de hormigón con publicidad se mantiene. Generador: `tools/entorno/gen_fence_wood.py`.
 * **Valla a media altura entre carriles (24-dic-2026):** las mini barreras azules del lado norte (la larga entre la recta norte y el césped, que sigue por detrás de los boxes, y la corta que cierra ese césped) son ahora una **valla de tablones de madera de 1,17 m** con postes de 1,45-1,57 m, un hilo de espino y una **barrera azul corrugada paralela de ~30 cm** (`mc_mat_plastic_blue`) adosada por el lado de la pista en ambos tramos. Se ve por encima, pero no se salta. Se quitaron también las barreras azules pegadas a la valla del perímetro. Las demás barreras de los carriles y los neumáticos siguen como estaban. Generador: `tools/entorno/gen_fence_low.py`.
 
@@ -56,17 +58,21 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
   * La línea de meta ya estaba en el mapa (va con los pianos).
 
 * **Ambientación zombies (24-dic-2026, pedida por Álvaro):** neumáticos enteros tirados por el suelo (se quitan los medios neumáticos de pie), botellas rotas, bidones y garrafas de gasolina vacíos, ropa y periódicos, manchas de aceite, sangre y quemado, 3 bidones ardiendo y una **hoguera de neumáticos** en la escapatoria de la esquina suroeste. Es solo decorado: no cambia zonas, puertas ni recorridos, y no añade luces. Detalle técnico: `docs/ESTADO_MAPA_RADIANT.md` §1 (capa 14).
+* **Gran hoguera de neumáticos del Paddock (24-dic-2026, pedida por Álvaro):** una montaña de casi 300 neumáticos ardiendo, de unos 2,5 m de alto, con llamas y columna de humo negro, en el hueco sin salida entre la chicane y las dos barreras azules, junto a los boxes. Es decorado: no hace daño y no se puede entrar ni subir. Da luz cálida a su alrededor. La hoguera pequeña de la escapatoria suroeste se mantiene.
+* **Barrera azul saltable (24-dic-2026, pedida por Álvaro):** la mini barrera azul al oeste de los boxes bloquea al andar, pero el jugador puede saltarla. Los zombis la rodean. Las dos orillas son del Paddock, así que no se salta ninguna puerta de pago.
+
+* **Dos farolas más en el interior de la pista (24-dic-2026, pedidas por Álvaro):** una en el césped entre las curvas 2 y 3 y otra en el hormigón interior de la curva 8 ([plano](docs/CURVAS.md)). Iguales que las del perímetro y encendidas desde el principio. Son una excepción a lo que pidió Jano el 23-dic (no añadir más focos).
 
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
-* **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
+* **Elementos:** Karts destruidos en llamas como cobertura ligera, una Copa Pistón de bronce en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
 * **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquina de *Quick Revive* (o *GobbleGum*).
 * **Salidas:** Dos rutas (hacia la Recta Principal o hacia la Zona de Curvas Técnicas).
 * **Estado actual (Fase 2, 2026-12-12; spawns movidos dentro del Bar el 14-dic):** el spawn de jugadores está **en el Bar** (decisión de Álvaro), así que en el `.map` la zona de spawn (`start_zone`) es el Bar (abierto por una puerta en su pared sur), los spawns, el tablero del puente y la franja sur detrás de la valla. La Curva Sur del GDD se reparte entre `start_zone` y `curva_sur_zone`. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5.
 
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
-* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista (retirada del mapa el 23-dic, PR 52), cristales púrpuras incrustados en las barreras.
+* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista (retirada del mapa el 23-dic, PR 52), una Copa Pistón de plata junto a las barreras.
 * **Equipamiento:** **Juggernog** (en una caseta de madera contra la valla oeste), armas de pared (Subfusil / Rifle de asalto).
 
 ### Zona 3: Recta Principal y Boxes (Este)
@@ -84,7 +90,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 
 ### Zona 5: Carretera Nacional y Helicóptero Estrellado (Norte/Este - Opcional/Endgame)
 * **Ubicación:** Fuera de la valla del circuito, en la carretera adyacente.
-* **Uso:** Zona de **Extracción (Exfil)** estilo *Cold War* o escenario del paso final del Easter Egg, con un helicóptero en llamas y humo denso.
+* **Uso:** Zona de **Extracción (Exfil)** estilo *Cold War*, con un helicóptero en llamas y humo denso.
 * **Extracción (Fase 3.3, preparada 2026-12-13, sin aplicar al `.map`):** la radio del helicóptero estrellado (ensanche este de la carretera) pide el rescate con la luz encendida y 25 000 pts. Aguante de 90 s; en los últimos 10 s baja un helicóptero de rescate a una zona de aterrizaje marcada con sacos terreros y bengalas rojas, unas 700 u. al oeste del estrellado. 15 s de embarque y se salva quien esté vivo dentro de la zona. Los dos helicópteros son graybox de brushes porque las Mod Tools no traen ningún modelo de helicóptero; los definitivos irán por Blender. Detalle en `docs/FASE3_3_GUIA.md`.
 * **Estado actual (16-dic-2026):** la zona ya está en el `.map`: volumen `carretera_heli_zone` a lo largo de toda la carretera perimetral norte-oeste (del Bar al extremo oeste), 8 risers y 3 puntos de perros, acceso por la puerta 6 (1500 pts, hueco en la valla de la Recta), extremos cerrados por la pila de coches (NE) y la de troncos (O/SO), y el helicóptero estrellado con su radio de extracción. El script `_zm_montecalo_carretera.gsc` le da vida sin tocar Radiant: el helicóptero arde y echa una columna de humo negro desde que empieza la partida, las bengalas rojas y el polvo del rotor salen solos durante la extracción, el fuego de suelo quema a quien lo pise y al abrir la puerta 6 un mensaje avisa de que la radio del helicóptero sirve para pedir la extracción. Hoy no tiene perks ni armas de pared.
 
@@ -108,22 +114,27 @@ Plano: `docs/img/fase2_zonas_final.png`.
 ## 4. Mecánicas de Juego
 * **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
   * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`). La Zona 5 (Carretera) no lleva perk: queda para la extracción. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
-* **Cristales de Éter Oscuro (Mecánica Única):**
-  * Dispersos en 5-6 puntos clave del circuito.
-  * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).
-  * **Decisión (2026-12-13, Álvaro): 3 cristales** (2 en la Curva Sur y 1 en la Recta). Hay que romper los 3 y tener electricidad para que se abra la compuerta del PaP. Modelo provisional: roca nativa `p7_sin_rock_park_01_cluster_a`, porque las Mod Tools no traen ningún modelo de cristal; el definitivo está por elegir.
+  * **Luz de las máquinas (24-dic-2026, pedida por Álvaro; pendiente de prueba):** las perks se iluminan al activar la electricidad. En solitario, Quick Revive está encendida desde el principio.
+* **Copas Pistón (Mecánica Única):**
+  * Tres trofeos con forma de pistón sobre una biela, de 46 u. de alto: bronce y plata en la Curva Sur, oro en la Recta de Meta.
+  * Al dispararles se rompen y dan puntos extra, un power-up o un premio para todo el equipo. La última suelta Max Ammo. Son una recompensa opcional: no abren el Pack-a-Punch (solo pide electricidad) ni forman parte del Easter Egg "Gran Premio".
+  * **Decisión (2026-12-24, Álvaro):** sustituyen a los 3 cristales de Éter Oscuro porque encajan mejor con el karting. La historia de las cintas de radio, que habla de cristales, no cambia.
 * **Trampas del Mapa:**
-  * *Barrera Eléctrica en la Recta:* Al activarse (1000 pts), electrifica un tramo estrecho de la pista entre los neumáticos.
-  * *Implementado (Fase 3.2, Issue #16, pendiente de prueba):* la barrera está en la **chicane** (el pasillo en S del Paddock junto a la barrera de plástico, nada más cruzar la puerta 5 desde la Recta). Requiere electricidad, dura 25 s y luego 45 s de enfriamiento. Se compra en dos cajas eléctricas rojas, una en la Recta y otra a la salida norte de la chicane. Mientras está activa parpadean arcos eléctricos. Mata a todo zombi que pase, pero sin dar puntos, y a los jugadores solo les da calambrazos que no los tumban. Posiciones en `docs/FASE3_2_GUIA.md`.
+  * *Barrera Eléctrica (Fase 3.2, pendiente de prueba):* está en la **chicane** (curva 5: el pasillo en S del Paddock, nada más cruzar la puerta 5 desde la Recta). Requiere electricidad y cuesta 1000 en cualquiera de las dos cajas eléctricas rojas, una en la Recta y otra a la salida norte. Dura 25 s y luego tarda 45 s en volver a estar lista. No da puntos y a los jugadores les hace daño sin tumbarlos. Sus bajas son las del paso 3 del Easter Egg.
+  * *Decisión (24-dic-2026, Álvaro):* se cambió por una torreta automática y se volvió el mismo día a la barrera eléctrica.
+  * *Barrera de Fuego (24-dic-2026, pendiente de prueba):* segunda trampa en el hueco de la puerta 6, entre la Recta y la Carretera. Mismo precio y tiempos. No afecta al mini-jefe.
+* **Mejoras tomadas de The Giant (24-dic-2026, aprobadas por Álvaro, pendientes de prueba):** se reaparece en la zona del equipo; los zombis rezagados vuelven cerca de los jugadores; el teletransporte limpia de zombis la salida y la llegada; la canción secreta y las radios ya están colocadas; el Taller de Boxes (torreta y Nitro) se retiró el mismo día, por decisión de Álvaro; caja misteriosa y arma de pared también en la Carretera, y armas nuevas en el Bar, la Recta y el Paddock.
 * **Desafíos del Circuito (Trials):** terminal de cronometraje (kiosco) en la Recta Principal. 500 pts por reto aleatorio (Tiro limpio, Cuerpo a cuerpo, Control de curva en la curva de la Juggernog, Vuelta rápida). Recompensa en puntos para todo el equipo y un power-up. Sin electricidad. *(Fase 3.2, pendiente de prueba.)*
+* **Easter Egg "El Gran Premio de Montecalo"** *(decisión 2026-12-24, propuesta de Jano en el issue #39; pendiente de prueba)*: tras la electricidad, disparar a 3 semáforos ocultos (rojo), completar 3 Desafíos distintos, sobrecargar la chicane con 15 bajas de su trampa eléctrica, volver a disparar a los semáforos con un arma del Pack-a-Punch (verde) y eliminar a El Piloto reforzado bajo la Luna de Sangre. Recompensa: todas las perks gratis y la Thundergun a la venta (5000) en la pared de los aseos del Bar. La partida no termina y la extracción va aparte. Detalle en `docs/EASTER_EGG.md`.
 * **Enemigos:** Zombis estándar, Perros Infernales (*Hellhounds*) en rondas especiales (con niebla roja/verde intensificada) y un mini-jefe a partir de la ronda 12.
 * **Mini-jefe "El Piloto" (zombi en kart):** *decisión (2026-12-20, Álvaro y Jano), sustituye al Panzer/Mangler.* Un piloto zombi con casco y mono de carreras que te persigue montado en un kart oxidado que echa humo y fuego por el escape.
-  * *Prototipo (rama `feature/mini-boss-kart`, `_zm_montecalo_kart_boss.gsc`, probado in-game):* no es un vehículo real. Es un zombi normal oculto que hace de "cerebro" (persigue por el NavMesh como cualquier zombi, en sprint a `1.02×` hasta ronda 12 y escalando `+0.005`/ronda hasta un tope de `1.10×` en ronda 28+) con el kart `mc_prop_kart_destroyed` y un piloto enganchados con `LinkTo`. El piloto copia el cuerpo y accesorios del zombi cerebro (`GetAttach*`, respaldo `c_zom_der_zombie_head1`), hundido en el asiento (`Z -26`), con la animación nativa `ai_zombie_base_boardtear_aligned_m_1_hold` (brazos al frente agarrando el volante): BO3 no trae ninguna animación de ir sentado.
+  * *Cómo funciona (`_zm_montecalo_kart_boss.gsc`; el prototipo se probó in-game):* no es un vehículo real. Es un zombi normal oculto que hace de "cerebro" (persigue por el NavMesh como cualquier zombi, en sprint a `0.85×` hasta ronda 12 y escalando `+0.005`/ronda hasta un tope de `0.95×` en ronda 32+) con el kart y el piloto enganchados con `LinkTo`.
+  * *Aspecto (decisión 2026-12-22, Álvaro; PR #62, probado in-game el 2026-12-24):* modelos propios. Kart oxidado con las 4 ruedas, motor lateral y escape (`mc_prop_kart_boss`); piloto zombi **sentado** con mono verde oliva roto, codos flexionados y muñecas rectas sobre el volante, con **casco abierto** claro y gastado y ojos naranjas encendidos (`mc_char_kart_pilot`). Se probaron dos cascos cerrados y se descartaron.
+  * *Animación (issue #61, probada in-game el 2026-12-24):* propia, porque BO3 no trae ninguna de ir sentado. En marcha, las ruedas giran según la velocidad y el piloto sacude la cabeza y los hombros con latigazos violentos, como poseído (de lado a lado, de oreja a oreja, cuello partido hacia un hombro y hacia atrás de golpe); en curva giran las ruedas delanteras y el volante, el kart se tumba hacia fuera y el piloto se inclina y mira hacia dentro. Da un latigazo hacia atrás cuando le disparan y lanza un zarpazo con la derecha si tiene a alguien delante. Al morir, el kart salta y pierde la rueda delantera izquierda, y el piloto sale despedido por encima del morro; si no hay sitio (valla, muro o desnivel), se desploma sobre el volante.
   * *Cuándo sale:* la primera vez en la ronda 12 y luego cada 5-7 rondas, a mitad de ronda y junto a los zombis normales (como el Panzer de Origins). La ronda no acaba hasta matarlo. Si toca ronda de perros, se aplaza a la siguiente. Desde la ronda 25, con 3 o más jugadores, salen 2.
   * *Combate:* vida propia (`zombie_health × 12 + 2500`, +75 % por cada jugador extra). El Insta-Kill y la Nuke solo le quitan un poco. Si estás delante del kart mientras corre, te atropella (55 de daño y empujón, 1,5 s de margen entre golpes) y además pega como un zombi normal.
-  * *Recompensa:* 500 pts a cada jugador vivo y un Max Ammo donde muere. El kart se queda ardiendo 12 s.
+  * *Recompensa:* 500 pts a cada jugador vivo y un Max Ammo donde muere. El kart se queda ardiendo 12 s y luego los restos se hunden en el suelo.
   * *Sonido (rama `feature/motor-kart-boss`):* arranque con acelerón al aparecer, motor de dos tiempos ronco y con fallos en bucle pegado al kart (se oye acercarse, con efecto Doppler) y petardazo cuando muere. BO3 no trae ningún motor de coche cargado en Zombies, así que los tres WAV se generan por script (`tools/sonido/gen_kart_engine.py`) y van en alias propios (`sound/aliases/zm_montecalo_aliases.csv`).
-  * *Pendiente para la versión final:* modelo de piloto propio (casco, mono, ojos brillantes) posado sentado o con animación propia y una variante del kart con las 4 ruedas.
 
 ---
 
@@ -131,8 +142,11 @@ Plano: `docs/img/fase2_zonas_final.png`.
 * **Skybox:** Noche tormentosa con Luna de Sangre y relámpagos ocasionales en el horizonte.
   * *Implementado (Fase 1):* cielo nativo `skybox_zm_factory` + SSI `zm_factory` (noche de Der Riese). Se eligió el del bosque de Infection, pero su modelo no viene en los Mod Tools. La Luna de Sangre irá con el banco de niebla 2 y los exploders (`RADIANT_CHECKLIST.md` §7–8).
 * **Iluminación (Radiant):**
-  * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, cristales púrpuras, focos blancos de las torres de vigilancia).
-* **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el zumbido característico de los cristales de Éter Oscuro.
+  * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, focos blancos de las torres de vigilancia).
+* **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el golpe metálico de las Copas Pistón al romperse.
+  * *Implementado (24-dic-2026, pendiente de prueba):* viento, fuego, farolas, crujidos y truenos propios, eco en el Bar, la Cabina y las carpas, y **megafonía del kartódromo** con voces provisionales de Windows, a la espera de voces grabadas.
+  * *Diálogos (24-dic-2026, pendiente de prueba):* Dempsey, Nikolai, Richtofen y Takeo hablan con sus frases de Der Eisendrache en castellano (bajas, perks, caja, munición, potenciadores...).
+* **La electricidad se nota:** 5 de las 11 farolas activas están apagadas hasta dar la corriente. No se añade ninguna luz nueva, como pidió Jano.
 
 ---
 
@@ -140,5 +154,5 @@ Plano: `docs/img/fase2_zonas_final.png`.
 1. **Fase 1 - Preparación de Assets (Blender):** Escalar el circuito de *Assetto Corsa*, separar props (neumáticos, karts, vallas) y exportar la geometría base.
 2. **Fase 2 - Blockout y Terreno (Radiant):** Importar referencia, construir el suelo jugable con *brushes/patches*, configurar el `NavMesh` y probar que los zombis naveguen bien por las curvas.
 3. **Fase 3 - Lógica Base (GSC/CSC):** Configurar zonas (`zone_manager`), spawners de zombis, puertas comprables, electricidad, Perks, Wallbuys y Caja Misteriosa.
-4. **Fase 4 - Detallado y Estética:** Colocar torres de vigilancia, contenedores, cristales, fuego/humo (FX) y ajustar la iluminación nocturna y el *Skybox*.
-5. **Fase 5 - Mecánicas Especiales y Testing:** Implementar los cristales rompibles, desbloqueo del Pack-a-Punch, pruebas de rendimiento (FPS) y balanceo de dificultad.
+4. **Fase 4 - Detallado y Estética:** Colocar torres de vigilancia, contenedores, Copas Pistón, fuego/humo (FX) y ajustar la iluminación nocturna y el *Skybox*.
+5. **Fase 5 - Mecánicas Especiales y Testing:** Implementar las Copas Pistón rompibles, desbloqueo del Pack-a-Punch, pruebas de rendimiento (FPS) y balanceo de dificultad.

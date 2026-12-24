@@ -35,6 +35,17 @@ E = '// === END_AUTO_MONTECALO_LIGHTS ==='
 LAYER = '000_Global/07_Iluminacion'
 
 # Offsets locales (en coordenadas del modelo, donde +X apunta en direccion `face`)
+_gid = [0]
+
+
+def guid():
+    """GUID propios (F2E1): los de la Fase 2 empiezan por F2E0 y antes se repetian con los de las luces."""
+    _gid[0] += 1
+    return '{F2E1%04X-F5B1-11F1-9084-50BBB5EE4073}' % _gid[0]
+
+
+F2.guid = guid
+
 POLE_ON_DEFAULT = 'mc_env_farola_on'
 POLE_OFF_DEFAULT = 'mc_env_farola_off'
 WALL_SPOT_DEFAULT = 'mc_env_foco_led_on'
@@ -56,7 +67,8 @@ def kvs(pairs):
     return [('layer', LAYER)] + pairs
 
 
-def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, fov_outer=115, fov_inner=50, shadows=False):
+def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, fov_outer=115, fov_inner=50, shadows=False,
+          volumetric=False, power=False):
     # Bitmask oficial BO3 (verificado en zm_giant_light.map):
     #   bit 1 (2)  = PRIMARY_OMNI
     #   bit 2 (4)  = PRIMARY_SPOT
@@ -87,10 +99,12 @@ def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, 
         ('client_server', 'ClientSide'), ('def_tile', '1 1'), ('excludeDedicated', 'Off'),
         ('falloffdistance', str(falloff_distance)), ('far_edge', fe),
         ('fov_outer', str(fov_outer)), ('fov_inner', str(fov_inner)),
-        ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
+        ('lightingstate1', '1'), ('lightingstate2', '0' if power else '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
         ('penumbraRadius', '2.0' if shadows else '1.5'), ('roundness', rnd), ('shadowmapScale', '1'),
         ('superellipse', se), ('volumetricSampleCount', '1'), ('spawnflags', spawnflags),
     ]
+    if volumetric:   # haz visible dentro del volume_litfog (place_giant_f5.py)
+        pairs.insert(-1, ('volumetric', '1'))
     return kvs(pairs)
 
 
@@ -147,6 +161,8 @@ def _sync_global_lighting(text):
         {
             'skyboxmodel': 'skybox_zm_factory',
             'ssi': 'zm_factory',
+            'vsky': 'zm_factory_lightning_ukko',
+            'lutmaterial': 'luts_t7_default',
             'evauto': '1',
             'evmin': '2.5',
             'evmax': '3.5',
@@ -154,7 +170,7 @@ def _sync_global_lighting(text):
             'secondsLerpToDarker': '1',
             'secondsLerpToLighter': '1',
         },
-        removals=('wsi',),
+        removals=('wsi', 'bloom', 'vcolor', 'fogtime'),
     )
     lines = patch_entity(
         'volume_sun',
@@ -173,6 +189,13 @@ def model(m, x, y, z, ang):
     return kvs([('classname', 'misc_model'), ('model', m), ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))),
                 ('angles', ang), ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'),
                 ('lightingstate4', '1'), ('modelscale', '1'), ('static', '1')])
+
+
+def power_lamp(m_off, x, y, z, ang):
+    """Farola que arranca apagada: _zm_montecalo_power.gsc le pone mc_env_farola_on al dar la luz."""
+    return kvs([('classname', 'script_model'), ('model', m_off), ('targetname', 'mc_power_lamp'),
+                ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))), ('angles', ang),
+                ('client_server', 'ServerSide'), ('modelscale', '1')])
 
 
 def main():
@@ -214,7 +237,7 @@ def main():
     bar_spot_color = cfg.get('bar_spot_color', spot_color)
     fd = cfg.get('falloff_distance', 12)
     ents = []
-    count = {'farolas_on': 0, 'farolas_off': 0, 'focos': 0, 'relleno': 0}
+    count = {'farolas_on': 0, 'farolas_off': 0, 'focos': 0, 'relleno': 0, 'con_luz': 0}
 
     # ---- 1) farolas perimetrales reales del circuito (mc_env_farola_on / mc_env_farola_off)
     # Local +X apunta hacia delante -> angles "0 <face> 0".
@@ -234,7 +257,12 @@ def main():
             gz = float(gz_raw)
         active = bool(p.get('active', True))
         mname = pole_model_on if active else pole_model_off
-        ents += F2.ent(model(mname, x, y, gz, '0 %s 0' % F2.fm(face)))
+        power = active and bool(p.get('power', False))   # solo con electricidad (lightingstate1)
+        if power:
+            ents += F2.ent(power_lamp(pole_model_off, x, y, gz, '0 %s 0' % F2.fm(face)))
+            count['con_luz'] += 1
+        else:
+            ents += F2.ent(model(mname, x, y, gz, '0 %s 0' % F2.fm(face)))
         if active:
             lx, ly, lz = local_to_world(x, y, gz, face, FAROLA_LIGHT_LOCAL)
             count['farolas_on'] += 1
@@ -245,7 +273,8 @@ def main():
                                  p.get('stops', cfg.get('pole_stops', 9.9)),
                                  spot=True, falloff_distance=fd,
                                  fov_outer=p.get('fov_outer', cfg.get('pole_fov_outer', 114)),
-                                 fov_inner=p.get('fov_inner', cfg.get('pole_fov_inner', 45))))
+                                 fov_inner=p.get('fov_inner', cfg.get('pole_fov_inner', 45)),
+                                 volumetric=bool(p.get('volumetric', False)), power=power))
         else:
             count['farolas_off'] += 1
 
@@ -326,7 +355,7 @@ def main():
     while text.endswith('\n'):
         text = text[:-1]
     text = text + '\n' + '\n'.join([B] + ents + [E]) + '\n'
-    print('[LUZ] %(farolas_on)d farolas activas, %(farolas_off)d postes apagados, %(focos)d focos dirigidos, %(relleno)d rellenos lunares' % count)
+    print('[LUZ] %(farolas_on)d farolas activas (%(con_luz)d se encienden con la electricidad), %(farolas_off)d postes apagados, %(focos)d focos dirigidos, %(relleno)d rellenos lunares' % count)
     if not a.dry_run:
         with open(a.map_path, 'w', encoding='utf-8', newline='') as fh:
             fh.write(text.replace('\n', nl))

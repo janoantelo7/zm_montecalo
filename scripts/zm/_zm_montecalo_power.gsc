@@ -1,10 +1,15 @@
 #using scripts\shared\array_shared;
 #using scripts\shared\flag_shared;
 #using scripts\shared\util_shared;
+#using scripts\zm\_zm_audio;
 
 #insert scripts\shared\shared.gsh;
 
 #namespace zm_montecalo_power;
+
+#define POWER_LAMP_TN          "mc_power_lamp"        // farolas apagadas hasta dar la luz
+#define POWER_LAMP_ON_MODEL    "mc_env_farola_on"
+#define POWER_MUSIC_DELAY      4                      // segundos entre el interruptor y la musica
 
 //*****************************************************************************
 // POWER - Eventos tras activar la electricidad (power_on)
@@ -15,6 +20,7 @@ function init()
 	level thread init_bridge_gate_hints();
 	level thread watch_power_events();
 	level thread watch_bridge_gate();
+	level thread watch_power_lights();
 }
 
 function private watch_power_events()
@@ -30,6 +36,30 @@ function private watch_power_events()
 			e_light thread spotlight_sweep_think();
 		}
 	}
+}
+
+// Estados de luz (ver worldspawn y docs/ESTADO_MAPA_RADIANT.md):
+//   estado 2 = set_lighting_state( 1 ): sin electricidad, lo pone zm_usermap.gsc
+//   estado 1 = set_lighting_state( 0 ): con electricidad
+// Las luces con lightingstate1 "1" y lightingstate2 "0" se encienden aqui.
+function private watch_power_lights()
+{
+	level flag::wait_till( "power_on" );
+
+	foreach ( e_player in GetPlayers() )
+	{
+		e_player PlayLocalSound( "mc_power_on" );
+	}
+	wait( 0.6 );
+
+	level util::set_lighting_state( 0 );
+	foreach ( e_lamp in GetEntArray( POWER_LAMP_TN, "targetname" ) )
+	{
+		e_lamp SetModel( POWER_LAMP_ON_MODEL );
+	}
+
+	wait( POWER_MUSIC_DELAY );
+	level thread zm_audio::sndMusicSystem_PlayState( "power_on" );
 }
 
 function private spotlight_sweep_think()
@@ -72,7 +102,7 @@ function private watch_pap_gate()
 	}
 
 	// Un solo sonido para toda la compuerta (antes sonaba una vez por pieza)
-	PlaySoundAtPosition( "zmb_perks_packa_ready", a_gates[0].origin );
+	PlaySoundAtPosition( "mc_gate_open", a_gates[0].origin );
 	IPrintLnBold( "Compuerta del Pack-a-Punch abierta!" );
 }
 
@@ -138,6 +168,11 @@ function private watch_bridge_gate()
 
 	foreach ( e_gate in a_gates )
 	{
+		// Una vez por extremo: la hoja visible, no su clip
+		if ( e_gate.classname == "script_model" )
+		{
+			PlaySoundAtPosition( "mc_gate_open", e_gate.origin );
+		}
 		e_gate thread open_pap_gate();
 	}
 

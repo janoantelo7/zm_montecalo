@@ -1,7 +1,10 @@
 #using scripts\codescripts\struct;
 #using scripts\shared\array_shared;
+#using scripts\shared\clientfield_shared;
 #using scripts\shared\flag_shared;
 #using scripts\shared\laststand_shared;
+#using scripts\shared\math_shared;
+#using scripts\shared\system_shared;
 #using scripts\shared\util_shared;
 #using scripts\shared\ai\zombie_utility;
 #using scripts\zm\_zm;
@@ -10,20 +13,33 @@
 #using scripts\zm\_zm_zonemgr;
 
 #insert scripts\shared\shared.gsh;
+#insert scripts\shared\version.gsh;
 
-#using_animtree( "generic" );
+#using_animtree( "zm_montecalo_kart" );
 
-#precache( "model", "mc_prop_kart_destroyed" );
-#precache( "model", "c_zom_der_zombie_head1" );
+#precache( "model", "mc_prop_kart_boss" );
+#precache( "model", "mc_char_kart_pilot" );
 #precache( "model", "tag_origin" );
 #precache( "fx", "smoke/fx_smk_line_25_black" );
 #precache( "fx", "fire/fx_fire_barrel_30x30" );
 #precache( "fx", "fire/fx_fire_barrel_embers_30x30" );
+#precache( "fx", "fire/fx_fire_vehicle_sector" );
+#precache( "xanim", "mc_xa_kart_drive" );
+#precache( "xanim", "mc_xa_kart_drive_l" );
+#precache( "xanim", "mc_xa_kart_drive_r" );
+#precache( "xanim", "mc_xa_kart_death" );
+#precache( "xanim", "mc_xa_kart_pilot_drive" );
+#precache( "xanim", "mc_xa_kart_pilot_drive_l" );
+#precache( "xanim", "mc_xa_kart_pilot_drive_r" );
+#precache( "xanim", "mc_xa_kart_pilot_pain" );
+#precache( "xanim", "mc_xa_kart_pilot_attack" );
+#precache( "xanim", "mc_xa_kart_pilot_eject" );
+#precache( "xanim", "mc_xa_kart_pilot_slump" );
 
 #namespace zm_montecalo_kart_boss;
 
 //*****************************************************************************
-// MINI-JEFE "EL PILOTO" - zombi en kart (PROTOTIPO)
+// MINI-JEFE "EL PILOTO" - zombi en kart
 //
 // Idea: un zombi piloto con casco y mono que persigue a los jugadores montado
 // en un kart oxidado que echa humo y fuego por el escape.
@@ -33,16 +49,16 @@
 //      (Hide) y en sprint acelerado. Usa el NavMesh como cualquier zombi, asi
 //      que persigue bien, cruza puertas abiertas y no se atasca como un
 //      vehiculo con IA. Sus hitboxes siguen recibiendo los disparos.
-//   2. Kart: script_model "mc_prop_kart_destroyed" (el mismo del Paddock)
-//      enganchado con LinkTo al tag_origin del cerebro. El morro (+X del
-//      modelo) mira hacia donde corre el zombi.
-//   3. Piloto: script_model con el mismo cuerpo y accesorios del zombi cerebro
-//      (cabeza/gorro copiados con GetAttach*, con respaldo a c_zom_der_zombie_head1),
-//      hundido en el asiento (las piernas quedan bajo el suelo, ocultas por
-//      el kart) y con la animacion nativa "ai_zombie_base_boardtear_aligned_m_1_hold"
-//      (brazos al frente = agarrando el volante). En BO3 no existe ninguna
-//      animacion nativa de ir sentado; cuando haya una propia (xanim) o un
-//      modelo de piloto posado, basta con cambiar los #define de abajo.
+//   2. Kart: script_model "mc_prop_kart_boss" enganchado con LinkTo al
+//      tag_origin del cerebro, con el morro (+X) hacia donde corre el zombi.
+//      Tiene huesos: giran las 4 ruedas, la direccion y el volante.
+//   3. Piloto: script_model "mc_char_kart_pilot", sentado, con las manos en el
+//      volante y casco abierto. Comparte origen con el kart.
+//      Los dos llevan animaciones propias (arbol animtrees/zm_montecalo_kart.atr):
+//      recta, curva a cada lado, golpe, embestida y muerte. kart_drive_think
+//      elige cual segun como gira y corre el cerebro, y las reproduce el
+//      cliente (_zm_montecalo_kart_boss.csc). Modelos y animaciones
+//      salen de tools/blender/gen_kart_boss.py (movimientos: kart_boss_anim.py).
 //   4. FX: humo negro siempre y fuego + brasas en el escape (los mismos FX
 //      de los karts destruidos, _zm_montecalo_fx.gsc).
 //   5. Sonido: arranque + motor en bucle sobre el kart y petardazo al morir
@@ -75,10 +91,17 @@
 #define KART_HEALTH_BASE           2500
 #define KART_HEALTH_PER_PLAYER     0.75   // +75 % de vida por cada jugador extra
 #define KART_HEALTH_BUFFER         100000 // Vida "falsa" del actor (no tocar)
-#define KART_ANIM_RATE_BASE        1.02   // Velocidad sprint hasta ronda 12 (esquivable)
+#define KART_ANIM_RATE_BASE        0.85   // Ritmo del sprint hasta ronda 12 (1.02 era demasiado rapido)
 #define KART_ANIM_RATE_PER_ROUND   0.005  // Escalado suave desde la ronda 12
-#define KART_ANIM_RATE_MAX         1.10   // Tope en rondas altas (ronda 28+)
+#define KART_ANIM_RATE_MAX         0.95   // Tope en rondas altas (ronda 32+)
 #define KART_KILL_POINTS           500    // Puntos para cada jugador vivo
+// Thundergun: sin esto lo mataria de un disparo (dano = vida del actor + 666)
+#define KART_THUNDERGUN_NEAR       0.25   // Fraccion de su vida, disparo de cerca
+#define KART_THUNDERGUN_FAR        0.05   // Fraccion de su vida, solo empujon
+
+// Version reforzada: jefe final del Easter Egg (spawn_kart_boss( true ))
+#define KART_EEGG_HEALTH_MULT      2.0    // Vida respecto al Piloto normal de esa ronda
+#define KART_EEGG_SCALE            1.15   // Tamano del kart y del piloto
 
 // Atropello: dano al jugador que este delante del kart mientras corre
 #define KART_RAM_RADIUS            56
@@ -89,14 +112,30 @@
 #define KART_RAM_PUSH              320
 
 // --- Aspecto (offsets en el espacio local del cerebro: X delante, Z arriba) -
-#define KART_MODEL                 "mc_prop_kart_destroyed"
-#define KART_PILOT_HEAD_FALLBACK   "c_zom_der_zombie_head1"
+// Los dos modelos comparten origen: suelo, centro del kart.
+#define KART_MODEL                 "mc_prop_kart_boss"
+#define KART_PILOT_MODEL           "mc_char_kart_pilot"
 #define KART_OFFSET                ( 0, 0, 0 )
-#define KART_PILOT_OFFSET          ( -8, 0, -26 ) // Asiento: hunde las piernas
-#define KART_PILOT_ANIM            %ai_zombie_base_boardtear_aligned_m_1_hold
-#define KART_EXHAUST_OFFSET        ( -34, -10, 18 )
+#define KART_EXHAUST_OFFSET        ( -36.9, -21, 23.6 )    // Boca del escape
 #define KART_HIDE_BRAIN            1      // 0 = ver el zombi cerebro (depurar)
 #define KART_SOLID                 0      // 1 = el kart bloquea al jugador
+
+// --- Animacion --------------------------------------------------------------
+#define KART_ANIM_SPEED            198    // unidades/s a las que las ruedas giran a ritmo 1
+#define KART_ANIM_WHEEL_MIN        0.05   // Ritmo del kart parado (0 lo congelaria del todo)
+#define KART_ANIM_WHEEL_MAX        2.0
+#define KART_ANIM_PILOT_MIN        0.85   // Mantiene las convulsiones intensas incluso al frenar cerca del jugador
+#define KART_ANIM_PILOT_MAX        1.5
+#define KART_ANIM_TURN_ON          50     // Grados/s para entrar en la animacion de curva
+#define KART_ANIM_TURN_OFF         20     // Grados/s para volver a la recta
+#define KART_ANIM_RATE_STEPS       15.5   // 31 / 2.0: ritmo -> clientfield de 5 bits (igual en el .csc)
+#define KART_ANIM_BLEND            0.25   // Segundos de mezcla entre recta y curva
+#define KART_PAIN_COOLDOWN_MS      1500
+#define KART_ATTACK_RANGE          150    // Zarpazo si hay un jugador delante a esta distancia
+#define KART_ATTACK_COOLDOWN_MS    2500
+#define KART_EJECT_DIST            125    // Donde cae el piloto (EJECT_DIST de kart_boss_anim.py)
+#define KART_EJECT_MARGIN          40     // Hueco libre de mas para que no atraviese una valla
+#define KART_WRECK_TIME            12     // Segundos que se quedan los restos
 
 // Sonido del motor (alias de sound/aliases/zm_montecalo_aliases.csv; WAV
 // generados por tools/sonido/gen_kart_engine.py). "" = sin sonido.
@@ -107,6 +146,19 @@
 // Structs opcionales de Radiant (los mismos que el gancho de rounds)
 #define KART_SPAWN_TARGETNAME      "montecalo_miniboss_spawn"
 #define KART_SPAWN_MIN_DIST        400    // No salir encima de un jugador
+
+// Las animaciones se ven porque las reproduce el cliente: el servidor le manda
+// ritmo y numero de animacion (_zm_montecalo_kart_boss.csc, mismos bits y orden)
+function autoexec __init__sytem__()
+{
+	system::register( "zm_montecalo_kart_boss", &__init__, undefined, undefined );
+}
+
+function __init__()
+{
+	clientfield::register( "scriptmover", "montecalo_kart_rate", VERSION_SHIP, 5, "int" );
+	clientfield::register( "scriptmover", "montecalo_kart_anim", VERSION_SHIP, 4, "int" );
+}
 
 function init()
 {
@@ -222,7 +274,9 @@ function private kart_round_spawn()
 // SPAWN
 //*****************************************************************************
 
-function spawn_kart_boss()
+// b_reinforced = true: version del Easter Egg (mas vida, mas grande y solo le
+// hacen dano los jugadores: la trampa de la chicane no lo elimina de golpe).
+function spawn_kart_boss( b_reinforced )
 {
 	if ( !isdefined( level.zombie_spawners ) || level.zombie_spawners.size == 0 )
 	{
@@ -257,6 +311,7 @@ function spawn_kart_boss()
 		ai.dontShow = true; // move_zombie_spawn_location no le hara Show()
 	}
 
+	ai.montecalo_kart_reinforced = IS_TRUE( b_reinforced );
 	ai thread kart_boss_setup( s_spot );
 	return ai;
 }
@@ -353,6 +408,10 @@ function private kart_boss_setup( s_spot )
 	self.health = KART_HEALTH_BUFFER;
 	self.maxhealth = KART_HEALTH_BUFFER;
 	self.montecalo_kart_hp = get_kart_boss_health();
+	if ( self.montecalo_kart_reinforced )
+	{
+		self.montecalo_kart_hp = Int( self.montecalo_kart_hp * KART_EEGG_HEALTH_MULT );
+	}
 	self.montecalo_kart_hp_max = self.montecalo_kart_hp;
 
 	if ( KART_HIDE_BRAIN )
@@ -378,15 +437,25 @@ function private kart_boss_setup( s_spot )
 	self.health = KART_HEALTH_BUFFER;
 	self.maxhealth = KART_HEALTH_BUFFER;
 
+	// Despues del spawn: _zm_spawner asigna la version de los zombis normales
+	self.thundergun_fling_func = &kart_thundergun_near;
+	self.thundergun_knockdown_func = &kart_thundergun_far;
+
 	self zombie_utility::set_zombie_run_cycle_override_value( "sprint" );
 	self ASMSetAnimationRate( get_kart_boss_anim_rate() );
 
 	self attach_kart_visuals();
+	if ( self.montecalo_kart_reinforced )
+	{
+		self.e_kart SetScale( KART_EEGG_SCALE );
+		self.e_pilot SetScale( KART_EEGG_SCALE );
+	}
 
 	util::wait_network_frame();
 	self start_kart_fx();
 	self thread start_kart_engine_sound();
 
+	self thread kart_drive_think();
 	self thread kart_ram_think();
 	self thread kart_boss_death_think();
 
@@ -439,78 +508,20 @@ function private attach_kart_visuals()
 	}
 	self.e_kart LinkTo( self, "tag_origin", KART_OFFSET, ( 0, 0, 0 ) );
 
-	// Piloto: mismo cuerpo y accesorios (cabeza/gorro) que el zombi cerebro
+	self.e_kart UseAnimTree( #animtree );
+
+	// Piloto sentado (mismo espacio que el kart)
 	self.e_pilot = Spawn( "script_model", self.origin );
-	self.e_pilot SetModel( self.model );
-
-	n_attached = 0;
-	n_attach = self GetAttachSize();
-	for ( i = 0; i < n_attach; i++ )
-	{
-		str_att_model = self GetAttachModelName( i );
-		str_att_tag = self GetAttachTagName( i );
-		if ( isdefined( str_att_model ) && str_att_model != "" )
-		{
-			if ( isdefined( str_att_tag ) && str_att_tag != "" )
-			{
-				self.e_pilot Attach( str_att_model, str_att_tag );
-			}
-			else
-			{
-				self.e_pilot Attach( str_att_model );
-			}
-			n_attached++;
-		}
-	}
-
-	if ( n_attached == 0 )
-	{
-		if ( isdefined( self.headmodel ) && self.headmodel != "" )
-		{
-			self.e_pilot Attach( self.headmodel );
-			n_attached++;
-		}
-		if ( isdefined( self.hatmodel ) && self.hatmodel != "" )
-		{
-			self.e_pilot Attach( self.hatmodel );
-		}
-	}
-
-	if ( n_attached == 0 )
-	{
-		self.e_pilot Attach( KART_PILOT_HEAD_FALLBACK );
-	}
-
+	self.e_pilot SetModel( KART_PILOT_MODEL );
 	self.e_pilot.angles = self.angles;
 	self.e_pilot NotSolid();
-	self.e_pilot LinkTo( self, "tag_origin", KART_PILOT_OFFSET, ( 0, 0, 0 ) );
+	self.e_pilot LinkTo( self, "tag_origin", KART_OFFSET, ( 0, 0, 0 ) );
 	self.e_pilot UseAnimTree( #animtree );
-	self.e_pilot thread pilot_anim_loop();
 
 	// Anclaje del escape para los FX
 	self.e_exhaust = Spawn( "script_model", self.origin );
 	self.e_exhaust SetModel( "tag_origin" );
 	self.e_exhaust LinkTo( self, "tag_origin", KART_EXHAUST_OFFSET, ( 0, 180, 0 ) );
-}
-
-// La animacion se relanza al terminar por si el xanim no esta marcado como loop
-function private pilot_anim_loop()
-{
-	self endon( "death" );
-
-	util::wait_network_frame();
-
-	n_length = GetAnimLength( KART_PILOT_ANIM );
-	if ( n_length < 0.5 )
-	{
-		n_length = 0.5;
-	}
-
-	while ( true )
-	{
-		self SetAnimKnobRestart( KART_PILOT_ANIM, 1.0, 0.1, 1.0 );
-		wait( n_length - 0.05 );
-	}
 }
 
 function private start_kart_fx()
@@ -554,6 +565,223 @@ function private start_kart_engine_sound()
 	{
 		self.e_kart PlayLoopSound( KART_SND_ENGINE_LOOP, 0.5 );
 	}
+}
+
+//*****************************************************************************
+// ANIMACION EN MARCHA
+//*****************************************************************************
+
+// Elige recta o curva segun los grados por segundo que gira el cerebro y ajusta
+// el ritmo a su velocidad. En .gsc solo valen SetAnim y SetAnimKnobRestart
+// (SetAnimRestart es de cliente).
+function private kart_drive_think()
+{
+	self endon( "death" );
+
+	v_last = self.origin;
+	n_last_yaw = self.angles[1];
+	n_speed = 0;
+	n_turn = 0;
+	n_side = 0;          // 1 = curva a izquierdas, -1 = a derechas, 0 = recta
+	n_kart_rate = 1;
+	n_pilot_rate = 1;
+	b_busy = false;      // el piloto esta con un golpe o un zarpazo
+
+	self.montecalo_kart_busy_until = 0;
+	self.montecalo_kart_next_pain = 0;
+	self.montecalo_kart_next_attack = 0;
+
+	// El cliente necesita un frame para conocer los modelos recien creados
+	util::wait_network_frame();
+	self play_drive_anims( n_side, n_kart_rate, n_pilot_rate, 0, true );
+
+	while ( true )
+	{
+		wait( 0.1 );
+
+		// Medias suavizadas: el cerebro corrige el rumbo a tirones
+		n_speed = ( n_speed * 0.5 ) + ( ( Distance2D( self.origin, v_last ) / 0.1 ) * 0.5 );
+		n_turn = ( n_turn * 0.5 ) + ( ( AngleClamp180( self.angles[1] - n_last_yaw ) / 0.1 ) * 0.5 );
+		v_last = self.origin;
+		n_last_yaw = self.angles[1];
+
+		n_new_side = n_side;
+		if ( n_turn > KART_ANIM_TURN_ON )
+		{
+			n_new_side = 1;
+		}
+		else if ( n_turn < ( 0 - KART_ANIM_TURN_ON ) )
+		{
+			n_new_side = -1;
+		}
+		else if ( Abs( n_turn ) < KART_ANIM_TURN_OFF )
+		{
+			n_new_side = 0;
+		}
+
+		n_rate = n_speed / KART_ANIM_SPEED;
+		n_new_kart_rate = math::clamp( n_rate, KART_ANIM_WHEEL_MIN, KART_ANIM_WHEEL_MAX );
+		n_new_pilot_rate = math::clamp( n_rate, KART_ANIM_PILOT_MIN, KART_ANIM_PILOT_MAX );
+
+		self try_attack_anim();
+
+		b_was_busy = b_busy;
+		b_busy = ( GetTime() < self.montecalo_kart_busy_until );
+		b_side_changed = ( n_new_side != n_side );
+		b_rate_changed = ( Abs( n_new_kart_rate - n_kart_rate ) > 0.12 );
+
+		if ( b_side_changed )
+		{
+			n_side = n_new_side;
+			n_kart_rate = n_new_kart_rate;
+			n_pilot_rate = n_new_pilot_rate;
+			self play_drive_anims( n_side, n_kart_rate, n_pilot_rate, KART_ANIM_BLEND, !b_busy );
+		}
+		else
+		{
+			if ( b_rate_changed )
+			{
+				// Mismo gesto, otro ritmo: sin reiniciar para que no salte
+				n_kart_rate = n_new_kart_rate;
+				n_pilot_rate = n_new_pilot_rate;
+				self.e_kart SetAnim( get_kart_drive_anim( n_side ), 1.0, 0.1, n_kart_rate );
+				self.e_kart send_anim_rate( n_kart_rate );
+				self.e_pilot send_anim_rate( n_pilot_rate );
+				if ( !b_busy && !b_was_busy )
+				{
+					self.e_pilot SetAnim( get_pilot_drive_anim( n_side ), 1.0, 0.1, n_pilot_rate );
+				}
+			}
+
+			if ( b_was_busy && !b_busy )
+			{
+				self.e_pilot SetAnimKnobRestart( get_pilot_drive_anim( n_side ), 1.0, 0.2, n_pilot_rate );
+				self.e_pilot send_anim( 5 + get_side_index( n_side ) );
+			}
+		}
+	}
+}
+
+function private play_drive_anims( n_side, n_kart_rate, n_pilot_rate, n_blend, b_pilot )
+{
+	self.e_kart send_anim_rate( n_kart_rate );
+	self.e_pilot send_anim_rate( n_pilot_rate );
+	self.e_kart SetAnimKnobRestart( get_kart_drive_anim( n_side ), 1.0, n_blend, n_kart_rate );
+	self.e_kart send_anim( 1 + get_side_index( n_side ) );
+	if ( b_pilot )
+	{
+		self.e_pilot SetAnimKnobRestart( get_pilot_drive_anim( n_side ), 1.0, n_blend, n_pilot_rate );
+		self.e_pilot send_anim( 5 + get_side_index( n_side ) );
+	}
+}
+
+// self = modelo del kart o del piloto. Numeros: get_anim_by_id del .csc
+function private send_anim( n_id )
+{
+	self clientfield::set( "montecalo_kart_anim", n_id );
+}
+
+function private send_anim_rate( n_rate )
+{
+	self clientfield::set( "montecalo_kart_rate", Int( math::clamp( n_rate * KART_ANIM_RATE_STEPS, 1, 31 ) ) );
+}
+
+// 0 = recta, 1 = curva a izquierdas, 2 = a derechas
+function private get_side_index( n_side )
+{
+	if ( n_side > 0 )
+	{
+		return 1;
+	}
+	if ( n_side < 0 )
+	{
+		return 2;
+	}
+	return 0;
+}
+
+function private get_kart_drive_anim( n_side )
+{
+	if ( n_side > 0 )
+	{
+		return %mc_xa_kart_drive_l;
+	}
+	if ( n_side < 0 )
+	{
+		return %mc_xa_kart_drive_r;
+	}
+	return %mc_xa_kart_drive;
+}
+
+function private get_pilot_drive_anim( n_side )
+{
+	if ( n_side > 0 )
+	{
+		return %mc_xa_kart_pilot_drive_l;
+	}
+	if ( n_side < 0 )
+	{
+		return %mc_xa_kart_pilot_drive_r;
+	}
+	return %mc_xa_kart_pilot_drive;
+}
+
+// Golpe o zarpazo: kart_drive_think devuelve al piloto al volante al terminar
+function private play_pilot_oneshot( anim_oneshot, n_id )
+{
+	self.montecalo_kart_busy_until = GetTime() + Int( ( GetAnimLength( anim_oneshot ) - 0.15 ) * 1000 );
+	self.e_pilot SetAnimKnobRestart( anim_oneshot, 1.0, 0.1, 1.0 );
+	self.e_pilot send_anim( n_id );
+}
+
+// Zarpazo cuando hay un jugador delante y cerca. Es solo visual: el dano lo
+// ponen el atropello (kart_ram_think) y el golpe normal del cerebro.
+function private try_attack_anim()
+{
+	if ( GetTime() < self.montecalo_kart_next_attack || GetTime() < self.montecalo_kart_busy_until )
+	{
+		return;
+	}
+
+	v_fwd = AnglesToForward( ( 0, self.angles[1], 0 ) );
+	foreach ( e_player in GetPlayers() )
+	{
+		if ( !IsAlive( e_player ) || e_player laststand::player_is_in_laststand() )
+		{
+			continue;
+		}
+		if ( Distance( e_player.origin, self.origin ) > KART_ATTACK_RANGE )
+		{
+			continue;
+		}
+
+		v_to = e_player.origin - self.origin;
+		if ( VectorDot( VectorNormalize( ( v_to[0], v_to[1], 0 ) ), v_fwd ) < 0.5 )
+		{
+			continue;
+		}
+
+		self.montecalo_kart_next_attack = GetTime() + KART_ATTACK_COOLDOWN_MS;
+		self play_pilot_oneshot( %mc_xa_kart_pilot_attack, 9 );
+		return;
+	}
+}
+
+// Llamado desde el callback de dano: con armas automaticas entra muchas veces
+// por segundo, por eso el margen. No corta un zarpazo a medias.
+function private try_pain_anim()
+{
+	if ( !isdefined( self.montecalo_kart_next_pain ) || !isdefined( self.e_pilot ) )
+	{
+		return;
+	}
+	if ( GetTime() < self.montecalo_kart_next_pain || GetTime() < self.montecalo_kart_busy_until )
+	{
+		return;
+	}
+
+	self.montecalo_kart_next_pain = GetTime() + KART_PAIN_COOLDOWN_MS;
+	self play_pilot_oneshot( %mc_xa_kart_pilot_pain, 8 );
 }
 
 //*****************************************************************************
@@ -637,18 +865,41 @@ function kart_boss_damage_callback( inflictor, attacker, damage, flags, meansofd
 		return damage;
 	}
 
+	if ( IS_TRUE( self.montecalo_kart_reinforced ) && ( !isdefined( attacker ) || !IsPlayer( attacker ) ) )
+	{
+		self.health = KART_HEALTH_BUFFER;
+		return 0;
+	}
+
 	self.montecalo_kart_hp = self.montecalo_kart_hp - damage;
 
 	if ( self.montecalo_kart_hp <= 0 )
 	{
 		self.montecalo_kart_dying = true;
 		self.montecalo_kart_killer = attacker;
+		if ( IS_TRUE( self.montecalo_kart_reinforced ) )
+		{
+			level.montecalo_kart_reinforced_killed = true;
+		}
 		return self.health + 1;
 	}
 
 	// Insta-Kill / Nuke ponen health = 1 antes de hacer dano: lo reponemos
 	self.health = KART_HEALTH_BUFFER;
+	self try_pain_anim();
 	return 0;
+}
+
+// Llamadas por _zm_weap_thundergun (self = cerebro del kart). El dano pasa por
+// kart_boss_damage_callback como cualquier otro.
+function private kart_thundergun_near( e_player )
+{
+	self DoDamage( Int( self.montecalo_kart_hp_max * KART_THUNDERGUN_NEAR ), e_player.origin, e_player );
+}
+
+function private kart_thundergun_far( e_player, b_gib )
+{
+	self DoDamage( Int( self.montecalo_kart_hp_max * KART_THUNDERGUN_FAR ), e_player.origin, e_player );
 }
 
 function private kart_boss_death_think()
@@ -663,16 +914,12 @@ function private kart_boss_death_think()
 
 	ArrayRemoveValue( level.montecalo_kart_bosses, self );
 
-	if ( isdefined( e_pilot ) )
-	{
-		e_pilot Delete();
-	}
 	if ( isdefined( e_exhaust ) )
 	{
 		e_exhaust Delete();
 	}
 
-	// El kart se queda ardiendo unos segundos donde ha caido
+	// El kart salta, pierde una rueda y se queda ardiendo donde ha caido
 	if ( isdefined( e_kart ) )
 	{
 		e_kart StopLoopSound( 0.3 );
@@ -683,8 +930,19 @@ function private kart_boss_death_think()
 		e_kart Unlink();
 		e_kart.origin = v_origin;
 		e_kart.angles = ( 0, v_angles[1], 0 );
+		e_kart SetAnimKnobRestart( %mc_xa_kart_death, 1.0, 0.05, 1.0 );
+		e_kart send_anim( 4 );
 		e_kart thread kart_wreck_burn();
 	}
+
+	// El piloto sale despedido o, si no hay sitio, se desploma en el kart
+	if ( isdefined( e_pilot ) )
+	{
+		e_pilot Unlink();
+		e_pilot thread pilot_death( v_origin, v_angles[1] );
+	}
+
+	Earthquake( 0.45, 0.6, v_origin, 700 );
 
 	foreach ( e_player in GetPlayers() )
 	{
@@ -701,12 +959,90 @@ function private kart_boss_death_think()
 	level notify( "montecalo_kart_boss_killed", v_origin, e_attacker );
 }
 
+// self = modelo del piloto, ya suelto. Las dos animaciones arrancan desde el
+// asiento, asi que el modelo no se mueve: el vuelo va dentro de la animacion.
+function private pilot_death( v_origin, n_yaw )
+{
+	self.origin = v_origin;
+
+	s_eject = get_eject_landing( v_origin, n_yaw );
+	if ( isdefined( s_eject ) )
+	{
+		self.angles = ( 0, s_eject.yaw, 0 );
+		self SetAnimKnobRestart( %mc_xa_kart_pilot_eject, 1.0, 0.05, 1.0 );
+		self send_anim( 10 );
+		// Compensa el desnivel entre el kart y el punto de caida
+		self MoveTo( ( v_origin[0], v_origin[1], v_origin[2] + s_eject.drop ), 1.0 );
+	}
+	else
+	{
+		self.angles = ( 0, n_yaw, 0 );
+		self SetAnimKnobRestart( %mc_xa_kart_pilot_slump, 1.0, 0.05, 1.0 );
+		self send_anim( 11 );
+	}
+
+	wait( KART_WRECK_TIME );
+	self sink_and_delete();
+}
+
+// Busca hacia donde puede salir despedido el piloto (recto o 35 grados a un
+// lado) sin atravesar vallas ni caer por un desnivel. undefined = no hay sitio.
+function private get_eject_landing( v_origin, n_yaw )
+{
+	a_offsets = [];
+	a_offsets[ 0 ] = 0;
+	a_offsets[ 1 ] = 35;
+	a_offsets[ 2 ] = -35;
+
+	foreach ( n_offset in a_offsets )
+	{
+		v_dir = AnglesToForward( ( 0, n_yaw + n_offset, 0 ) );
+		v_path = v_dir * ( KART_EJECT_DIST + KART_EJECT_MARGIN );
+
+		if ( !is_path_clear( v_origin + ( 0, 0, 24 ), v_path ) || !is_path_clear( v_origin + ( 0, 0, 60 ), v_path ) )
+		{
+			continue;
+		}
+
+		v_land = v_origin + ( v_dir * KART_EJECT_DIST );
+		a_trace = BulletTrace( v_land + ( 0, 0, 60 ), v_land - ( 0, 0, 60 ), false, undefined );
+		if ( a_trace[ "fraction" ] >= 1 )
+		{
+			continue;
+		}
+
+		n_drop = a_trace[ "position" ][2] - v_origin[2];
+		if ( Abs( n_drop ) > 30 )
+		{
+			continue;
+		}
+
+		s_eject = SpawnStruct();
+		s_eject.yaw = n_yaw + n_offset;
+		s_eject.drop = n_drop;
+		return s_eject;
+	}
+
+	return undefined;
+}
+
+function private is_path_clear( v_start, v_path )
+{
+	a_trace = BulletTrace( v_start, v_start + v_path, false, undefined );
+	return ( a_trace[ "fraction" ] >= 1 );
+}
+
 function private kart_wreck_burn()
 {
+	e_blast = Spawn( "script_model", self.origin + ( 0, 0, 12 ) );
+	e_blast SetModel( "tag_origin" );
 	e_fx = Spawn( "script_model", self.origin + ( 0, 0, 20 ) );
 	e_fx SetModel( "tag_origin" );
 
 	util::wait_network_frame();
+
+	// Fogonazo: fuego grande de vehiculo durante el salto del kart
+	PlayFXOnTag( "fire/fx_fire_vehicle_sector", e_blast, "tag_origin" );
 
 	if ( isdefined( level._effect[ "kart_engine_fire" ] ) )
 	{
@@ -717,13 +1053,20 @@ function private kart_wreck_burn()
 		PlayFXOnTag( level._effect[ "kart_engine_smoke" ], e_fx, "tag_origin" );
 	}
 
-	wait( 12 );
+	wait( 1.8 );
+	e_blast Delete();
 
+	wait( KART_WRECK_TIME - 1.8 );
 	e_fx Delete();
-	if ( isdefined( self ) )
-	{
-		self Delete();
-	}
+	self sink_and_delete();
+}
+
+// Los restos se hunden en el suelo en vez de desaparecer de golpe
+function private sink_and_delete()
+{
+	self MoveZ( -45, 2.5 );
+	wait( 2.6 );
+	self Delete();
 }
 
 //*****************************************************************************

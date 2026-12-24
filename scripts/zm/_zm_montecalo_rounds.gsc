@@ -18,6 +18,7 @@
 //   3. Ganchos de "Luna de Sangre" durante las rondas de perros:
 //      - Exploder de Radiant opcional (niebla roja/verde intensificada).
 //      - Notifies de nivel para que otros modulos (FX, audio, CSC) reaccionen.
+//      - blood_moon_hold() / blood_moon_release() para el final del Easter Egg.
 //   4. Avisos en pantalla en rondas hito (p.ej. ronda 12 = futuro mini-jefe).
 //   5. Comandos de desarrollo (solo en modo developer, bloques /# #/).
 //
@@ -93,19 +94,47 @@ function private watch_blood_moon()
 	}
 }
 
+// Luna de Sangre fuera de una ronda de perros (final del Easter Egg). Dura hasta
+// blood_moon_release(), aunque por medio empiece o acabe una ronda de perros.
+function blood_moon_hold()
+{
+	level.montecalo_blood_moon_held = true;
+	blood_moon_start();
+}
+
+function blood_moon_release()
+{
+	level.montecalo_blood_moon_held = false;
+
+	if ( level flag::exists( "dog_round" ) && level flag::get( "dog_round" ) )
+	{
+		// La apagara watch_blood_moon() al terminar la ronda de perros
+		return;
+	}
+	blood_moon_stop();
+}
+
 function private blood_moon_start()
 {
+	if ( IS_TRUE( level.montecalo_blood_moon_active ) )
+	{
+		return;
+	}
 	level.montecalo_blood_moon_active = true;
 
 	exploder::exploder( montecalo_BLOOD_MOON_EXPLODER );
 	IPrintLnBold( "La Luna de Sangre se alza sobre Montecalo..." );
 
-	// Gancho para otros modulos (FX de cristales, audio de radio, CSC...)
+	// Gancho para otros modulos (FX de las copas, audio de radio, CSC...)
 	level notify( "montecalo_blood_moon_start" );
 }
 
 function private blood_moon_stop()
 {
+	if ( IS_TRUE( level.montecalo_blood_moon_held ) )
+	{
+		return;
+	}
 	level.montecalo_blood_moon_active = false;
 
 	exploder::stop_exploder( montecalo_BLOOD_MOON_EXPLODER );
@@ -178,7 +207,7 @@ function private trigger_miniboss_hook()
 //                                       los modulos Montecalo: focos, trampa,
 //                                       compuerta PaP, extraccion; las perks
 //                                       siguen necesitando el interruptor real)
-//   /set montecalo_dev_crystals 1   -> completa los cristales del EE (crystals_destroyed)
+//   /set montecalo_dev_crystals 1   -> da por rotas las Copas Piston (crystals_destroyed)
 //*****************************************************************************
 
 /#

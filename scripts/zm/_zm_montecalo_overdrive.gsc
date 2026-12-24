@@ -16,7 +16,7 @@
 #define NITRO_PLAYER_COOLDOWN    60     // segundos por jugador desde que lo compra
 #define NITRO_SPEED_SCALE        1.3    // multiplicador de velocidad durante el buff
 #define NITRO_BASE_SCALE         1.0    // valor al que se restaura
-#define NITRO_SOUND              "zmb_perks_packa_ready"
+#define NITRO_SOUND              "mc_nitro"
 #define OVERDRIVE_LOG_PREFIX     "[Nitro] "
 
 //*****************************************************************************
