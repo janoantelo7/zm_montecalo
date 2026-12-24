@@ -24,6 +24,18 @@ fx,dlc0/factory/fx_dust_motes_150x150_factory
 fx,animals/fx_moth_light_source_white
 fx,fire/fx_fire_embers_rubble_10x10
 
+// FX ambiente Fase 3 estilo The Giant (goteras, polvo bajo focos, chispas, ceniza, luz de fuego)
+fx,water/fx_water_drip_point_1x1_physics
+fx,water/fx_water_drip_point_slow
+fx,dlc0/factory/fx_dust_motes_tinhat_factory
+fx,dlc0/factory/fx_dust_fall_sm_factory
+fx,electric/fx_elec_sparks_sm_int_factory_zmb
+fx,electric/fx_elec_sparks_burst_sm_physx_wind
+fx,light/fx_light_barrel_fire_factory_zmb
+fx,fire/fx_embers_ground_blowing_sm
+fx,debris/fx_debris_ash_float_lg
+fx,dlc0/factory/fx_smk_ground_rubble_50x50_factory
+
 // FX Zona 5 (helicoptero estrellado y extraccion, _zm_montecalo_carretera.gsc)
 fx,fire/fx_fire_vehicle_sector
 fx,smoke/fx_smk_plume_4000_slow_black
