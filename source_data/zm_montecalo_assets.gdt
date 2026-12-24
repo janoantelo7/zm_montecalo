@@ -4118,4 +4118,86 @@
 		"template" "material.template"
 		"usage" "<not in editor>"
 	}
+	"mc_mat_jerrycan" ( "material.gdf" )
+	{
+		"colorMap" "i_t7_metal_paint_rust_brown_c"
+		"colorTint" "0.62 0.09 0.06 1"
+		"cosinePowerMap" "i_t7_metal_paint_rust_brown_g"
+		"glossRangeMax" "9"
+		"glossRangeMin" "3"
+		"glossSurfaceType" "<custom>"
+		"materialCategory" "Geometry"
+		"materialType" "lit"
+		"surfaceType" "metalhollow"
+		"template" "material.template"
+		"usage" "<not in editor>"
+	}
+	"mc_mat_bottle_green" ( "material.gdf" )
+	{
+		"colorMap" "$white_diffuse"
+		"colorTint" "0.03 0.13 0.045 1"
+		"cosinePowerMap" "$white_gloss"
+		"glossRangeMax" "17"
+		"glossRangeMin" "6"
+		"glossSurfaceType" "glass"
+		"materialCategory" "Geometry"
+		"materialType" "lit"
+		"surfaceType" "glass"
+		"template" "material.template"
+		"usage" "<not in editor>"
+	}
+	"mc_mat_bottle_brown" ( "material.gdf" )
+	{
+		"colorMap" "$white_diffuse"
+		"colorTint" "0.15 0.055 0.015 1"
+		"cosinePowerMap" "$white_gloss"
+		"glossRangeMax" "17"
+		"glossRangeMin" "6"
+		"glossSurfaceType" "glass"
+		"materialCategory" "Geometry"
+		"materialType" "lit"
+		"surfaceType" "glass"
+		"template" "material.template"
+		"usage" "<not in editor>"
+	}
+	"mc_prop_jerrycan" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\04_props\\mc_prop_jerrycan.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_jerrycan\r\nmetal_charred\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"ShadowLOD" "Auto"
+		"type" "rigid"
+	}
+	"mc_prop_bottle_broken" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\04_props\\mc_prop_bottle_broken.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_bottle_green\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"ShadowLOD" "Auto"
+		"type" "rigid"
+	}
+	"mc_prop_bottle_broken_brown" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\04_props\\mc_prop_bottle_broken.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_bottle_green\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"ShadowLOD" "Auto"
+		"skinOverride" "mc_mat_bottle_green mc_mat_bottle_brown\r\n"
+		"type" "rigid"
+	}
 }

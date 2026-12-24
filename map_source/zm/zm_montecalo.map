@@ -12,6 +12,7 @@ iwmap 4
 "000_Global/05_Interior_Bar" flags 
 "000_Global/12_Cabina_PaP" flags 
 "000_Global/07_Iluminacion" flags 
+"000_Global/14_Ambientacion" flags 
 "000_Global/13_Kartodromo" flags 
 "000_Global/08_Volumenes_Tecnicos" flags hidden 
 "000_Global/06_Fase2_Zonas" flags hidden 
@@ -126349,6 +126350,483 @@ layer "000_Global/01_Suelo_Jugable"
  }
 }
 // === END_AUTO_MONTECALO_KERBS_WORLD ===
+// === BEGIN_AUTO_MONTECALO_AMBIENTACION_WORLD ===
+// ambientacion clip hoguera
+{
+ guid "{A3B1000F-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1837 -2356 -26.36 ) ( -1773 -2420 -26.36 ) ( -1773 -2356 -26.36 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1837 -2356 53.64 ) ( -1773 -2356 53.64 ) ( -1773 -2420 53.64 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1837 -2356 -26.36 ) ( -1773 -2356 -26.36 ) ( -1773 -2356 53.64 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1773 -2356 -26.36 ) ( -1773 -2420 -26.36 ) ( -1773 -2420 53.64 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1773 -2420 -26.36 ) ( -1837 -2420 -26.36 ) ( -1837 -2420 53.64 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1837 -2420 -26.36 ) ( -1837 -2356 -26.36 ) ( -1837 -2356 53.64 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10017-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1729.53 -2414.37 -26.88 ) ( -1771.83 -2410.26 -26.88 ) ( -1762.7 -2429.83 -26.88 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1729.53 -2414.37 13.12 ) ( -1762.7 -2429.83 13.12 ) ( -1771.83 -2410.26 13.12 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1729.53 -2414.37 -26.88 ) ( -1762.7 -2429.83 -26.88 ) ( -1762.7 -2429.83 13.12 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1762.7 -2429.83 -26.88 ) ( -1771.83 -2410.26 -26.88 ) ( -1771.83 -2410.26 13.12 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1771.83 -2410.26 -26.88 ) ( -1738.66 -2394.79 -26.88 ) ( -1738.66 -2394.79 13.12 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1738.66 -2394.79 -26.88 ) ( -1729.53 -2414.37 -26.88 ) ( -1729.53 -2414.37 13.12 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10021-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 145.37 -1652.19 90.51 ) ( 187.15 -1659.97 90.51 ) ( 179.76 -1639.68 90.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 145.37 -1652.19 130.51 ) ( 179.76 -1639.68 130.51 ) ( 187.15 -1659.97 130.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 145.37 -1652.19 90.51 ) ( 179.76 -1639.68 90.51 ) ( 179.76 -1639.68 130.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 179.76 -1639.68 90.51 ) ( 187.15 -1659.97 90.51 ) ( 187.15 -1659.97 130.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 187.15 -1659.97 90.51 ) ( 152.75 -1672.49 90.51 ) ( 152.75 -1672.49 130.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 152.75 -1672.49 90.51 ) ( 145.37 -1652.19 90.51 ) ( 145.37 -1652.19 130.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10026-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -747.75 -555.49 91.09 ) ( -774.76 -522.68 91.09 ) ( -782.15 -542.97 91.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -747.75 -555.49 131.09 ) ( -782.15 -542.97 131.09 ) ( -774.76 -522.68 131.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -747.75 -555.49 91.09 ) ( -782.15 -542.97 91.09 ) ( -782.15 -542.97 131.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -782.15 -542.97 91.09 ) ( -774.76 -522.68 91.09 ) ( -774.76 -522.68 131.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -774.76 -522.68 91.09 ) ( -740.37 -535.19 91.09 ) ( -740.37 -535.19 131.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -740.37 -535.19 91.09 ) ( -747.75 -555.49 91.09 ) ( -747.75 -555.49 131.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B1002C-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1872.8 -549.2 63.47 ) ( -1851.2 -570.8 63.47 ) ( -1851.2 -549.2 63.47 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1872.8 -549.2 127.47 ) ( -1851.2 -549.2 127.47 ) ( -1851.2 -570.8 127.47 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1872.8 -549.2 63.47 ) ( -1851.2 -549.2 63.47 ) ( -1851.2 -549.2 127.47 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1851.2 -549.2 63.47 ) ( -1851.2 -570.8 63.47 ) ( -1851.2 -570.8 127.47 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1851.2 -570.8 63.47 ) ( -1872.8 -570.8 63.47 ) ( -1872.8 -570.8 127.47 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1872.8 -570.8 63.47 ) ( -1872.8 -549.2 63.47 ) ( -1872.8 -549.2 127.47 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10030-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1848.69 -530.17 69.44 ) ( -1818.35 -500.41 69.44 ) ( -1839.22 -494.82 69.44 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1848.69 -530.17 109.44 ) ( -1839.22 -494.82 109.44 ) ( -1818.35 -500.41 109.44 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1848.69 -530.17 69.44 ) ( -1839.22 -494.82 69.44 ) ( -1839.22 -494.82 109.44 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1839.22 -494.82 69.44 ) ( -1818.35 -500.41 69.44 ) ( -1818.35 -500.41 109.44 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1818.35 -500.41 69.44 ) ( -1827.83 -535.76 69.44 ) ( -1827.83 -535.76 109.44 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1827.83 -535.76 69.44 ) ( -1848.69 -530.17 69.44 ) ( -1848.69 -530.17 109.44 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10035-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 1442.53 -1592.63 179.89 ) ( 1484.83 -1596.74 179.89 ) ( 1475.7 -1577.17 179.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1442.53 -1592.63 219.89 ) ( 1475.7 -1577.17 219.89 ) ( 1484.83 -1596.74 219.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1442.53 -1592.63 179.89 ) ( 1475.7 -1577.17 179.89 ) ( 1475.7 -1577.17 219.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1475.7 -1577.17 179.89 ) ( 1484.83 -1596.74 179.89 ) ( 1484.83 -1596.74 219.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1484.83 -1596.74 179.89 ) ( 1451.66 -1612.21 179.89 ) ( 1451.66 -1612.21 219.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1451.66 -1612.21 179.89 ) ( 1442.53 -1592.63 179.89 ) ( 1442.53 -1592.63 219.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10042-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 289.2 -1882.2 107.68 ) ( 310.8 -1903.8 107.68 ) ( 310.8 -1882.2 107.68 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 289.2 -1882.2 171.68 ) ( 310.8 -1882.2 171.68 ) ( 310.8 -1903.8 171.68 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 289.2 -1882.2 107.68 ) ( 310.8 -1882.2 107.68 ) ( 310.8 -1882.2 171.68 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 310.8 -1882.2 107.68 ) ( 310.8 -1903.8 107.68 ) ( 310.8 -1903.8 171.68 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 310.8 -1903.8 107.68 ) ( 289.2 -1903.8 107.68 ) ( 289.2 -1903.8 171.68 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 289.2 -1903.8 107.68 ) ( 289.2 -1882.2 107.68 ) ( 289.2 -1882.2 171.68 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B1004E-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -181.15 -381.73 116.5 ) ( -181.55 -424.23 116.5 ) ( -162.85 -413.43 116.5 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -181.15 -381.73 156.5 ) ( -162.85 -413.43 156.5 ) ( -181.55 -424.23 156.5 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -181.15 -381.73 116.5 ) ( -162.85 -413.43 116.5 ) ( -162.85 -413.43 156.5 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -162.85 -413.43 116.5 ) ( -181.55 -424.23 116.5 ) ( -181.55 -424.23 156.5 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -181.55 -424.23 116.5 ) ( -199.85 -392.53 116.5 ) ( -199.85 -392.53 156.5 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -199.85 -392.53 116.5 ) ( -181.15 -381.73 116.5 ) ( -181.15 -381.73 156.5 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10050-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -578.8 -705.2 68.59 ) ( -557.2 -726.8 68.59 ) ( -557.2 -705.2 68.59 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -578.8 -705.2 132.59 ) ( -557.2 -705.2 132.59 ) ( -557.2 -726.8 132.59 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -578.8 -705.2 68.59 ) ( -557.2 -705.2 68.59 ) ( -557.2 -705.2 132.59 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -557.2 -705.2 68.59 ) ( -557.2 -726.8 68.59 ) ( -557.2 -726.8 132.59 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -557.2 -726.8 68.59 ) ( -578.8 -726.8 68.59 ) ( -578.8 -726.8 132.59 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -578.8 -726.8 68.59 ) ( -578.8 -705.2 68.59 ) ( -578.8 -705.2 132.59 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B10057-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 1007.14 -1419.54 172.09 ) ( 1046.93 -1434.45 172.09 ) ( 1043.18 -1413.18 172.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1007.14 -1419.54 212.09 ) ( 1043.18 -1413.18 212.09 ) ( 1046.93 -1434.45 212.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1007.14 -1419.54 172.09 ) ( 1043.18 -1413.18 172.09 ) ( 1043.18 -1413.18 212.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1043.18 -1413.18 172.09 ) ( 1046.93 -1434.45 172.09 ) ( 1046.93 -1434.45 212.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1046.93 -1434.45 172.09 ) ( 1010.89 -1440.81 172.09 ) ( 1010.89 -1440.81 212.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1010.89 -1440.81 172.09 ) ( 1007.14 -1419.54 172.09 ) ( 1007.14 -1419.54 212.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// ambientacion clip bidon
+{
+ guid "{A3B1005F-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -560.21 -51.34 108.28 ) ( -525.17 -27.3 108.28 ) ( -544.74 -18.17 108.28 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -560.21 -51.34 148.28 ) ( -544.74 -18.17 148.28 ) ( -525.17 -27.3 148.28 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -560.21 -51.34 108.28 ) ( -544.74 -18.17 108.28 ) ( -544.74 -18.17 148.28 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -544.74 -18.17 108.28 ) ( -525.17 -27.3 108.28 ) ( -525.17 -27.3 148.28 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -525.17 -27.3 108.28 ) ( -540.63 -60.47 108.28 ) ( -540.63 -60.47 148.28 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -540.63 -60.47 108.28 ) ( -560.21 -51.34 108.28 ) ( -560.21 -51.34 148.28 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+{
+ guid "{A3B1006A-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_grunge_charred_stain_01
+  lightmap_gray
+  5 5 0 8
+  (
+	v -1889.868 -2353.047 -8.852 c 255 255 255 0 t 0 0 0 0
+	v -1853.646 -2343.341 -9.568 c 255 255 255 0 t 256 0 2 0
+	v -1817.423 -2333.636 -10.263 c 255 255 255 0 t 512 0 4 0
+	v -1781.201 -2323.93 -10.831 c 255 255 255 0 t 768 0 6 0
+	v -1744.979 -2314.224 -11.262 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v -1883.656 -2376.229 -8.883 c 255 255 255 0 t 0 -256 0 -2
+	v -1847.434 -2366.523 -9.557 c 255 255 255 67 t 256 -256 2 -2
+	v -1811.212 -2356.818 -10.194 c 255 255 255 189 t 512 -256 4 -2
+	v -1774.989 -2347.112 -10.762 c 255 255 255 147 t 768 -256 6 -2
+	v -1738.767 -2337.406 -11.141 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v -1877.444 -2399.411 -8.934 c 255 255 255 0 t 0 -512 0 -4
+	v -1841.222 -2389.706 -9.566 c 255 255 255 179 t 256 -512 2 -4
+	v -1805 -2380 -10.145 c 255 255 255 225 t 512 -512 4 -4
+	v -1768.778 -2370.294 -10.661 c 255 255 255 184 t 768 -512 6 -4
+	v -1732.556 -2360.589 -11.07 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v -1871.233 -2422.594 -9.007 c 255 255 255 0 t 0 -768 0 -6
+	v -1835.011 -2412.888 -9.601 c 255 255 255 168 t 256 -768 2 -6
+	v -1798.788 -2403.182 -10.136 c 255 255 255 171 t 512 -768 4 -6
+	v -1762.566 -2393.477 -10.592 c 255 255 255 106 t 768 -768 6 -6
+	v -1726.344 -2383.771 -10.962 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v -1865.021 -2445.776 -9.1 c 255 255 255 0 t 0 -1024 0 -8
+	v -1828.799 -2436.07 -9.666 c 255 255 255 0 t 256 -1024 2 -8
+	v -1792.577 -2426.364 -10.163 c 255 255 255 0 t 512 -1024 4 -8
+	v -1756.354 -2416.659 -10.574 c 255 255 255 0 t 768 -1024 6 -8
+	v -1720.132 -2406.953 -10.888 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Grunge"
+  decalEditorSort -1
+ }
+}
+{
+ guid "{A3B1006B-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_grunge_oil_stain_01
+  lightmap_gray
+  5 5 0 8
+  (
+	v 1428.56 -1578.478 195.485 c 255 255 255 0 t 0 0 0 0
+	v 1445.005 -1572.493 195.789 c 255 255 255 0 t 256 0 2 0
+	v 1461.449 -1566.508 196.101 c 255 255 255 0 t 512 0 4 0
+	v 1477.894 -1560.522 196.42 c 255 255 255 0 t 768 0 6 0
+	v 1494.339 -1554.537 196.752 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v 1432.836 -1590.225 195.558 c 255 255 255 0 t 0 -256 0 -2
+	v 1449.28 -1584.239 195.87 c 255 255 255 67 t 256 -256 2 -2
+	v 1465.725 -1578.254 196.187 c 255 255 255 189 t 512 -256 4 -2
+	v 1482.169 -1572.268 196.516 c 255 255 255 147 t 768 -256 6 -2
+	v 1498.614 -1566.283 196.861 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v 1437.111 -1601.971 195.626 c 255 255 255 0 t 0 -512 0 -4
+	v 1453.555 -1595.985 195.941 c 255 255 255 179 t 256 -512 2 -4
+	v 1470 -1590 196.267 c 255 255 255 225 t 512 -512 4 -4
+	v 1486.445 -1584.015 196.605 c 255 255 255 184 t 768 -512 6 -4
+	v 1502.889 -1578.029 196.953 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v 1441.386 -1613.717 195.682 c 255 255 255 0 t 0 -768 0 -6
+	v 1457.831 -1607.732 196.005 c 255 255 255 168 t 256 -768 2 -6
+	v 1474.275 -1601.746 196.336 c 255 255 255 171 t 512 -768 4 -6
+	v 1490.72 -1595.761 196.676 c 255 255 255 106 t 768 -768 6 -6
+	v 1507.164 -1589.775 197.03 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v 1445.661 -1625.463 195.731 c 255 255 255 0 t 0 -1024 0 -8
+	v 1462.106 -1619.478 196.057 c 255 255 255 0 t 256 -1024 2 -8
+	v 1478.551 -1613.492 196.385 c 255 255 255 0 t 512 -1024 4 -8
+	v 1494.995 -1607.507 196.722 c 255 255 255 0 t 768 -1024 6 -8
+	v 1511.44 -1601.522 197.077 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Grunge"
+  decalEditorSort -1
+ }
+}
+{
+ guid "{A3B1006C-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_grunge_oil_stain_02
+  lightmap_gray
+  5 5 0 8
+  (
+	v -561.872 -72.327 123.972 c 255 255 255 0 t 0 0 0 0
+	v -555.031 -53.533 124.184 c 255 255 255 0 t 256 0 2 0
+	v -548.191 -34.739 124.399 c 255 255 255 0 t 512 0 4 0
+	v -541.35 -15.946 124.618 c 255 255 255 0 t 768 0 6 0
+	v -534.51 2.848 124.838 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v -547.776 -77.457 124.308 c 255 255 255 0 t 0 -256 0 -2
+	v -540.936 -58.664 124.524 c 255 255 255 67 t 256 -256 2 -2
+	v -534.095 -39.87 124.742 c 255 255 255 189 t 512 -256 4 -2
+	v -527.255 -21.076 124.963 c 255 255 255 147 t 768 -256 6 -2
+	v -520.415 -2.282 125.186 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v -533.681 -82.588 124.643 c 255 255 255 0 t 0 -512 0 -4
+	v -526.84 -63.794 124.862 c 255 255 255 179 t 256 -512 2 -4
+	v -520 -45 125.084 c 255 255 255 225 t 512 -512 4 -4
+	v -513.16 -26.206 125.307 c 255 255 255 184 t 768 -512 6 -4
+	v -506.319 -7.412 125.532 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v -519.585 -87.718 124.976 c 255 255 255 0 t 0 -768 0 -6
+	v -512.745 -68.924 125.198 c 255 255 255 168 t 256 -768 2 -6
+	v -505.905 -50.13 125.423 c 255 255 255 171 t 512 -768 4 -6
+	v -499.064 -31.336 125.65 c 255 255 255 106 t 768 -768 6 -6
+	v -492.224 -12.543 125.878 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v -505.49 -92.848 125.308 c 255 255 255 0 t 0 -1024 0 -8
+	v -498.65 -74.054 125.534 c 255 255 255 0 t 256 -1024 2 -8
+	v -491.809 -55.261 125.762 c 255 255 255 0 t 512 -1024 4 -8
+	v -484.969 -36.467 125.992 c 255 255 255 0 t 768 -1024 6 -8
+	v -478.128 -17.673 126.223 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Grunge"
+  decalEditorSort -1
+ }
+}
+{
+ guid "{A3B1006D-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_blood_pool_01_dark
+  lightmap_gray
+  5 5 0 8
+  (
+	v -387 -2067 45.908 c 255 255 255 0 t 0 0 0 0
+	v -371 -2067 47.49 c 255 255 255 0 t 256 0 2 0
+	v -355 -2067 49.244 c 255 255 255 0 t 512 0 4 0
+	v -339 -2067 51.051 c 255 255 255 0 t 768 0 6 0
+	v -323 -2067 52.877 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v -387 -2081 45.598 c 255 255 255 0 t 0 -256 0 -2
+	v -371 -2081 47.156 c 255 255 255 67 t 256 -256 2 -2
+	v -355 -2081 48.872 c 255 255 255 189 t 512 -256 4 -2
+	v -339 -2081 50.657 c 255 255 255 147 t 768 -256 6 -2
+	v -323 -2081 52.47 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v -387 -2095 45.296 c 255 255 255 0 t 0 -512 0 -4
+	v -371 -2095 46.832 c 255 255 255 179 t 256 -512 2 -4
+	v -355 -2095 48.509 c 255 255 255 225 t 512 -512 4 -4
+	v -339 -2095 50.269 c 255 255 255 184 t 768 -512 6 -4
+	v -323 -2095 52.066 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v -387 -2109 44.998 c 255 255 255 0 t 0 -768 0 -6
+	v -371 -2109 46.514 c 255 255 255 168 t 256 -768 2 -6
+	v -355 -2109 48.149 c 255 255 255 171 t 512 -768 4 -6
+	v -339 -2109 49.884 c 255 255 255 106 t 768 -768 6 -6
+	v -323 -2109 51.666 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v -387 -2123 44.704 c 255 255 255 0 t 0 -1024 0 -8
+	v -371 -2123 46.2 c 255 255 255 0 t 256 -1024 2 -8
+	v -355 -2123 47.794 c 255 255 255 0 t 512 -1024 4 -8
+	v -339 -2123 49.504 c 255 255 255 0 t 768 -1024 6 -8
+	v -323 -2123 51.271 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Water"
+  decalEditorSort -1
+ }
+}
+{
+ guid "{A3B1006E-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_blood_smear_01
+  lightmap_gray
+  5 5 0 8
+  (
+	v 1270.792 -1568.138 191.124 c 255 255 255 0 t 0 0 0 0
+	v 1296.634 -1558.732 192.096 c 255 255 255 0 t 256 0 2 0
+	v 1322.476 -1549.327 193.014 c 255 255 255 0 t 512 0 4 0
+	v 1348.317 -1539.921 193.853 c 255 255 255 0 t 768 0 6 0
+	v 1374.159 -1530.516 194.487 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v 1274.555 -1578.474 191.164 c 255 255 255 0 t 0 -256 0 -2
+	v 1300.396 -1569.069 192.149 c 255 255 255 67 t 256 -256 2 -2
+	v 1326.238 -1559.663 193.075 c 255 255 255 189 t 512 -256 4 -2
+	v 1352.079 -1550.258 193.982 c 255 255 255 147 t 768 -256 6 -2
+	v 1377.921 -1540.852 194.573 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v 1278.317 -1588.811 191.202 c 255 255 255 0 t 0 -512 0 -4
+	v 1304.158 -1579.406 192.192 c 255 255 255 179 t 256 -512 2 -4
+	v 1330 -1570 193.132 c 255 255 255 225 t 512 -512 4 -4
+	v 1355.842 -1560.594 194.027 c 255 255 255 184 t 768 -512 6 -4
+	v 1381.683 -1551.189 194.654 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v 1282.079 -1599.148 191.236 c 255 255 255 0 t 0 -768 0 -6
+	v 1307.921 -1589.742 192.232 c 255 255 255 168 t 256 -768 2 -6
+	v 1333.762 -1580.337 193.18 c 255 255 255 171 t 512 -768 4 -6
+	v 1359.604 -1570.931 194.066 c 255 255 255 106 t 768 -768 6 -6
+	v 1385.445 -1561.526 194.694 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v 1285.841 -1609.484 191.269 c 255 255 255 0 t 0 -1024 0 -8
+	v 1311.683 -1600.079 192.265 c 255 255 255 0 t 256 -1024 2 -8
+	v 1337.524 -1590.673 193.226 c 255 255 255 0 t 512 -1024 4 -8
+	v 1363.366 -1581.268 194.119 c 255 255 255 0 t 768 -1024 6 -8
+	v 1389.208 -1571.862 194.755 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Water"
+  decalEditorSort -1
+ }
+}
+{
+ guid "{A3B1006F-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_blood_pool_01_dark
+  lightmap_gray
+  5 5 0 8
+  (
+	v -417.265 -28.302 127.748 c 255 255 255 0 t 0 0 0 0
+	v -405.774 -18.66 128.08 c 255 255 255 0 t 256 0 2 0
+	v -394.284 -9.019 128.415 c 255 255 255 0 t 512 0 4 0
+	v -382.793 0.623 128.753 c 255 255 255 0 t 768 0 6 0
+	v -371.302 10.265 129.092 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v -407.623 -39.793 127.952 c 255 255 255 0 t 0 -256 0 -2
+	v -396.132 -30.151 128.286 c 255 255 255 67 t 256 -256 2 -2
+	v -384.642 -20.509 128.622 c 255 255 255 189 t 512 -256 4 -2
+	v -373.151 -10.868 128.96 c 255 255 255 147 t 768 -256 6 -2
+	v -361.66 -1.226 129.301 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v -397.981 -51.284 128.153 c 255 255 255 0 t 0 -512 0 -4
+	v -386.491 -41.642 128.488 c 255 255 255 179 t 256 -512 2 -4
+	v -375 -32 128.825 c 255 255 255 225 t 512 -512 4 -4
+	v -363.509 -22.358 129.165 c 255 255 255 184 t 768 -512 6 -4
+	v -352.019 -12.716 129.507 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v -388.34 -62.774 128.351 c 255 255 255 0 t 0 -768 0 -6
+	v -376.849 -53.132 128.688 c 255 255 255 168 t 256 -768 2 -6
+	v -365.358 -43.491 129.027 c 255 255 255 171 t 512 -768 4 -6
+	v -353.868 -33.849 129.368 c 255 255 255 106 t 768 -768 6 -6
+	v -342.377 -24.207 129.712 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v -378.698 -74.265 128.548 c 255 255 255 0 t 0 -1024 0 -8
+	v -367.207 -64.623 128.885 c 255 255 255 0 t 256 -1024 2 -8
+	v -355.716 -54.981 129.225 c 255 255 255 0 t 512 -1024 4 -8
+	v -344.226 -45.34 129.568 c 255 255 255 0 t 768 -1024 6 -8
+	v -332.735 -35.698 129.913 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Water"
+  decalEditorSort -1
+ }
+}
+{
+ guid "{A3B10070-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_blood_smear_02
+  lightmap_gray
+  5 5 0 8
+  (
+	v 544.46 -1412.774 149.407 c 255 255 255 0 t 0 0 0 0
+	v 520.968 -1404.224 146.317 c 255 255 255 0 t 256 0 2 0
+	v 497.476 -1395.673 143.189 c 255 255 255 0 t 512 0 4 0
+	v 473.983 -1387.123 140.069 c 255 255 255 0 t 768 0 6 0
+	v 450.491 -1378.572 137.098 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v 548.222 -1402.438 149.274 c 255 255 255 0 t 0 -256 0 -2
+	v 524.73 -1393.887 146.22 c 255 255 255 67 t 256 -256 2 -2
+	v 501.238 -1385.337 143.127 c 255 255 255 189 t 512 -256 4 -2
+	v 477.745 -1376.786 140.053 c 255 255 255 147 t 768 -256 6 -2
+	v 454.253 -1368.236 137.125 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v 551.985 -1392.101 149.14 c 255 255 255 0 t 0 -512 0 -4
+	v 528.492 -1383.551 146.119 c 255 255 255 179 t 256 -512 2 -4
+	v 505 -1375 143.069 c 255 255 255 225 t 512 -512 4 -4
+	v 481.508 -1366.449 140.029 c 255 255 255 184 t 768 -512 6 -4
+	v 458.015 -1357.899 137.147 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v 555.747 -1381.764 149.014 c 255 255 255 0 t 0 -768 0 -6
+	v 532.255 -1373.214 146.02 c 255 255 255 168 t 256 -768 2 -6
+	v 508.762 -1364.663 143.009 c 255 255 255 171 t 512 -768 4 -6
+	v 485.27 -1356.113 140.004 c 255 255 255 106 t 768 -768 6 -6
+	v 461.778 -1347.562 137.162 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v 559.509 -1371.428 148.89 c 255 255 255 0 t 0 -1024 0 -8
+	v 536.017 -1362.877 145.927 c 255 255 255 0 t 256 -1024 2 -8
+	v 512.524 -1354.327 142.947 c 255 255 255 0 t 512 -1024 4 -8
+	v 489.032 -1345.776 139.983 c 255 255 255 0 t 768 -1024 6 -8
+	v 465.54 -1337.226 137.178 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Water"
+  decalEditorSort -1
+ }
+}
+// === END_AUTO_MONTECALO_AMBIENTACION_WORLD ===
 }
 // entity 1
 {
@@ -126969,8 +127447,8 @@ guid "{B4040006-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1660 -1160 204"
-"angles" "0 15 0"
+"origin" "1659.821 -1160.001 199.614"
+"angles" "86.794 0.286 -14.714"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -126984,8 +127462,8 @@ guid "{B4040007-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1660 -1160 218"
-"angles" "0 80 0"
+"origin" "1663.462 -1157.505 206.228"
+"angles" "86.787 0.515 -79.485"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -129773,8 +130251,8 @@ guid "{D3370001-0009-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Charcos_FX"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "270 -1518 118.325"
-"angles" "0 22 0"
+"origin" "269.601 -1517.948 120.291"
+"angles" "82.153 -7.394 -29.394"
 "modelscale" "0.92"
 }
 // entity 377
@@ -129783,8 +130261,8 @@ guid "{D3370001-000A-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Charcos_FX"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "422 -1496 138.333"
-"angles" "0 115 0"
+"origin" "421.607 -1495.975 140.301"
+"angles" "82.312 -3.685 -118.685"
 "modelscale" "0.92"
 }
 // entity 378
@@ -129793,8 +130271,8 @@ guid "{D3370001-000B-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Charcos_FX"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "440 -1504 144.19"
-"angles" "24 162 0"
+"origin" "445.385 -1506.531 143.401"
+"angles" "82.673 -4.372 -166.372"
 "modelscale" "0.92"
 }
 // entity 379
@@ -129803,8 +130281,8 @@ guid "{D3370001-000C-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Charcos_FX"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "-830 -585 99.331"
-"angles" "-5.713 35 5.384"
+"origin" "-830.08 -585.384 101.234"
+"angles" "82.168 78.216 43.216"
 "modelscale" "0.9"
 }
 // entity 380
@@ -129813,8 +130291,8 @@ guid "{D3370001-000D-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Charcos_FX"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "-925 -645 88.704"
-"angles" "-2.585 140 -6.604"
+"origin" "-925.114 -645.336 90.612"
+"angles" "82.933 71.317 -68.683"
 "modelscale" "0.9"
 }
 // entity 381
@@ -129823,8 +130301,8 @@ guid "{D3370001-000E-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Charcos_FX"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "-1860 -2255 -9.101"
-"angles" "1.069 18 0.25"
+"origin" "-1859.945 -2254.996 -7.172"
+"angles" "88.903 -175.511 166.489"
 "modelscale" "0.9"
 }
 // entity 382
@@ -129833,8 +130311,8 @@ guid "{D3370001-000F-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Charcos_FX"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "-1965 -2340 -6.662"
-"angles" "0.219 85 1.205"
+"origin" "-1964.939 -2339.994 -4.733"
+"angles" "88.775 -174.698 100.302"
 "modelscale" "0.9"
 }
 // entity 383
@@ -131447,8 +131925,8 @@ guid "{859182C0-74BB-4266-81BD-EAB4DD0857EB}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1705 -1380 200.432"
-"angles" "0 265 0"
+"origin" "1704.835 -1379.991 203.628"
+"angles" "87.04 -3.208 91.792"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131462,8 +131940,8 @@ guid "{5A975FB6-73D9-44A3-B22B-72C2A3772D70}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1705 -1380 214.432"
-"angles" "0 312 0"
+"origin" "1708.507 -1377.474 210.22"
+"angles" "87.05 -3.041 44.959"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131477,8 +131955,8 @@ guid "{F334D1E1-9B61-497B-B054-52DB047E444A}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1685 -1145 197.844"
-"angles" "0 245 0"
+"origin" "1684.819 -1145.005 201.038"
+"angles" "86.756 1.5 116.5"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131492,8 +131970,8 @@ guid "{A57E7B86-0D0D-460C-AA80-0AF46045458D}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1685 -1145 211.844"
-"angles" "0 292 0"
+"origin" "1688.458 -1142.517 207.658"
+"angles" "86.764 1.836 69.836"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131507,8 +131985,8 @@ guid "{4EC17DF1-9AC0-4238-8CE1-2B99B7340B12}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1645 -1045 197.549"
-"angles" "0 205 0"
+"origin" "1644.842 -1045.141 200.742"
+"angles" "86.205 41.867 -163.133"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131522,8 +132000,8 @@ guid "{0905F9B8-68C9-48ED-A267-EF2EB49771C7}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1645 -1045 211.549"
-"angles" "0 252 0"
+"origin" "1648.524 -1042.933 207.445"
+"angles" "86.154 42.268 150.268"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131537,8 +132015,8 @@ guid "{A6A545D2-C40F-4E88-80DB-E35B09F3E9E5}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1240 -1540 189.994"
-"angles" "0 20 0"
+"origin" "1239.884 -1540.025 193.192"
+"angles" "87.868 12.157 -7.843"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131552,8 +132030,8 @@ guid "{C1DCEA27-D893-4E07-8E9B-2BC0606BE4AA}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1120 -1575 185.103"
-"angles" "0 45 0"
+"origin" "1119.877 -1575.035 188.3"
+"angles" "87.708 15.903 -29.097"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131567,8 +132045,8 @@ guid "{264F1BA2-ACB7-450C-8DE2-1952860F387E}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1000 -1610 180.031"
-"angles" "0 15 0"
+"origin" "999.863 -1610.039 183.228"
+"angles" "87.444 16.023 1.023"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131582,8 +132060,8 @@ guid "{AE1AE3BB-3777-4FC1-A3C2-393770E670F1}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1465 -940 194.982"
-"angles" "0 80 0"
+"origin" "1464.887 -940.152 198.176"
+"angles" "86.608 53.226 -26.774"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131597,8 +132075,8 @@ guid "{D4F714E4-FF56-4634-8A4A-4AA3F371B6D0}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1385 -885 195.302"
-"angles" "0 110 0"
+"origin" "1384.934 -885.129 198.499"
+"angles" "87.411 62.994 -47.006"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131612,8 +132090,8 @@ guid "{65B2C531-3F0D-49AC-BEFD-A8CE70F218CB}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1795 -1255 215.883"
-"angles" "0 35 0"
+"origin" "1794.151 -1254.987 218.968"
+"angles" "74.607 -0.89 -35.89"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -131717,8 +132195,8 @@ guid "{1F51D02C-2E42-43E5-B204-4D2A89DE9848}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
 "model" "p7_tire_rubber_worn"
-"origin" "1692 -1195 198.391"
-"angles" "0 55 0"
+"origin" "1691.811 -1194.97 201.585"
+"angles" "86.577 -8.944 -63.944"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
@@ -138887,3 +139365,923 @@ layer "000_Global/05_Interior_Bar"
 "cut_on" "4"
 }
 // === END_BAR_INTERIOR_ENTITIES ===
+// === BEGIN_AUTO_MONTECALO_AMBIENTACION_ENTS ===
+{
+guid "{A3B10001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_zm_der_burn_pile_01"
+"origin" "-1805 -2388 -10.36"
+"angles" "0.821 20 0.04"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10002-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_zm_der_burn_pile_03"
+"origin" "-1799 -2376 -10.5"
+"angles" "359.163 200 0.032"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_burn_01"
+"origin" "-1814.94 -2367.977 -6.32"
+"angles" "0.713 60.004 0.579"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_coal_loose_03"
+"origin" "-1781 -2364 -10.809"
+"angles" "0.708 359.998 359.6"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_coal_loose_01"
+"origin" "-1835 -2366 -10.017"
+"angles" "0.29 90.002 0.93"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1791.877 -2374.9 -7.402"
+"angles" "86.24 185.074 185.083"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1818.034 -2374.903 -7.034"
+"angles" "88.819 51.026 14.031"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10008-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1818.036 -2401.072 -6.93"
+"angles" "87.494 236.882 162.87"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1791.879 -2401.07 -7.281"
+"angles" "86.846 124.514 13.533"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1000A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1807.398 -2373.57 -0.796"
+"angles" "86.803 354.43 354.419"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1000B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1816.048 -2397.352 -0.569"
+"angles" "84.314 225.846 174.824"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1000C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1791.16 -2392.953 -0.92"
+"angles" "86.825 268.32 166.3"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1000D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1802.77 -2388.928 6.615"
+"angles" "80.19 195.196 180.199"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1000E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1800.865 -2348.928 -1.456"
+"angles" "38.556 82.612 180.988"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10010-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "tyre_fire"
+"origin" "-1805 -2388 -2.36"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10011-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "-1814 -2381 9.64"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10012-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "-1794 -2394 3.64"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10013-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "-1805 -2388 11.64"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10014-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_smoke"
+"origin" "-1805 -2388 35.64"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10015-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_smoke"
+"origin" "-1799 -2393 51.64"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10016-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "-1734.91 -2404.955 0.755"
+"angles" "89.51 206.708 1.708"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10018-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-1752 -2362 -11.148"
+"angles" "0.649 19.999 359.798"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10019-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-1775.962 -2337.98 -7.659"
+"angles" "359.849 129.999 90.705"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1001A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1867.945 -2384.99 -6.187"
+"angles" "88.992 190.02 150.02"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1001B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "-1852 -2340 -9.867"
+"angles" "1.072 9.999 359.847"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1001C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "-1712 -2372 -11.378"
+"angles" "0.403 80.001 0.226"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1001D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_02"
+"origin" "-1700 -2330 -11.804"
+"angles" "1.123 60 0.023"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1001E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_pallet_wood_damaged"
+"origin" "-1660 -2385 -11.429"
+"angles" "0.003 12 359.711"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1001F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "257.554 -1661.856 123.242"
+"angles" "0.397 74.973 82.096"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10020-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "148.143 -1661.333 115.923"
+"angles" "80.373 340.242 320.242"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10022-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "420 -1592 138.087"
+"angles" "353.169 0.049 359.171"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10023-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "196 -1690 112.823"
+"angles" "8.277 139.81 357.381"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10024-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_04"
+"origin" "460 -1600 142.868"
+"angles" "354.665 30.176 356.23"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10025-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue_lt"
+"origin" "-745.341 -546.902 118.286"
+"angles" "80.575 79.829 279.829"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10027-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-790 -660 89.415"
+"angles" "2.705 199.85 353.663"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10028-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-719.999 -610.503 99.646"
+"angles" "80.949 90.118 90.118"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10029-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "-800 -530 107.042"
+"angles" "352.324 49.757 3.624"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1002A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_clothing_tshirts_01"
+"origin" "-960 -560 96.927"
+"angles" "352.023 69.985 0.211"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1002B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "-1862 -560 79.47"
+"angles" "351.577 359.832 2.275"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1002D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "-1862 -560 110.07"
+"angles" "0 0 0"
+}
+{
+guid "{A3B1002E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "-1862 -560 110.07"
+"angles" "0 0 0"
+}
+{
+guid "{A3B1002F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "-1839.681 -532.476 95.778"
+"angles" "81.487 15.816 300.816"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10031-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1800.563 -590.079 90.733"
+"angles" "79.772 8.029 338.029"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10032-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "-1770 -560 94.168"
+"angles" "0.137 94.988 350.09"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10033-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-1690.299 -860.426 86.253"
+"angles" "2.272 310.169 98.512"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10034-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue_lt"
+"origin" "1447.778 -1602.018 207.377"
+"angles" "88.916 4.599 339.599"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10036-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "1420 -1592 195.072"
+"angles" "359.041 339.997 0.383"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10037-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "1401.94 -1614.007 197.937"
+"angles" "88.917 6.976 356.976"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10038-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "1522 -1560 197.1"
+"angles" "358.781 0.002 359.847"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10039-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "1550 -1556 197.652"
+"angles" "0.882 200.006 0.769"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1003A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_01"
+"origin" "1575 -1560 198.117"
+"angles" "359.266 20.003 359.529"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1003B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "1728 -1334 201.474"
+"angles" "357.475 33.044 357.994"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1003C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "1734.878 -1395.026 205.236"
+"angles" "0.647 119.989 88.004"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1003D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_clothing_pants_01"
+"origin" "1345 -1585 193.269"
+"angles" "358.11 15.001 359.915"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1003E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-300.36 -2085.095 57.889"
+"angles" "83.324 14.801 14.801"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1003F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "-252 -2050 61.283"
+"angles" "355.04 60.21 355.162"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10040-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_clothing_piles_01"
+"origin" "-355 -2108 47.925"
+"angles" "359.606 100.021 353.847"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10041-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "300 -1893 123.681"
+"angles" "354.527 359.928 1.504"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10043-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "300 -1893 154.281"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10044-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "300 -1893 154.281"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10045-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "334.697 -1885.083 130.418"
+"angles" "84.375 15.279 15.279"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10046-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "268 -1880 120.955"
+"angles" "354.322 14.998 0.033"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10047-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-560.254 -2085.045 33.715"
+"angles" "0.01 280 94.347"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10048-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_03"
+"origin" "-540 -2120 31.35"
+"angles" "355.665 9.999 0.015"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10049-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "705 -560 164.626"
+"angles" "356.423 0.025 359.189"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1004A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "639.818 -519.954 163.386"
+"angles" "86.647 345.909 345.909"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1004B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_05"
+"origin" "575 -520 156.92"
+"angles" "358.615 45.028 357.681"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1004C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-160 -400 132.972"
+"angles" "0.173 250.002 1.336"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1004D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "-190.269 -387.94 144.02"
+"angles" "88.664 347.422 47.422"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1004F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "-568 -716 84.594"
+"angles" "357.898 359.974 1.425"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10051-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "-568 -716 115.194"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10052-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "-568 -716 115.194"
+"angles" "0 0 0"
+}
+{
+guid "{A3B10053-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-532.143 -694.076 89.791"
+"angles" "87.091 27.948 27.948"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10054-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-520.149 -668.073 90.944"
+"angles" "87.027 26.133 326.133"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10055-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "-540 -728 85.39"
+"angles" "357.744 70.034 358.273"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10056-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue_lt"
+"origin" "1009.429 -1430.213 198.999"
+"angles" "87.038 20.449 10.449"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10058-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "960 -1418 184.779"
+"angles" "357.13 45.046 358.175"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10059-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "930 -1425 182.826"
+"angles" "356.256 359.979 0.634"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1005A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_clothing_tshirts_02"
+"origin" "520 -1385 144.987"
+"angles" "353.594 0.158 357.171"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1005B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "300 -700 145.613"
+"angles" "355.899 0.015 359.568"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1005C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_06"
+"origin" "400 -745 152.063"
+"angles" "359.862 75.004 356.896"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1005D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-385 -85 128.089"
+"angles" "358.55 20.003 359.746"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B1005E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "-550.295 -55.028 135.852"
+"angles" "88.561 5.344 300.344"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10060-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_clothing_dress_01"
+"origin" "-380 -40 128.413"
+"angles" "358.52 359.997 0.239"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10061-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "-345 -70 129.181"
+"angles" "358.522 359.996 0.278"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10062-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "729.806 -300.012 169.821"
+"angles" "3.141 200.025 90.924"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10063-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken"
+"origin" "902 -318 176.785"
+"angles" "356.545 0.024 359.198"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10064-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_07"
+"origin" "860 -270 173.799"
+"angles" "356.774 0.014 359.506"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10065-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_clothing_pants_01"
+"origin" "1290 -395 198.515"
+"angles" "3.138 119.984 359.424"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10066-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_bottle_broken_brown"
+"origin" "1325 -385 199.301"
+"angles" "358.125 0.039 357.597"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10067-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-2230 -610 66.388"
+"angles" "359.247 359.983 2.532"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10068-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-2180.048 -585.141 71.393"
+"angles" "87.338 71.026 71.026"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A3B10069-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_newspaper_08"
+"origin" "-2235 -560 68.484"
+"angles" "358.809 9.977 2.246"
+"modelscale" "1"
+"static" "1"
+}
+// === END_AUTO_MONTECALO_AMBIENTACION_ENTS ===

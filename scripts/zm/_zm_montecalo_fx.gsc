@@ -16,6 +16,7 @@
 #precache( "fx", "dlc0/factory/fx_dust_motes_150x150_factory" );
 #precache( "fx", "animals/fx_moth_light_source_white" );
 #precache( "fx", "fire/fx_fire_embers_rubble_10x10" );
+#precache( "fx", "fire/fx_fire_ground_rubble_50x50" );
 
 #namespace zm_montecalo_fx;
 
@@ -54,6 +55,9 @@ function __init__()
 	level._effect[ "light_moths" ]        = "animals/fx_moth_light_source_white";
 	level._effect[ "flare_embers" ]       = "fire/fx_fire_embers_rubble_10x10";
 	level._effect[ "flare_smoke" ]        = "smoke/fx_smk_line_25_black";
+
+	// Hoguera de neumaticos (tools/entorno/place_ambientacion.py)
+	level._effect[ "tyre_fire" ]          = "fire/fx_fire_ground_rubble_50x50";
 
 	level thread watch_blood_moon();
 }

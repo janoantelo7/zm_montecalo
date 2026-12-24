@@ -52,6 +52,8 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
   * Las torres de focos, los carteles de zona, las flechas de curva y la torre de vigilancia se quitaron el 23-dic tras las pruebas de Jano (PR 52); sus modelos siguen en el repo, sin colocar.
   * La línea de meta ya estaba en el mapa (va con los pianos).
 
+* **Ambientación zombies (24-dic-2026, pedida por Álvaro):** neumáticos enteros tirados por el suelo (se quitan los medios neumáticos de pie), botellas rotas, bidones y garrafas de gasolina vacíos, ropa y periódicos, manchas de aceite, sangre y quemado, 3 bidones ardiendo y una **hoguera de neumáticos** en la escapatoria de la esquina suroeste. Es solo decorado: no cambia zonas, puertas ni recorridos, y no añade luces. Detalle técnico: `docs/ESTADO_MAPA_RADIANT.md` §1 (capa 14).
+
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
 * **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
