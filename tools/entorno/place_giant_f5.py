@@ -10,7 +10,7 @@ salen de tools/fase2/gen_lighting.py). Coloca:
   4. 4.a caja misteriosa (Carretera) y 4 armas de pared nuevas.
   5. Trampa de fuego `road_trap` en el hueco de la puerta 6 y pilotos de las dos trampas.
   6. Altavoces de megafonia, emisores de sonido y generador.
-  7. Volumenes: niebla de mundo, niebla iluminada, exposicion interior y reverberacion.
+  7. Volumenes de reverberacion (la niebla y la exposicion se quitaron: tapaban la pista).
 
 Los puntos se piden como objetivo y se mueven a la celda libre mas cercana (rejilla de
 zonelib + vertices reales de los modelos + separacion con perks, cajas, spawners...).
@@ -309,30 +309,15 @@ def build(text):
     new += struct('mc_snd_emitter', (p[0], p[1], p[2] + 40), script_sound='mc_amb_generator_loop', script_string='power')
 
     # 7) volumenes
-    sky = [(-22000, -23000), (22000, -23000), (22000, 21000), (-22000, 21000)]
-    new += ent([('classname', 'volume_worldfog'), ('name', 'mc_worldfog'), ('BANK_1', '1'), ('BANK_2', '1'), ('DISABLE_FOG', '0'),
-                ('LIGHTSTATE_1', '1'), ('LIGHTSTATE_2', '1'), ('LIGHTSTATE_3', '0'), ('LIGHTSTATE_4', '0'), ('fogtime', '2.5'),
-                ('fsi', 'zm_factory'), ('fsi_1', 'zm_factory_afog'), ('fsi_2', 'zm_factory_dogs_afog'), ('fsi_3', 'zm_factory'),
-                ('fsi_4', 'zm_factory'), ('AUTO_PRIORITY', '1'), ('ENABLE_SUN_FOG', '1'), ('spawnflags', '14851')],
-               [prism(sky, -1200, 7000, 'fog')])
-    play = [(-2950, -2650), (3150, -2650), (3150, 750), (-2950, 750)]
-    new += ent([('classname', 'volume_litfog'), ('name', 'mc_litfog'), ('BANK_1', '1'), ('BANK_2', '1'), ('ENABLE_LIGHTS', '1'),
-                ('ENABLE_SUN', '1'), ('LIGHTSTATE_1', '1'), ('LIGHTSTATE_2', '1'), ('LIGHTSTATE_3', '0'), ('LIGHTSTATE_4', '0'),
-                ('fsi', 'zm_factory_volumetric'), ('fsi_1', 'zm_factory_volumetric'), ('fsi_2', 'zm_factory_dogs_volumetric'),
-                ('fsi_3', 'zm_factory_volumetric'), ('fsi_4', 'zm_factory_volumetric'), ('AUTO_PRIORITY', '1'),
-                ('ambientColor', '0 0 0'), ('ambientIntensity', '1'), ('fogtime', '1'), ('spawnflags', '14435')],
-               [prism(play, -128, 1024, 'litfog_volume')])
+    # Sin niebla (volume_worldfog / volume_litfog) ni volume_exposure: el 24-dic dejaron la pista tapada por
+    # un gris uniforme en partida. No volver a ponerlos sin probarlos antes en el juego.
     sx = [((x - BAR.P0[0]) * BAR.ux + (y - BAR.P0[1]) * BAR.uy, (x - BAR.P0[0]) * BAR.nx + (y - BAR.P0[1]) * BAR.ny) for x, y in BAR.OUTLINE]
     s0, s1 = min(p[0] for p in sx), max(p[0] for p in sx); t0, t1 = min(p[1] for p in sx), max(p[1] for p in sx)
     bar = [BAR.W2(s0, t0), BAR.W2(s1, t0), BAR.W2(s1, t1), BAR.W2(s0, t1)]
     print('[GIANT_F5] Bar %s' % [tuple(round(c) for c in p) for p in bar])
     a = math.radians(-11.838); ca, sa = math.cos(a), math.sin(a)     # cabina PaP sobre el Bar
     cab = [(2020 + dx * ca - dy * sa, -970 + dx * sa + dy * ca) for dx, dy in ((-140, -156), (88, -156), (88, 156), (-140, 156))]
-    for name, poly, z0, z1, room in (('bar', bar, 216, 362, 'mc_room_bar'), ('cabina', cab, 374, 494, 'mc_room_cabin')):
-        new += ent([('classname', 'volume_exposure'), ('name', 'mc_exp_' + name), ('evcmp', '3'), ('evmax', '3.5'), ('evmin', '2'),
-                    ('blend_mins', '24 24 0'), ('blend_maxs', '24 24 0'), ('secondsLerpToDarker', '1'), ('secondsLerpToLighter', '1'),
-                    ('AUTO_PRIORITY', '1'), ('BANK_1', '1'), ('priority', '1'), ('spawnflags', '2049')],
-                   [prism(poly, z0, z1, 'exposure_volume')])
+    for poly, z0, z1, room in ((bar, 216, 362, 'mc_room_bar'), (cab, 374, 494, 'mc_room_cabin')):
         new += room_trigger(room, [prism(poly, z0, z1, 'trigger')])
     a = math.radians(-11.443); ca, sa = math.cos(a), math.sin(a)    # carpas de Boxes (gen_paddock_tents.py)
     tents = [prism([(105.20 + dx * ca - dy * sa, -972.25 + dx * sa + dy * ca) for dx, dy in ((0, -94), (765, -94), (765, 114), (0, 114))],

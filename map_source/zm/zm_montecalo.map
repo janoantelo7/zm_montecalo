@@ -165775,100 +165775,7 @@ layer "000_Global/15_Mejoras_Giant"
 "script_sound" "mc_amb_generator_loop"
 "script_string" "power"
 }
-{
-guid "{F5A10078-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Mejoras_Giant"
-"classname" "volume_worldfog"
-"name" "mc_worldfog"
-"BANK_1" "1"
-"BANK_2" "1"
-"DISABLE_FOG" "0"
-"LIGHTSTATE_1" "1"
-"LIGHTSTATE_2" "1"
-"LIGHTSTATE_3" "0"
-"LIGHTSTATE_4" "0"
-"fogtime" "2.5"
-"fsi" "zm_factory"
-"fsi_1" "zm_factory_afog"
-"fsi_2" "zm_factory_dogs_afog"
-"fsi_3" "zm_factory"
-"fsi_4" "zm_factory"
-"AUTO_PRIORITY" "1"
-"ENABLE_SUN_FOG" "1"
-"spawnflags" "14851"
-// brush 0
-{
- guid "{F5A10077-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Mejoras_Giant"
- ( -22000 -23000 -1200 ) ( 22000 -23000 -1200 ) ( 22000 21000 -1200 ) fog 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -22000 -23000 7000 ) ( 22000 21000 7000 ) ( 22000 -23000 7000 ) fog 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -22000 -23000 -1200 ) ( 22000 -23000 7000 ) ( 22000 -23000 -1200 ) fog 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 22000 -23000 -1200 ) ( 22000 21000 7000 ) ( 22000 21000 -1200 ) fog 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 22000 21000 -1200 ) ( -22000 21000 7000 ) ( -22000 21000 -1200 ) fog 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -22000 21000 -1200 ) ( -22000 -23000 7000 ) ( -22000 -23000 -1200 ) fog 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
-}
-{
-guid "{F5A1007A-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Mejoras_Giant"
-"classname" "volume_litfog"
-"name" "mc_litfog"
-"BANK_1" "1"
-"BANK_2" "1"
-"ENABLE_LIGHTS" "1"
-"ENABLE_SUN" "1"
-"LIGHTSTATE_1" "1"
-"LIGHTSTATE_2" "1"
-"LIGHTSTATE_3" "0"
-"LIGHTSTATE_4" "0"
-"fsi" "zm_factory_volumetric"
-"fsi_1" "zm_factory_volumetric"
-"fsi_2" "zm_factory_dogs_volumetric"
-"fsi_3" "zm_factory_volumetric"
-"fsi_4" "zm_factory_volumetric"
-"AUTO_PRIORITY" "1"
-"ambientColor" "0 0 0"
-"ambientIntensity" "1"
-"fogtime" "1"
-"spawnflags" "14435"
-// brush 0
-{
- guid "{F5A10079-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Mejoras_Giant"
- ( -2950 -2650 -128 ) ( 3150 -2650 -128 ) ( 3150 750 -128 ) litfog_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2950 -2650 1024 ) ( 3150 750 1024 ) ( 3150 -2650 1024 ) litfog_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2950 -2650 -128 ) ( 3150 -2650 1024 ) ( 3150 -2650 -128 ) litfog_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3150 -2650 -128 ) ( 3150 750 1024 ) ( 3150 750 -128 ) litfog_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3150 750 -128 ) ( -2950 750 1024 ) ( -2950 750 -128 ) litfog_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2950 750 -128 ) ( -2950 -2650 1024 ) ( -2950 -2650 -128 ) litfog_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-{
-guid "{F5A1007C-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Mejoras_Giant"
-"classname" "volume_exposure"
-"name" "mc_exp_bar"
-"evcmp" "3"
-"evmax" "3.5"
-"evmin" "2"
-"blend_mins" "24 24 0"
-"blend_maxs" "24 24 0"
-"secondsLerpToDarker" "1"
-"secondsLerpToLighter" "1"
-"AUTO_PRIORITY" "1"
-"BANK_1" "1"
-"priority" "1"
-"spawnflags" "2049"
-// brush 0
-{
- guid "{F5A1007B-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Mejoras_Giant"
- ( 1629.91 -1078.49 216 ) ( 2351.29 -1229.7 216 ) ( 2427.4 -866.6 216 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1629.91 -1078.49 362 ) ( 2427.4 -866.6 362 ) ( 2351.29 -1229.7 362 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1629.91 -1078.49 216 ) ( 2351.29 -1229.7 362 ) ( 2351.29 -1229.7 216 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2351.29 -1229.7 216 ) ( 2427.4 -866.6 362 ) ( 2427.4 -866.6 216 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2427.4 -866.6 216 ) ( 1706.02 -715.4 362 ) ( 1706.02 -715.4 216 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1706.02 -715.4 216 ) ( 1629.91 -1078.49 362 ) ( 1629.91 -1078.49 216 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 {
@@ -165894,33 +165801,6 @@ layer "000_Global/15_Mejoras_Giant"
  ( 2427.4 -866.6 216 ) ( 1706.02 -715.4 362 ) ( 1706.02 -715.4 216 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1706.02 -715.4 216 ) ( 1629.91 -1078.49 362 ) ( 1629.91 -1078.49 216 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
-}
-{
-guid "{F5A10080-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Mejoras_Giant"
-"classname" "volume_exposure"
-"name" "mc_exp_cabina"
-"evcmp" "3"
-"evmax" "3.5"
-"evmin" "2"
-"blend_mins" "24 24 0"
-"blend_maxs" "24 24 0"
-"secondsLerpToDarker" "1"
-"secondsLerpToLighter" "1"
-"AUTO_PRIORITY" "1"
-"BANK_1" "1"
-"priority" "1"
-"spawnflags" "2049"
-// brush 0
-{
- guid "{F5A1007F-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Mejoras_Giant"
- ( 1850.97 -1093.96 374 ) ( 2074.13 -1140.73 374 ) ( 2138.13 -835.37 374 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1850.97 -1093.96 494 ) ( 2138.13 -835.37 494 ) ( 2074.13 -1140.73 494 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1850.97 -1093.96 374 ) ( 2074.13 -1140.73 494 ) ( 2074.13 -1140.73 374 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2074.13 -1140.73 374 ) ( 2138.13 -835.37 494 ) ( 2138.13 -835.37 374 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2138.13 -835.37 374 ) ( 1914.98 -788.6 494 ) ( 1914.98 -788.6 374 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1914.98 -788.6 374 ) ( 1850.97 -1093.96 494 ) ( 1850.97 -1093.96 374 ) exposure_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 {

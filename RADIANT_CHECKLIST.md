@@ -204,7 +204,7 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 
 **Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
 
-**Banco de niebla (hecho el 24-dic, falta verlo en partida):** `place_giant_f5.py` coloca un `volume_worldfog` (banco 1 `zm_factory_afog`, banco 2 `zm_factory_dogs_afog`) y un `volume_litfog` (`zm_factory_volumetric` / `zm_factory_dogs_volumetric`). El CSC lo activa con `SetWorldFogActiveBank` (bitmask: 1 = normal, 2 = Luna de Sangre) mientras dure la Luna de Sangre.
+**Sin niebla de mundo (24-dic):** `volume_worldfog`, `volume_litfog` y los 2 `volume_exposure` de `place_giant_f5.py` se quitaron porque en partida la pista quedaba tapada por un gris uniforme. La Luna de Sangre se queda sin su banco de niebla. No volver a ponerlos sin probarlos antes en el juego.
 
 **Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado), `montecalo_power` (1 bit: electricidad dada). Mantener idénticos en `.gsc` y `.csc`.
 
@@ -398,7 +398,6 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, Luna de Sangre y extracción (`_zm_montecalo_pa.gsc`). |
 | **Sonido ambiente** (13) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas, generador y crujidos de metal. |
 | **Reverberación** (Bar, Cabina PaP y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_cabin`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
-| **Exposición interior** (Bar y Cabina) | `volume_exposure` | Ajusta el brillo al entrar. Si el Bar queda peor que antes, borrar estos 2 volúmenes en el generador. |
 | **Zombis rezagados** | Solo script (`_zm_montecalo_cleanup.gsc`) | Los que quedan muy lejos o en zonas sin jugadores reaparecen cerca. |
 
 **Para probarlo**, con la prueba del kart terminada y esta rama puesta en la carpeta del mapa:
@@ -411,7 +410,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] Al morir y volver, se reaparece en la zona de los compañeros y no siempre en el Bar.
 - [ ] Antes de dar la luz, las 5 farolas están apagadas; al darla se encienden y suena el arranque. Se ve lo suficiente para llegar al interruptor.
 - [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 5. Para este cambio basta con `-Link -Deploy`.
-- [ ] La niebla no tapa la pista, y en Luna de Sangre se vuelve roja y al acabar vuelve a la normal.
+- [ ] La pista se ve igual de bien que antes de estas mejoras (la niebla nueva se quitó el 24-dic).
 - [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
 - [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse.
 - [ ] La Torreta de la Chicane se compra en las dos cajas rojas (1000), gira hacia los zombis, se ven los fogonazos, mata y se para a los 25 s. No da puntos ni hiere a jugadores. Necesita `-SyncMap ToBO3 -CompileMap` y `-Link -Deploy`.
