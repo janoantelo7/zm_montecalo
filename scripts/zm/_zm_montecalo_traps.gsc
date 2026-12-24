@@ -4,6 +4,7 @@
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
 #using scripts\zm\_zm_montecalo_fx;
+#using scripts\zm\_zm_montecalo_sentry;
 #using scripts\zm\_zm_montecalo_util;
 
 #insert scripts\shared\shared.gsh;
@@ -20,26 +21,30 @@
 #define TRAP_COOLDOWN_TIME 45
 #define TRAP_TICK 0.25              // cada cuanto se comprueba quien toca el volumen
 #define TRAP_PLAYER_DAMAGE 15       // dano a jugadores dentro (nunca los tumba), 0 = desactivado
+#define TRAP_TURRET_RANGE 800       // alcance de la Torreta de la Chicane (con linea de vision)
 #define TRAP_PLAYER_DAMAGE_EVERY 1000   // ms entre descargas al mismo jugador
 
 //*****************************************************************************
 // TRAPS - Trampas comprables del circuito
 //
-//   chicane_trap  barrera electrica en la chicane del Paddock (gen_fase3_2.py)
+//   chicane_trap  torreta automatica en la chicane del Paddock (gen_fase3_2.py).
+//                 Sustituye a la barrera electrica (Alvaro, 24-dic-2026). El
+//                 combate es el de _zm_montecalo_sentry.gsc.
 //   road_trap     barrera de fuego en el hueco de la puerta 6, entre la Recta y
 //                 la Carretera (place_giant_f5.py). Exige haber abierto la puerta.
 //
 // Radiant, por cada trampa <id> (ver RADIANT_CHECKLIST.md sec. 4):
 //   trigger_use      "<id>_trigger"  uno o varios paneles de compra
-//   trigger_multiple "<id>_damage"   volumen que mata
+//   trigger_multiple "<id>_damage"   volumen que mata, o bien
+//   script_model     "<id>_gun"      torreta que dispara (entonces no hay volumen)
 //   script_model     "<id>_arc"      (opcional) arcos que parpadean
 //   script_struct    "<id>_fx"       (opcional) puntos donde nace el fuego
 //   script_struct    "<id>_light"    (opcional) piloto verde/rojo de cada panel
 //
-// Mata a los zombis que tocan el volumen durante TRAP_ACTIVE_TIME s. Como las
-// trampas de Treyarch, la baja no da puntos ni cuenta para los Desafios (el
-// atacante es el propio volumen). A los jugadores solo les da calambrazos o
-// quemaduras que nunca los tumban.
+// Mata a los zombis que tocan el volumen, o les dispara la torreta, durante
+// TRAP_ACTIVE_TIME s. Como las trampas de Treyarch, la baja no da puntos ni
+// cuenta para los Desafios (el atacante es el propio volumen o la torreta). El
+// volumen quema a los jugadores sin tumbarlos; la torreta no les hace nada.
 // Notifies: "montecalo_trap_on" ( id, jugador ), "montecalo_trap_off" ( id ).
 //*****************************************************************************
 
@@ -52,7 +57,7 @@ function init()
 
 	level.montecalo_traps_active = 0;
 
-	level thread setup_trap( "chicane_trap", "Barrera Electrica", "mc_trap_elec_loop", "MOD_ELECTROCUTED", undefined );
+	level thread setup_trap( "chicane_trap", "Torreta de la Chicane", undefined, "MOD_RIFLE_BULLET", undefined );
 	level thread setup_trap( "road_trap", "Barrera de Fuego", "mc_trap_fire_loop", "MOD_BURNED", "enter_carretera_heli" );
 }
 
@@ -67,6 +72,7 @@ function private setup_trap( str_id, str_name, str_loop, str_mod, str_door_flag 
 	s_trap.str_mod = str_mod;
 	s_trap.a_triggers = GetEntArray( str_id + "_trigger", "targetname" );
 	s_trap.e_volume = GetEnt( str_id + "_damage", "targetname" );
+	s_trap.e_gun = GetEnt( str_id + "_gun", "targetname" );
 	s_trap.a_arcs = GetEntArray( str_id + "_arc", "targetname" );
 	s_trap.a_fx = struct::get_array( str_id + "_fx", "targetname" );
 	s_trap.a_lights = struct::get_array( str_id + "_light", "targetname" );
@@ -74,10 +80,16 @@ function private setup_trap( str_id, str_name, str_loop, str_mod, str_door_flag 
 	s_trap.a_flames = [];
 	s_trap.b_busy = true;
 
-	if ( s_trap.a_triggers.size == 0 || !isdefined( s_trap.e_volume ) )
+	if ( s_trap.a_triggers.size == 0 || ( !isdefined( s_trap.e_volume ) && !isdefined( s_trap.e_gun ) ) )
 	{
-		zm_montecalo_util::log( "[Traps] ", "Falta " + str_id + "_trigger o " + str_id + "_damage en Radiant: trampa desactivada" );
+		zm_montecalo_util::log( "[Traps] ", "Falta " + str_id + "_trigger, o " + str_id + "_damage / _gun, en Radiant: trampa desactivada" );
 		return;
+	}
+
+	if ( isdefined( s_trap.e_gun ) )
+	{
+		s_trap.e_gun.v_base_angles = s_trap.e_gun.angles;
+		s_trap.e_gun NotSolid();   // que nadie se enganche: no esta en el NavMesh
 	}
 
 	foreach ( e_arc in s_trap.a_arcs )
@@ -210,6 +222,12 @@ function private trigger_think( e_trig )
 
 function private run_trap( e_owner )
 {
+	if ( isdefined( self.e_gun ) )
+	{
+		self run_turret( e_owner );
+		return;
+	}
+
 	n_end_time = GetTime() + ( TRAP_ACTIVE_TIME * 1000 );
 
 	level.montecalo_traps_active++;
@@ -267,6 +285,20 @@ function private run_trap( e_owner )
 	{
 		zm_montecalo_fx::trap_state( false );
 	}
+}
+
+// Torreta: mismos avisos y tiempos que una trampa. No llama a trap_state(), que
+// en el cliente son los efectos de electricidad y fuego.
+function private run_turret( e_owner )
+{
+	level notify( "montecalo_trap_on", self.str_id, e_owner );
+	PlaySoundAtPosition( "mc_trap_start", self.e_gun.origin );
+
+	// Sin dueno: las bajas no dan puntos y el Easter Egg reconoce a la torreta
+	zm_montecalo_sentry::sentry_combat( self.e_gun, undefined, TRAP_ACTIVE_TIME, TRAP_TURRET_RANGE );
+
+	self.e_gun RotateTo( self.e_gun.v_base_angles, 0.5 );
+	level notify( "montecalo_trap_off", self.str_id );
 }
 
 // Centro de los arcos o llamas; si no hay ninguno, el primer panel

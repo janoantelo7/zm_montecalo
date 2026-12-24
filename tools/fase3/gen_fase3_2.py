@@ -1,5 +1,5 @@
 """
-gen_fase3_2.py  (Fase 3.2 - Issue #16: trampa electrica de la chicane y terminal de Desafios)
+gen_fase3_2.py  (Fase 3.2 - Issue #16: torreta de la chicane y terminal de Desafios)
 =========================================================================================
 Edita `<BO3_ROOT>/map_source/zm/zm_montecalo.map` de forma idempotente (se puede
 ejecutar las veces que haga falta: borra lo que genero la vez anterior y lo vuelve
@@ -10,29 +10,25 @@ y tener el .map CERRADO en Radiant. No depende de la Fase 3.1 (gen_fase3_1.py): 
 pueden ejecutar en cualquier orden.
 
 Que coloca (capa `000_Global/10_Fase3_Trampa_Trials`):
-  a) Trampa electrica de la chicane (-> _zm_montecalo_traps.gsc):
-     - `trigger_multiple` `chicane_trap_damage`: el pasillo del Paddock pegado a la
-       barrera de plastico de la chicane (mc_barr_plastic_chicane), desde la puerta 5
-       hacia dentro. Hecho de cajas de 32 u. que siguen el pasillo.
+  a) Torreta de la chicane (-> _zm_montecalo_traps.gsc). Sustituye desde el 24-dic
+     a la trampa electrica (volumen `chicane_trap_damage` y arcos `chicane_trap_arc`):
+     - `script_model` `chicane_trap_gun`: pegada al borde del pasillo del Paddock que
+       va junto a la barrera de plastico (mc_barr_plastic_chicane), en el punto desde
+       el que se ve mas trozo de pasillo.
      - 2 paneles: caja electrica roja nativa (`misc_model`) + `trigger_use`
        `chicane_trap_trigger` (uno en la Recta junto a la puerta 5 y otro a la salida
        norte de la chicane).
-     - Arcos electricos (`script_model` `chicane_trap_arc`, modelos FX nativos sin
-       colision): el script los esconde y los hace parpadear mientras la trampa esta
-       activa.
   b) Desafios del Circuito / Trials (-> _zm_montecalo_trials.gsc):
      - Terminal: kiosco nativo (`misc_model`) + `trigger_use` `montecalo_trial_terminal`
        en la Recta.
      - `trigger_multiple` `montecalo_trial_zone` (con `script_string` = nombre que sale
        en pantalla) para el reto "Control de curva".
 
-El exploder `fx_montecalo_trap_active` (chispas) es opcional y se coloca a mano
-(RADIANT_CHECKLIST.md seccion 8).
-
 Uso (en la raiz del repo, dentro de la carpeta de BO3):
   & "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe" tools\\fase3\\gen_fase3_2.py --dry-run
   & "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe" tools\\fase3\\gen_fase3_2.py
-Opciones: --dry-run (no escribe), --map <ruta> (otro .map), --png <ruta> (dibujo).
+Opciones: --only-turret (cambia solo la torreta y deja paneles y Desafios como estan),
+--dry-run (no escribe), --map <ruta> (otro .map), --png <ruta> (dibujo).
 """
 import os, sys, re, math, json, argparse
 
@@ -152,20 +148,52 @@ def chicane_mask(text, model):
     return m
 
 
-def spread(cands, n):
-    """n celdas repartidas por la mascara (farthest point sampling)."""
-    js, is_ = np.nonzero(cands)
-    if len(js) == 0:
-        return []
-    P = np.stack([ZL.X0 + (is_ + .5) * ZL.C, ZL.Y0 + (js + .5) * ZL.C], 1)
-    c = P.mean(0)
-    pick = [int(np.argmin(((P - c) ** 2).sum(1)))]
-    d = ((P - P[pick[0]]) ** 2).sum(1)
-    while len(pick) < min(n, len(P)):
-        k = int(np.argmax(d))
-        pick.append(k)
-        d = np.minimum(d, ((P - P[k]) ** 2).sum(1))
-    return [tuple(P[k]) for k in pick]
+def lane_view(grid, lane, x, y, reach):
+    """Celdas de `lane` a menos de `reach` u. que se ven desde (x, y) sin barreras por medio."""
+    js, is_ = np.nonzero(lane)
+    px = ZL.X0 + (is_ + .5) * ZL.C
+    py = ZL.Y0 + (js + .5) * ZL.C
+    seen = np.hypot(px - x, py - y) <= reach
+    for f in np.linspace(0.0, 1.0, int(reach / ZL.C)):
+        i = ((x + (px - x) * f - ZL.X0) / ZL.C).astype(int)
+        j = ((y + (py - y) * f - ZL.Y0) / ZL.C).astype(int)
+        seen &= ~grid.blk[j, i]
+    return seen, px, py
+
+
+def turret_spot(grid, lane, clear, reach):
+    """Sitio pegado al borde del pasillo que mas pasillo ve. Devuelve x, y, z, orientacion y fraccion vista."""
+    b = grid.blk
+    r = int(math.ceil((clear + 14) / ZL.C))
+    near = np.roll(b, r, 0) | np.roll(b, -r, 0) | np.roll(b, r, 1) | np.roll(b, -r, 1)
+    ok = G2.free_spots(grid, lane, clear) & near
+    best = None
+    for j, i in zip(*np.nonzero(ok)):
+        x, y = ZL.X0 + (i + .5) * ZL.C, ZL.Y0 + (j + .5) * ZL.C
+        seen, px, py = lane_view(grid, lane, x, y, reach)
+        if best is None or seen.sum() > best[0]:
+            best = (seen.sum(), x, y, yaw_of(px[seen].mean() - x, py[seen].mean() - y), seen.mean())
+    if best is None:
+        sys.exit('[FASE3.2] No hay sitio libre para la torreta en el pasillo de la chicane.')
+    _, x, y, face, frac = best
+    return x, y, G2.zgr(grid, x, y), face, frac
+
+
+def drop_entities(block, names):
+    """Quita de un bloque de entidades las que tengan uno de esos targetname."""
+    out, cur, depth = [], [], 0
+    for ln in block.split('\n'):
+        s = ln.strip()
+        if depth == 0 and s != '{':
+            out.append(ln)
+            continue
+        cur.append(ln)
+        depth += (s == '{') - (s == '}')
+        if depth == 0:
+            if not any('"targetname" "%s"' % n in cur for n in names):
+                out += cur
+            cur = []
+    return '\n'.join(out)
 
 
 def wall_prop(grid, mask, target, avoid):
@@ -185,6 +213,7 @@ def use_trigger(x, y, z, half=36, h=96):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--only-turret', action='store_true')
     ap.add_argument('--map', default=ZL.MAP_PATH)
     ap.add_argument('--png', default=os.path.join(HERE, 'fase3_2_preview.png'))
     a = ap.parse_args()
@@ -197,6 +226,9 @@ def main():
         sys.exit('[FASE3.2] El .map no tiene la Fase 2 (zonas). Ejecuta antes tools/fase2/gen_fase2.py.')
 
     # limpiar la generacion anterior
+    old = re.search(re.escape(B_ENTS) + r'\n(.*?)' + re.escape(E_ENTS), text, flags=re.S)
+    if a.only_turret and not old:
+        sys.exit('[FASE3.2] --only-turret necesita un .map donde ya se haya ejecutado este script.')
     text = re.sub(re.escape(B_ENTS) + r'.*?' + re.escape(E_ENTS) + r'\n?', '', text, flags=re.S)
     if '"%s" flags' % LAYER not in text:
         after = '000_Global/07_Fase3_Mecanicas'
@@ -214,7 +246,7 @@ def main():
     marks = []          # (x, y, color) para el dibujo
     paint = []          # (mascara, color)
 
-    # ------------------------------------------------ a) trampa de la chicane
+    # ------------------------------------------------ a) torreta de la chicane
     t = CFG['trap']
     free = masks[t['zone']] & ~grid.blk
     ch = chicane_mask(text, t['chicane_model'])
@@ -223,13 +255,15 @@ def main():
     lane = ZL.flood(~cand, tuple(t['lane_seed']))
     if lane is None or lane.sum() < 50:
         sys.exit('[FASE3.2] "lane_seed" no cae dentro del pasillo de la chicane. Revisa fase3_2_config.json.')
-    boxes = mask_boxes(grid, lane, 16, t['height'])
-    new += ent([('classname', 'trigger_multiple'), ('targetname', 'chicane_trap_damage'), ('spawnflags', '0')],
-               [brush(aabb(*b), 'trigger', layer=LAYER) for b in boxes])
+    x, y, z, face, frac = turret_spot(grid, lane, t['gun_clear'], t['gun_range'])
+    gun = ent([('classname', 'script_model'), ('model', t['gun_model']), ('targetname', 'chicane_trap_gun'),
+               ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))), ('angles', '0 %s 0' % fm(face)),
+               ('client_server', 'ServerSide'), ('modelscale', '1')])
+    new += gun
+    marks.append((x, y, (120, 200, 255)))
     paint.append((lane, (255, 220, 0)))
-    xs = ZL.GX[lane]; ys = ZL.GY[lane]
-    rep.append('trampa: volumen chicane_trap_damage de %d cajas, x %s..%s, y %s..%s (%d m2 aprox.)'
-               % (len(boxes), fm(xs.min()), fm(xs.max()), fm(ys.min()), fm(ys.max()), int(lane.sum() * 64 * 0.000645)))
+    rep.append('torreta: chicane_trap_gun -> (%s, %s, z %s), mira a %s grados y ve el %d %% del pasillo'
+               % (fm(x), fm(y), fm(z), fm(face), round(frac * 100)))
 
     avoid = dilate(lane, 3)
     for p in t['panels']:
@@ -240,19 +274,8 @@ def main():
         new += ent([('classname', 'trigger_use'), ('targetname', 'chicane_trap_trigger'), ('spawnflags', '0')],
                    [use_trigger(x, y, z)])
         marks.append((x, y, (255, 60, 60)))
-        rep.append('trampa: panel %s -> %s (%s, %s, z %s), mira a %s grados' % (p['label'], p['zone'], fm(x), fm(y), fm(z), fm(face)))
+        rep.append('torreta: panel %s -> %s (%s, %s, z %s), mira a %s grados' % (p['label'], p['zone'], fm(x), fm(y), fm(z), fm(face)))
 
-    core = lane & ~dilate(~lane, 3)          # lejos de los bordes del pasillo
-    if core.sum() == 0:
-        core = lane
-    pts = spread(core, int(t['arcs']))
-    for k, (x, y) in enumerate(pts):
-        z = G2.zgr(grid, x, y) + t['arc_z']
-        new += ent([('classname', 'script_model'), ('model', t['arc_models'][k % len(t['arc_models'])]),
-                    ('targetname', 'chicane_trap_arc'), ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))),
-                    ('angles', '0 %s 0' % fm((k * 67) % 360)), ('client_server', 'ServerSide'), ('modelscale', '1')])
-        marks.append((x, y, (120, 200, 255)))
-    rep.append('trampa: %d arcos electricos chicane_trap_arc' % len(pts))
 
     # ------------------------------------------------ b) Trials
     tr = CFG['trials']
@@ -277,10 +300,20 @@ def main():
     paint.append((zone, (60, 255, 120)))
     rep.append('trials: zona de control "%s" de %d cajas alrededor de (%s, %s)' % (tr['control_name'], len(zb), fm(cx), fm(cy)))
 
+    if a.only_turret:
+        gun[1] = 'guid "{F3E2FFFF-F5B1-11F1-9084-50BBB5EE4073}"'     # los demas GUIDs del bloque no cambian
+        keep = drop_entities(old.group(1), ('chicane_trap_damage', 'chicane_trap_arc', 'chicane_trap_gun'))
+        new = [B_ENTS] + keep.rstrip('\n').split('\n') + gun
+        rep = rep[:1] + ['resto de la Fase 3.2: sin cambios (--only-turret)']
+        marks = marks[:1]
     new.append(E_ENTS)
     while doc.lines and doc.lines[-1] == '':
         doc.lines.pop()
     doc.lines += new + ['']
+    out = doc.text()
+    if a.only_turret:                        # el bloque se queda en su sitio: diff minimo
+        orig = raw.replace('\r\n', '\n')
+        out = orig.replace(old.group(0), '\n'.join(new))
 
     # dibujo de comprobacion
     try:
@@ -303,7 +336,7 @@ def main():
         print('[FASE3.2]', r)
     if not a.dry_run:
         with open(a.map, 'w', encoding='utf-8', newline='') as fh:
-            fh.write(doc.text().replace('\n', nl))
+            fh.write(out.replace('\n', nl))
         print('[MAP] actualizado: %s' % a.map)
 
 

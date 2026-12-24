@@ -7,6 +7,8 @@
 
 #insert scripts\shared\shared.gsh;
 
+#precache( "fx", "weapon/fx_muz_md_rifle_3p" );
+
 #namespace zm_montecalo_sentry;
 
 // --- Receta ------------------------------------------------------------------
@@ -35,7 +37,7 @@
 #define SENTRY_DAMAGE_FRACTION   0.2    // o este % de la vida maxima del zombi si es mayor
 #define SENTRY_WEAPON            "ar_standard"
 #define SENTRY_FIRE_SOUND        "wpn_ar_standard_fire"   // "" para silenciar
-#define SENTRY_FLASH_FX_KEY      "montecalo_sentry_flash" // level._effect[] opcional
+#define SENTRY_FLASH_FX_KEY      "montecalo_sentry_flash" // clave de level._effect[]
 #define SENTRY_LOG_PREFIX        "[Sentry] "
 
 //*****************************************************************************
@@ -47,14 +49,16 @@
 // a los zombis en rango y con linea de vision, acreditando las bajas al
 // jugador que la activo, y despues recarga SENTRY_COOLDOWN s.
 //
-// FX de fogonazo: opcional. Si algun modulo define
-// level._effect[ "montecalo_sentry_flash" ], se reproduce en cada disparo.
+// sentry_combat() es publica: _zm_montecalo_traps.gsc la usa para la Torreta de
+// la Chicane, que se compra en sus paneles sin construir nada.
 //
 // Uso: init() DESPUES de zm_montecalo_craftables::init().
 //*****************************************************************************
 
 function init()
 {
+	level._effect[ SENTRY_FLASH_FX_KEY ] = "weapon/fx_muz_md_rifle_3p";
+
 	s_recipe = zm_montecalo_craftables::register_recipe( SENTRY_RECIPE_ID, "Torreta de Boxes", SENTRY_BENCH, &on_sentry_built );
 	zm_montecalo_craftables::add_part( s_recipe, "battery", "Bateria", undefined );
 	zm_montecalo_craftables::add_part( s_recipe, "barrel",  "Canon",   undefined );
@@ -120,7 +124,7 @@ function private sentry_main()
 		IPrintLnBold( "Torreta de Boxes activa durante " + SENTRY_DURATION + " segundos!" );
 		log( e_owner.playername + " activa la torreta" );
 
-		sentry_combat( e_gun, e_owner );
+		sentry_combat( e_gun, e_owner, SENTRY_DURATION, SENTRY_RANGE );
 
 		level flag::clear( "sentry_active" );
 		e_gun RotateTo( e_gun.v_base_angles, 0.5 );
@@ -148,15 +152,18 @@ function private wait_for_activation( e_trig )
 // COMBATE
 //*****************************************************************************
 
-function private sentry_combat( e_gun, e_owner )
+// Dispara durante n_duration s a lo que haya a menos de n_range y a la vista.
+// BLOQUEA hasta que acaba. e_owner recibe puntos y bajas; con undefined, el
+// atacante es la propia torreta y nadie se lleva nada (como una trampa).
+function sentry_combat( e_gun, e_owner, n_duration, n_range )
 {
-	n_end_time = GetTime() + ( SENTRY_DURATION * 1000 );
+	n_end_time = GetTime() + ( n_duration * 1000 );
 	v_eye = e_gun.origin + ( 0, 0, SENTRY_EYE_HEIGHT );
 	w_weapon = GetWeapon( SENTRY_WEAPON );
 
 	while ( GetTime() < n_end_time )
 	{
-		e_target = find_target( e_gun, v_eye );
+		e_target = find_target( e_gun, v_eye, n_range );
 		if ( !isdefined( e_target ) )
 		{
 			wait( SENTRY_SCAN_INTERVAL );
@@ -169,8 +176,8 @@ function private sentry_combat( e_gun, e_owner )
 	}
 }
 
-// Zombi vivo mas cercano dentro de SENTRY_RANGE y con linea de vision.
-function private find_target( e_gun, v_eye )
+// Zombi vivo mas cercano dentro de n_range y con linea de vision.
+function private find_target( e_gun, v_eye, n_range )
 {
 	a_ai = GetAISpeciesArray( "axis", "all" );
 	if ( !isdefined( a_ai ) || a_ai.size == 0 )
@@ -178,7 +185,7 @@ function private find_target( e_gun, v_eye )
 		return undefined;
 	}
 
-	n_range_sq = SENTRY_RANGE * SENTRY_RANGE;
+	n_range_sq = n_range * n_range;
 	e_best = undefined;
 	n_best_sq = n_range_sq;
 
@@ -255,9 +262,15 @@ function private play_muzzle_flash( v_eye, v_aim )
 function private damage_target( e_gun, v_eye, e_target, e_owner, w_weapon )
 {
 	n_damage = SENTRY_DAMAGE;
-	if ( isdefined( e_target.maxhealth ) )
+	n_max_health = e_target.maxhealth;
+	if ( IS_TRUE( e_target.montecalo_is_kart_boss ) )
 	{
-		n_scaled = Int( e_target.maxhealth * SENTRY_DAMAGE_FRACTION );
+		// La vida del actor de El Piloto es falsa (100000): se usa la de un zombi
+		n_max_health = level.zombie_health;
+	}
+	if ( isdefined( n_max_health ) )
+	{
+		n_scaled = Int( n_max_health * SENTRY_DAMAGE_FRACTION );
 		if ( n_scaled > n_damage )
 		{
 			n_damage = n_scaled;
@@ -271,6 +284,6 @@ function private damage_target( e_gun, v_eye, e_target, e_owner, w_weapon )
 	}
 	else
 	{
-		e_target DoDamage( n_damage, v_eye );
+		e_target DoDamage( n_damage, v_eye, e_gun, e_gun, "none", "MOD_RIFLE_BULLET" );
 	}
 }
