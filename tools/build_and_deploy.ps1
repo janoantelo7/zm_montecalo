@@ -192,14 +192,25 @@ $TextureGenerators = @(
         )
     },
     @{
-        # Ademas de las texturas genera los modelos del piloto, que no estan en el repo
-        # (derivan del zombi de las Mod Tools). Necesita Blender y tarda unos minutos.
+        # Ademas de las texturas genera los modelos y las animaciones, que no estan en el repo
+        # (el piloto deriva del zombi de las Mod Tools). Necesita Blender y tarda unos minutos.
         Name    = "Mini-jefe El Piloto (gen_kart_boss.py)"
         Script  = "tools\blender\gen_kart_boss.py"
         Args    = @()
         Outputs = @(
-            "..\..\model_export\$MapName\06_mini_jefe\mc_char_kart_pilot_body.XMODEL_BIN",
-            "..\..\model_export\$MapName\06_mini_jefe\mc_char_kart_pilot_head.XMODEL_BIN",
+            "..\..\model_export\$MapName\06_mini_jefe\mc_prop_kart_boss.XMODEL_BIN",
+            "..\..\model_export\$MapName\06_mini_jefe\mc_char_kart_pilot.XMODEL_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_drive.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_drive_l.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_drive_r.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_death.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_drive.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_drive_l.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_drive_r.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_pain.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_attack.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_eject.XANIM_BIN",
+            "..\..\xanim_export\$MapName\06_mini_jefe\mc_xa_kart_pilot_slump.XANIM_BIN",
             "mc_img_kartboss_body_c.tif",
             "mc_img_kartboss_body_n.tif",
             "mc_img_kartboss_body_g.tif",
@@ -882,6 +893,15 @@ if ($Link) {
     Write-Section "3. Enlazando zonas ($($Languages -join ', '))"
     if (-not (Test-Path $LinkerExe)) {
         throw "No se encuentra linker_modtools.exe en: $LinkerExe"
+    }
+    # Animtrees propios (.atr): se dejan tambien en share\raw\animtrees, donde los guardan los
+    # ejemplos de la comunidad, por si el Linker no los busca en la carpeta del usermap.
+    $RepoAnimtrees = Join-Path $RepoRoot "animtrees"
+    if (Test-PathSafe $RepoAnimtrees) {
+        $Bo3Animtrees = Join-Path $ModToolsRoot "share\raw\animtrees"
+        New-Item -ItemType Directory -Path $Bo3Animtrees -Force | Out-Null
+        Copy-Item -Path (Join-Path $RepoAnimtrees "*.atr") -Destination $Bo3Animtrees -Force
+        Write-Ok "Animtrees copiados -> $Bo3Animtrees"
     }
     Invoke-SoundPrebuild
     foreach ($lang in $Languages) {

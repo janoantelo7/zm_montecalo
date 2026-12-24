@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-24 (rama `chore/probar-seis-pr`: integración y prueba en partida de las 6 PRs #54–#59, fix de normales en `gen_vista.py` y barrera azul paralela en `mc_env_fence_low`). Antes, 2026-12-23 (`feat/decals-meta-pianos`: pianos, meta y parrilla como *deferred decals*).
+> **Actualizado:** 2026-12-24 (rama `feature/modelo-piloto-kart`: El Piloto animado, sin compilar). Antes, mismo día (`chore/probar-seis-pr`): PRs #54–#59 integradas y probadas en partida.
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** sustituido `mc_graybox_kerbs` por **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos (`42 124 212`, holgura suave sobre infield) + **16 cuadros blancos de meta** (asfalto en huecos oscuros) + **parrilla real de 3 carriles** (2 líneas continuas + **15 cajones escalonados en `⊓`**, P1–P15, sin solapamientos).
@@ -18,7 +18,7 @@
 ## Qué falta / siguiente paso
 - **Sonido del mapa (`main` + `fix/reintento-sonido-link`):** `-Link` precompila el sonido con cultura invariante y reintenta `snd_convert` (3 veces, 180 s máx.), regenerando los WAV del kart cuando cambia `gen_kart_engine.py`. Desde el Launcher, mantener el separador decimal en `.`.
 - **Cabina PaP (`feat/pap-cabina-teletransporte`, PR #51, probado in-game):** listos ventanales abiertos (`clip_player`), enlace doble sin temporizador y reloj físico 3D con aguja giratoria y tictac. Pendiente opcional: sustituir los 2 portapapeles `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
-- **Mini-jefe "El Piloto" (`feature/mini-boss-kart` + `feature/motor-kart-boss`, en `main`):** zombi en `mc_prop_kart_destroyed` con cabeza/brazos y sonido de motor 2T.
+- **Mini-jefe "El Piloto" (issue #61, `feature/modelo-piloto-kart`):** modelos propios de kart y piloto **con huesos y 11 animaciones** (marcha, curvas, golpe, zarpazo y muerte con el piloto despedido). Modelos, texturas y animaciones se generan en cada PC (`tools/blender/gen_kart_boss.py`). **Falta compilar y ver in-game** (`RADIANT_CHECKLIST.md` §9).
 - **Probar en partida completa** las mecánicas de Fase 3 y definir los pasos finales del Easter Egg.
 
 ## Reglas de ahorro de contexto para este repo

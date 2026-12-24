@@ -3,13 +3,14 @@ create_kart_pilot_boss.py
 =========================
 Modelo propio del mini-jefe "El Piloto" (zombi en kart) de zm_montecalo.
 
-Genera 3 objetos que comparten origen (suelo, centro del kart, +X = morro):
-  * mc_prop_kart_boss        kart oxidado con las 4 ruedas, motor y escape
-  * mc_char_kart_pilot_body  piloto SENTADO con las manos en el volante (sin cabeza)
-  * mc_char_kart_pilot_head  cabeza con casco abierto, aparte (origen en el cuello) para que el script pueda girarla
+Genera 2 modelos con huesos que comparten origen (suelo, centro del kart, +X = morro) y sus animaciones:
+  * mc_prop_kart_boss    kart oxidado con motor y escape; giran las 4 ruedas, la direccion y el volante
+  * mc_char_kart_pilot   piloto SENTADO con las manos en el volante y casco abierto
+  * mc_xa_kart_*         marcha, curvas, golpe, embestida y muerte (ver kart_boss_anim.py)
 
 El piloto parte del cuerpo de zombi que traen las Mod Tools (model_export/t7_characters/
-zombies/zombies), posado por skinning: BO3 no tiene animaciones de ir sentado. Sus texturas
+zombies/zombies), posado por skinning: BO3 no tiene animaciones de ir sentado. La postura sentada es el
+reposo del modelo nuevo, y las animaciones se calculan sobre ella. Sus texturas
 se recolorean a mono verde oliva y se tapan las insignias del uniforme original.
 
 Uso (PowerShell, desde la carpeta del repo):
@@ -30,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 BO3 = os.path.abspath(os.path.join(REPO, "..", ".."))
 sys.path.insert(0, HERE)
+import kart_boss_anim as A  # noqa: E402
 import kart_boss_export as X  # noqa: E402
 import kart_boss_mesh as K  # noqa: E402
 import kart_boss_paint as T  # noqa: E402
@@ -248,24 +250,25 @@ def main():
     T.setup_cycles()
 
     print("== piloto")
-    body, pose = K.import_mesh(os.path.join(ZOM, "c_zom_der_zombie_body1_lod0.xmodel_bin"), "mc_char_kart_pilot_body",
+    body, pose = K.import_mesh(os.path.join(ZOM, "c_zom_der_zombie_body1_lod0.xmodel_bin"), "body",
                                None, lambda t, d, r: "mp40pouch" not in d["objs"][t[0]],
-                               ["mc_mat_kartboss_suit", "mc_mat_kartboss_chest"])
+                               ["mc_mat_kartboss_suit", "mc_mat_kartboss_chest"], A.SKIN_FROM_ZOMBIE)
     hp = os.path.join(ZOM, "c_zom_der_head_1_lod0.xmodel_bin")
-    # la cabeza y el cuello se solapan un poco para que al girar no se vea hueco
+    # cabeza y cuello van por separado para la comprobacion del casco; luego se unen al cuerpo
     head, _ = K.import_mesh(hp, "head", pose, lambda t, d, r: max(r[q[0]].z for q in t[2]) > 60.6,
-                            ["mc_mat_kartboss_head"])
+                            ["mc_mat_kartboss_head"], A.SKIN_FROM_ZOMBIE)
     neck, _ = K.import_mesh(hp, "neck", pose, lambda t, d, r: min(r[q[0]].z for q in t[2]) < 61.6,
-                            ["mc_mat_kartboss_head"])
-    full, _ = K.import_mesh(hp, "full", pose, lambda t, d, r: True, ["mc_mat_kartboss_head"])    # solo para hornear
+                            ["mc_mat_kartboss_head"], A.SKIN_FROM_ZOMBIE)
+    full, _ = K.import_mesh(hp, "full", pose, lambda t, d, r: True, ["mc_mat_kartboss_head"], A.SKIN_FROM_ZOMBIE)    # solo para hornear
     head_m = pose.mat("J_Head")
-    pivot = pose.pos("J_Neck2")
     eyes = [Vector((3.62, s * 1.12, 66.23)) for s in (1, -1)]
     helm = K.build_helmet(head_m)
     audit_fit(helm, head_m.inverted(), {"cabeza": head, "cuerpo": body, "cuello": neck})
 
     print("== kart")
     K.build_kart()
+    for o in K.PARTS["body"] + K.PARTS["mech"]:
+        K.skin(o, "j_chassis")
     kbody, kmech = K.join(K.PARTS["body"], "kbody"), K.join(K.PARTS["mech"], "kmech")
     protos = [K.WHEELS[0][0], K.WHEELS[2][0]]
 
@@ -310,12 +313,13 @@ def main():
         o.data.flip_normals()
 
     wheels = []
-    for ob, loc, sd, st in K.WHEELS:
+    for ob, loc, sd, bone in K.WHEELS:
         o = ob.copy()
         o.data = ob.data.copy()
         bpy.context.scene.collection.objects.link(o)
-        rot = Matrix.Rotation(st, 4, "Z") @ (Matrix.Rotation(math.pi, 4, "Z") if sd < 0 else Matrix())
+        rot = Matrix.Rotation(math.pi, 4, "Z") if sd < 0 else Matrix()
         o.data.transform(Matrix.Translation(loc) @ rot @ Matrix.Rotation(loc.x * .7 + sd, 4, "Y"))
+        K.skin(o, bone)
         set_mat(o, mw)
         wheels.append(o)
     for o in protos:
@@ -339,21 +343,20 @@ def main():
         o = bpy.data.objects.new("eye", x)
         bpy.context.scene.collection.objects.link(o)
         balls.append(o)
+    for o in [helm] + balls:
+        K.skin(o, "j_head")
 
     kart = K.join([kbody, kmech] + wheels, "mc_prop_kart_boss")
-    pil = K.join([body, neck], "mc_char_kart_pilot_body")
-    hd = K.join([head, helm] + balls, "mc_char_kart_pilot_head")
-    hd.data.transform(Matrix.Translation(-pivot))           # origen en el cuello: el script la gira ahi
-    hd.location = pivot
-    for o in (kart, pil, hd):
+    pil = K.join([body, neck, head, helm] + balls, "mc_char_kart_pilot")
+    for o in (kart, pil):
         o.hide_render = False
         audit_mesh(o)
         o.data.calc_loop_triangles()
         print("[MALLA]", o.name, len(o.data.vertices), "v", len(o.data.loop_triangles), "t",
-              [m.name for m in o.data.materials])
-    print("[ESCAPE]", tuple(round(c, 1) for c in K.EXHAUST_TIP), "[CUELLO]", tuple(round(c, 2) for c in pivot))
+              [m.name for m in o.data.materials], [g.name for g in o.vertex_groups])
+    print("[ESCAPE]", tuple(round(c, 1) for c in K.EXHAUST_TIP))
     if "--export" in argv:
-        X.export_all((kart, pil, hd), TEX_DIR)
+        X.export_all({kart: A.kart_skeleton(), pil: A.pilot_skeleton(pose)}, TEX_DIR)
     want = opt("--shots", "" if "--export" in argv else "1234567")
     if not want and not opt("--blend"):
         return

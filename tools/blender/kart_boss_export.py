@@ -1,10 +1,12 @@
 """
 kart_boss_export.py - lleva los modelos de "El Piloto" a BO3 (lo usa create_kart_pilot_boss.py --export).
 
-Escribe en la raiz de BO3 los tres XMODEL_BIN (model_export/zm_montecalo/06_mini_jefe/) y las
-texturas .tif (texture_assets/zm_montecalo/), y pone al dia los bloques de source_data/zm_montecalo_assets.gdt.
-El kart se copia tambien al repo. El piloto y su cabeza NO se suben: derivan de la malla de zombi
-que traen las Mod Tools, y cada PC los genera con la suya (tools/blender/gen_kart_boss.py).
+Escribe en la raiz de BO3 los dos XMODEL_BIN (model_export/zm_montecalo/06_mini_jefe/), las animaciones
+XANIM_BIN (xanim_export/zm_montecalo/06_mini_jefe/) y las texturas .tif (texture_assets/zm_montecalo/), y pone
+al dia los bloques de source_data/zm_montecalo_assets.gdt. Nada de eso se sube al repo (solo el GDT), cada PC lo
+genera con tools/blender/gen_kart_boss.py: el piloto deriva de la malla de zombi que traen las Mod Tools, las
+animaciones dependen de donde caen sus articulaciones, y las UV del kart cambian con la version de Blender, asi que
+un kart de otro PC no casaria con las texturas de este.
 """
 import os
 import re
@@ -17,12 +19,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 BO3 = os.path.abspath(os.path.join(REPO, "..", ".."))
-sys.path.insert(0, os.path.join(REPO, "tools", "entorno"))
+sys.path[:0] = [HERE, os.path.join(REPO, "tools", "entorno")]
+import kart_boss_anim as A  # noqa: E402
+from xanim_write import write_xanim_bin  # noqa: E402
 from xbin_write import write_xmodel_bin  # noqa: E402
 
 SUB = "06_mini_jefe"
-MODELS = ("mc_prop_kart_boss", "mc_char_kart_pilot_body", "mc_char_kart_pilot_head")
-IN_REPO = ("mc_prop_kart_boss",)
+RETIRED = ("mc_char_kart_pilot_body", "mc_char_kart_pilot_head")    # version sin huesos: se quitan del GDT
 SURFACE = {"body": "metal", "mech": "metal", "wheel": "rubber", "suit": "cloth", "chest": "flesh",
            "head": "flesh", "helmet": "plastic"}
 # Los normales del uniforme salen de las Mod Tools y ya vienen con el verde hacia abajo (DirectX, lo que
@@ -31,7 +34,20 @@ STOCK_NORMALS = ("suit", "chest")
 EYES_HDR = 7                                    # brillo de los ojos (scaleRGB), igual que los LED de las farolas
 
 
-def export_model(ob):
+def skin_weights(ob, bones):
+    """Hasta 4 pesos por vertice, normalizados y de mayor a menor, con el indice de hueso del esqueleto."""
+    idx = {n: i for i, (n, _, _) in enumerate(bones)}
+    group = [idx[g.name] for g in ob.vertex_groups]
+    out = []
+    for v in ob.data.vertices:
+        ws = sorted(((group[g.group], g.weight) for g in v.groups if g.weight > .01), key=lambda x: -x[1])[:4]
+        assert ws, "%s: vertice %d sin hueso" % (ob.name, v.index)
+        tot = sum(w for _, w in ws)
+        out.append([(b, w / tot) for b, w in ws])
+    return out
+
+
+def export_model(ob, bones):
     me = ob.data
     me.calc_loop_triangles()
     nor = np.zeros(len(me.loops) * 3, dtype=np.float32)
@@ -47,12 +63,24 @@ def export_model(ob):
         tris.append((t.material_index, f))
     verts = [tuple(v.co) for v in me.vertices]
     mats = [m.name for m in me.materials]
+    weights = skin_weights(ob, bones)
     rel = os.path.join("model_export", "zm_montecalo", SUB, ob.name + ".XMODEL_BIN")
-    for root in (BO3, REPO) if ob.name in IN_REPO else (BO3,):
-        os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
-        write_xmodel_bin(os.path.join(root, rel), verts, tris, mats, ob.name)
-    print("[EXPORT]", rel, len(verts), "verts", len(tris), "tris", mats)
+    os.makedirs(os.path.dirname(os.path.join(BO3, rel)), exist_ok=True)
+    write_xmodel_bin(os.path.join(BO3, rel), verts, tris, mats, ob.name, bones=bones, weights=weights)
+    print("[EXPORT]", rel, len(verts), "verts", len(tris), "tris", len(bones), "huesos", mats)
     return mats
+
+
+def export_anims(skeletons):
+    """Devuelve {animacion: modelo} para el GDT."""
+    folder = os.path.join(BO3, "xanim_export", "zm_montecalo", SUB)
+    model_of = {}
+    for name, (model, bones, poses) in A.build(skeletons["mc_prop_kart_boss"], skeletons["mc_char_kart_pilot"]).items():
+        write_xanim_bin(os.path.join(folder, name + ".XANIM_BIN"), [b[0] for b in bones],
+                        [A.to_parts(bones, p) for p in poses], A.FPS)
+        model_of[name] = model
+        print("[EXPORT]", name, len(poses), "fotogramas")
+    return model_of
 
 
 def export_textures(src):
@@ -98,7 +126,7 @@ def image(name, kind):
     return block(name, "image.gdf", kv)
 
 
-def update_gdt(mats_of):
+def update_gdt(mats_of, model_of):
     new = {}
     base = {"glossSurfaceType": "<custom>", "materialCategory": "Geometry", "template": "material.template",
             "usage": "<not in editor>"}
@@ -118,11 +146,18 @@ def update_gdt(mats_of):
             "filename": "zm_montecalo\\\\%s\\\\%s.XMODEL_BIN" % (SUB, m), "highLodDist": "0", "lodPresets": "custom",
             "numLods": "4", "autogenMediumLod": "1", "autogenMediumLodPercent": "50", "autogenLowLod": "1",
             "autogenLowLodPercent": "25", "autogenLowestLod": "1", "autogenLowestLodPercent": "10",
-            "materials": "".join(x + "\\r\\n" for x in mats), "noCastShadow": "0", "scale": "1", "type": "rigid"})
+            "materials": "".join(x + "\\r\\n" for x in mats), "noCastShadow": "0", "scale": "1", "type": "animated"})
+    for a, m in model_of.items():
+        # "delta" + useBones, como las ai_* nativas: son las que ya se vieron funcionar sobre un script_model
+        new[a] = block(a, "xanim.gdf", {
+            "filename": "zm_montecalo\\\\%s\\\\%s.XANIM_BIN" % (SUB, a), "looping": str(int(a in A.LOOPING)),
+            "model": "zm_montecalo\\\\%s\\\\%s.XMODEL_BIN" % (SUB, m), "type": "delta", "useBones": "1"})
     path = os.path.join(REPO, "source_data", "zm_montecalo_assets.gdt")
     raw = open(path, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in raw else "\n"
     s = raw.replace("\r\n", "\n")
+    for n in RETIRED:
+        s = re.sub(r'\t"%s" \( "[^"]+" \)\n\t\{\n.*?\n\t\}\n' % n, "", s, flags=re.S)
     for n, b in new.items():
         rx = re.compile(r'\t"%s" \( "[^"]+" \)\n\t\{\n.*?\n\t\}' % re.escape(n), re.S)
         if rx.search(s):
@@ -137,6 +172,8 @@ def update_gdt(mats_of):
 
 
 def export_all(objects, tex_dir):
-    """Las texturas van al final: build_and_deploy.ps1 mira si faltan para saber si hay que regenerar."""
-    update_gdt({o.name: export_model(o) for o in objects})
+    """`objects` = {objeto: esqueleto}. Las texturas van al final: build_and_deploy.ps1 mira si falta algun
+    archivo para saber si hay que regenerar."""
+    mats = {o.name: export_model(o, bones) for o, bones in objects.items()}
+    update_gdt(mats, export_anims({o.name: bones for o, bones in objects.items()}))
     export_textures(tex_dir)

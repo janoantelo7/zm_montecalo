@@ -141,6 +141,12 @@ def on_surface(ob, p):
     return ob.closest_point_on_mesh(Vector(p))[1]
 
 
+def skin(ob, bone):
+    """Pega la pieza entera a un hueso (grupo de vertices), salvo que ya tenga uno. Sobrevive a join()."""
+    if not ob.vertex_groups:
+        ob.vertex_groups.new(name=bone).add(range(len(ob.data.vertices)), 1.0, "REPLACE")
+
+
 def join(obs, name):
     bpy.ops.object.select_all(action="DESELECT")
     for o in obs:
@@ -322,6 +328,7 @@ def steer_frame():
 
 def build_steering():
     n, up, lf = steer_frame()
+    first = len(PARTS["mech"])
     ring = [WHEEL_C + (up * math.sin(a) * 0.93 + lf * math.cos(a)) * WHEEL_R
             for a in np.linspace(0, 2 * math.pi, 36, endpoint=False)]
     tube(ring, 0.58, pid=STEER, seg=10, loop=True)
@@ -329,6 +336,8 @@ def build_steering():
     for a in (math.radians(-30), math.radians(210), math.radians(90)):
         d = up * math.sin(a) * .93 + lf * math.cos(a)
         tube([WHEEL_C - n * .4 + d * 1.2, WHEEL_C - n * .1 + d * WHEEL_R], [0.5, 0.36], seg=8, curve=False)
+    for ob in PARTS["mech"][first:]:                       # aro, buje y radios giran; la columna no
+        skin(ob, "j_steer_wheel")
     tube([WHEEL_C - n * .5, WHEEL_C - n * 13 + Vector((0, 0, -4)), Vector((19.5, 0, 5))], 0.5, curve=False)
 
 
@@ -388,11 +397,11 @@ def wheel_parts(r, w):
 
 
 def build_wheels():
-    """WHEELS = [(malla, centro, lado, giro de direccion)]"""
-    for x, y, r, w in ((AX_R, 20.6, 6.3, 8.6), (AX_F, 20.0, 5.5, 5.6)):
+    """WHEELS = [(malla, centro, lado, hueso)]. Rectas: el giro de direccion lo pone la animacion."""
+    for x, y, r, w, e in ((AX_R, 20.6, 6.3, 8.6, "b"), (AX_F, 20.0, 5.5, 5.6, "f")):
         ob = join(wheel_parts(r, w), "w")
         for sd in (1, -1):
-            WHEELS.append((ob, Vector((x, sd * y, r)), sd, 0.0 if x < 0 else math.radians(9)))
+            WHEELS.append((ob, Vector((x, sd * y, r)), sd, "j_wheel_" + e + ("l" if sd > 0 else "r")))
 
 
 # ---------------------------------------------------------------------------
@@ -529,8 +538,9 @@ def pose_pilot(bones):
     return P
 
 
-def import_mesh(path, name, pose, keep, mats):
-    """Importa un XMODEL_BIN ya deformado a la pose. keep(tri, modelo, reposo) filtra triangulos."""
+def import_mesh(path, name, pose, keep, mats, bone_map):
+    """Importa un XMODEL_BIN ya deformado a la pose. keep(tri, modelo, reposo) filtra triangulos.
+    bone_map pasa los pesos a los huesos del piloto; los huesos que no estan en el siguen a su padre."""
     d = read_model(path)
     if pose is None:
         pose = pose_pilot(d["bones"])
@@ -561,10 +571,22 @@ def import_mesh(path, name, pose, keep, mats):
         p.use_smooth = True
         for li, l in zip(p.loop_indices, t[2]):
             uv.data[li].uv = (l[2][0], 1 - l[2][1])
+    target = []
+    for i, b in enumerate(d["bones"]):                     # la cabeza trae su propia cadena desde el cuello
+        t = bone_map.get(b["name"]) or (target[b["parent"]] if 0 <= b["parent"] < i else None)
+        target.append(t or ("j_hips" if b["name"] in pose.idx else "j_head"))
+    skin_w = []
+    for _, ws in d["verts"]:
+        acc = {}
+        for bi, w in ws:
+            acc[target[bi]] = acc.get(target[bi], 0) + w
+        skin_w.append(acc)
     a = me.attributes.new("pid", "FLOAT", "FACE")
     a.data.foreach_set("value", [float(t[1] + 1) for t in tris])
     r = me.attributes.new("rest", "FLOAT_VECTOR", "POINT")
     r.data.foreach_set("vector", [c for v in rest for c in v])
+    r = me.attributes.new("src", "INT", "POINT")
+    r.data.foreach_set("value", range(len(rest)))
     bm = bmesh.new()                                       # soldar costuras para que el sombreado sea continuo
     bm.from_mesh(me)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
@@ -573,6 +595,13 @@ def import_mesh(path, name, pose, keep, mats):
     bm.free()
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
+    src = np.zeros(len(me.vertices), dtype=np.int32)       # a que vertice del original corresponde cada uno
+    me.attributes["src"].data.foreach_get("value", src)
+    for bone in sorted({b for w in skin_w for b in w}):
+        vg = ob.vertex_groups.new(name=bone)
+        for i, j in enumerate(src):
+            if bone in skin_w[j]:
+                vg.add([i], skin_w[j][bone], "REPLACE")
     return ob, pose
 
 

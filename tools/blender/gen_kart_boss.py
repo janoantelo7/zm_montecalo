@@ -1,5 +1,5 @@
 """
-gen_kart_boss.py - genera los modelos y texturas del mini-jefe "El Piloto" en este PC.
+gen_kart_boss.py - genera los modelos, animaciones y texturas del mini-jefe "El Piloto" en este PC.
 
 Lo llama tools/build_and_deploy.ps1 cuando faltan. Es un lanzador: busca Blender y ejecuta en segundo
 plano create_kart_pilot_boss.py --export (unos minutos con GPU). Necesita Blender y los modelos de zombi de las

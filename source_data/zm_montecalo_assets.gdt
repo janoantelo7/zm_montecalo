@@ -5499,9 +5499,9 @@
 		"noCastShadow" "0"
 		"numLods" "4"
 		"scale" "1"
-		"type" "rigid"
+		"type" "animated"
 	}
-	"mc_char_kart_pilot_body" ( "xmodel.gdf" )
+	"mc_char_kart_pilot" ( "xmodel.gdf" )
 	{
 		"BulletCollisionLOD" "None"
 		"ShadowLOD" "Auto"
@@ -5512,33 +5512,101 @@
 		"autogenMediumLod" "1"
 		"autogenMediumLodPercent" "50"
 		"dropLOD" "Auto"
-		"filename" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot_body.XMODEL_BIN"
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
 		"highLodDist" "0"
 		"lodPresets" "custom"
-		"materials" "mc_mat_kartboss_suit\r\nmc_mat_kartboss_chest\r\nmc_mat_kartboss_head\r\n"
+		"materials" "mc_mat_kartboss_suit\r\nmc_mat_kartboss_chest\r\nmc_mat_kartboss_head\r\nmc_mat_kartboss_helmet\r\nmc_mat_kartboss_eyes\r\n"
 		"noCastShadow" "0"
 		"numLods" "4"
 		"scale" "1"
-		"type" "rigid"
+		"type" "animated"
 	}
-	"mc_char_kart_pilot_head" ( "xmodel.gdf" )
+	"mc_xa_kart_drive" ( "xanim.gdf" )
 	{
-		"BulletCollisionLOD" "None"
-		"ShadowLOD" "Auto"
-		"autogenLowLod" "1"
-		"autogenLowLodPercent" "25"
-		"autogenLowestLod" "1"
-		"autogenLowestLodPercent" "10"
-		"autogenMediumLod" "1"
-		"autogenMediumLodPercent" "50"
-		"dropLOD" "Auto"
-		"filename" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot_head.XMODEL_BIN"
-		"highLodDist" "0"
-		"lodPresets" "custom"
-		"materials" "mc_mat_kartboss_head\r\nmc_mat_kartboss_helmet\r\nmc_mat_kartboss_eyes\r\n"
-		"noCastShadow" "0"
-		"numLods" "4"
-		"scale" "1"
-		"type" "rigid"
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_drive.XANIM_BIN"
+		"looping" "1"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_prop_kart_boss.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_drive_l" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_drive_l.XANIM_BIN"
+		"looping" "1"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_prop_kart_boss.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_drive_r" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_drive_r.XANIM_BIN"
+		"looping" "1"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_prop_kart_boss.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_death" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_death.XANIM_BIN"
+		"looping" "0"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_prop_kart_boss.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_pilot_drive" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_pilot_drive.XANIM_BIN"
+		"looping" "1"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_pilot_drive_l" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_pilot_drive_l.XANIM_BIN"
+		"looping" "1"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_pilot_drive_r" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_pilot_drive_r.XANIM_BIN"
+		"looping" "1"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_pilot_pain" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_pilot_pain.XANIM_BIN"
+		"looping" "0"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_pilot_attack" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_pilot_attack.XANIM_BIN"
+		"looping" "0"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_pilot_eject" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_pilot_eject.XANIM_BIN"
+		"looping" "0"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
+	}
+	"mc_xa_kart_pilot_slump" ( "xanim.gdf" )
+	{
+		"filename" "zm_montecalo\\06_mini_jefe\\mc_xa_kart_pilot_slump.XANIM_BIN"
+		"looping" "0"
+		"model" "zm_montecalo\\06_mini_jefe\\mc_char_kart_pilot.XMODEL_BIN"
+		"type" "delta"
+		"useBones" "1"
 	}
 }
