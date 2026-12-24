@@ -40,6 +40,7 @@ En `source_data/ssi.gdt`, `zm_factory` define luz lunar a `stops = -2` y autoexp
 ### Asfalto húmedo, paleta cálida y sondas locales (issue #33)
 - Paleta exterior validada en `tools/fase2/fase2_config.json` para contrastar con el cielo nocturno frío de `zm_factory`: `pole_color "1.0 0.80 0.54"`, `bar_spot_color "1.0 0.86 0.64"`, `spot_color "0.96 0.88 0.74"`.
 - 4 `reflection_probe` locales en `tools/entorno/gen_road_puddles_fx.py` (`box 1`, `blend 96 96 64`, sin solapar) para reflejos localizados sobre charcos y asfalto húmedo.
+- **`reflection_probe` rectangulares por sala (`zm_giant_light.map`, `tools/entorno/place_giant_f4.py`):** para interiores cerrados (Bar, Baño, Cabina PaP, carpas de Boxes) usar `box "1"` con `"size_min" "dx dy dz"`, `"size_max" "dx dy dz"`, `"angles" "0 yaw 0"`, `"resolution" "4x"` y blending corto (`"blend_mins"/"blend_maxs" "12 12 10"`–`"16 16 12"`) para que suelos de plaqueta, sangre y metal reflejen las luminarias interiores en vez del cielo exterior. Las probes de menor volumen sobrescriben automáticamente a las grandes.
 - Decals conformados sobre la pista: usar `mesh` dentro de `worldspawn` con `contents nonColliding;` y alfa radial por vértice; para las líneas blancas de pista (`t7_decal_signage_street_lines_white`), añadir `decalLayerSort "Signage - Old"`.
 
 ## 3. Diagnóstico rápido de fallos comunes
