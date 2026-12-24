@@ -147,10 +147,22 @@ def make_mural():
     region[:] = pre[..., :3] + region * (1.0 - pre[..., 3:4])
     img = np.clip(img, 0, 255).astype('uint8')
     stamp(np, img, text_mask(np, "PURE RACE EXPERIENCE", 3), W // 2, py0 + ph - 38, WHITE)
-    # Ruido suave para que no quede plano
+    # Envejecimiento y suciedad apocaliptica (moho/humo/goteras suaves sin tapar el logotipo)
+    n_mac = _tileable_fbm(np, W, [(4, 0.5), (8, 0.3), (16, 0.2)], seed=711)[:H, :W]
+    n_fin = _tileable_fbm(np, W, [(32, 0.5), (64, 0.35), (128, 0.15)], seed=712)[:H, :W]
+    # Oscurecimiento hacia zocalo (abajo) y techo (arriba) + manchas de humo/suciedad
+    y_norm = np.linspace(0.0, 1.0, H, dtype='float32')[:, None]
+    edge_grime = np.clip((y_norm - 0.62) / 0.38, 0.0, 1.0) ** 1.6 * 0.45 + np.clip((0.18 - y_norm) / 0.18, 0.0, 1.0) ** 1.5 * 0.28
+    # Proteger ligeramente el panel central del logotipo para mantener legibilidad
+    logo_mask = np.zeros((H, W), dtype='float32')
+    logo_mask[py0:py0 + ph, px0:px0 + pw] = 0.55
+    grime = np.clip((n_mac * 0.65 + n_fin * 0.35 - 0.36) * 1.15 + edge_grime, 0.0, 0.72) * (1.0 - logo_mask)
+    fimg = img.astype('float32')
+    dirt_col = np.array([48.0, 44.0, 36.0], dtype='float32')
+    fimg = fimg * (1.0 - grime[..., None]) + dirt_col * grime[..., None]
     rs = np.random.RandomState(11)
-    noise = rs.randint(-6, 7, size=(H, W, 1))
-    return np.clip(img.astype('int16') + noise, 0, 255).astype('uint8')
+    noise = rs.randint(-7, 8, size=(H, W, 1))
+    return np.clip(fimg + noise, 0, 255).astype('uint8')
 
 
 def make_checker():
@@ -173,8 +185,19 @@ def make_checker():
     hi[:] = WHITE
     hi[checker] = BLACK
     img = hi.reshape(n, ss, n, ss, 3).mean(axis=(1, 3))
+    # Desgaste, suciedad y manchas de humedad/moho tileables (estilo bar abandonado)
+    n_mac = _tileable_fbm(np, n, [(2, 0.45), (4, 0.35), (8, 0.20)], seed=821)
+    n_med = _tileable_fbm(np, n, [(16, 0.45), (32, 0.35), (64, 0.20)], seed=822)
+    n_fin = _tileable_fbm(np, n, [(64, 0.50), (128, 0.50)], seed=823)
+    # Tono general envejecido/ahumado + manchas organicas de mugre/humedad
+    grime = np.clip((n_mac * 0.55 + n_med * 0.30 + n_fin * 0.15 - 0.34) * 1.45, 0.0, 0.68)
+    # Aranas/desconchones de yeso oscuro
+    scuff = np.clip((0.30 - n_fin) / 0.14, 0.0, 1.0) * (n_med < 0.48) * 0.42
+    tot = np.clip(grime + scuff, 0.0, 0.78)
+    dirt_col = np.array([52.0, 48.0, 38.0], dtype='float32')
+    img = img * 0.86 * (1.0 - tot[..., None]) + dirt_col * tot[..., None]
     rs = np.random.RandomState(23)
-    noise = rs.randint(-6, 7, size=(n, n, 1))
+    noise = rs.randint(-8, 9, size=(n, n, 1))
     return np.clip(img + noise, 0, 255).astype('uint8')
 
 

@@ -9,7 +9,9 @@ Coordenadas reales en ETRS89 / UTM 29N (EPSG:25829).
 | `relieve_495-4776_1m.png` | Suelo a 1 m de la hoja del monte al noroeste (E 495000-496000, N 4775000-4776000) |
 | `relieve_entorno_5m.png` | Suelo a 5 m de todo el horizonte (esquina SO E 493500, N 4771800) |
 | `bosque_5m.png` | Dónde hay bosque (blanco), deducido de la ortofoto PNOA, misma malla que `relieve_entorno_5m.png` |
+| `rgb_496-4775_1m.png` | Color RGB real a 1 m de la hoja del kartódromo (sin edificios ni ruido, 8 bits RGB, norte arriba) |
 | `arboles.csv` | 22272 árboles: posición real, altura y posición en unidades de Radiant (`mapa_x`, `mapa_y`) |
+| `matorral.csv` | Grupos reales de vegetación baja/media (clases 3 y 4) alrededor del perímetro (`tools/entorno/extract_lidar_extras.py`) |
 
 Los PNG de relieve son de 16 bits: valor / 100 = cota en metros. Norte arriba. **No reguardarlos** con otro programa: `gen_vista.py` los lee con un lector propio.
 

@@ -246,7 +246,7 @@ No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve
 
 Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no hay que colocar nada a mano.
 
-**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif` (lo hace el script si falta), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo) y **enlazar**.
+**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif` y `mc_img_vista_terrain_c.tif` (ortocolor RGB real extraído con `extract_lidar_extras.py`; los regenera `build_and_deploy.ps1` si faltan), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo y las 17 `reflection_probe`) y **enlazar**. Incluye **260 arbustos nativos** en posiciones reales del matorral LiDAR (`tools/entorno/lidar/matorral.csv`) bordeando las vallas y el talud norte.
 
 | Qué comprobar | Dónde mirar |
 | :--- | :--- |
@@ -360,6 +360,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Bengala roja en escapatoria Z1** (x2, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"flare_embers"` y `"flare_smoke"` | Reproduce `fire/fx_fire_embers_rubble_10x10` y `smoke/fx_smk_line_25_black` en la punta de la bengala junto a las cajas de armas y su luz `runoff_flare_red_light`. |
 | **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
 | **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
+| **Atmósfera viva estilo *The Giant*** (x33 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
 
 ---
 

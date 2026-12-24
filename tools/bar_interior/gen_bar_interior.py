@@ -182,6 +182,18 @@ MAT_BLOOD_POOL_DARK = "t7_decal_blood_pool_01_dark"
 MAT_BLOOD_SPLAT = "t7_decal_blood_splatter_02"
 MAT_BLOOD_SPRAY_DARK = "t7_decal_blood_spray_01_dark"
 MAT_BLOOD_SPRAY = "t7_decal_blood_spray_02"
+MAT_BLOOD_SMEAR_1 = "t7_decal_blood_smear_01"
+MAT_BLOOD_SMEAR_2 = "t7_decal_blood_smear_02"
+# Decals nativos BO3 de suciedad/moho/humedad y sustrato de mortero bajo plaquetas rotas
+MAT_SUBFLOOR = "t7_concrete_bare_weathered_01"
+MAT_MORTAR_DARK = "t7_asphalt_dirty_dark_desert"
+MAT_GRUNGE_DIRT = "t7_decal_grunge_dirt_erosion"
+MAT_GRUNGE_CHAR = "t7_decal_grunge_charred_stain_01"
+MAT_GRUNGE_OIL_1 = "t7_decal_grunge_oil_stain_01"
+MAT_GRUNGE_OIL_2 = "t7_decal_grunge_oil_stain_02"
+MAT_GRUNGE_WATER_1 = "t7_decal_grunge_water_stain_01"
+MAT_GRUNGE_WATER_4 = "t7_decal_grunge_water_stain_04"
+MAT_GRUNGE_PUDDLE = "t7_decal_grunge_water_puddle_02"
 # Mural en cara orientada hacia -X: w negativo invierte U horizontalmente para leerse al derecho,
 # offset_v alinea el borde inferior con FLOOR_Z=222 (364-222=142 u. de alto).
 TEX_SPEC = {
@@ -673,8 +685,8 @@ def interior_brushes():
 
     # --- SUELO PRINCIPAL DE PLAQUETA BLANCA + CHAPA ANTIDESLIZANTE EN ZONA BARRA ---
     out.append(prism(OUTLINE, z - 14, z, MAT_FLOOR_TILE, "suelo", detail=False))
-    # Suelo de aseos (plaqueta blanca pequena, ampliado a s=393..525.5)
-    out.append(local_box(BATH_WALL_S1, 525.5, 0.5, 370.5, z, z + 0.5, MAT_BATH_FLOOR, "suelo_aseos", detail=True))
+    # Suelo de aseos (plaqueta blanca pequena en cuadricula de 12 u. con huecos fisicos de plaquetas rotas)
+    out.extend(bath_floor_with_broken_tiles())
     # Chapa antideslizante delante de la barra y pasillo camarero
     out.append(local_box(225.0, 292.0, 96.0, 308.0, z, z + 0.5, MAT_BAR_FRONT, "suelo_chapa_barra", detail=True))
     out.append(local_box(BAR_S1 + 2, BACK_S0, 100.0, 340.0, z, z + 0.5, MAT_BAR_FRONT, "suelo_chapa_camarero", detail=True))
@@ -761,6 +773,12 @@ def interior_brushes():
         out.append(oriented_box_rot(c, 2, 2, z + 1, z + 29, "t7_metal_dark", f"mesa_{i}_pata", extra_deg=deg))
         out.append(oriented_box_rot(c, 10, 10, z, z + 1, "t7_metal_dark", f"mesa_{i}_base", extra_deg=deg))
 
+    # --- PLAQUETAS ROTAS EN SUELO DEL BAR Y BANO (mortero expuesto + cascotes ceramicos 3D) ---
+    out.extend(broken_floor_tile_brushes())
+
+    # --- SUCIEDAD, HUMEDAD Y DESGASTE EN SUELOS Y PAREDES (estilo apocaliptico) ---
+    out.extend(grime_decal_brushes())
+
     # --- MANCHAS Y RASTROS DE SANGRE EN EL SUELO DEL BAR Y DEL BANO ---
     out.extend(blood_decal_brushes())
 
@@ -782,36 +800,162 @@ def _floor_z_at(s, t):
     return FLOOR_Z
 
 
-def _emit_floor_decal(cs, ct, size_s, size_t, rot_deg, mat, label, alpha=230, z_override=None):
-    """Emite un brush `mesh` deferred decal de sangre sobre el suelo con normal garantizada +Z."""
+def _emit_floor_decal(cs, ct, size_s, size_t, rot_deg, mat, label, alpha=230, z_override=None,
+                      sort_layer="Water", z_lift=0.22, feather=False):
+    """Emite un brush `mesh` deferred decal sobre el suelo con normal garantizada +Z.
+
+    Si `feather=True` (obligatorio para materiales tileables como `t7_decal_grunge_dirt_erosion`),
+    emite una malla 5x5 con alfa 0 en todo el borde exterior para eliminar cortes rectangulares.
+    """
     rad = math.radians(rot_deg)
     ca, sa = math.cos(rad), math.sin(rad)
     hs, ht = size_s * 0.5, size_t * 0.5
-    # Esquinas locales del decal rotado en (s, t)
     local_corners = [(-hs, -ht), (hs, -ht), (-hs, ht), (hs, ht)]
     st_pts = [(cs + ls * ca - lt * sa, ct + ls * sa + lt * ca) for ls, lt in local_corners]
-    # Usar la cota maxima entre centro y esquinas para que nunca se entierre si roza chapa (+0.5)
     z_base = z_override if z_override is not None else max(
         _floor_z_at(cs, ct),
         *(_floor_z_at(ps, pt) for ps, pt in st_pts),
     )
-    z_dec = z_base + 0.22
+    z_dec = z_base + z_lift
 
-    w_pts = [W2(ps, pt) for ps, pt in st_pts]
-    # Grid 2x2: row0=[p00, p10], row1=[p01, p11]. Comprobar dR x dC > 0 para normal +Z.
-    p00, p10, p01, p11 = [
-        (w_pts[0][0], w_pts[0][1], z_dec, 0.0, 0.0),
-        (w_pts[1][0], w_pts[1][1], z_dec, 1024.0, 0.0),
-        (w_pts[2][0], w_pts[2][1], z_dec, 0.0, 1024.0),
-        (w_pts[3][0], w_pts[3][1], z_dec, 1024.0, 1024.0),
-    ]
-    drx, dry = p01[0] - p00[0], p01[1] - p00[1]
-    dcx, dcy = p10[0] - p00[0], p10[1] - p00[1]
-    cross_z = drx * dcy - dry * dcx
-    rows = [[p01, p11], [p00, p10]] if cross_z < 0.0 else [[p00, p10], [p01, p11]]
+    # Comprobar orientacion +Z en el plano (u_s, v_t)
+    w00 = W2(cs - hs * ca + ht * sa, ct - hs * sa - ht * ca)
+    w10 = W2(cs + hs * ca + ht * sa, ct + hs * sa - ht * ca)
+    w01 = W2(cs - hs * ca - ht * sa, ct - hs * sa + ht * ca)
+    cross_z = (w01[0] - w00[0]) * (w10[1] - w00[1]) - (w01[1] - w00[1]) * (w10[0] - w00[0])
+    flip_rows = cross_z < 0.0
+
+    gn = 5 if (feather or mat == MAT_GRUNGE_DIRT) else 2
+    grid_rows = []
+    for ri in range(gn):
+        fv = ri / float(gn - 1)
+        lt = -ht + fv * size_t
+        row = []
+        for ci in range(gn):
+            fu = ci / float(gn - 1)
+            ls = -hs + fu * size_s
+            wx, wy = W2(cs + ls * ca - lt * sa, ct + ls * sa + lt * ca)
+            if gn > 2:
+                # Falloff suave hasta 0 en los 4 bordes (sin cortes rectos)
+                su = math.sin(math.pi * fu)
+                sv = math.sin(math.pi * fv)
+                a_v = int(round(alpha * ((su * sv) ** 0.75)))
+            else:
+                a_v = alpha
+            row.append((wx, wy, z_dec, fu * 1024.0, fv * 1024.0, a_v))
+        grid_rows.append(row)
+    if flip_rows:
+        grid_rows.reverse()
 
     lines = [
-        f"// bar_blood_decal ({label})",
+        f"// bar_decal ({label})",
+        "{",
+        f' guid "{guid()}"',
+        " mesh",
+        " {",
+        f' layer "{LAYER}"',
+        " contents nonColliding;",
+        " toolFlags;",
+        f"  {mat}",
+        "  lightmap_gray",
+        f"  {gn} {gn} 0 8",
+    ]
+    for row in grid_rows:
+        lines.append("  (")
+        for x, y, zz, ut, vt, a_v in row:
+            lines.append(
+                f"\tv {fmt(x)} {fmt(y)} {fmt(zz)} c 255 255 255 {a_v} "
+                f"t {fmt(ut)} {fmt(vt)} {fmt(ut / 1024.0)} {fmt(vt / 1024.0)}"
+            )
+        lines.append("  )")
+    lines.extend([
+        f'  decalLayerSort "{sort_layer}"',
+        "  decalEditorSort -1",
+        " }",
+        "}",
+    ])
+    return "\n".join(lines)
+
+
+def _emit_wall_decal(cs, ct, cz, size_h, size_v, us, ut, ns, nt, mat, label, alpha=210, sort_layer="Grunge",
+                     fade_bottom=False):
+    """Emite un deferred decal vertical en malla 5x5 con difuminado suave (alfa 0 en bordes)
+    para integrarse sin cortes rectangulares sobre el damero y el yeso del Bano.
+    """
+    os_, ot_ = cs + ns * 0.35, ct + nt * 0.35
+    hh, hv = size_h * 0.5, size_v * 0.5
+    # Comprobar normal del patch frente a la normal interior de la habitacion
+    w00 = W2(os_ - us * hh, ot_ - ut * hh)
+    w10 = W2(os_ + us * hh, ot_ + ut * hh)
+    wnx, wny = W2(ns, nt)[0] - W2(0.0, 0.0)[0], W2(ns, nt)[1] - W2(0.0, 0.0)[1]
+    dr = (0.0, 0.0, size_v)
+    dc = (w10[0] - w00[0], w10[1] - w00[1], 0.0)
+    cx = dr[1] * dc[2] - dr[2] * dc[1]
+    cy = dr[2] * dc[0] - dr[0] * dc[2]
+    flip_rows = (cx * wnx + cy * wny) < 0.0
+
+    gn = 5
+    grid_rows = []
+    for ri in range(gn):
+        fv = ri / float(gn - 1)  # 0 = abajo, 1 = arriba
+        pz = cz - hv + fv * size_v
+        v_px = (1.0 - fv) * 1024.0
+        # Difuminado vertical: 0 arriba siempre; abajo 0 si fade_bottom o suave si apoya en zocalo
+        sv = math.sin(math.pi * fv) if fade_bottom else math.sin(math.pi * (0.20 + 0.80 * fv))
+        row = []
+        for ci in range(gn):
+            fu = ci / float(gn - 1)
+            lh = -hh + fu * size_h
+            wx, wy = W2(os_ + us * lh, ot_ + ut * lh)
+            su = math.sin(math.pi * fu)
+            a_v = int(round(alpha * max(0.0, (su * sv)) ** 0.70))
+            row.append((wx, wy, pz, fu * 1024.0, v_px, a_v))
+        grid_rows.append(row)
+    if flip_rows:
+        grid_rows.reverse()
+
+    lines = [
+        f"// bar_wall_decal ({label})",
+        "{",
+        f' guid "{guid()}"',
+        " mesh",
+        " {",
+        f' layer "{LAYER}"',
+        " contents nonColliding;",
+        " toolFlags;",
+        f"  {mat}",
+        "  lightmap_gray",
+        f"  {gn} {gn} 0 8",
+    ]
+    for row in grid_rows:
+        lines.append("  (")
+        for x, y, zz, ut_px, vt_px, a_v in row:
+            lines.append(
+                f"\tv {fmt(x)} {fmt(y)} {fmt(zz)} c 255 255 255 {a_v} "
+                f"t {fmt(ut_px)} {fmt(vt_px)} {fmt(ut_px / 1024.0)} {fmt(vt_px / 1024.0)}"
+            )
+        lines.append("  )")
+    lines.extend([
+        f'  decalLayerSort "{sort_layer}"',
+        "  decalEditorSort -1",
+        " }",
+        "}",
+    ])
+    return "\n".join(lines)
+
+
+def _emit_noncolliding_quad(stz_uv_pts, mat, label, uv_scale=64.0):
+    """Emite un quad `mesh` nonColliding (para mortero expuesto o cascote de plaqueta rota) con normal +Z."""
+    w_pts = []
+    for ps, pt, pz in stz_uv_pts:
+        wx, wy = W2(ps, pt)
+        w_pts.append((wx, wy, pz, (ps / uv_scale) * 1024.0, (pt / uv_scale) * 1024.0))
+    p00, p10, p01, p11 = w_pts
+    drx, dry = p01[0] - p00[0], p01[1] - p00[1]
+    dcx, dcy = p10[0] - p00[0], p10[1] - p00[1]
+    rows = [[p01, p11], [p00, p10]] if (drx * dcy - dry * dcx) < 0.0 else [[p00, p10], [p01, p11]]
+    lines = [
+        f"// bar_broken_tile ({label})",
         "{",
         f' guid "{guid()}"',
         " mesh",
@@ -825,19 +969,260 @@ def _emit_floor_decal(cs, ct, size_s, size_t, rot_deg, mat, label, alpha=230, z_
     ]
     for row in rows:
         lines.append("  (")
-        for x, y, zz, ut, vt in row:
+        for x, y, zz, ut_px, vt_px in row:
             lines.append(
-                f"\tv {fmt(x)} {fmt(y)} {fmt(zz)} c 255 255 255 {alpha} "
-                f"t {fmt(ut)} {fmt(vt)} {fmt(ut / 1024.0)} {fmt(vt / 1024.0)}"
+                f"\tv {fmt(x)} {fmt(y)} {fmt(zz)} "
+                f"t {fmt(ut_px)} {fmt(vt_px)} {fmt(ut_px / 1024.0)} {fmt(vt_px / 1024.0)}"
             )
         lines.append("  )")
-    lines.extend([
-        '  decalLayerSort "Water"',
-        "  decalEditorSort -1",
-        " }",
-        "}",
-    ])
+    lines.extend([" }", "}"])
     return "\n".join(lines)
+
+
+# Huecos reales de plaquetas rotas en la cuadricula de 12 u. del Bano (s=393..525.5 -> 11 cols, t=0.5..370.5)
+BATH_TILE = 12.0
+BATH_BROKEN_CELLS = {
+    # 1) Entrada del bano bajo placa de techo colgada (s~417..441, t~108..132)
+    (2, 9), (3, 9), (2, 10),
+    # 2) Centro del bano bajo el fluorescente (s~453..489, t~192..228)
+    (5, 16), (6, 16), (6, 17), (7, 17),
+    # 3) Delante del lavabo y espejo roto (s~441..477, t~300..324)
+    (4, 25), (5, 25), (5, 26),
+}
+
+
+def bath_floor_with_broken_tiles():
+    """Suelo de aseos (plaqueta blanca pequena a +0.5 u.) recortado fisicamente donde faltan plaquetas rotas."""
+    out = []
+    z = FLOOR_Z
+    s_min, s_max = BATH_WALL_S1, 525.5
+    t_min, t_max = 0.5, 370.5
+    n_s = int(math.ceil((s_max - s_min) / BATH_TILE))
+    n_t = int(math.ceil((t_max - t_min) / BATH_TILE))
+    idx = 0
+    for j in range(n_t):
+        t0 = t_min + j * BATH_TILE
+        t1 = min(t_max, t0 + BATH_TILE)
+        if t1 - t0 < 0.25:
+            continue
+        run_s0 = None
+        run_s1 = None
+        for i in range(n_s + 1):
+            is_hole = (i == n_s) or ((i, j) in BATH_BROKEN_CELLS)
+            if not is_hole:
+                cs0 = s_min + i * BATH_TILE
+                cs1 = min(s_max, cs0 + BATH_TILE)
+                if cs1 - cs0 > 0.25:
+                    if run_s0 is None:
+                        run_s0, run_s1 = cs0, cs1
+                    else:
+                        run_s1 = cs1
+            else:
+                if run_s0 is not None:
+                    out.append(local_box(run_s0, run_s1, t0, t1, z, z + 0.5, MAT_BATH_FLOOR,
+                                         f"suelo_aseos_{idx}", detail=True))
+                    idx += 1
+                    run_s0 = run_s1 = None
+    return out
+
+
+def _broken_tile_shard(cs, ct, z_base, w_s, w_t, rot_deg, tilt_z, mat, label, uv_scale=64.0):
+    """Cascote/trozo irregular de plaqueta ceramica levantada e inclinada en 3D (sin colision)."""
+    rad = math.radians(rot_deg)
+    ca, sa = math.cos(rad), math.sin(rad)
+    # Trapecio/cuadrilatero irregular de ceramica partida
+    raw = [(-w_s * 0.55, -w_t * 0.45, 0.0), (w_s * 0.48, -w_t * 0.52, tilt_z * 0.35),
+           (-w_s * 0.42, w_t * 0.50, tilt_z * 0.70), (w_s * 0.52, w_t * 0.34, tilt_z)]
+    pts = [(cs + ls * ca - lt * sa, ct + ls * sa + lt * ca, z_base + dz) for ls, lt, dz in raw]
+    return _emit_noncolliding_quad(pts, mat, label, uv_scale=uv_scale)
+
+
+def broken_floor_tile_brushes():
+    """Plaquetas rotas en el suelo del Bar (5 zonas) y del Bano (3 huecos fisicos):
+    mortero/hormigon oscuro expuesto + bordes sucios + cascotes ceramicos 3D sin colision.
+    """
+    out = []
+    z = FLOOR_Z
+
+    # --- 1) BAR SALON: 5 zonas de plaquetas partidas/levantadas (cuadricula ~16 u.) ---
+    # (cs, ct, rot_deg, hole_w, hole_h, label)
+    bar_patches = [
+        # Centro del salon (bajo bar_light_centro, junto a los tablones rotos y sangre)
+        (136.0, 144.0,  6.0, 32.0, 20.0, "bar_rota_centro_a"),
+        (152.0, 158.0, -9.0, 20.0, 18.0, "bar_rota_centro_b"),
+        # Entrada sur (justo bajo la placa descolgada del falso techo)
+        ( 84.0,  58.0, 14.0, 26.0, 18.0, "bar_rota_entrada_a"),
+        ( 96.0,  70.0, -5.0, 16.0, 15.0, "bar_rota_entrada_b"),
+        # Zona mesas / cristalera oeste
+        ( 26.0, 178.0, -16.0, 28.0, 18.0, "bar_rota_mesas_a"),
+        ( 16.0, 194.0,  22.0, 16.0, 14.0, "bar_rota_mesas_b"),
+        # Frente a Quick Revive (bajo la segunda placa caida del techo)
+        (202.0, 258.0,  8.0, 26.0, 19.0, "bar_rota_qr_a"),
+        (188.0, 272.0, -12.0, 18.0, 16.0, "bar_rota_qr_b"),
+        # Paso hacia la puerta del bano
+        (344.0,  68.0,  5.0, 28.0, 18.0, "bar_rota_paso_bano_a"),
+        (360.0,  76.0, -14.0, 17.0, 15.0, "bar_rota_paso_bano_b"),
+    ]
+    for k, (cs, ct, rot, hw, hh, lbl) in enumerate(bar_patches):
+        rad = math.radians(rot)
+        ca, sa = math.cos(rad), math.sin(rad)
+        # Parche de mortero/hormigon aspero expuesto (levemente irregular)
+        raw = [(-hw * 0.52, -hh * 0.48), (hw * 0.48, -hh * 0.52),
+               (-hw * 0.46, hh * 0.52), (hw * 0.54, hh * 0.44)]
+        pts_sub = [(cs + ls * ca - lt * sa, ct + ls * sa + lt * ca, z + 0.14) for ls, lt in raw]
+        out.append(_emit_noncolliding_quad(pts_sub, MAT_SUBFLOOR, f"{lbl}_mortero", uv_scale=48.0))
+        # Nucleo interior mas oscuro (grieta/bache de mortero)
+        pts_in = [(cs + ls * 0.58 * ca - lt * 0.58 * sa, ct + ls * 0.58 * sa + lt * 0.58 * ca, z + 0.17)
+                  for ls, lt in raw]
+        out.append(_emit_noncolliding_quad(pts_in, MAT_MORTAR_DARK, f"{lbl}_grieta", uv_scale=48.0))
+        # Cerco de suciedad/escombro alrededor del boquete de plaqueta
+        out.append(_emit_floor_decal(cs, ct, hw * 2.1, hh * 2.1, rot + 18.0, MAT_GRUNGE_DIRT,
+                                     f"{lbl}_borde_sucio", alpha=215, z_override=z, sort_layer="Grunge", z_lift=0.20))
+        # 2-3 cascotes de plaqueta ceramica partida/inclinada alrededor
+        out.append(_broken_tile_shard(cs + 7.5, ct - 4.0, z + 0.22, 9.5, 6.5, rot + 28.0, 0.95,
+                                      MAT_FLOOR_TILE, f"{lbl}_cascote_1", uv_scale=64.0))
+        out.append(_broken_tile_shard(cs - 9.0, ct + 6.5, z + 0.20, 7.5, 5.5, rot - 42.0, 0.70,
+                                      MAT_FLOOR_TILE, f"{lbl}_cascote_2", uv_scale=64.0))
+        if k % 2 == 0:
+            out.append(_broken_tile_shard(cs + 12.0, ct + 8.0, z + 0.18, 6.0, 4.8, rot + 65.0, 0.55,
+                                          MAT_FLOOR_TILE, f"{lbl}_cascote_3", uv_scale=64.0))
+
+    # --- 2) BANO: mortero expuesto dentro de los huecos fisicos de BATH_BROKEN_CELLS + cascotes ---
+    for idx, (ci, cj) in enumerate(sorted(BATH_BROKEN_CELLS)):
+        s0 = BATH_WALL_S1 + ci * BATH_TILE
+        t0 = 0.5 + cj * BATH_TILE
+        cs, ct = s0 + BATH_TILE * 0.5, t0 + BATH_TILE * 0.5
+        pts = [(s0 - 0.1, t0 - 0.1, z + 0.10), (s0 + BATH_TILE + 0.1, t0 - 0.1, z + 0.10),
+               (s0 - 0.1, t0 + BATH_TILE + 0.1, z + 0.10), (s0 + BATH_TILE + 0.1, t0 + BATH_TILE + 0.1, z + 0.10)]
+        mat_sub = MAT_MORTAR_DARK if (idx % 3 == 0) else MAT_SUBFLOOR
+        out.append(_emit_noncolliding_quad(pts, mat_sub, f"bano_hueco_mortero_{ci}_{cj}", uv_scale=48.0))
+        # Cascote de plaqueta blanca pequena volcado al lado del hueco
+        ang = (idx * 57 + 19) % 180 - 90
+        out.append(_broken_tile_shard(cs + (4.5 if idx % 2 == 0 else -5.0),
+                                      ct + (-3.5 if idx % 3 == 0 else 4.5),
+                                      z + 0.58, 7.2, 5.2, ang, 0.85,
+                                      MAT_BATH_FLOOR, f"bano_cascote_{ci}_{cj}", uv_scale=48.0))
+    # Cercos de suciedad sobre los 3 grupos de plaquetas rotas del bano
+    for cs, ct, ss, st, rot, lbl in (
+        (425.0, 118.0, 56.0, 48.0, 14.0, "bano_rotas_entrada_sucio"),
+        (468.0, 208.0, 72.0, 62.0, -22.0, "bano_rotas_centro_sucio"),
+        (456.0, 312.0, 64.0, 52.0, 31.0, "bano_rotas_lavabo_sucio"),
+    ):
+        out.append(_emit_floor_decal(cs, ct, ss, st, rot, MAT_GRUNGE_DIRT, lbl,
+                                     alpha=225, z_override=z + 0.5, sort_layer="Grunge", z_lift=0.18))
+    return out
+
+
+def grime_decal_brushes():
+    """Suciedad, mugre, manchas de humedad, barro y grasa en suelos y paredes del Bar y Bano."""
+    out = []
+    # --- SUELO DEL BAR (manchas grandes de barro/suciedad, carbonilla y grasa en rodapies y centro) ---
+    floor_specs = [
+        # Gran mancha central de suciedad y barro bajo los tablones rotos y sangre (estilo foto ref)
+        (138.0, 152.0, 138.0, 118.0,  15.0, MAT_GRUNGE_DIRT,   235, "Grunge", "bar_sucio_centro_a"),
+        (112.0, 128.0, 108.0,  92.0, -32.0, MAT_GRUNGE_CHAR,   195, "Grunge", "bar_sucio_centro_b"),
+        (168.0, 168.0,  96.0,  84.0,  48.0, MAT_GRUNGE_OIL_1,  205, "Grunge", "bar_sucio_centro_c"),
+        # Entrada sur y paso hacia las mesas (pisadas de barro desde la pista)
+        ( 82.0,  46.0, 116.0,  88.0,  12.0, MAT_GRUNGE_DIRT,   230, "Grunge", "bar_sucio_entrada_sur"),
+        ( 52.0,  92.0,  94.0,  78.0, -24.0, MAT_GRUNGE_WATER_1,200, "Grunge", "bar_sucio_paso_mesas"),
+        # Junto a la cristalera oeste y mesas volcadas
+        ( 16.0, 154.0, 110.0,  86.0,  64.0, MAT_GRUNGE_DIRT,   220, "Grunge", "bar_sucio_mesas_a"),
+        (-36.0, 218.0, 112.0,  82.0, -45.0, MAT_GRUNGE_CHAR,   185, "Grunge", "bar_sucio_mesas_b"),
+        (-84.0, 286.0, 115.0,  84.0,  28.0, MAT_GRUNGE_DIRT,   225, "Grunge", "bar_sucio_pasillo_no_a"),
+        (-145.0,330.0,  96.0,  74.0, -18.0, MAT_GRUNGE_OIL_2,  210, "Grunge", "bar_sucio_pasillo_no_b"),
+        # Frente al nicho de Quick Revive y pared norte
+        (168.0, 286.0, 118.0,  86.0,  -8.0, MAT_GRUNGE_DIRT,   225, "Grunge", "bar_sucio_qr_a"),
+        (216.0, 296.0,  88.0,  76.0,  38.0, MAT_GRUNGE_WATER_4,205, "Grunge", "bar_sucio_qr_b"),
+        ( 84.0, 326.0, 110.0,  74.0,  10.0, MAT_GRUNGE_CHAR,   195, "Grunge", "bar_sucio_pared_norte"),
+        # Frente a la barra y detras de la barra (derrames, grasa, humedad junto a nevera)
+        (256.0, 162.0,  92.0, 112.0,   6.0, MAT_GRUNGE_OIL_2,  215, "Grunge", "bar_sucio_barra_frente"),
+        (344.0, 268.0,  76.0, 108.0, -12.0, MAT_GRUNGE_OIL_1,  225, "Grunge", "bar_sucio_detras_barra_a"),
+        (352.0, 332.0,  68.0,  68.0,  25.0, MAT_GRUNGE_WATER_1,220, "Grunge", "bar_sucio_nevera"),
+        (342.0, 152.0,  72.0,  86.0,  18.0, MAT_GRUNGE_DIRT,   220, "Grunge", "bar_sucio_detras_barra_b"),
+        # Paso hacia el bano y esquina sur-este del bar
+        (338.0,  62.0, 106.0,  74.0,  -6.0, MAT_GRUNGE_DIRT,   230, "Grunge", "bar_sucio_paso_bano"),
+        (248.0,  46.0, 114.0,  78.0,  20.0, MAT_GRUNGE_CHAR,   195, "Grunge", "bar_sucio_sur_escopeta"),
+        # --- SUELO DEL BANO (mugre intensa, humedad y charcos sucios) ---
+        (434.0,  58.0,  86.0,  78.0,  14.0, MAT_GRUNGE_DIRT,   235, "Grunge", "bano_sucio_entrada"),
+        (466.0, 146.0, 104.0,  96.0, -26.0, MAT_GRUNGE_CHAR,   205, "Grunge", "bano_sucio_sur"),
+        (464.0, 212.0, 112.0, 102.0,  18.0, MAT_GRUNGE_DIRT,   235, "Grunge", "bano_sucio_centro"),
+        (488.0, 264.0,  82.0,  88.0, -40.0, MAT_GRUNGE_OIL_1,  215, "Grunge", "bano_sucio_este"),
+        (460.0, 318.0,  96.0,  76.0,   8.0, MAT_GRUNGE_WATER_4,230, "Grunge", "bano_sucio_lavabo"),
+        (456.0, 316.0,  66.0,  52.0,  12.0, MAT_GRUNGE_PUDDLE, 215, "Water",  "bano_charco_lavabo"),
+        (426.0, 120.0,  58.0,  48.0, -18.0, MAT_GRUNGE_PUDDLE, 200, "Water",  "bano_charco_gotera"),
+        # Grandes rastros de arrastre de sangre bajo los escombros centrales (como foto ref)
+        (142.0, 146.0, 118.0,  64.0,  28.0, MAT_BLOOD_SMEAR_1, 225, "Water",  "bar_arrastre_sangre_centro"),
+        (118.0, 162.0,  94.0,  52.0, -42.0, MAT_BLOOD_SMEAR_2, 210, "Water",  "bar_arrastre_sangre_centro_b"),
+        (462.0, 198.0,  96.0,  52.0,  68.0, MAT_BLOOD_SMEAR_1, 220, "Water",  "bano_arrastre_sangre"),
+    ]
+    for cs, ct, ss, st, rot, mat, al, layer_sort, lbl in floor_specs:
+        out.append(_emit_floor_decal(cs, ct, ss, st, rot, mat, lbl, alpha=al,
+                                     sort_layer=layer_sort, z_lift=0.19 if layer_sort == "Grunge" else 0.23))
+
+    # --- PAREDES SUCIAS / MOHOSAS (water_stain_01/04 + charred difuminado 5x5, SIN dirt_erosion en pared) ---
+    z = FLOOR_Z
+    # Vectores tangente y normal interior de la cristalera oeste (EDGE_WIN: P0(0,0) -> W(-219.34, 333.29))
+    w_len = math.hypot(-219.34, 333.29)
+    wu_s, wu_t = -219.34 / w_len, 333.29 / w_len
+    wn_s, wn_t = 333.29 / w_len, 219.34 / w_len  # hacia dentro del Bar (+s, +t)
+    # Vectores de pared noroeste (EDGE_NW: W(-219.34, 333.29) -> D(3.27, 370.96))
+    nw_len = math.hypot(3.27 - (-219.34), 370.96 - 333.29)
+    nwu_s, nwu_t = (3.27 + 219.34) / nw_len, (370.96 - 333.29) / nw_len
+    nwn_s, nwn_t = nwu_t, -nwu_s  # hacia dentro del Bar (+s, -t)
+
+    wall_specs = [
+        # --- BAR PARED SUR (t=0.5, normal interior +t): water_stain_01 protagonista + humedad suave ---
+        ( 18.0,   0.5, z + 58.0,  34.0, 108.0, 1.0, 0.0,  0.0,  1.0, MAT_GRUNGE_WATER_1, 225, False, "bar_pared_s_izq"),
+        (165.0,   0.5, z + 58.0, 138.0, 112.0, 1.0, 0.0,  0.0,  1.0, MAT_GRUNGE_WATER_1, 230, False, "bar_pared_s_a"),
+        (248.0,   0.5, z + 64.0, 132.0, 116.0, 1.0, 0.0,  0.0,  1.0, MAT_GRUNGE_WATER_4, 215, False, "bar_pared_s_mid"),
+        (322.0,   0.5, z + 56.0, 128.0, 110.0, 1.0, 0.0,  0.0,  1.0, MAT_GRUNGE_WATER_1, 230, False, "bar_pared_s_b"),
+        (215.0,   0.5, z + 98.0, 145.0,  76.0, 1.0, 0.0,  0.0,  1.0, MAT_GRUNGE_WATER_1, 185, True,  "bar_pared_s_alta"),
+
+        # --- BAR PARED NORTE (t=370.5, normal interior -t): sustituye el dirt_erosion brusco por water_stain_01 suave ---
+        ( 38.0, 370.5, z + 60.0, 118.0, 114.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_1, 230, False, "bar_pared_n_o1"),
+        ( 92.0, 370.5, z + 66.0, 104.0, 118.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_4, 210, False, "bar_pared_n_o2"),
+        ( 64.0, 370.5, z + 98.0, 124.0,  72.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_1, 190, True,  "bar_pared_n_alta"),
+        (165.0, 370.5, z + 54.0,  78.0,  98.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_1, 215, False, "bar_nicho_qr_fondo"),
+        (244.0, 370.5, z + 58.0,  86.0, 112.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_1, 225, False, "bar_pared_n_e"),
+        (320.0, 370.5, z + 72.0, 110.0, 118.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_4, 200, False, "bar_pared_n_estant"),
+
+        # --- BAR PARED NOROESTE (flancos de puerta a Carretera Zona 5) ---
+        (-196.0, 337.2, z + 60.0,  52.0, 112.0, nwu_s, nwu_t, nwn_s, nwn_t, MAT_GRUNGE_WATER_1, 225, False, "bar_pared_no_a"),
+        ( -54.0, 361.3, z + 62.0, 118.0, 114.0, nwu_s, nwu_t, nwn_s, nwn_t, MAT_GRUNGE_WATER_1, 225, False, "bar_pared_no_b"),
+
+        # --- BAR MURETE BAJO DE LA CRISTALERA OESTE (entre zocalo z+8 y alfeizar z+32) ---
+        ( -55.0,  83.3, z + 20.0, 118.0,  24.0, wu_s, wu_t, wn_s, wn_t, MAT_GRUNGE_WATER_1, 220, False, "bar_cristalera_bajo_a"),
+        (-138.0, 209.5, z + 20.0, 128.0,  24.0, wu_s, wu_t, wn_s, wn_t, MAT_GRUNGE_WATER_4, 215, False, "bar_cristalera_bajo_b"),
+        (-192.0, 291.6, z + 20.0,  82.0,  24.0, wu_s, wu_t, wn_s, wn_t, MAT_GRUNGE_WATER_1, 220, False, "bar_cristalera_bajo_c"),
+
+        # --- BAR TABIQUE OESTE DEL BANO (s=385.0, normal -s): paso al bano y laterales sin tapar el logo ---
+        (385.0,  12.0, z + 56.0,  22.0, 108.0, 0.0, 1.0, -1.0,  0.0, MAT_GRUNGE_WATER_1, 225, False, "bar_tabique_sur"),
+        (385.0, 114.0, z + 42.0,  46.0,  80.0, 0.0, 1.0, -1.0,  0.0, MAT_GRUNGE_WATER_1, 205, False, "bar_tabique_bajo_s"),
+        (385.0, 344.0, z + 58.0,  52.0, 108.0, 0.0, 1.0, -1.0,  0.0, MAT_GRUNGE_WATER_1, 215, False, "bar_tabique_norte"),
+
+        # --- BANO PARED ESTE (s=525.0, normal interior -s) ---
+        (525.0,  86.0, z + 58.0, 136.0, 112.0, 0.0, 1.0, -1.0,  0.0, MAT_GRUNGE_WATER_1, 230, False, "bano_pared_e_a"),
+        (525.0, 198.0, z + 62.0, 146.0, 118.0, 0.0, 1.0, -1.0,  0.0, MAT_GRUNGE_WATER_4, 225, False, "bano_pared_e_b"),
+        (525.0, 304.0, z + 58.0, 132.0, 112.0, 0.0, 1.0, -1.0,  0.0, MAT_GRUNGE_WATER_1, 230, False, "bano_pared_e_c"),
+        (525.0, 214.0, z + 34.0,  68.0,  56.0, 0.0, 1.0, -1.0,  0.0, MAT_BLOOD_SPLAT,    205, True,  "bano_pared_e_sangre"),
+
+        # --- BANO PARED NORTE (t=370.5, normal interior -t, alrededor del lavabo y espejo) ---
+        (418.0, 370.5, z + 60.0,  78.0, 112.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_1, 230, False, "bano_pared_n_o"),
+        (506.0, 370.5, z + 60.0,  72.0, 112.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_1, 230, False, "bano_pared_n_e"),
+        (460.0, 370.5, z + 106.0,122.0,  58.0, 1.0, 0.0,  0.0, -1.0, MAT_GRUNGE_WATER_4, 210, True,  "bano_pared_n_arriba"),
+
+        # --- BANO TABIQUE OESTE INTERIOR (s=393.0, normal interior +s) ---
+        (393.0, 174.0, z + 58.0, 138.0, 112.0, 0.0, 1.0,  1.0,  0.0, MAT_GRUNGE_WATER_1, 230, False, "bano_tabique_o_a"),
+        (393.0, 296.0, z + 60.0, 134.0, 114.0, 0.0, 1.0,  1.0,  0.0, MAT_GRUNGE_WATER_4, 225, False, "bano_tabique_o_b"),
+        (393.0, 148.0, z + 40.0,  58.0,  54.0, 0.0, 1.0,  1.0,  0.0, MAT_BLOOD_SPRAY_DARK, 195, True, "bano_tabique_sangre"),
+
+        # --- BANO PARED SUR (t=0.5, normal interior +t) ---
+        (408.0,   0.5, z + 56.0,  46.0, 108.0, 1.0, 0.0,  0.0,  1.0, MAT_GRUNGE_WATER_1, 220, False, "bano_pared_s_o"),
+        (508.0,   0.5, z + 56.0,  48.0, 108.0, 1.0, 0.0,  0.0,  1.0, MAT_GRUNGE_WATER_4, 220, False, "bano_pared_s_e"),
+    ]
+    for cs, ct, cz, sh, sv, us, ut, ns, nt, mat, al, fb, lbl in wall_specs:
+        out.append(_emit_wall_decal(cs, ct, cz, sh, sv, us, ut, ns, nt, mat, lbl, alpha=al, fade_bottom=fb))
+    return out
 
 
 def blood_decal_brushes():
@@ -1008,13 +1393,65 @@ def entities():
         ss, tt = win_point(f, 18.0)
         ents.append(ent_model("p7_couch_modern_leather", ss, tt, z, yaw_off=(wy + 180) % 360, scale=0.85))
 
-    # --- ESCOMBRO LIGERO Y STORYTELLING DE BROTE ---
-    ents.append(ent_model("p7_debris_glass_shards_03", 272, 175, z + 0.5, yaw_off=70))
-    ents.append(ent_model("p7_debris_trash_cup_red_02", 278, 232, z + 0.5, yaw_off=20))
-    ents.append(ent_model("p7_debris_trash_cup_coffee_02", 85, 220, z + 0.5, yaw_off=130))
-    ents.append(ent_model("p7_debris_trash_paper_02", 140, 295, z + 0.5, yaw_off=45))
-    ents.append(ent_model("p7_debris_trash_paper_04", 135, 95, z + 0.5, yaw_off=200))
+    # --- ESCOMBRO APOCALIPTICO EN SUELO DEL BAR Y BANO (tablones, periodicos, cristales, botellas, trapos) ---
+    # Todo static sin clip para que el jugador y los zombis caminen sin engancharse
+    # 1) Monton central de tablones rotos y escombros sobre la mancha central (estilo foto ref)
+    ents.append(ent_model("p7_debris_wood_plank_old_64", 132, 148, z + 0.8, yaw_off=24, scale=0.82))
+    ents.append(ent_model("p7_debris_wood_plank_old_64", 148, 136, z + 1.4, yaw_off=108, scale=0.72, pitch=2))
+    ents.append(ent_model("p7_debris_wood_plank_old_64", 158, 162, z + 1.0, yaw_off=152, scale=0.68))
+    ents.append(ent_model("p7_debris_wood_plank_old_64", 82, 54, z + 0.8, yaw_off=42, scale=0.70))
+    ents.append(ent_model("p7_debris_wood_plywood_4x8_cracked", 242, 42, z + 0.8, yaw_off=16, scale=0.58))
+    # 2) Periodicos, papeles, vasos y trapos desperdigados por el Bar
+    bar_clutter = [
+        ("p7_debris_newspaper_01", 118, 174, 0.5, 32, 0.95),
+        ("p7_debris_newspaper_02", 162, 120, 0.5, 118, 0.90),
+        ("p7_debris_newspaper_03", 76, 86, 0.5, 65, 0.95),
+        ("p7_debris_newspaper_04", 204, 246, 0.5, 145, 0.90),
+        ("p7_debris_newspaper_05", 32, 166, 0.5, 22, 0.92),
+        ("p7_debris_newspaper_06", 340, 82, 0.5, 88, 0.90),
+        ("p7_debris_newspaper_07", -46, 294, 0.5, 134, 0.95),
+        ("p7_debris_paper_sheet_01", 148, 184, 0.5, 50, 1.0),
+        ("p7_debris_paper_sheet_01", 92, 138, 0.5, 170, 1.0),
+        ("p7_debris_paper_sheet_01", 258, 132, 0.5, 95, 1.0),
+        ("p7_debris_trash_paper_02", 140, 295, 0.5, 45, 1.0),
+        ("p7_debris_trash_paper_03", 184, 96, 0.5, 125, 1.0),
+        ("p7_debris_trash_paper_04", 135, 95, 0.5, 200, 1.0),
+        ("p7_debris_trash_paper_04", 352, 242, 0.5, 35, 1.0),
+        ("p7_debris_trash_cup_red_02", 278, 232, 0.5, 20, 1.0),
+        ("p7_debris_trash_cup_red_02", 122, 132, 0.5, 165, 1.0),
+        ("p7_debris_trash_cup_coffee_02", 85, 220, 0.5, 130, 1.0),
+        ("p7_debris_trash_cup_coffee_02", 196, 268, 0.5, 75, 1.0),
+        ("p7_debris_glass_shards_01", 150, 152, 0.5, 40, 1.0),
+        ("p7_debris_glass_shards_03", 272, 175, 0.5, 70, 1.0),
+        ("p7_debris_glass_shards_01", 342, 192, 0.5, 155, 1.0),
+        ("mc_prop_bottle_broken", 128, 164, 0.5, 15, 1.0),
+        ("mc_prop_bottle_broken_brown", 254, 154, 0.5, 110, 1.0),
+        ("mc_prop_bottle_broken", 42, 122, 0.5, 225, 1.0),
+        ("mc_prop_bottle_broken_brown", 346, 316, 0.5, 65, 1.0),
+        ("p7_debris_clothing_tshirts_01", 64, 304, 0.5, 48, 0.90),
+        ("p7_debris_clothing_pants_01", 196, 56, 0.5, 132, 0.90),
+        ("p7_foliage_leaves_ivy_dead_32x16", 68, 22, 0.4, 18, 1.15),
+        ("p7_foliage_leaves_ivy_dead_32x16", -124, 338, 0.4, 112, 1.15),
+    ]
+    for mdl, cs, ct, zo, yoff, sc in bar_clutter:
+        ents.append(ent_model(mdl, cs, ct, _floor_z_at(cs, ct) + zo, yaw_off=yoff, scale=sc))
     ents.append(ent_model("p7_trashcan_metal_modern_paper", 20, 18, z, yaw_off=0))
+
+    # 3) Suciedad y escombros dentro del Bano (sobre plaqueta z+0.5)
+    bath_clutter = [
+        ("p7_debris_wood_plank_old_64", 442, 154, 0.8, 62, 0.55),
+        ("p7_debris_newspaper_08", 436, 108, 0.5, 25, 0.88),
+        ("p7_debris_newspaper_02", 488, 252, 0.5, 140, 0.85),
+        ("p7_debris_paper_sheet_01", 452, 232, 0.5, 78, 1.0),
+        ("p7_debris_trash_paper_02", 494, 302, 0.5, 15, 1.0),
+        ("p7_debris_trash_paper_03", 418, 264, 0.5, 110, 1.0),
+        ("p7_debris_trash_cup_red_02", 496, 168, 0.5, 50, 1.0),
+        ("mc_prop_bottle_broken", 484, 134, 0.5, 35, 1.0),
+        ("p7_debris_glass_shards_01", 468, 212, 0.5, 92, 1.0),
+        ("p7_debris_clothing_tshirts_02", 498, 220, 0.5, 165, 0.88),
+    ]
+    for mdl, cs, ct, zo, yoff, sc in bath_clutter:
+        ents.append(ent_model(mdl, cs, ct, z + 0.5 + zo, yaw_off=yoff, scale=sc))
 
     # --- ILUMINACION NOCTURNA INTERIOR (1:1 con cada luminaria emisiva visible, calibrada a zm_factory) ---
     # Todas las PRIMARY_SPOT activan sombras reales (sf=68) y superellipse suave (0.2 1 0.2 1)

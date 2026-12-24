@@ -15,6 +15,41 @@
  "arboles_nativos_hasta_m": 25,
  "arbol_nativo": "p7_foliage_tree_albizia_tall_full",
  "altura_nativa_m": 19.3,
+ "terreno_rgb": {
+  "tamano_px": 2048,
+  "ancho_m": 1040,
+  "gamma": 0.78,
+  "albedo_mult": 1.18,
+  "contraste": 1.35,
+  "saturacion": 1.22,
+  "grano": 0.09
+ },
+ "matorral": {
+  "hasta_m": 18,
+  "max_entidades": 260,
+  "modelo_alto": "p7_foliage_tree_olive_small",
+  "modelo_medio": "p7_foliage_tree_acacia_bush",
+  "modelos_bajo": [
+   "p7_foliage_grass_tussock_green_1_sway",
+   "p7_foliage_grass_tussock_green_2_sway",
+   "p7_foliage_grass_tussock_green_3_sway",
+   "p7_foliage_grass_tussock_green_1_dry_sway",
+   "p7_foliage_grass_tussock_green_2_dry_sway"
+  ],
+  "margen_valla_sur_m": 1.8,
+  "margen_valla_oeste_m": 2.0,
+  "ventanas_libres_m": 6.0,
+  "valla_sur_u": [
+   [-2126, -2572], [-1508, -2404], [-1193, -2346], [-906, -2286], [-575, -2221],
+   [-355, -2172], [-53, -2095], [256, -2010], [617, -1916], [1097, -1782], [1410, -1683], [2736, -1270]
+  ],
+  "valla_norte_u": [
+   [-1436, -228], [-1160, -179], [-734, -193], [-398, -226], [149, -343], [1013, -517], [1238, -580], [2200, -700]
+  ],
+  "ventanas_sur_u": [
+   [1253, -1717], [1713, -1573], [2173, -1426]
+  ]
+ },
  "helicoptero_libre": {
   "xy": [1900, 80],
   "radio": 520

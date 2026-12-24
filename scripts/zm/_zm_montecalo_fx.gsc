@@ -17,6 +17,16 @@
 #precache( "fx", "animals/fx_moth_light_source_white" );
 #precache( "fx", "fire/fx_fire_embers_rubble_10x10" );
 #precache( "fx", "fire/fx_fire_ground_rubble_50x50" );
+#precache( "fx", "water/fx_water_drip_point_1x1_physics" );
+#precache( "fx", "water/fx_water_drip_point_slow" );
+#precache( "fx", "dlc0/factory/fx_dust_motes_tinhat_factory" );
+#precache( "fx", "dlc0/factory/fx_dust_fall_sm_factory" );
+#precache( "fx", "electric/fx_elec_sparks_sm_int_factory_zmb" );
+#precache( "fx", "electric/fx_elec_sparks_burst_sm_physx_wind" );
+#precache( "fx", "light/fx_light_barrel_fire_factory_zmb" );
+#precache( "fx", "fire/fx_embers_ground_blowing_sm" );
+#precache( "fx", "debris/fx_debris_ash_float_lg" );
+#precache( "fx", "dlc0/factory/fx_smk_ground_rubble_50x50_factory" );
 
 #namespace zm_montecalo_fx;
 
@@ -58,6 +68,18 @@ function __init__()
 
 	// Hoguera de neumaticos (tools/entorno/place_ambientacion.py)
 	level._effect[ "tyre_fire" ]          = "fire/fx_fire_ground_rubble_50x50";
+
+	// Fase 3 ambientacion estilo The Giant (tools/entorno/place_giant_f3.py)
+	level._effect[ "water_drip_phys" ]    = "water/fx_water_drip_point_1x1_physics";
+	level._effect[ "water_drip_slow" ]    = "water/fx_water_drip_point_slow";
+	level._effect[ "dust_motes_lamp" ]    = "dlc0/factory/fx_dust_motes_tinhat_factory";
+	level._effect[ "dust_fall_sm" ]       = "dlc0/factory/fx_dust_fall_sm_factory";
+	level._effect[ "elec_sparks_sm" ]     = "electric/fx_elec_sparks_sm_int_factory_zmb";
+	level._effect[ "elec_sparks_wind" ]   = "electric/fx_elec_sparks_burst_sm_physx_wind";
+	level._effect[ "barrel_fire_light" ]  = "light/fx_light_barrel_fire_factory_zmb";
+	level._effect[ "embers_blowing" ]     = "fire/fx_embers_ground_blowing_sm";
+	level._effect[ "ash_float" ]          = "debris/fx_debris_ash_float_lg";
+	level._effect[ "rubble_smoke" ]       = "dlc0/factory/fx_smk_ground_rubble_50x50_factory";
 
 	level thread watch_blood_moon();
 }
