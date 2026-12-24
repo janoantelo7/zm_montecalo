@@ -59,6 +59,7 @@ CELL = 8.0          # resolucion de la planta
 FILL = 0.78         # relleno minimo del rectangulo orientado (Fase 2.5: evita muros invisibles en esquinas/curvas)
 MIN_LONG = 28.0     # no partir trozos mas cortos que esto
 MIN_THICK = 12.0    # grosor minimo del brush
+THIN = 1.0          # grosor en planta (u.) por debajo del cual un triangulo se trata como vertical
 PAD = 1.0           # holgura alrededor de la geometria
 TOP_EXTRA = 48.0    # el clip sube por encima de la barrera (evita saltarla sin sobresalir de mas)
 BOTTOM_EXTRA = 16.0
@@ -170,11 +171,29 @@ def raster(v, t, zcut, model_name=None, tgrid=None):
         i0, i1 = int(math.floor(min(xs)/CELL)), int(math.floor(max(xs)/CELL))
         j0, j1 = int(math.floor(min(ys)/CELL)), int(math.floor(max(ys)/CELL))
         area = (xs[1]-xs[0])*(ys[2]-ys[0]) - (ys[1]-ys[0])*(xs[2]-xs[0])
+        L = [math.hypot(xs[(k+1) % 3]-xs[k], ys[(k+1) % 3]-ys[k]) for k in range(3)]
+        lmax = max(L)
+        small = (i1-i0) <= 1 and (j1-j0) <= 1
+        if not small and abs(area) < THIN * lmax:
+            # Triangulo vertical (pano de valla): en planta es una linea. Marcar solo las celdas que pisa la
+            # linea y no su caja alineada a los ejes, que en vallas diagonales metia muros invisibles en pista.
+            k = L.index(lmax)
+            n = int(math.ceil(lmax / (CELL * 0.25)))
+            for q in range(n + 1):
+                f = q / float(n)
+                c = (int(math.floor((xs[k] + (xs[(k+1) % 3]-xs[k])*f)/CELL)),
+                     int(math.floor((ys[k] + (ys[(k+1) % 3]-ys[k])*f)/CELL)))
+                z = cells.get(c)
+                if z is None:
+                    cells[c] = [zmin, zmax]
+                else:
+                    z[0] = min(z[0], zmin); z[1] = max(z[1], zmax)
+            continue
         for i in range(i0, i1+1):
             for j in range(j0, j1+1):
                 hit = False
-                if (i1-i0) <= 1 and (j1-j0) <= 1 or abs(area) < 1e-3:
-                    hit = True  # triangulo pequeno o vertical: marca su caja
+                if small:
+                    hit = True  # triangulo pequeno: marca su caja
                 else:
                     px, py = (i+0.5)*CELL, (j+0.5)*CELL
                     # punto dentro, o celda tocada por una arista (tolerancia media celda)
@@ -182,7 +201,6 @@ def raster(v, t, zcut, model_name=None, tgrid=None):
                         return (bx-ax)*(py-ay) - (by-ay)*(px-ax)
                     w = [ed(xs[0], ys[0], xs[1], ys[1]), ed(xs[1], ys[1], xs[2], ys[2]), ed(xs[2], ys[2], xs[0], ys[0])]
                     # w_k = longitud_arista_k * distancia con signo -> tolerancia de 0.75 celdas
-                    L = [math.hypot(xs[(k+1) % 3]-xs[k], ys[(k+1) % 3]-ys[k]) for k in range(3)]
                     sg = 1.0 if area > 0 else -1.0
                     hit = all(sg * w[k] >= -0.75 * CELL * L[k] for k in range(3))
                 if hit:
@@ -196,7 +214,7 @@ def raster(v, t, zcut, model_name=None, tgrid=None):
 
 def comps(cells):
     seen = set(); out = []
-    for k in cells:
+    for k in sorted(cells):
         if k in seen:
             continue
         stack = [k]; seen.add(k); g = []
@@ -232,7 +250,11 @@ def split(g, out, depth=0):
         key = lambda q: -((q[0]+.5)*CELL)*s + ((q[1]+.5)*CELL)*c
     gs = sorted(g, key=key)
     mid = len(gs)//2
-    split(gs[:mid], out, depth+1); split(gs[mid:], out, depth+1)
+    # Cada mitad puede quedar en islas separadas: sin volver a agrupar, dos celdas sueltas y lejanas acababan
+    # unidas por un unico brush que cruzaba la pista.
+    for half in (gs[:mid], gs[mid:]):
+        for isla in comps(set(half)):
+            split(isla, out, depth+1)
 
 
 def rect_corners(ang, r):

@@ -418,6 +418,8 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] Ningún mueble nuevo atasca a los zombis (mesas, torreta y generador en el Paddock).
 - [ ] La megafonía se entiende y no molesta; el viento no tapa a los zombis.
 - [ ] El teletransporte limpia de zombis la llegada y no se pierden rondas por zombis rezagados.
+- [ ] Subida a meta: se puede correr pegado a la valla sur, bajo el arco y junto al cartel del cordón sin chocar con nada invisible. Igual en la valla norte. No hay que colocar nada en Radiant; sí compilar el `.map` con NavMesh y enlazar.
+- [ ] Las vallas y las puertas de pago siguen cerrando: no se puede salir del mapa ni cambiar de zona sin pagar.
 
 **Aplazado:** más ventanas de zombis (hay que recortar la valla de madera y su barrera azul recién hechas), convertir el decorado en prefabs y optimizar por FPS (hace falta medir en partida).
 

@@ -137,25 +137,19 @@ def build_terrain_patch_block(idx, x0, x1, y0, y1, grid_z, mat_name):
     return "\n".join(lines)
 
 
-def build_clip_box_brush(idx, x0, x1, y0, y1, z0, z1, label):
-    """Construye un brush AABB solido con material `clip` en iwmap 4."""
+def build_clip_quad_brush(idx, corners, z0, z1, label):
+    """Prisma `clip` en iwmap 4. corners: 4 puntos (x, y) en orden antihorario visto desde arriba."""
     guid = f"{{C202{idx:04X}-F5B1-11F1-9084-50BBB5EE4073}}"
     s = "clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0"
+    p = lambda c, z: f"( {fmt(c[0])} {fmt(c[1])} {fmt(z)} )"
+    sw, se, ne, nw = corners
     # Caras orientadas hacia fuera (regla mano izquierda iwmap 4, igual que brushes 0..23)
     faces = [
-        # Bottom (-Z)
-        f" ( {fmt(x1)} {fmt(y1)} {fmt(z0)} ) ( {fmt(x0)} {fmt(y1)} {fmt(z0)} ) ( {fmt(x0)} {fmt(y0)} {fmt(z0)} ) {s}",
-        # Top (+Z)
-        f" ( {fmt(x0)} {fmt(y0)} {fmt(z1)} ) ( {fmt(x0)} {fmt(y1)} {fmt(z1)} ) ( {fmt(x1)} {fmt(y1)} {fmt(z1)} ) {s}",
-        # South (-Y)
-        f" ( {fmt(x0)} {fmt(y0)} {fmt(z1)} ) ( {fmt(x1)} {fmt(y0)} {fmt(z1)} ) ( {fmt(x1)} {fmt(y0)} {fmt(z0)} ) {s}",
-        # East (+X)
-        f" ( {fmt(x1)} {fmt(y0)} {fmt(z1)} ) ( {fmt(x1)} {fmt(y1)} {fmt(z1)} ) ( {fmt(x1)} {fmt(y1)} {fmt(z0)} ) {s}",
-        # North (+Y)
-        f" ( {fmt(x1)} {fmt(y1)} {fmt(z1)} ) ( {fmt(x0)} {fmt(y1)} {fmt(z1)} ) ( {fmt(x0)} {fmt(y1)} {fmt(z0)} ) {s}",
-        # West (-X)
-        f" ( {fmt(x0)} {fmt(y1)} {fmt(z1)} ) ( {fmt(x0)} {fmt(y0)} {fmt(z1)} ) ( {fmt(x0)} {fmt(y0)} {fmt(z0)} ) {s}",
+        f" {p(ne, z0)} {p(nw, z0)} {p(sw, z0)} {s}",
+        f" {p(sw, z1)} {p(nw, z1)} {p(ne, z1)} {s}",
     ]
+    for c, d in ((sw, se), (se, ne), (ne, nw), (nw, sw)):
+        faces.append(f" {p(c, z1)} {p(d, z1)} {p(d, z0)} {s}")
     return "\n".join([
         f"// auto_clip {idx} ({label})",
         "{",
@@ -164,6 +158,16 @@ def build_clip_box_brush(idx, x0, x1, y0, y1, z0, z1, label):
         *faces,
         "}",
     ])
+
+
+def build_clip_box_brush(idx, x0, x1, y0, y1, z0, z1, label):
+    """Construye un brush AABB solido con material `clip` en iwmap 4."""
+    return build_clip_quad_brush(idx, ((x0, y0), (x1, y0), (x1, y1), (x0, y1)), z0, z1, label)
+
+
+# El cartel del cordon esta en diagonal: clip orientado de 12 u. siguiendo el marco (24-dic-2026).
+# La caja alineada a los ejes que habia antes (1488..1685, -1646..-1584) dejaba dos muros invisibles.
+CARTEL_CORDON_CLIP = ((1489, -1652), (1687, -1592), (1684, -1580), (1486, -1640))
 
 
 def generate_blocks():
@@ -315,12 +319,13 @@ def generate_blocks():
         ("perimetro_oeste", X_MIN - 32, X_MIN, Y_MIN, Y_MAX, -128, 640),
         ("perimetro_este", X_MAX, X_MAX + 32, Y_MIN, Y_MAX, -128, 640),
         # ("bar_edificio", ...) eliminado: el interior del bar tiene sus propios clips (tools/bar_interior/gen_bar_interior.py)
-        ("cartel_cordon", 1488, 1685, -1646, -1584, 180, 320),
     ]
     for ci, (label, x0, x1, y0, y1, z0, z1) in enumerate(clip_specs):
         blocks.append(build_clip_box_brush(ci, x0, x1, y0, y1, z0, z1, label))
 
-    print(f"[CLIP] Generados {len(clip_specs)} brushes clip")
+    blocks.append(build_clip_quad_brush(len(clip_specs), CARTEL_CORDON_CLIP, 180, 320, "cartel_cordon"))
+
+    print(f"[CLIP] Generados {len(clip_specs) + 1} brushes clip")
     return "\n".join([BEGIN_MARKER, *blocks, END_MARKER])
 
 
