@@ -85,6 +85,9 @@ function main()
 
 	zm_usermap::main();
 
+	// Frases de los personajes (matar, recargar sin municion, perks, caja...): zm_usermap no las carga
+	level thread load_player_vox();
+
 	// Al volver a mejorar un arma en el Pack-a-Punch se cambia de accesorio (como en The Giant)
 	zm_pap_util::enable_swap_attachments();
 
@@ -128,6 +131,12 @@ function main()
 
 	// Easter Egg: despues de los modulos que usa (Desafios, trampa, rondas y El Piloto)
 	zm_montecalo_eegg::init();
+}
+
+// Tabla de frases. Los audios (alias vox_plr_*) los saca del juego tools/sonido/extract_player_vox.py
+function load_player_vox()
+{
+	zm_audio::loadPlayerVoiceCategories( "gamedata/audio/zm/zm_montecalo_vox.csv" );
 }
 
 function custom_add_weapons()

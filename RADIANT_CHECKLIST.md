@@ -427,6 +427,27 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 ---
 
+## 14d. Diálogos de los personajes (24-dic, **sin probar en partida**)
+
+**En Radiant no hay que colocar nada.** Las zonas comunes de las Mod Tools no traen las voces de Dempsey, Nikolai, Richtofen y Takeo, y `zm_usermap.gsc` no carga ninguna tabla de frases: por eso estaban mudos.
+
+| Pieza | Archivo |
+|---|---|
+| Qué frase suena en cada momento, con qué probabilidad (%) y espera (s) | `gamedata/audio/zm/zm_montecalo_vox.csv` |
+| Carga de la tabla | `load_player_vox()` en `zm_montecalo.gsc` |
+| Alias `vox_plr_<personaje>_<frase>_<n>` | `sound/aliases/zm_montecalo_vox_aliases.csv` (lo genera `extract_player_vox.py --write-aliases`; rehacerlo si se añade una frase nueva a la tabla) |
+| Audios | `sound_assets\zm_montecalo\vox\*.wav`: `-Link` los saca de `zone\snd\<idioma>\zm_castle.<idioma>.sabs` del juego. **No se suben a Git.** |
+
+**Requisitos en cada PC:** `ffmpeg` (`winget install Gyan.FFmpeg`) o `uv`, y el banco de Der Eisendrache en el juego. Sin el banco el mapa compila, pero los personajes siguen mudos. El mapa pesa unos 220 MB más.
+
+**Para probarlo:** `tools\build_and_deploy.ps1 -Link -Deploy` (no hace falta `-CompileMap`, `-UpdateGdt` ni luces). En partida:
+- [ ] Hablan al comprar una perk, coger un potenciador, abrir la caja, quedarse sin munición o sin dinero, encender la electricidad y en las rachas de bajas.
+- [ ] Se quejan al recibir daño.
+- [ ] La voz se oye por encima de los disparos sin molestar (volumen: `VolMin`/`VolMax` en `extract_player_vox.py`).
+- [ ] En cooperativo, cada jugador tiene su voz y se oye a los compañeros cerca.
+
+---
+
 ## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).

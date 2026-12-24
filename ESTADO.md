@@ -22,6 +22,8 @@
 
 - **Easter Egg "Gran Premio" (issue #39, `15_Easter_Egg`, `gen_eegg_gran_premio.py`):** 3 semáforos, Desafíos, torreta de la chicane, El Piloto reforzado y Thundergun en los aseos. Compila y enlaza junto a las mejoras de *The Giant*; **sin probar en partida**. Guía: `docs/EASTER_EGG.md`.
 
+- **Diálogos de los personajes (24-dic, sin probar en partida):** 1.259 frases de Der Eisendrache en castellano para Dempsey, Nikolai, Richtofen y Takeo. `-Link` las saca del juego instalado (`tools/sonido/extract_player_vox.py`, necesita `ffmpeg`); los audios no van a Git (`RADIANT_CHECKLIST.md` §14d).
+
 ## Qué falta / siguiente paso
 - **Compilar, iluminar, enlazar y probar las mejoras de *The Giant*** (§14c). Aplazado: más ventanas, prefabs y FPS.
 - **Mini-jefe "El Piloto" (Issue #61, asignado a `alvaroantelo96`):** terminar animaciones del zombi en kart (`feature/modelo-piloto-kart`).
