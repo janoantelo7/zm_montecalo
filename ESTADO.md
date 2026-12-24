@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-24 (mejoras de *The Giant* en scripts, sonido y mapa, sin probar en partida).
+> **Actualizado:** 2026-12-24 (mejoras de *The Giant* en scripts, sonido y mapa, y clips diagonales sin muros invisibles; sin probar en partida).
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15).
