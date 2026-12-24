@@ -141,14 +141,14 @@ def build_props(ground):
     #    Spawns libres: x 1460..1652, y -1300..-1370
     # =========================================================================
     # OJO: los p7_tire_rubber_worn salen de pie; ejecutar despues tools/entorno/place_ambientacion.py, que los tumba.
-    # Pilas de neumaticos en borde de la explanada junto al Bar (lejos de spawns y puertas)
-    for (tx, ty, stacks) in ((1705, -1380, 2), (1685, -1145, 2), (1645, -1045, 2)):
+    # Pilas de neumaticos pegadas a la barrera blanca/azul del Bar (lejos de spawns y paso central)
+    for (tx, ty, stacks) in ((1705, -1380, 2), (1748, -1132, 2), (1716, -1042, 2)):
         for st in range(stacks):
             add_world("p7_tire_rubber_worn", tx, ty, z_off=st * 14.0, yaw=(tx + st * 47) % 360, kind="tire")
 
-    # Balizas / neumaticos sueltos guiando hacia Puerta 1 (Curva Sur) y Puerta 2 (Recta Meta)
+    # Neumaticos sueltos esparcidos de forma organica en parrilla y bordes (sin filas rectas)
     for (cx, cy, cyaw) in (
-        (1240, -1540, 20), (1120, -1575, 45), (1000, -1610, 15),   # borde hacia Puerta 1
+        (1285, -1655, 23), (1162, -1512, 118), (1042, -1678, 67),   # esparcidos en parrilla hacia Puerta 1
         (1465, -940, 80), (1385, -885, 110),                        # borde hacia Puerta 2
         (1795, -1255, 35),                                          # entrada a la terraza
     ):
@@ -166,11 +166,11 @@ def build_props(ground):
     add_world("p7_debris_trash_paper_04", 1538, -885, z_off=0.5, yaw=12, kind="debris")
 
     # =========================================================================
-    # 4) DETALLE JUNTO A LAS BASES DEL PUENTE (fuera del vano transitable bajo tablero)
+    # 4) DETALLE JUNTO A LA BARRERA OESTE DEL BAR Y BASES DEL PUENTE
     # =========================================================================
-    add_world("p7_tire_rubber_worn", 1692, -1195, yaw=55, kind="cone")
-    add_world("p7_cinder_block", 1625, -1115, z_off=0.5, yaw=120, kind="cone")
-    add_world("p7_sandbag_civilian_01", 1648, -1105, yaw=30, kind="detail")
+    add_world("p7_tire_rubber_worn", 1756, -1188, yaw=55, kind="cone")
+    add_world("p7_cinder_block", 1730, -1095, z_off=0.5, yaw=120, kind="cone")
+    add_world("p7_sandbag_civilian_01", 1738, -1072, yaw=30, kind="detail")
     add_world("p7_debris_trash_paper_02", 1510, -1230, z_off=0.5, yaw=95, kind="debris")
 
     return brushes, ents, pts
