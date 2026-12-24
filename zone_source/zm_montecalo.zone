@@ -57,7 +57,7 @@ fx,dlc0/factory/fx_teleporter_elec_strike_os
 fx,dlc0/light/fx_light_green_teleporter_controller_factory
 fx,dlc0/light/fx_light_red_teleporter_controller_factory
 
-// FX de trampas y rotura de cristales (_zm_montecalo_traps.gsc, _zm_montecalo_crystals.gsc)
+// FX de trampas y rotura de las Copas Piston (_zm_montecalo_traps.gsc, _zm_montecalo_crystals.gsc)
 fx,electric/fx_elec_sparks_burst_sm_circuit_os
 fx,electric/fx_elec_sparks_burst_xlg_os
 fx,dlc0/factory/fx_teleporter_elec_strike_sparks_os

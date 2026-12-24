@@ -1,11 +1,10 @@
 {
-  "_nota": "Fase 3.1 (Issue #15): cristales de Eter Oscuro, torre de vigilancia con foco y compuerta del Pack-a-Punch. La lee gen_fase3_1.py. Coordenadas en unidades de Radiant (x, y); el script busca el sitio libre mas cercano dentro de la zona indicada.",
-  "crystal_model": "p7_sin_rock_park_01_cluster_a",
-  "_crystal_model_nota": "PROVISIONAL (13-dic): roca nativa con colision propia (Custom), comprobada en el gdt.db de las Mod Tools de Alvaro. Las Mod Tools no traen ningun xmodel de cristal (solo la textura mtl_p7_zm_ctl_meteor_crystal_c, sin modelo). El definitivo se elegira mas adelante; debe tener colision o las balas lo atraviesan.",
+  "_nota": "Fase 3.1 (Issue #15): Copas Piston (antes cristales de Eter Oscuro), torre de vigilancia con foco y compuerta del Pack-a-Punch. La lee gen_fase3_1.py. Coordenadas en unidades de Radiant (x, y); el script busca el sitio libre mas cercano dentro de la zona indicada.",
+  "_crystals_nota": "Copas Piston: modelos propios de tools/blender/create_piston_cup.py, 46 u. de alto, con la placa mirando lejos de la barrera. El modelo debe tener colision de bala (BulletCollisionLOD High) o los disparos lo atraviesan. Se mantienen las claves crystals / aether_crystal.",
   "crystals": [
-    {"label": "1", "zone": "curva_sur_zone", "target": [-900, -2000], "hp": 100, "z_off": 0, "note": "GDD Zona 2/Curva Sur: gran cristal en la esquina inferior derecha"},
-    {"label": "2", "zone": "curva_sur_zone", "target": [-1900, -1100], "hp": 100, "z_off": 24, "note": "GDD Zona 2: cristal incrustado en las barreras"},
-    {"label": "3", "zone": "recta_meta_zone", "target": [-800, -400], "hp": 100, "z_off": 24, "note": "obliga a abrir tambien la Recta para llegar al PaP"}
+    {"label": "1", "model": "mc_prop_copa_piston_bronce", "zone": "curva_sur_zone", "target": [-900, -2000], "hp": 100, "z_off": 0, "note": "bronce: esquina sureste de la Curva Sur"},
+    {"label": "2", "model": "mc_prop_copa_piston_plata", "zone": "curva_sur_zone", "target": [-1900, -1100], "hp": 100, "z_off": 0, "note": "plata: junto a las barreras del oeste de la Curva Sur"},
+    {"label": "3", "model": "mc_prop_copa_piston_oro", "zone": "recta_meta_zone", "target": [-800, -400], "hp": 100, "z_off": 0, "note": "oro: obliga a abrir tambien la Recta"}
   ],
   "watchtower": {
     "enabled": false,

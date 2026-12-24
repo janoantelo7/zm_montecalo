@@ -21,7 +21,7 @@
 // coincidir EXACTAMENTE con los de _zm_montecalo_fx.csc.
 //
 //   world  montecalo_blood_moon   1 bit  -> 1 durante la Luna de Sangre
-//   world  montecalo_crystal_hit  6 bits -> id del cristal roto (1..63)
+//   world  montecalo_crystal_hit  6 bits -> id de la copa rota (1..63)
 //   world  montecalo_trap_active  1 bit  -> 1 mientras la trampa esta activa
 //   world  montecalo_exfil_state  2 bits -> 0 reposo, 1 aguante, 2 exito, 3 helicoptero posado
 //   world  montecalo_power        1 bit  -> 1 con la electricidad activa (zumbido de farolas...)
@@ -88,7 +88,7 @@ function crystal_break( n_id )
 		return;
 	}
 
-	// Si dos cristales se rompen en el mismo frame con el mismo id, el cliente no
+	// Si dos copas se rompen en el mismo frame con el mismo id, el cliente no
 	// ve el cambio; reseteamos primero a 0 para forzar el callback.
 	level clientfield::set( "montecalo_crystal_hit", 0 );
 	wait( 0.1 );

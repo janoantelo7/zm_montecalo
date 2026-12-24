@@ -39,13 +39,19 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 2. Cristales de Éter Oscuro (`_zm_montecalo_crystals.gsc`)
+## 2. Copas Pistón (`_zm_montecalo_crystals.gsc`)
+
+> **24-dic (Álvaro):** los cristales de Éter Oscuro pasan a ser tres trofeos con forma de pistón (oro, plata y bronce). La mecánica no cambia. El script, la flag `crystals_destroyed` y el `targetname` `aether_crystal` conservan el nombre antiguo.
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cristales destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por cristal ya roto), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% oleada de `+250` pts para todo el equipo. El último cristal siempre suelta Max Ammo. Al destruir todos, se activa `crystals_destroyed` (paso 1 del Easter Egg). |
+| **Copas destructibles** | `script_model` | `aether_crystal` | `script_int`: vida (def. `100`). `script_count`: id `1..63` del FX de rotura (si falta, se usa el orden de aparición) | Al romperse: 40% puntos propios (`500` + `100` por copa ya rota), 35% Power-Up (full_ammo/double_points/insta_kill/carpenter, nuke raro), 25% premio de equipo de `+250` pts para todo el equipo. La última copa siempre suelta Max Ammo. Al destruir todas, se activa `crystals_destroyed` (el Easter Egg "Gran Premio" no la usa). |
 
-**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca 3 cristales (2 en `curva_sur_zone`, 1 en `recta_meta_zone`) pegados a barreras, con `script_count` 1, 2 y 3. Modelo provisional: `p7_sin_rock_park_01_cluster_a` (roca nativa con colisión; las Mod Tools no traen ningún xmodel de cristal). Se cambia en `crystal_model` de `tools/fase3/fase3_1_config.json`, y el modelo nuevo tiene que tener **colisión**: sin ella las balas lo atraviesan y el cristal no se puede romper. Ver `docs/FASE3_1_GUIA.md`.
+**Colocación automática (Fase 3.1, Issue #15):** `tools/fase3/gen_fase3_1.py` coloca las 3 copas junto a las barreras y apoyadas en el suelo: `mc_prop_copa_piston_bronce` (-892, -2012) y `mc_prop_copa_piston_plata` (-1892, -1204, apartada 48 u. del punto de salida de zombis) en `curva_sur_zone`, y `mc_prop_copa_piston_oro` (-804, -404) en `recta_meta_zone`, con `script_count` 1, 2 y 3. El modelo de cada una se cambia en `model` de `tools/fase3/fase3_1_config.json`. Tienen **colisión de bala** (`BulletCollisionLOD High`), sin la que no se podrían romper; los jugadores las atraviesan.
+
+**Modelos:** `tools/blender/gen_piston_cup.py` (necesita Blender). Los `XMODEL_BIN` están en el repo; las 12 texturas `mc_img_copa_*` las genera `build_and_deploy.ps1` si faltan.
+
+**Para probarlo:** pasos de §14c. En partida: las tres se ven metálicas (ni negras ni blancas), no flotan, se rompen a tiros con sonido de metal, sale `Copa Piston destruida (n/3)` y la tercera suelta Max Ammo. Ver `docs/FASE3_1_GUIA.md`.
 
 ---
 
@@ -178,7 +184,7 @@ Cinco pasos en orden tras `power_on`; cada uno activa su flag `eegg_step_<N>_don
 **Comandos de desarrollo** (solo con `developer 1`, en la consola del juego):
 - `/set montecalo_dev_points 50000`: da puntos a todos los jugadores.
 - `/set montecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
-- `/set montecalo_dev_crystals 1`: activa `crystals_destroyed`.
+- `/set montecalo_dev_crystals 1`: activa `crystals_destroyed` (da por rotas las Copas Pistón).
 - `/set montecalo_dev_exfil_fast 1`: el aguante de la extracción dura 20 s en vez de 90 (lo lee `_zm_montecalo_ending.gsc` al pagar).
 
 ---
@@ -193,7 +199,7 @@ Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pa
 | :--- | :--- | :--- |
 | `fx_montecalo_blood_moon` | Servidor, durante rondas de perros | Niebla/humo rojo-verde (ya existente). |
 | ~~`fx_montecalo_lightning`~~ | — | **Ya no se usa (24-dic):** el relámpago cambia el cielo por script (`zm_factory_lightning_ukko`) y suena `mc_amb_thunder`. |
-| ~~`fx_montecalo_crystal_break_<id>`~~, ~~`fx_montecalo_trap_active`~~ | — | **Ya no se usan (24-dic):** esos FX los lanza el script en la posición del cristal o de la trampa. |
+| ~~`fx_montecalo_crystal_break_<id>`~~, ~~`fx_montecalo_trap_active`~~ | — | **Ya no se usan (24-dic):** esos FX los lanza el script en la posición de la copa o de la trampa. |
 | `fx_montecalo_exfil_flares` *(no crear, ver §5b)* | Durante el aguante y el embarque de la extracción | Bengalas en las 4 esquinas de la zona de aterrizaje (`light/fx_light_flashing_red_factory_zmb`). Se detiene si falla. |
 | `fx_montecalo_exfil_landing` *(no crear, ver §5b)* | Cuando el helicóptero de rescate se posa (estado 3) | Polvo del rotor en el centro del aterrizaje (`dirt/fx_dust_swirl_debris_500`). Se detiene al despegar o fallar. |
 
@@ -356,10 +362,10 @@ Solo suena una radio a la vez; se pueden volver a escuchar. Cada cinta nueva mue
 
 ## 14. HUD del Circuito (`_zm_montecalo_hud.gsc`)
 
-No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_volume` de zonas, los contadores de cristales (`_zm_montecalo_crystals.gsc`), la Luna de Sangre (`_zm_montecalo_rounds.gsc`), los Desafíos (`_zm_montecalo_trials.gsc`), el Nitro (`_zm_montecalo_overdrive.gsc`) y la Extracción (`_zm_montecalo_ending.gsc`).
+No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_volume` de zonas, los contadores de las Copas Pistón (`_zm_montecalo_crystals.gsc`), la Luna de Sangre (`_zm_montecalo_rounds.gsc`), los Desafíos (`_zm_montecalo_trials.gsc`), el Nitro (`_zm_montecalo_overdrive.gsc`) y la Extracción (`_zm_montecalo_ending.gsc`).
 
 - **Zona actual (por jugador):** esquina superior izquierda (`y=12`, con indicador `[NITRO]` activo) + banner centrado arriba (`y=22`) con fundido suave al entrar en una zona nueva (`Curva Sur`, `Curvas Técnicas`, `Recta de Meta`, `Paddock Central`, `Carretera`).
-- **Progreso de Cristales / Electricidad / PaP:** esquina superior izquierda (`y=30`).
+- **Electricidad / PaP:** esquina superior izquierda (`y=30`).
 - **Aviso de Luna de Sangre:** indicador pulsante en rojo (`y=46`) durante las rondas de perros.
 - **Estado de Desafíos / Trials:** esquina superior izquierda (`y=62`: activo, recompensa lista en el terminal, recargando o total completados) + marcador centrado (`y=102`, progreso `X/N`) y cuenta atrás nativa `SetTimer` debajo (`y=118`) mientras dura un reto.
 - **Cuenta atrás de Extracción:** banner y temporizador nativo `MM:SS` (`SetTimer`) centrados arriba (`y=64`/`y=80`), dorado en fase de aguante y verde en fase de embarque (sin solaparse con los subtítulos de radio en `y=130`).
@@ -396,8 +402,8 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Zombis rezagados** | Solo script (`_zm_montecalo_cleanup.gsc`) | Los que quedan muy lejos o en zonas sin jugadores reaparecen cerca. |
 
 **Para probarlo**, con la prueba del kart terminada y esta rama puesta en la carpeta del mapa:
-1. Cerrar Radiant y copiar a la raíz de BO3 los 4 modelos nuevos del Easter Egg: `Copy-Item model_export\zm_montecalo\05_entorno\mc_prop_semaforo_*, model_export\zm_montecalo\05_entorno\mc_prop_wallbuy_thundergun* ..\..\model_export\zm_montecalo\05_entorno\`.
-2. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (copia el `.map` del repo a la raíz de BO3, registra los modelos y compila). Sirve también para el Easter Egg (§6) y la gran hoguera con la barrera saltable (§3).
+1. Cerrar Radiant y copiar a la raíz de BO3 los 7 modelos nuevos (4 del Easter Egg y 3 Copas Pistón): `Copy-Item model_export\zm_montecalo\05_entorno\mc_prop_semaforo_*, model_export\zm_montecalo\05_entorno\mc_prop_wallbuy_thundergun* ..\..\model_export\zm_montecalo\05_entorno\` y `New-Item -ItemType Directory -Force ..\..\model_export\zm_montecalo\04_props; Copy-Item model_export\zm_montecalo\04_props\mc_prop_copa_piston_* ..\..\model_export\zm_montecalo\04_props\`.
+2. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (copia el `.map` del repo a la raíz de BO3, registra los modelos y compila). Sirve también para el Easter Egg (§6), la gran hoguera con la barrera saltable (§3) y las Copas Pistón (§2). Las texturas de las copas las hace Blender la primera vez.
 3. Hornear la luz con `-ledSilent +low +localprobes` (pulsar **No** al guardar): sin esto no cambian ni las farolas ni la niebla iluminada.
 4. `tools\build_and_deploy.ps1 -Link -Deploy` (genera solo los sonidos nuevos).
 

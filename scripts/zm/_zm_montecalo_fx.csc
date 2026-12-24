@@ -257,7 +257,7 @@ function private set_sky( n_index )
 }
 
 //*****************************************************************************
-// CRISTALES DE ETER OSCURO
+// COPAS PISTON (antes cristales de Eter)
 //*****************************************************************************
 
 function cb_crystal_hit( n_local_client, n_old, n_new, b_new_ent, b_initial_snap, str_field, b_was_timejump )
@@ -267,7 +267,7 @@ function cb_crystal_hit( n_local_client, n_old, n_new, b_new_ent, b_initial_snap
 		return;
 	}
 
-	// El FX lo lanza el servidor (_zm_montecalo_crystals.gsc) donde estaba el cristal
+	// El FX lo lanza el servidor (_zm_montecalo_crystals.gsc) donde estaba la copa
 	shake_local( n_local_client, 0.25, 0.6 );
 }
 

@@ -61,14 +61,14 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
-* **Elementos:** Karts destruidos en llamas como cobertura ligera, un gran cristal de Éter Oscuro en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
+* **Elementos:** Karts destruidos en llamas como cobertura ligera, una Copa Pistón de bronce en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
 * **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquina de *Quick Revive* (o *GobbleGum*).
 * **Salidas:** Dos rutas (hacia la Recta Principal o hacia la Zona de Curvas Técnicas).
 * **Estado actual (Fase 2, 2026-12-12; spawns movidos dentro del Bar el 14-dic):** el spawn de jugadores está **en el Bar** (decisión de Álvaro), así que en el `.map` la zona de spawn (`start_zone`) es el Bar (abierto por una puerta en su pared sur), los spawns, el tablero del puente y la franja sur detrás de la valla. La Curva Sur del GDD se reparte entre `start_zone` y `curva_sur_zone`. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5.
 
 ### Zona 2: Curvas Técnicas y Muro de Neumáticos (Oeste)
 * **Ubicación:** Parte izquierda del circuito.
-* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista (retirada del mapa el 23-dic, PR 52), cristales púrpuras incrustados en las barreras.
+* **Elementos:** Muros azules y blancos reforzados con sacos de arena, torre de vigilancia con foco dinámico iluminando la pista (retirada del mapa el 23-dic, PR 52), una Copa Pistón de plata junto a las barreras.
 * **Equipamiento:** **Juggernog** (en una caseta de madera contra la valla oeste), armas de pared (Subfusil / Rifle de asalto).
 
 ### Zona 3: Recta Principal y Boxes (Este)
@@ -110,10 +110,10 @@ Plano: `docs/img/fase2_zonas_final.png`.
 ## 4. Mecánicas de Juego
 * **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
   * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`). La Zona 5 (Carretera) no lleva perk: queda para la extracción. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
-* **Cristales de Éter Oscuro (Mecánica Única):**
-  * Dispersos en 5-6 puntos clave del circuito.
-  * Al dispararles o acuchillarlos, se rompen soltando puntos extra, munición o activando el desbloqueo del Pack-a-Punch (ej. destruir 3 cristales alimenta el generador central).
-  * **Decisión (2026-12-13, Álvaro): 3 cristales** (2 en la Curva Sur y 1 en la Recta). Hay que romper los 3 y tener electricidad para que se abra la compuerta del PaP. Modelo provisional: roca nativa `p7_sin_rock_park_01_cluster_a`, porque las Mod Tools no traen ningún modelo de cristal; el definitivo está por elegir.
+* **Copas Pistón (Mecánica Única):**
+  * Tres trofeos con forma de pistón sobre una biela, de 46 u. de alto: bronce y plata en la Curva Sur, oro en la Recta de Meta.
+  * Al dispararles se rompen y dan puntos extra, un power-up o un premio para todo el equipo. La última suelta Max Ammo. Son una recompensa opcional: no abren el Pack-a-Punch (solo pide electricidad) ni forman parte del Easter Egg "Gran Premio".
+  * **Decisión (2026-12-24, Álvaro):** sustituyen a los 3 cristales de Éter Oscuro porque encajan mejor con el karting. La historia de las cintas de radio, que habla de cristales, no cambia.
 * **Trampas del Mapa:**
   * *Barrera Eléctrica en la Recta:* Al activarse (1000 pts), electrifica un tramo estrecho de la pista entre los neumáticos.
   * *Implementado (Fase 3.2, Issue #16, pendiente de prueba):* la barrera está en la **chicane** (el pasillo en S del Paddock junto a la barrera de plástico, nada más cruzar la puerta 5 desde la Recta). Requiere electricidad, dura 25 s y luego 45 s de enfriamiento. Se compra en dos cajas eléctricas rojas, una en la Recta y otra a la salida norte de la chicane. Mientras está activa parpadean arcos eléctricos. Mata a todo zombi que pase, pero sin dar puntos, y a los jugadores solo les da calambrazos que no los tumban. Posiciones en `docs/FASE3_2_GUIA.md`.
@@ -136,8 +136,8 @@ Plano: `docs/img/fase2_zonas_final.png`.
 * **Skybox:** Noche tormentosa con Luna de Sangre y relámpagos ocasionales en el horizonte.
   * *Implementado (Fase 1):* cielo nativo `skybox_zm_factory` + SSI `zm_factory` (noche de Der Riese). Se eligió el del bosque de Infection, pero su modelo no viene en los Mod Tools. La Luna de Sangre irá con el banco de niebla 2 y los exploders (`RADIANT_CHECKLIST.md` §7–8).
 * **Iluminación (Radiant):**
-  * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, cristales púrpuras, focos blancos de las torres de vigilancia).
-* **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el zumbido característico de los cristales de Éter Oscuro.
+  * Contraste fuerte entre luces cálidas (fuego de karts, helicóptero, farolas naranjas) y luces frías/sobrenaturales (rayo azul de la caja, focos blancos de las torres de vigilancia).
+* **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el golpe metálico de las Copas Pistón al romperse.
   * *Implementado (24-dic-2026, pendiente de prueba):* viento, fuego, farolas, generador, crujidos y truenos propios, eco en el Bar, la Cabina y las carpas, y **megafonía del kartódromo** con voces provisionales de Windows, a la espera de voces grabadas.
 * **La electricidad se nota:** 5 de las 11 farolas activas están apagadas hasta dar la corriente. No se añade ninguna luz nueva, como pidió Jano.
 
@@ -147,5 +147,5 @@ Plano: `docs/img/fase2_zonas_final.png`.
 1. **Fase 1 - Preparación de Assets (Blender):** Escalar el circuito de *Assetto Corsa*, separar props (neumáticos, karts, vallas) y exportar la geometría base.
 2. **Fase 2 - Blockout y Terreno (Radiant):** Importar referencia, construir el suelo jugable con *brushes/patches*, configurar el `NavMesh` y probar que los zombis naveguen bien por las curvas.
 3. **Fase 3 - Lógica Base (GSC/CSC):** Configurar zonas (`zone_manager`), spawners de zombis, puertas comprables, electricidad, Perks, Wallbuys y Caja Misteriosa.
-4. **Fase 4 - Detallado y Estética:** Colocar torres de vigilancia, contenedores, cristales, fuego/humo (FX) y ajustar la iluminación nocturna y el *Skybox*.
-5. **Fase 5 - Mecánicas Especiales y Testing:** Implementar los cristales rompibles, desbloqueo del Pack-a-Punch, pruebas de rendimiento (FPS) y balanceo de dificultad.
+4. **Fase 4 - Detallado y Estética:** Colocar torres de vigilancia, contenedores, Copas Pistón, fuego/humo (FX) y ajustar la iluminación nocturna y el *Skybox*.
+5. **Fase 5 - Mecánicas Especiales y Testing:** Implementar las Copas Pistón rompibles, desbloqueo del Pack-a-Punch, pruebas de rendimiento (FPS) y balanceo de dificultad.
