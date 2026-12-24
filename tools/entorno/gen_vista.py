@@ -1,0 +1,556 @@
+"""
+gen_vista.py  (Entorno - fondo real de Montecalo a partir del LiDAR del IGN)
+============================================================================
+Genera el paisaje que rodea el circuito con el relieve y los arboles reales
+(datos en `tools/entorno/lidar/`, ajustes en `tools/entorno/vista_config.json`):
+
+  - `mc_env_vista_terrain_01..08`: relieve en 8 sectores. Empieza justo en el borde de los
+    Terrain Patches jugables (misma cota) y llega al horizonte. Hasta `radio_exacto_m` (300 m)
+    va a escala y en su sitio; mas lejos se acerca y se reduce a la vez, de forma que desde el
+    circuito se ve con el mismo angulo que en la realidad.
+  - `mc_env_vista_trees_01..08`: arboles del LiDAR (posicion y altura reales) como planos
+    cruzados con textura. Se descartan los que el monte tapa desde el circuito.
+  - `mc_env_vista_road`: la carretera nacional real (sur del mapa) con sus lineas.
+  - Arboles nativos `p7_foliage_tree_albizia_tall_full` para los mas cercanos a la valla.
+
+En el `.map` toca SOLO: las 6 caras de la caja de cielo (`sky`), una linea de capa y su bloque
+`BEGIN/END_AUTO_MONTECALO_VISTA_ENTS`. Nada tiene colision ni entra en los
+Terrain Patches, asi que no afecta al NavMesh, a las zonas ni a la extraccion.
+
+`volume_sun`, `umbra_volume` y `volume_fpstool` se quedan como estan: solo cubren lo jugable,
+igual que `umbra_volume`/`volume_fpstool` en el ejemplo `mp_combine.map` de Treyarch.
+
+Es idempotente. Solo necesita Python + numpy.
+
+Uso:
+  uv run --offline --with numpy python tools/entorno/gen_vista.py [--only-textures] [--dry-run] [--no-bo3]
+"""
+import argparse
+import csv
+import json
+import math
+import os
+import re
+import struct
+import sys
+import uuid
+import zlib
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+BO3 = os.path.abspath(os.path.join(REPO, '..', '..'))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from xbin_write import write_xmodel_bin  # noqa: E402
+from place_kerbs import terrain_grid, ground_z  # noqa: E402
+from gen_paddock_tents import IMG_BLOCK, MAT_ALPHA_BLOCK, XM_BLOCK, write_tif_rgba  # noqa: E402
+
+LIDAR = os.path.join(HERE, 'lidar')
+CFG = json.load(open(os.path.join(HERE, 'vista_config.json'), encoding='utf-8'))
+GDT = os.path.join(REPO, 'source_data', 'zm_montecalo_assets.gdt')
+MAP_REPO = os.path.join(REPO, 'map_source', 'zm', 'zm_montecalo.map')
+TEX_DIR = os.path.join(BO3, 'texture_assets', 'zm_montecalo')
+FOLDER = '05_entorno'
+LAYER = '000_Global/14_Fondo_Real'
+BEGIN = '// === BEGIN_AUTO_MONTECALO_VISTA_ENTS ==='
+END = '// === END_AUTO_MONTECALO_VISTA_ENTS ==='
+
+GDT_ANCHOR = 'mc_env_log_pile_west'
+MAP_ANCHOR = '// === BEGIN_AUTO_MONTECALO_FASE3_2_ENTS ==='
+
+M = 39.37                                         # 1 m en unidades de BO3
+SECTORS = 8
+IMG_TREE = 'mc_img_vista_trees_c'
+MAT_TREE = 'mc_mat_vista_trees'
+MAT_FOREST = 't7_dirt_grassy_forest_ground'       # el mismo del talud de la carretera norte
+MAT_FIELD = 't7_grass_lawn_medium_small_green'
+MAT_ROAD = 't7_asphalt_damaged_dark_wet'          # el mismo de mc_env_north_road
+MAT_LINE = 'mc_mat_plastic_white'
+TERRAIN_MATS = [MAT_FOREST, MAT_FIELD]
+ROAD_MATS = [MAT_ROAD, MAT_LINE]
+
+
+# --------------------------------------------------------------------------- datos reales
+def read_png(path):
+    """PNG gris de 8/16 bits con filtro 'Up' en todas las filas (como los de lidar/), norte arriba."""
+    b = open(path, 'rb').read()
+    i, idat = 8, b''
+    while i < len(b):
+        n, tag = struct.unpack_from('>I4s', b, i)
+        body = b[i + 8:i + 8 + n]
+        if tag == b'IHDR':
+            w, h, depth, color = struct.unpack_from('>IIBB', body)
+        elif tag == b'IDAT':
+            idat += body
+        i += 12 + n
+    assert color == 0, path
+    bpp = depth // 8
+    raw = np.frombuffer(zlib.decompress(idat), np.uint8).reshape(h, 1 + w * bpp)
+    if not (raw[:, 0] == 2).all():
+        raise RuntimeError(path + ': PNG reguardado con otro programa; restaurarlo desde Git')
+    px = np.cumsum(raw[:, 1:], axis=0, dtype=np.uint32).astype(np.uint8)
+    return np.frombuffer(px.tobytes(), '>u2' if bpp == 2 else np.uint8).reshape(h, w)[::-1].astype(float)
+
+
+def bilinear(g, fx, fy):
+    """Muestrea la malla g[fila=norte, col=este] en indices reales, sujetando al borde."""
+    fx = np.clip(fx, 0, g.shape[1] - 1.001)
+    fy = np.clip(fy, 0, g.shape[0] - 1.001)
+    x0, y0 = fx.astype(int), fy.astype(int)
+    ax, ay = fx - x0, fy - y0
+    return ((g[y0, x0] * (1 - ax) + g[y0, x0 + 1] * ax) * (1 - ay)
+            + (g[y0 + 1, x0] * (1 - ax) + g[y0 + 1, x0 + 1] * ax) * ay)
+
+
+class Real:
+    """Relieve y bosque reales consultables en metros del mapa (x, y = unidades / 39,37)."""
+
+    def __init__(self):
+        self.d1 = read_png(os.path.join(LIDAR, 'relieve_496-4775_1m.png')) / 100.0
+        self.d5 = read_png(os.path.join(LIDAR, 'relieve_entorno_5m.png')) / 100.0
+        self.forest = read_png(os.path.join(LIDAR, 'bosque_5m.png')) / 255.0
+        k = CFG['encaje']
+        self.e0, self.n0, self.s, self.z0 = k['e0'], k['n0'], k['escala'], k['cota_m']
+        a = math.radians(k['giro_grados'])
+        self.c, self.i = math.cos(a), math.sin(a)
+
+    def to_real(self, x, y):
+        return (self.e0 + self.s * (self.c * x - self.i * y), self.n0 + self.s * (self.i * x + self.c * y))
+
+    def to_map(self, e, n):
+        u, v = (e - self.e0) / self.s, (n - self.n0) / self.s
+        return self.c * u + self.i * v, -self.i * u + self.c * v
+
+    def z(self, x, y):
+        e, n = self.to_real(x, y)
+        far = bilinear(self.d5, (e - 493500) / 5, (n - 4771800) / 5)
+        fx, fy = e - 496000, n - 4774000
+        w = np.clip(np.minimum(np.minimum(fx, 1000 - fx), np.minimum(fy, 1000 - fy)) / 25, 0, 1)
+        return (far * (1 - w) + bilinear(self.d1, fx - 0.5, fy - 0.5) * w - self.z0) / self.s
+
+    def is_forest(self, x, y):
+        e, n = self.to_real(x, y)
+        return bilinear(self.forest, (e - 493500) / 5, (n - 4771800) / 5) > 0.5
+
+
+# --------------------------------------------------------------------------- superficie del fondo
+class Vista:
+    def __init__(self, map_text):
+        self.real = Real()
+        self.xs, self.ys, self.g = terrain_grid(map_text)
+        self.rect = (self.xs[0] / M, self.xs[-1] / M, self.ys[0] / M, self.ys[-1] / M)
+        self.cx, self.cy = CFG['centro_m']
+        self.r0, self.r1, self.rr = CFG['radio_exacto_m'], CFG['radio_total_m'], CFG['radio_real_m']
+        self.k = (self.r1 - self.r0) / (self.rr - self.r0)
+        axis = np.array(CFG['nacional']['eje_m'], float)
+        s = np.r_[0, np.cumsum(np.hypot(*np.diff(axis, axis=0).T))]
+        t = np.arange(0, s[-1], 2.0)
+        self.road = np.stack([np.interp(t, s, axis[:, 0]), np.interp(t, s, axis[:, 1])], 1)
+
+    def factor(self, x, y):
+        """Cuanto mas lejos esta en la realidad que en el juego (1 dentro del radio exacto)."""
+        g = np.hypot(x - self.cx, y - self.cy)
+        r = np.where(g < self.r0, g, np.minimum(self.r0 + (g - self.r0) / self.k, self.rr))
+        return np.where(g < self.r0, 1.0, r / np.maximum(g, 1.0))
+
+    def source(self, x, y):
+        f = self.factor(x, y)
+        return self.cx + (x - self.cx) * f, self.cy + (y - self.cy) * f, f
+
+    def edge(self, x, y):
+        """Distancia al rectangulo jugable y punto mas cercano de su borde."""
+        x0, x1, y0, y1 = self.rect
+        px, py = np.clip(x, x0, x1), np.clip(y, y0, y1)
+        return np.hypot(x - px, y - py), px, py
+
+    def z(self, x, y):
+        """Cota de juego (m): igual a la del suelo jugable en el borde y real a partir de 25 m."""
+        sx, sy, f = self.source(x, y)
+        z = CFG['ojo_m'] + (self.real.z(sx, sy) - CFG['ojo_m']) / f
+        d, px, py = self.edge(x, y)
+        w = np.clip(d / 25.0, 0, 1)
+        w = w * w * (3 - 2 * w)
+        return ground_z(self.xs, self.ys, self.g, px * M, py * M) / M * (1 - w) + z * w
+
+    def road_dist(self, x, y):
+        d = np.full(np.shape(x), 1e9)
+        for a, b in zip(self.road[:-1:8], self.road[8::8]):
+            v = b - a
+            t = np.clip(((x - a[0]) * v[0] + (y - a[1]) * v[1]) / (v @ v), 0, 1)
+            d = np.minimum(d, np.hypot(x - a[0] - t * v[0], y - a[1] - t * v[1]))
+        return d
+
+    def road_z(self):
+        z = self.z(self.road[:, 0], self.road[:, 1])
+        return np.convolve(np.pad(z, 8, 'edge'), np.ones(17) / 17, 'valid')
+
+    def visible(self, x, y, top):
+        """True si la punta (x, y, top) se ve por encima del terreno desde algun punto del circuito."""
+        eyes = [(53.3, -25.0, 14.5), (34.7, -29.5, 10.5), (0.0, -10.0, 6.0), (-55.0, -30.0, 4.0),
+                (-20.0, -48.0, 4.0), (60.0, 2.0, 10.0)]
+        out = np.zeros(len(x), bool)
+        for ex, ey, ez in eyes:
+            ok = np.ones(len(x), bool)
+            for t in np.linspace(0.04, 0.985, 70):
+                px, py = ex + (x - ex) * t, ey + (y - ey) * t
+                ok &= self.z(px, py) < ez + (top - ez) * t + 0.5
+            out |= ok
+        return out
+
+
+# --------------------------------------------------------------------------- mallas
+def sector_of(v, x, y):
+    a = np.arctan2(y - v.cy, x - v.cx) % (2 * math.pi)
+    return np.minimum((a / (2 * math.pi) * SECTORS).astype(int), SECTORS - 1)
+
+
+class Mesh:
+    """Caras con sentido antihorario visto desde fuera; al guardar se invierte (convencion XMODEL_BIN)."""
+
+    def __init__(self):
+        self.verts, self.tris = [], []
+
+    def add(self, pts, faces, mat, normals, uvs):
+        b = len(self.verts)
+        self.verts += [tuple(float(c) * M for c in p) for p in pts]
+        for f in faces:
+            self.tris.append((mat, [(b + i, tuple(normals[i]), tuple(uvs[i])) for i in (f[0], f[2], f[1])]))
+
+
+def build_terrain(v):
+    x0, x1, y0, y1 = v.rect
+    # contorno: vertices del borde jugable cada ~2 m + abanicos en las 4 esquinas
+    ex, ey = v.xs[::4] / M, v.ys[::4] / M
+    per = ([(a, y0, 0, -1) for a in ex] + [(x1, b, 1, 0) for b in ey]
+           + [(a, y1, 0, 1) for a in ex[::-1]] + [(x0, b, -1, 0) for b in ey[::-1]])
+    cols = []
+    for a, b in zip(per, per[1:] + per[:1]):
+        cols.append(a)
+        if a[2:] != b[2:]:                        # esquina: girar 90 grados en pasos de 7,5
+            t0 = math.atan2(a[3], a[2])
+            cols += [(a[0], a[1], math.cos(t0 + math.radians(7.5 * i)), math.sin(t0 + math.radians(7.5 * i)))
+                     for i in range(1, 12)]
+    cols = np.array(cols)
+    d = np.r_[-0.5, 0.0, 1.0, 2.5, 4.5, 7, 10, 13.5, 17, 21, 25, np.arange(29.5, 100, 5),
+              np.geomspace(100, v.r1 - 62, 30)]
+    x = cols[None, :, 0] + d[:, None] * cols[None, :, 2]
+    y = cols[None, :, 1] + d[:, None] * cols[None, :, 3]
+    z = v.z(x, y)
+    z[0] -= 0.4                                   # faldon bajo el suelo jugable: tapa rendijas
+    rd = v.road_dist(x, y)
+    # bajo la nacional el terreno queda siempre por debajo del asfalto, con talud suave a los lados
+    k = np.argmin(np.hypot(x[..., None] - v.road[::2, 0], y[..., None] - v.road[::2, 1]), -1)
+    cap = v.road_z()[::2][k] - 0.35 + np.maximum(rd - CFG['nacional']['ancho_m'] / 2 - 5, 0) * 0.5
+    z = np.where(d[:, None] > 0.5, np.minimum(z, cap), z)
+    nr, nc = x.shape
+    P = np.stack([x, y, z], -1)
+    du = np.roll(P, -1, 1) - np.roll(P, 1, 1)
+    dv = np.gradient(P, axis=0)
+    N = np.cross(dv, du)
+    N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9)
+    N[N[..., 2] < 0] *= -1
+    sx, sy, f = v.source(x, y)
+    forest = v.real.is_forest(sx, sy)
+    uv = np.stack([x, y], -1) * M / 256.0
+    # descartar lo que el propio monte tapa
+    vis = v.visible(x.ravel(), y.ravel(), z.ravel() + 2.0).reshape(x.shape) | (d[:, None] < 250)
+    for ax in (0, 1):                             # una celda de margen alrededor de lo visible
+        vis = vis | np.roll(vis, 1, ax) | np.roll(vis, -1, ax)
+    sec = sector_of(v, x, y)
+    out = [Mesh() for _ in range(SECTORS)]
+    index = [dict() for _ in range(SECTORS)]
+    for r in range(nr - 1):
+        for c in range(nc):
+            q = [(r, c), (r + 1, c), (r + 1, (c + 1) % nc), (r, (c + 1) % nc)]
+            if not any(vis[p] for p in q):
+                continue
+            k = sec[q[0]]
+            mat = 0 if sum(bool(forest[p]) for p in q) >= 2 else 1
+            m, ix = out[k], index[k]
+            for p in q:
+                if p not in ix:
+                    ix[p] = len(m.verts)
+                    m.verts.append(tuple(P[p] * M))
+            for t in ((0, 1, 2), (0, 2, 3)):
+                a, b, c_ = (q[i] for i in t)
+                n = np.cross(P[b] - P[a], P[c_] - P[a])
+                if np.linalg.norm(n) < 1e-6:
+                    continue
+                o = (a, c_, b) if n[2] > 0 else (a, b, c_)
+                m.tris.append((mat, [(ix[p], tuple(N[p]), tuple(uv[p])) for p in o]))
+    return out
+
+
+def build_road(v):
+    m = Mesh()
+    p = v.road
+    t = np.gradient(p, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    nrm = np.stack([-t[:, 1], t[:, 0]], 1)
+    z = v.road_z()
+    n = len(p)
+    up = (0.0, 0.0, 1.0)
+    half = CFG['nacional']['ancho_m'] / 2
+    s = np.arange(n) * 2.0 * M / 256
+
+    def top(o):
+        # donde la nacional pisa la hierba sur del suelo jugable, sigue sus baches sin hundirse
+        q = p + nrm * o
+        inside = v.edge(q[:, 0], q[:, 1])[0] < 6.0
+        return np.where(inside, np.maximum(z, v.z(q[:, 0], q[:, 1])), z)
+
+    def strip(o0, o1, dz0, dz1, mat):
+        pts = np.r_[np.c_[p + nrm * o0, top(o0) + dz0], np.c_[p + nrm * o1, top(o1) + dz1]]
+        uvs = np.r_[np.c_[np.full(n, o0 * M / 256), s], np.c_[np.full(n, o1 * M / 256), s]]
+        faces = []
+        for i in range(n - 1):
+            for f in ((i, i + 1, n + i + 1), (i, n + i + 1, n + i)):
+                a, b, c = (pts[j] for j in f)
+                faces.append(f if np.cross(b - a, c - a)[2] >= 0 else (f[0], f[2], f[1]))
+        m.add(pts, faces, mat, [up] * (2 * n), uvs)
+
+    for a, b in zip(np.linspace(-half, half, 13)[:-1], np.linspace(-half, half, 13)[1:]):
+        strip(a, b, 0.12, 0.12, 0)
+    strip(-half - 1.6, -half, -0.7, 0.12, 0)      # taludes laterales: sin hueco bajo el asfalto
+    strip(half, half + 1.6, 0.12, -0.7, 0)
+    for o in (-half + 0.7, 0.0, half - 0.7):
+        strip(o - 0.09, o + 0.09, 0.15, 0.15, 1)
+    return m
+
+
+def collect_trees(v, map_text):
+    rows = list(csv.DictReader(open(os.path.join(LIDAR, 'arboles.csv'), encoding='utf-8')))
+    e, n, h = (np.array([float(r[k]) for r in rows]) for k in ('este', 'norte', 'altura_m'))
+    x, y = v.real.to_map(e, n)
+    keep = np.hypot(x - v.cx, y - v.cy) < v.r0
+    x, y, h = x[keep], y[keep], h[keep]
+    d = v.edge(x, y)[0]
+    hx, hy = (c / M for c in CFG['helicoptero_libre']['xy'])
+    ok = ((d > 2.0) & (v.road_dist(x, y) > CFG['nacional']['ancho_m'] / 2 + 2)
+          & (np.hypot(x - hx, y - hy) > CFG['helicoptero_libre']['radio'] / M))
+    x, y, h, d = x[ok], y[ok], h[ok], d[ok]
+    z = v.z(x, y)
+    vis = v.visible(x, y, z + h)
+    x, y, z, h, d = x[vis], y[vis], z[vis], h[vis], d[vis]
+    near = d < CFG['arboles_nativos_hasta_m']
+    # mas alla del radio exacto: bosque reducido a la misma escala que el monte
+    rng = np.random.default_rng(20241224)
+    m = 9000
+    a = rng.random(m) * 2 * math.pi
+    g = v.r0 + rng.random(m) * (v.r1 - v.r0 - 15)
+    fx, fy = v.cx + g * np.cos(a), v.cy + g * np.sin(a)
+    sx, sy, f = v.source(fx, fy)
+    fh = rng.choice(h[h > 8], m) / f * 1.15
+    ok = v.real.is_forest(sx, sy)
+    fx, fy, fh = fx[ok], fy[ok], fh[ok]
+    fz = v.z(fx, fy)
+    vis = v.visible(fx, fy, fz + fh)
+    native = np.stack([x[near], y[near], z[near], h[near]], 1)
+    cards = np.r_[np.stack([x[~near], y[~near], z[~near], h[~near]], 1),
+                  np.stack([fx[vis], fy[vis], fz[vis], fh[vis]], 1)]
+    return native, cards
+
+
+def build_trees(v, cards):
+    rng = np.random.default_rng(7)
+    out = [Mesh() for _ in range(SECTORS)]
+    sec = sector_of(v, cards[:, 0], cards[:, 1])
+    for (x, y, z, h), k in zip(cards, sec):
+        kind = rng.choice(4, p=[0.3, 0.3, 0.25, 0.15])
+        planes = 3 if np.hypot(x - v.cx, y - v.cy) < 150 else 2
+        a0 = rng.random() * math.pi
+        w = h * 0.26
+        for j in range(planes):
+            c, s = math.cos(a0 + j * math.pi / planes), math.sin(a0 + j * math.pi / planes)
+            pts = [(x - c * w, y - s * w, z - 0.4), (x + c * w, y + s * w, z - 0.4),
+                   (x + c * w, y + s * w, z + h), (x - c * w, y - s * w, z + h)]
+            nr = [(-c * 0.6, -s * 0.6, 0.53), (c * 0.6, s * 0.6, 0.53), (c * 0.45, s * 0.45, 0.77), (-c * 0.45, -s * 0.45, 0.77)]
+            u0, u1 = kind / 4 + 0.004, (kind + 1) / 4 - 0.004
+            out[k].add(pts, [(0, 1, 2), (0, 2, 3)], 0, nr, [(u0, 0.998), (u1, 0.998), (u1, 0.002), (u0, 0.002)])
+    return out
+
+
+# --------------------------------------------------------------------------- textura de los arboles
+def tree_texture():
+    """Atlas 2048x1024 RGBA: pino, eucalipto, eucalipto y frondosa."""
+    H, W = 1024, 512
+    atlas = np.zeros((H, W * 4, 4), np.float32)
+    atlas[..., :3] = (44, 54, 38)                 # color bajo el alfa: evita halos claros en los mips
+    kinds = [('pino', 1), ('euca', 2), ('euca', 5), ('caduco', 3)]
+    for i, (kind, seed) in enumerate(kinds):
+        r = np.random.default_rng(seed)
+        im = atlas[:, i * W:(i + 1) * W]
+
+        def tri(p, col):
+            p = np.array(p, float)
+            x0, y0 = np.maximum(np.floor(p.min(0)).astype(int), (4, 2))
+            x1, y1 = np.minimum(np.ceil(p.max(0)).astype(int) + 1, (W - 4, H))
+            if x1 <= x0 or y1 <= y0:
+                return
+            yy, xx = np.mgrid[y0:y1, x0:x1] + 0.5
+            e = [(b[0] - a[0]) * (yy - a[1]) - (b[1] - a[1]) * (xx - a[0]) for a, b in zip(p, np.roll(p, -1, 0))]
+            inside = (np.min(e, 0) >= 0) | (np.max(e, 0) <= 0)
+            im[y0:y1, x0:x1][inside] = (*col, 255)
+
+        bark = (92, 84, 74) if kind == 'euca' else (62, 50, 42)
+        tri([(246, 1024), (266, 1024), (259, 110)], bark)
+        tri([(246, 1024), (259, 110), (253, 110)], bark)
+        leaf = {'pino': (50, 68, 44), 'euca': (72, 90, 70), 'caduco': (66, 78, 42)}[kind]
+        base = {'pino': .42, 'euca': .35, 'caduco': .2}[kind]
+        blobs = {'pino': 34, 'euca': 44, 'caduco': 46}[kind]
+        for b in range(blobs):
+            t = b / blobs
+            y = H * (1 - base) - t * (H * (1 - base) - 60)
+            w = {'pino': 175 * (1 - t) ** .75 + 22, 'euca': 120 * math.sin(math.pi * (.15 + .8 * t)) + 15,
+                 'caduco': 215 * math.sin(math.pi * (.1 + .85 * t)) + 15}[kind]
+            x = min(max(256 + r.normal() * w * .55, 60), 452)
+            tri([(255, y + 28), (257, y + 32), (x, y)], (60, 52, 44))
+            size = 28 + w * .28
+            for _ in range(int(size * 2.4)):
+                a, q = r.random() * 6.283, size * math.sqrt(r.random())
+                px, py = x + q * math.cos(a), y + q * .6 * math.sin(a)
+                ln, an = r.integers(8, 17), r.random() * 6.283
+                k = .7 + .6 * r.random() - .25 * q * math.sin(a) / size
+                tri([(px, py), (px + ln * math.cos(an), py + ln * math.sin(an)),
+                     (px + ln * .8 * math.cos(an + .8), py + ln * .8 * math.sin(an + .8))],
+                    tuple(min(255, c * k) for c in leaf))
+    return atlas
+
+
+# --------------------------------------------------------------------------- GDT y .map
+def names():
+    t = [f'mc_env_vista_terrain_{i + 1:02d}' for i in range(SECTORS)]
+    a = [f'mc_env_vista_trees_{i + 1:02d}' for i in range(SECTORS)]
+    return t, a
+
+
+def update_gdt(models):
+    raw = open(GDT, encoding='utf-8', newline='').read()
+    nl = '\r\n' if '\r\n' in raw else '\n'
+    text = raw.replace('\r\n', '\n')
+    new = {IMG_TREE: IMG_BLOCK.format(name=IMG_TREE, comp='compressed high color'),
+           MAT_TREE: MAT_ALPHA_BLOCK.format(name=MAT_TREE, img=IMG_TREE).replace('"plastic"', '"wood"')}
+    for name, mats in models:
+        new[name] = XM_BLOCK.format(name=name, folder=FOLDER, mats=''.join(x + '\\r\\n' for x in mats)).replace(
+            '"noCastShadow" "0"', '"noCastShadow" "1"')
+    for name, blk in new.items():
+        pat = re.compile(r'\t"%s"\s*\(\s*"[^"]+"\s*\)\s*\{.*?\n\t\}' % re.escape(name), re.S)
+        if pat.search(text):
+            text = pat.sub(lambda _: blk, text, count=1)
+        else:
+            # en medio del archivo y no al final, donde anaden todos los demas: evita conflictos de Git
+            m = re.search(r'\t"%s"\s*\(.*?\n\t\}\n' % GDT_ANCHOR, text, re.S)
+            end = m.end() if m else text.rstrip().rfind('}')
+            text = text[:end] + blk + '\n' + text[end:]
+    with open(GDT, 'w', encoding='utf-8', newline=nl) as fh:
+        fh.write(text)
+
+
+def guid(key):
+    return '{%s}' % str(uuid.uuid5(uuid.NAMESPACE_URL, 'zm_montecalo/vista/' + key)).upper()
+
+
+def model_ent(key, model, origin=(0, 0, 0), yaw=0, scale=1.0):
+    lines = [f'// vista {key}', '{', f'guid "{guid(key)}"', f'layer "{LAYER}"', '"classname" "misc_model"']
+    if yaw:
+        lines.append(f'"angles" "0 {yaw:.1f} 0"')
+    lines += [f'"model" "{model}"', '"lightingstate1" "1"', '"lightingstate2" "1"', '"lightingstate3" "1"',
+              '"lightingstate4" "1"', f'"modelscale" "{scale:.3g}"',
+              '"origin" "%s"' % ' '.join(f'{c:.6g}' for c in origin), '"static" "1"', '}']
+    return '\n'.join(lines)
+
+
+def sky_brushes(text):
+    """Reescribe las 6 caras de la caja de cielo con los limites del config, conservando su guid."""
+    lo, hi, w = CFG['cielo']['min'], CFG['cielo']['max'], CFG['cielo']['grosor']
+    pat = re.compile(r'\{\n guid "[^"]+"\n(?: \([^\n]*\) sky [^\n]*\n){6}\}')
+    found = pat.findall(text)
+    if len(found) != 6:
+        raise RuntimeError(f'se esperaban 6 brushes sky y hay {len(found)}')
+    boxes = [(lo, (hi[0], hi[1], lo[2] + w)), ((lo[0], lo[1], hi[2] - w), hi),
+             (lo, (hi[0], lo[1] + w, hi[2])), ((lo[0], hi[1] - w, lo[2]), hi),
+             (lo, (lo[0] + w, hi[1], hi[2])), ((hi[0] - w, lo[1], lo[2]), hi)]
+    it = iter(boxes)
+
+    def repl(m):
+        (x0, y0, z0), (x1, y1, z1) = next(it)
+        g = re.search(r'guid "([^"]+)"', m.group(0)).group(1)
+        planes = [((x1, y1, z0), (x0, y1, z0), (x0, y0, z0)), ((x0, y0, z1), (x0, y1, z1), (x1, y1, z1)),
+                  ((x0, y0, z1), (x1, y0, z1), (x1, y0, z0)), ((x1, y0, z1), (x1, y1, z1), (x1, y1, z0)),
+                  ((x1, y1, z1), (x0, y1, z1), (x0, y1, z0)), ((x0, y1, z1), (x0, y0, z1), (x0, y0, z0))]
+        rows = [' ' + ' '.join('( %d %d %d )' % p for p in pl) + ' sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0'
+                for pl in planes]
+        return '{\n guid "%s"\n' % g + '\n'.join(rows) + '\n}'
+
+    return pat.sub(repl, text)
+
+
+def update_map(text, models, native):
+    text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\n?', '', text, flags=re.S)
+    text = sky_brushes(text)
+    layer = f'"{LAYER}" flags \n'
+    if layer not in text:
+        anchor = '"000_Global/11_Fase3_Extraccion" flags \n'
+        assert anchor in text
+        text = text.replace(anchor, anchor + layer, 1)
+    ents = [model_ent(n, n) for n in models]
+    rng = np.random.default_rng(11)
+    for i, (x, y, z, h) in enumerate(native):
+        ents.append(model_ent(f'arbol_{i:03d}', CFG['arbol_nativo'], (x * M, y * M, z * M - 6),
+                              rng.random() * 359 + .5, min(max(h / CFG['altura_nativa_m'], .5), 1.5)))
+    at = text.find(MAP_ANCHOR)
+    at = len(text) if at < 0 else at
+    return text[:at] + BEGIN + '\n' + '\n'.join(ents) + '\n' + END + '\n' + text[at:]
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Fondo real de Montecalo a partir del LiDAR.')
+    ap.add_argument('--only-textures', action='store_true')
+    ap.add_argument('--dry-run', action='store_true', help='calcula todo sin escribir nada')
+    ap.add_argument('--no-bo3', action='store_true', help='no escribe en la raiz de BO3 (solo repo)')
+    args = ap.parse_args()
+
+    if not args.no_bo3 and not args.dry_run:
+        os.makedirs(TEX_DIR, exist_ok=True)
+        write_tif_rgba(os.path.join(TEX_DIR, IMG_TREE + '.tif'), tree_texture())
+        print(f'[TEXTURAS] {IMG_TREE}.tif en {TEX_DIR}')
+    if args.only_textures:
+        return
+
+    raw = open(MAP_REPO, encoding='utf-8', newline='').read()
+    nl = '\r\n' if '\r\n' in raw else '\n'
+    text = raw.replace('\r\n', '\n')
+    v = Vista(text)
+    native, cards = collect_trees(v, text)
+    tn, an = names()
+    models = [(n, m, TERRAIN_MATS) for n, m in zip(tn, build_terrain(v))]
+    models += [(n, m, [MAT_TREE]) for n, m in zip(an, build_trees(v, cards))]
+    models.append(('mc_env_vista_road', build_road(v), ROAD_MATS))
+    models = [t for t in models if t[1].tris]
+    lo = np.min([np.min(m.verts, 0) for _, m, _ in models], 0)
+    hi = np.max([np.max(m.verts, 0) for _, m, _ in models], 0)
+    s0, s1, w = np.array(CFG['cielo']['min']), np.array(CFG['cielo']['max']), CFG['cielo']['grosor']
+    if (lo < s0 + w).any() or (hi > s1 - w).any():
+        raise RuntimeError(f'el fondo {lo.round()} {hi.round()} no cabe en la caja de cielo')
+    for n, m, _ in models:
+        print(f'[MODELO]   {n}: {len(m.verts)} verts, {len(m.tris)} tris')
+    print(f'[TOTAL]    {sum(len(m.tris) for _, m, _ in models)} tris, {len(cards)} arboles en planos, '
+          f'{len(native)} nativos, limites {lo.round().tolist()} {hi.round().tolist()}')
+    if args.dry_run:
+        print('--dry-run: no se escriben archivos')
+        return
+    for root in [REPO] if args.no_bo3 else [REPO, BO3]:
+        folder = os.path.join(root, 'model_export', 'zm_montecalo', FOLDER)
+        os.makedirs(folder, exist_ok=True)
+        for n, m, mats in models:
+            write_xmodel_bin(os.path.join(folder, n + '.XMODEL_BIN'), m.verts, m.tris, mats, n)
+    update_gdt([(n, mats) for n, _, mats in models])
+    with open(MAP_REPO, 'w', encoding='utf-8', newline=nl) as fh:
+        fh.write(update_map(text, [n for n, _, _ in models], native))
+    print(f'[MAP]      {MAP_REPO} actualizado (copiarlo a map_source/zm de BO3_ROOT)')
+
+
+if __name__ == '__main__':
+    main()

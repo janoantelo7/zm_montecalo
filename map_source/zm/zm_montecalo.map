@@ -18,6 +18,7 @@ iwmap 4
 "000_Global/10_Fase3_Trampa_Trials" flags 
 "000_Global/09_Fase3_Mecanicas" flags 
 "000_Global/11_Fase3_Extraccion" flags 
+"000_Global/14_Fondo_Real" flags 
 "000_Global/No Comp" flags hidden ignore 
 "The Map" flags expanded 
 // entity 0
@@ -49,62 +50,62 @@ guid "{63796985-F5B1-11F1-9084-50BBB5EE4073}"
 // brush 11
 {
  guid "{F9D60D66-EBE9-4351-92E8-3814014F1A90}"
- ( 3364 964 -320 ) ( -3164 964 -320 ) ( -3164 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 -256 ) ( -3164 964 -256 ) ( 3364 964 -256 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 -256 ) ( 3364 -2864 -256 ) ( 3364 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 -2864 -256 ) ( 3364 964 -256 ) ( 3364 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 964 -256 ) ( -3164 964 -256 ) ( -3164 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 964 -256 ) ( -3164 -2864 -256 ) ( -3164 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 -1280 ) ( -22528 21504 -1280 ) ( -22528 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 -1216 ) ( -22528 21504 -1216 ) ( 22912 21504 -1216 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 -1216 ) ( 22912 -24064 -1216 ) ( 22912 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 -24064 -1216 ) ( 22912 21504 -1216 ) ( 22912 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 -1216 ) ( -22528 21504 -1216 ) ( -22528 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 21504 -1216 ) ( -22528 -24064 -1216 ) ( -22528 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 12
 {
  guid "{670E3EED-DA18-4B90-B616-6F703B26FC19}"
- ( 3364 964 1200 ) ( -3164 964 1200 ) ( -3164 -2864 1200 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 1264 ) ( -3164 964 1264 ) ( 3364 964 1264 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 1264 ) ( 3364 -2864 1264 ) ( 3364 -2864 1200 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 -2864 1264 ) ( 3364 964 1264 ) ( 3364 964 1200 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 964 1264 ) ( -3164 964 1264 ) ( -3164 964 1200 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 964 1264 ) ( -3164 -2864 1264 ) ( -3164 -2864 1200 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 7104 ) ( -22528 21504 7104 ) ( -22528 -24064 7104 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 7168 ) ( -22528 21504 7168 ) ( 22912 21504 7168 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 7168 ) ( 22912 -24064 7168 ) ( 22912 -24064 7104 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 -24064 7168 ) ( 22912 21504 7168 ) ( 22912 21504 7104 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 7168 ) ( -22528 21504 7168 ) ( -22528 21504 7104 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 21504 7168 ) ( -22528 -24064 7168 ) ( -22528 -24064 7104 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 13
 {
  guid "{AB803384-8B7E-4268-A061-6AEA71038935}"
- ( 3364 -2800 -320 ) ( -3164 -2800 -320 ) ( -3164 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 1264 ) ( -3164 -2800 1264 ) ( 3364 -2800 1264 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 1264 ) ( 3364 -2864 1264 ) ( 3364 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 -2864 1264 ) ( 3364 -2800 1264 ) ( 3364 -2800 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 -2800 1264 ) ( -3164 -2800 1264 ) ( -3164 -2800 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2800 1264 ) ( -3164 -2864 1264 ) ( -3164 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 -24000 -1280 ) ( -22528 -24000 -1280 ) ( -22528 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 7168 ) ( -22528 -24000 7168 ) ( 22912 -24000 7168 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 7168 ) ( 22912 -24064 7168 ) ( 22912 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 -24064 7168 ) ( 22912 -24000 7168 ) ( 22912 -24000 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 -24000 7168 ) ( -22528 -24000 7168 ) ( -22528 -24000 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24000 7168 ) ( -22528 -24064 7168 ) ( -22528 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 14
 {
  guid "{48168577-67C0-4E82-A3E9-3C56CF5EC95C}"
- ( 3364 964 -320 ) ( -3164 964 -320 ) ( -3164 900 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 900 1264 ) ( -3164 964 1264 ) ( 3364 964 1264 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 900 1264 ) ( 3364 900 1264 ) ( 3364 900 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 900 1264 ) ( 3364 964 1264 ) ( 3364 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 964 1264 ) ( -3164 964 1264 ) ( -3164 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 964 1264 ) ( -3164 900 1264 ) ( -3164 900 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 -1280 ) ( -22528 21504 -1280 ) ( -22528 21440 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 21440 7168 ) ( -22528 21504 7168 ) ( 22912 21504 7168 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 21440 7168 ) ( 22912 21440 7168 ) ( 22912 21440 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21440 7168 ) ( 22912 21504 7168 ) ( 22912 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 7168 ) ( -22528 21504 7168 ) ( -22528 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 21504 7168 ) ( -22528 21440 7168 ) ( -22528 21440 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 15
 {
  guid "{0DE0200E-77DE-4293-80A1-855A343E9595}"
- ( -3100 964 -320 ) ( -3164 964 -320 ) ( -3164 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 1264 ) ( -3164 964 1264 ) ( -3100 964 1264 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 -2864 1264 ) ( -3100 -2864 1264 ) ( -3100 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3100 -2864 1264 ) ( -3100 964 1264 ) ( -3100 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3100 964 1264 ) ( -3164 964 1264 ) ( -3164 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3164 964 1264 ) ( -3164 -2864 1264 ) ( -3164 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22464 21504 -1280 ) ( -22528 21504 -1280 ) ( -22528 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 7168 ) ( -22528 21504 7168 ) ( -22464 21504 7168 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 -24064 7168 ) ( -22464 -24064 7168 ) ( -22464 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22464 -24064 7168 ) ( -22464 21504 7168 ) ( -22464 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22464 21504 7168 ) ( -22528 21504 7168 ) ( -22528 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -22528 21504 7168 ) ( -22528 -24064 7168 ) ( -22528 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 16
 {
  guid "{600193C1-D536-46C9-A081-E058795950D3}"
- ( 3364 964 -320 ) ( 3300 964 -320 ) ( 3300 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3300 -2864 1264 ) ( 3300 964 1264 ) ( 3364 964 1264 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3300 -2864 1264 ) ( 3364 -2864 1264 ) ( 3364 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 -2864 1264 ) ( 3364 964 1264 ) ( 3364 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3364 964 1264 ) ( 3300 964 1264 ) ( 3300 964 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3300 964 1264 ) ( 3300 -2864 1264 ) ( 3300 -2864 -320 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 -1280 ) ( 22848 21504 -1280 ) ( 22848 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22848 -24064 7168 ) ( 22848 21504 7168 ) ( 22912 21504 7168 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22848 -24064 7168 ) ( 22912 -24064 7168 ) ( 22912 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 -24064 7168 ) ( 22912 21504 7168 ) ( 22912 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22912 21504 7168 ) ( 22848 21504 7168 ) ( 22848 21504 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 22848 21504 7168 ) ( 22848 -24064 7168 ) ( 22848 -24064 -1280 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // === BEGIN_AUTO_MONTECALO_GROUND_AND_CLIPS ===
 // auto_ground_patch 0
@@ -127775,6 +127776,1806 @@ layer "000_Global/04_Entorno_Nativo"
 "angles" "0 143.76 0"
 }
 // === END_AUTO_MONTECALO_NORTH_ROAD_ENTS ===
+// === BEGIN_AUTO_MONTECALO_VISTA_ENTS ===
+// vista mc_env_vista_terrain_01
+{
+guid "{1920B013-AEC1-521D-BEAB-832A625E44FA}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_01"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_terrain_02
+{
+guid "{8BC30F66-2FE9-515F-8C85-035FF9FC029A}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_02"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_terrain_03
+{
+guid "{9AE17A20-998B-5CCC-BA17-692C4F570C86}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_03"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_terrain_04
+{
+guid "{F1FD6792-038D-5532-89BF-7ABD8AECF53C}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_04"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_terrain_05
+{
+guid "{27498B1B-5FEA-507A-A1C8-6CE77F0DDED1}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_05"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_terrain_06
+{
+guid "{455A8948-404B-5895-AEBA-33D1F5AF159F}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_06"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_terrain_07
+{
+guid "{AFF80365-D13B-5A15-ABDF-AAB20B5FA15B}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_07"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_terrain_08
+{
+guid "{805F5213-EF4A-5388-A133-4F67E6C3D52E}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_terrain_08"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_01
+{
+guid "{4BA9B02A-E4FC-5EC2-9422-A399679467CF}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_01"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_02
+{
+guid "{6A82BCE4-5213-5145-8A2D-EE410D59898C}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_02"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_03
+{
+guid "{C17A9B1C-DA45-5D4C-9AC7-EF8378980067}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_03"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_04
+{
+guid "{53B52569-67D6-5BB4-9259-A1658A3F658E}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_04"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_05
+{
+guid "{711E29A3-35BD-5AC4-9739-74E9ECEFE307}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_05"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_06
+{
+guid "{C190F6B5-8BC1-5060-83F7-E39A9AED9362}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_06"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_07
+{
+guid "{36DBC87C-8254-51D8-8572-CE11E671BB52}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_07"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_trees_08
+{
+guid "{6A70FAAD-FF46-5FDD-88B5-59E69FF001FD}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_trees_08"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista mc_env_vista_road
+{
+guid "{44041DAF-30F0-5908-B21F-9A2D5E268E0B}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"model" "mc_env_vista_road"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "0 0 0"
+"static" "1"
+}
+// vista arbol_000
+{
+guid "{366A2E1D-D9F6-53F8-8913-22BCCB980499}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 46.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.03"
+"origin" "301.012 539.02 283.236"
+"static" "1"
+}
+// vista arbol_001
+{
+guid "{A22418D4-4970-5160-9C09-22629A3B2529}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 179.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.21"
+"origin" "700.537 597.556 297.06"
+"static" "1"
+}
+// vista arbol_002
+{
+guid "{FA02B0AE-2676-59CF-AF1C-CA5B2B2A98AB}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 216.4 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.08"
+"origin" "181.489 619.293 276.829"
+"static" "1"
+}
+// vista arbol_003
+{
+guid "{94020E80-B2A6-5B45-AB8E-36051BCE9C61}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 10.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.09"
+"origin" "281.523 678.85 277.46"
+"static" "1"
+}
+// vista arbol_004
+{
+guid "{76CDC25D-49B7-5721-9C41-7F722D98A62F}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 53.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.19"
+"origin" "820.741 716.944 301.821"
+"static" "1"
+}
+// vista arbol_005
+{
+guid "{975FD9A5-3DF2-5D1E-B944-9CEF51713CC3}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 333.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.22"
+"origin" "1319.41 575.48 320.46"
+"static" "1"
+}
+// vista arbol_006
+{
+guid "{4B14E0A0-8253-52D7-995E-E224F3D67C90}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 25.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.21"
+"origin" "-437.662 561.506 261.586"
+"static" "1"
+}
+// vista arbol_007
+{
+guid "{3BDD889C-0DB3-54E8-B17A-3A18E8B38B05}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 47.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.32"
+"origin" "-197.525 720.417 264.954"
+"static" "1"
+}
+// vista arbol_008
+{
+guid "{3DCD5ABC-D65B-5B2F-9BFC-24BC35F705B8}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 340.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.14"
+"origin" "621.694 897.319 287.298"
+"static" "1"
+}
+// vista arbol_009
+{
+guid "{B7A7474C-1648-50C0-9644-B75AA0DE7B16}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 223.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.19"
+"origin" "242.34 898.613 272.017"
+"static" "1"
+}
+// vista arbol_010
+{
+guid "{4AA1621B-7592-54A8-8D15-D06C4186342E}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 133.0 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.2"
+"origin" "322.272 918.306 270.799"
+"static" "1"
+}
+// vista arbol_011
+{
+guid "{031C1D8B-DB07-57B5-B62A-68BC981471A9}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 184.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.05"
+"origin" "901.286 916.332 307.561"
+"static" "1"
+}
+// vista arbol_012
+{
+guid "{79777068-47E7-5F3E-AAA1-568B2AA354C8}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 238.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.11"
+"origin" "1639.08 634.288 332.293"
+"static" "1"
+}
+// vista arbol_013
+{
+guid "{F1494CCA-350D-5072-90FD-A819D0659AC1}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 99.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.24"
+"origin" "1220.54 855.344 331.853"
+"static" "1"
+}
+// vista arbol_014
+{
+guid "{C6CD386F-1518-59D2-B9A6-056A186928B1}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 50.0 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.16"
+"origin" "-77.1842 879.736 267.458"
+"static" "1"
+}
+// vista arbol_015
+{
+guid "{8F527DA4-9222-5583-88CE-A17D45C6A4A2}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 283.4 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.25"
+"origin" "-757.186 542.629 250.593"
+"static" "1"
+}
+// vista arbol_016
+{
+guid "{5AE996DF-B638-59AF-978F-DAEF06287053}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 241.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.21"
+"origin" "-496.811 781.336 261.669"
+"static" "1"
+}
+// vista arbol_017
+{
+guid "{F7516D88-DF2A-5555-AB59-758B15FB50FE}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 184.4 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.27"
+"origin" "-736.675 702.289 252.722"
+"static" "1"
+}
+// vista arbol_018
+{
+guid "{A0FD95DF-89A9-55DF-9AF2-8202A3BA089F}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 293.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.15"
+"origin" "742.239 1116.54 298.803"
+"static" "1"
+}
+// vista arbol_019
+{
+guid "{168A3EC5-AD5E-509D-86F6-DAE310B8C60A}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 197.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.31"
+"origin" "-176.538 1019.84 275.888"
+"static" "1"
+}
+// vista arbol_020
+{
+guid "{000922CE-E939-58E9-9AFE-239DDAD973D2}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 352.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.19"
+"origin" "1041.73 1115.52 331.619"
+"static" "1"
+}
+// vista arbol_021
+{
+guid "{95F0C38E-6BFB-5A51-A0BE-6522DE9B006A}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 73.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.13"
+"origin" "1420.74 1014.39 366.387"
+"static" "1"
+}
+// vista arbol_022
+{
+guid "{62F51C4F-4032-5543-B1E4-C3ABB47FAAD0}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 199.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.24"
+"origin" "-436.3 960.826 272.436"
+"static" "1"
+}
+// vista arbol_023
+{
+guid "{265D9085-7FD7-58FD-8BD8-4D2EB4CF5A46}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 174.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.11"
+"origin" "1879.21 793.199 356.294"
+"static" "1"
+}
+// vista arbol_024
+{
+guid "{4DDD28DC-CAE3-5C28-AAC8-E894481CE322}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 127.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.2"
+"origin" "-1076.44 603.617 230.168"
+"static" "1"
+}
+// vista arbol_025
+{
+guid "{4F6FB68D-E716-5D0D-AFD9-5DFBBA7946E3}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 212.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.22"
+"origin" "-976.199 723.072 237.667"
+"static" "1"
+}
+// vista arbol_026
+{
+guid "{916187D5-EAD8-50F6-BE17-CB9E77426159}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 85.0 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.1"
+"origin" "1321.46 1174.46 375.621"
+"static" "1"
+}
+// vista arbol_027
+{
+guid "{26589117-1627-586E-B67D-4F0C047FF47A}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 288.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.06"
+"origin" "1620.54 1053.64 391.034"
+"static" "1"
+}
+// vista arbol_028
+{
+guid "{FAE9FAAA-8CFA-539A-8F9A-637705F657C6}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 311.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.18"
+"origin" "223.736 1298 299.352"
+"static" "1"
+}
+// vista arbol_029
+{
+guid "{8C00EA86-8319-5E16-AA3C-B9C3882D4F80}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 46.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.19"
+"origin" "64.0078 1298.55 299.094"
+"static" "1"
+}
+// vista arbol_030
+{
+guid "{5DA541BE-2A31-5F7E-ACE8-47EE245398DD}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 168.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.08"
+"origin" "962.682 1355.38 332.202"
+"static" "1"
+}
+// vista arbol_031
+{
+guid "{A7247C03-8A7D-5AF4-A9B0-C400D16AC3F4}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 100.0 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.22"
+"origin" "-995.757 842.936 243.17"
+"static" "1"
+}
+// vista arbol_032
+{
+guid "{086D578C-85C8-5131-846D-4EC0CB87ECCD}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 30.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.31"
+"origin" "-355.551 1220.11 303.705"
+"static" "1"
+}
+// vista arbol_033
+{
+guid "{CFF70160-A769-5889-9B04-22D7A4FE3A8D}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 322.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.13"
+"origin" "2397.58 571.803 339.182"
+"static" "1"
+}
+// vista arbol_034
+{
+guid "{430CB3EC-D49D-5BC9-98A0-DF23390DFD88}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 154.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "523.635 1416.78 313.243"
+"static" "1"
+}
+// vista arbol_035
+{
+guid "{7AA5A41A-B547-5FFA-8488-240913CCEFF1}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 53.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.33"
+"origin" "-715.415 1081.58 282.066"
+"static" "1"
+}
+// vista arbol_036
+{
+guid "{4C26B356-22E6-5464-9454-53E8F70EDDB1}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 242.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.14"
+"origin" "2178.84 832.11 370.931"
+"static" "1"
+}
+// vista arbol_037
+{
+guid "{414EA4CF-95A6-5618-BE4B-18EF52E6611A}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 73.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.27"
+"origin" "-1155.69 783.583 232.349"
+"static" "1"
+}
+// vista arbol_038
+{
+guid "{7F1CF4CE-0515-5772-B250-6805CCEF8A54}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 324.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.13"
+"origin" "1601.25 1253.37 424.099"
+"static" "1"
+}
+// vista arbol_039
+{
+guid "{66D36AEA-E08F-591B-87CB-7D0CED950D71}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 78.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.14"
+"origin" "2338.77 891.463 388.079"
+"static" "1"
+}
+// vista arbol_040
+{
+guid "{1DB632C9-F8BB-528B-83D8-CA87ED524E9E}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 12.4 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.23"
+"origin" "-1435.55 684.706 232.236"
+"static" "1"
+}
+// vista arbol_041
+{
+guid "{CE631FF7-A257-532A-BF9B-B52285CAAB5D}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 72.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.21"
+"origin" "-1054.91 1062.77 264.24"
+"static" "1"
+}
+// vista arbol_042
+{
+guid "{0D0919D7-41F6-57A7-AE42-D9B072FB869C}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 124.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.27"
+"origin" "-1275.08 903.788 238.402"
+"static" "1"
+}
+// vista arbol_043
+{
+guid "{28A73166-8974-50F8-9B4E-744411E67CAA}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 168.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "1701.49 1372.83 447.955"
+"static" "1"
+}
+// vista arbol_044
+{
+guid "{A1BE5631-5C5C-5244-BEAC-956C3959CE1D}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 325.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.2"
+"origin" "1920.85 1292.21 463.688"
+"static" "1"
+}
+// vista arbol_045
+{
+guid "{0DF9E371-83DD-5A14-8C4E-811E58F66019}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 250.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "2597.85 750.816 363.86"
+"static" "1"
+}
+// vista arbol_046
+{
+guid "{CF7E2194-3CD9-5DDB-ADF3-EB108DA38896}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 122.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.22"
+"origin" "2179.86 1131.6 440.279"
+"static" "1"
+}
+// vista arbol_047
+{
+guid "{E879882A-5D48-5D84-86BE-F3DD68AEEFC5}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 6.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.23"
+"origin" "3153.97 -109.629 344.648"
+"static" "1"
+}
+// vista arbol_048
+{
+guid "{0A195439-4D38-57E8-BAE2-838678706AF0}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 57.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.2"
+"origin" "-694.292 1420.93 330.998"
+"static" "1"
+}
+// vista arbol_049
+{
+guid "{335D2479-F369-5709-B7BB-BDBC5AD5EA39}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 358.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.21"
+"origin" "2299.72 1151.16 453.288"
+"static" "1"
+}
+// vista arbol_050
+{
+guid "{4754F2B9-5DDD-52B2-9CB1-E6FCA5C0D3B7}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 165.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.23"
+"origin" "1881.39 1432.11 475.882"
+"static" "1"
+}
+// vista arbol_051
+{
+guid "{6A1144A4-89B3-5321-8C16-9277808E2BB7}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 248.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.28"
+"origin" "-1795.42 546.17 228.621"
+"static" "1"
+}
+// vista arbol_052
+{
+guid "{1950E2F2-BD96-5B32-8636-03C126715208}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 20.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.11"
+"origin" "3095.23 229.997 341.736"
+"static" "1"
+}
+// vista arbol_053
+{
+guid "{6700BB8F-25AB-536C-85B2-3467792947C2}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 12.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.22"
+"origin" "2200.37 1291.26 481.09"
+"static" "1"
+}
+// vista arbol_054
+{
+guid "{00799CAF-FAA5-54EA-BC98-9D527B3498A4}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 304.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.26"
+"origin" "-1494.5 964.435 236.194"
+"static" "1"
+}
+// vista arbol_055
+{
+guid "{7393471D-B5DE-5131-98F3-5BBF75DCDB1B}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 211.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.06"
+"origin" "2956.63 569.896 341.321"
+"static" "1"
+}
+// vista arbol_056
+{
+guid "{CC1499B2-3F0E-5316-98FC-FCDE7487A43C}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 111.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.18"
+"origin" "-1274.06 1203.28 272.238"
+"static" "1"
+}
+// vista arbol_057
+{
+guid "{A023143E-9BB4-591A-9B4E-30E1025B8C8B}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 114.4 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.11"
+"origin" "-1113.78 1362.46 306.544"
+"static" "1"
+}
+// vista arbol_058
+{
+guid "{642F9113-4EF2-55A8-BF18-C5267777E7CA}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 32.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.32"
+"origin" "-1834.87 686.068 224.043"
+"static" "1"
+}
+// vista arbol_059
+{
+guid "{EB95B1E6-5707-5D3C-B46A-AF82AB6B0197}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 62.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.18"
+"origin" "-1734.57 825.49 223.379"
+"static" "1"
+}
+// vista arbol_060
+{
+guid "{9A46CDEF-684D-566E-9656-B31BA0DBC706}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 9.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.23"
+"origin" "-1634.06 1024.81 232.635"
+"static" "1"
+}
+// vista arbol_061
+{
+guid "{412C2304-2EA5-564E-9997-E6BAA1C49D17}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 301.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "-1313.51 1343.18 294.4"
+"static" "1"
+}
+// vista arbol_062
+{
+guid "{E765CCAC-7EE5-5310-9D0E-FC52290E4C05}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 167.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.19"
+"origin" "2698.91 1109.86 460.098"
+"static" "1"
+}
+// vista arbol_063
+{
+guid "{0727FAA7-ADCF-5BDF-B68F-BCB8E3431E84}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 46.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "3473.43 -110.719 373.814"
+"static" "1"
+}
+// vista arbol_064
+{
+guid "{DE2490A3-C543-57BE-B72D-48823AFCF9DE}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 265.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.14"
+"origin" "3394.59 189.044 375.198"
+"static" "1"
+}
+// vista arbol_065
+{
+guid "{981A2C41-DF19-5182-A443-9102EADAD006}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 70.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.15"
+"origin" "3355.06 308.976 373.945"
+"static" "1"
+}
+// vista arbol_066
+{
+guid "{79B2AFE5-B63A-5B91-9442-4DADB904BE29}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 22.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.05"
+"origin" "3216.32 608.943 366.793"
+"static" "1"
+}
+// vista arbol_067
+{
+guid "{C6A73F9D-969B-5914-BD9D-043C99613C08}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 215.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.01"
+"origin" "3037.58 889.08 400.589"
+"static" "1"
+}
+// vista arbol_068
+{
+guid "{10393D51-FE5A-5CA8-8489-B33D6C4DC0B4}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 322.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.13"
+"origin" "-1573.27 1284.16 265.322"
+"static" "1"
+}
+// vista arbol_069
+{
+guid "{BB84182D-4E7D-52F4-951D-86499240CBBB}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 10.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.24"
+"origin" "-1833.65 1045.46 218.366"
+"static" "1"
+}
+// vista arbol_070
+{
+guid "{0A63E692-6E55-51F5-9610-B69FE434AC0F}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 289.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.16"
+"origin" "3574.01 108.567 398.694"
+"static" "1"
+}
+// vista arbol_071
+{
+guid "{28011FB5-4F01-51B4-8122-D875FC9F3681}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 68.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.2"
+"origin" "3692.78 -191.332 391.592"
+"static" "1"
+}
+// vista arbol_072
+{
+guid "{44231F79-F745-5D0D-BA9C-B02352A77B4E}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 33.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.25"
+"origin" "-2134.09 766.954 214.303"
+"static" "1"
+}
+// vista arbol_073
+{
+guid "{F614FAB0-8BA0-5ABE-BBFD-59ED0E5CC2E3}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 6.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.23"
+"origin" "-1793.17 1205.05 240.658"
+"static" "1"
+}
+// vista arbol_074
+{
+guid "{3264CD7A-D679-5F2D-B97D-31C3B28FCC62}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 105.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.21"
+"origin" "-2033.44 1006.21 204.9"
+"static" "1"
+}
+// vista arbol_075
+{
+guid "{1D86B20F-1C32-5233-9BA0-7D96A0070793}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 261.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "3535.17 428.159 408.454"
+"static" "1"
+}
+// vista arbol_076
+{
+guid "{4F0E5653-AEA3-5400-AF0F-E5C70E576702}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 177.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.19"
+"origin" "2799.76 1409.01 533.36"
+"static" "1"
+}
+// vista arbol_077
+{
+guid "{69CA50A7-0FA7-5951-BC2A-702B79CA59A4}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 306.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "3475.95 628.024 416.703"
+"static" "1"
+}
+// vista arbol_078
+{
+guid "{9A9C28E0-8652-5437-A66D-78F265B931DE}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 78.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.23"
+"origin" "-1972.93 1185.69 216.262"
+"static" "1"
+}
+// vista arbol_079
+{
+guid "{D4913B0D-EF27-5DD5-A1AD-72F56B19B9AD}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 113.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.12"
+"origin" "3297.41 968.059 447.988"
+"static" "1"
+}
+// vista arbol_080
+{
+guid "{86075AA9-4C57-53C4-916E-4B23233BF047}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 93.2 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.17"
+"origin" "3714.25 247.852 432.426"
+"static" "1"
+}
+// vista arbol_081
+{
+guid "{7D0EB6FD-CDB2-52E8-9200-C965D099950C}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 351.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "0.5"
+"origin" "3866.21 -2028.82 200.682"
+"static" "1"
+}
+// vista arbol_082
+{
+guid "{6F114D78-CA28-5538-8BF3-A32AA1646749}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 338.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.29"
+"origin" "-1892.52 1345.15 252.597"
+"static" "1"
+}
+// vista arbol_083
+{
+guid "{4149979F-3DFE-59B7-863A-E693F8D72307}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 122.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.29"
+"origin" "-2796.51 -269.032 206.257"
+"static" "1"
+}
+// vista arbol_084
+{
+guid "{2361468F-3271-5705-AF53-98AF600FB839}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 157.0 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.13"
+"origin" "-2373.62 787.737 208.733"
+"static" "1"
+}
+// vista arbol_085
+{
+guid "{26B58720-74CB-5B78-9102-5F8C69A260BE}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 113.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.13"
+"origin" "3655.37 547.547 440.598"
+"static" "1"
+}
+// vista arbol_086
+{
+guid "{B9507876-0708-5983-B4E0-DEA6D4709FF8}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 268.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.14"
+"origin" "3496.59 827.616 450.047"
+"static" "1"
+}
+// vista arbol_087
+{
+guid "{53F04480-195C-5E48-9D83-53ADC3527352}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 14.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "0.85"
+"origin" "-2613.82 608.86 216.765"
+"static" "1"
+}
+// vista arbol_088
+{
+guid "{5D77CDC4-8CFC-5843-A22A-8850828005BA}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 24.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.18"
+"origin" "-3016.48 -368.113 187.575"
+"static" "1"
+}
+// vista arbol_089
+{
+guid "{82052B83-5546-5C19-A694-431FC70ADA95}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 145.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.04"
+"origin" "-2292.12 1266.65 194.272"
+"static" "1"
+}
+// vista arbol_090
+{
+guid "{909A0DEA-0A4F-59FF-82BB-1507D7BF5329}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 88.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.34"
+"origin" "-2472.56 1047.64 197.488"
+"static" "1"
+}
+// vista arbol_091
+{
+guid "{AD116752-50EF-58AB-A0FA-EF123D4FCEDC}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 303.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.07"
+"origin" "3418.3 1287.11 554.771"
+"static" "1"
+}
+// vista arbol_092
+{
+guid "{D5CA60B3-CA3E-5459-8CE9-689EF5360CEF}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 266.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.48"
+"origin" "-3055.39 -68.4865 197.57"
+"static" "1"
+}
+// vista arbol_093
+{
+guid "{0FF80730-F101-5C65-A6DA-514ED5237266}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 196.4 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.16"
+"origin" "-2672.7 908.554 205.087"
+"static" "1"
+}
+// vista arbol_094
+{
+guid "{B7D90F04-8CDE-5F06-8510-D73F7F1A5440}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 238.0 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.16"
+"origin" "-2792.83 809.133 209.704"
+"static" "1"
+}
+// vista arbol_095
+{
+guid "{5009607E-6D75-5584-ACCE-51D8851E6691}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 249.0 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.37"
+"origin" "-3114.74 91.4458 202.035"
+"static" "1"
+}
+// vista arbol_096
+{
+guid "{ED03C957-22FC-5C64-A2EB-E6FE95B79B1B}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 280.9 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.21"
+"origin" "-2731.37 1268.15 191.798"
+"static" "1"
+}
+// vista arbol_097
+{
+guid "{F926B2BC-63E1-5286-B56F-31C1973B11EB}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 333.5 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.25"
+"origin" "-2891.78 1069.03 198.983"
+"static" "1"
+}
+// vista arbol_098
+{
+guid "{09A43A4B-B6A5-534F-A909-DBD9E8167D8D}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 54.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "0.653"
+"origin" "-3272.63 631.073 207.28"
+"static" "1"
+}
+// vista arbol_099
+{
+guid "{FD29687F-EF59-5430-8A62-AE5C622F0FD8}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 225.3 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "0.5"
+"origin" "-3393.31 371.923 204.041"
+"static" "1"
+}
+// vista arbol_100
+{
+guid "{BFA6A39F-CA41-5A28-8911-073812F1EE28}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 52.1 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.2"
+"origin" "-3111.47 1049.81 199.223"
+"static" "1"
+}
+// vista arbol_101
+{
+guid "{62AAACEA-5837-557E-A4EA-7EDEC278CB54}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 159.6 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1.22"
+"origin" "-2930.69 1368.66 190.535"
+"static" "1"
+}
+// vista arbol_102
+{
+guid "{2050EFB5-0712-5F37-B7AB-2E4E7D16920E}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 282.8 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "0.575"
+"origin" "-3352.09 751.141 207.649"
+"static" "1"
+}
+// vista arbol_103
+{
+guid "{D37644AD-A5A9-5176-82CA-3082A69D4789}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 321.7 0"
+"model" "p7_foliage_tree_albizia_tall_full"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "0.534"
+"origin" "-3491.92 731.652 210.002"
+"static" "1"
+}
+// === END_AUTO_MONTECALO_VISTA_ENTS ===
 // === BEGIN_AUTO_MONTECALO_FASE3_2_ENTS ===
 {
 guid "{F3E20021-F5B1-11F1-9084-50BBB5EE4073}"

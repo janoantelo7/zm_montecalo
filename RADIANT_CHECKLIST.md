@@ -227,6 +227,21 @@ No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve
 | **Pianos azul y blanco** | `000_Global/01_Pianos`, `mc_graybox_kerbs` (`tools/entorno/place_kerbs.py`, `origin 0 0 3.5`) | Nada extra: sin colisión, no afecta al NavMesh. **Re-ejecutar `place_kerbs.py` tras regenerar `01_Suelo_Jugable`.** | Se ven por encima del asfalto y el césped en todo el trazado, sin parpadeo (*z-fighting*). |
 | **Cartel "Karting MonteCalo - Vimianzo, A Coruña"** | `000_Global/02_Edificios`, `mc_bldg_cartel_cordon` (lona añadida con `tools/entorno/fix_cartel_cordon.py`) | Copiar `model_export/zm_montecalo/02_edificios/mc_bldg_cartel_cordon.XMODEL_BIN` del repo a `<BO3>\model_export\zm_montecalo\02_edificios\` (material `mc_mat_cartel_cordon`). | La lona se ve por las dos caras, no solo el marco y los postes. |
 
+## 10c. Fondo real del LiDAR (`000_Global/14_Fondo_Real`, 24-dic)
+
+Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no hay que colocar nada a mano.
+
+**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif` (lo hace el script si falta), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo) y **enlazar**.
+
+| Qué comprobar | Dónde mirar |
+| :--- | :--- |
+| Monte con bosque detrás de la carretera de la Zona 5 | Desde el puente y la Recta, hacia el norte del mapa |
+| Carretera nacional, valle y colinas | Desde el puente y la terraza del Bar, hacia el sur del mapa |
+| Sin rendijas donde acaba el suelo jugable | Zona 5 y vallas sur y oeste |
+| El helicóptero de rescate no atraviesa árboles | Extracción completa |
+| FPS y tiempo de compilación | Comparar con `main` desde el puente |
+| La luz del circuito no cambia | Curva sur y paddock |
+
 ---
 
 ## 11. Desafíos del Circuito / Trials (`_zm_montecalo_trials.gsc`)

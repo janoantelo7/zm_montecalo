@@ -202,6 +202,14 @@ $TextureGenerators = @(
             "mc_img_tent_valance_c.tif",
             "mc_img_tent_frame_c.tif"
         )
+    },
+    @{
+        Name    = "Arboles del fondo real (gen_vista.py)"
+        Script  = "tools\entorno\gen_vista.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_vista_trees_c.tif"
+        )
     }
 )
 
