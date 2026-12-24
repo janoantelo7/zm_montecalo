@@ -221,9 +221,13 @@ def chord(notes, step, decay, harm=(1.0, 0.35, 0.12), tail=1.0, peak=0.7):
 
 
 def crystal_break(r):
+    """Copa Piston rota: golpe de campana, rebotes de metal y tornillos (conserva el nombre antiguo del .wav)."""
     out = [0.0] * int(1.8 * RATE)
-    for _ in range(46):
-        place(out, tone(0.7, r.uniform(1700, 7200), r.uniform(0.03, 0.22)), r.random() ** 2 * 0.6, r.uniform(0.1, 0.5))
+    for t0, f, g in ((0.0, 430, 1.0), (0.26, 515, 0.55), (0.46, 480, 0.35), (0.60, 560, 0.22)):
+        for ratio, dec, a in ((1.0, 0.34, 0.5), (2.76, 0.22, 0.45), (5.40, 0.12, 0.35), (8.93, 0.06, 0.25)):
+            place(out, tone(1.1, f * ratio * r.uniform(0.99, 1.01), dec), t0, g * a)
+    for _ in range(9):
+        place(out, tone(0.2, r.uniform(2400, 5200), r.uniform(0.02, 0.05)), 0.1 + r.random() * 0.8, r.uniform(0.05, 0.18))
     burst = [(r.random() * 2 - 1) * math.exp(-i / RATE / 0.05) for i in range(int(0.4 * RATE))]
     place(out, burst, 0.0, 1.3)
     place(out, tone(1.2, lambda t: 95 - 25 * t, 0.35), 0.0, 1.2)

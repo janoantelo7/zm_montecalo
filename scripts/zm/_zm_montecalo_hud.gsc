@@ -15,7 +15,7 @@
 // Muestra de forma limpia y sin solaparse con los demas modulos:
 //   1. Zona actual del circuito por jugador (esquina superior izquierda + banner
 //      suave centrado arriba al cambiar de zona; incluye indicador [NITRO]).
-//   2. Progreso de Cristales de Eter Oscuro (X/Y) y estado de Electricidad/PaP.
+//   2. Estado de Electricidad/PaP.
 //   3. Aviso pulsante de Luna de Sangre durante las rondas de perros.
 //   4. Estado de Desafios / Trials (en curso, recompensa lista, recargando).
 //   5. Cuenta atras de Extraccion con temporizador nativo SetTimer (MM:SS)
@@ -268,7 +268,7 @@ function private cleanup_player_hud_on_end()
 }
 
 //*****************************************************************************
-// HUD GLOBAL DEL SERVIDOR: CRISTALES/PAP, LUNA DE SANGRE, DESAFIOS, EXTRACCION
+// HUD GLOBAL DEL SERVIDOR: ELECTRICIDAD/PAP, LUNA DE SANGRE, DESAFIOS, EXTRACCION
 //*****************************************************************************
 
 function private create_left_server_hud( n_y, n_scale )
@@ -290,7 +290,7 @@ function private server_hud_main()
 {
 	level flag::wait_till( "initial_blackscreen_passed" );
 
-	// Esperar un instante para que watch_crystals() cuente los cristales del mapa
+	// Esperar un instante para que watch_crystals() cuente las copas del mapa
 	wait( 0.25 );
 
 	level.montecalo_hud_objective = create_left_server_hud( HUD_OBJECTIVE_Y, 1.18 );

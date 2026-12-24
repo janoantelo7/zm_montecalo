@@ -4,10 +4,16 @@ create_piston_cup.py - Copas Piston de Montecalo (sustituyen a los cristales de 
 Trofeo de 46 u.: peana lacada con placa, corona de kart, biela y un piston abierto como copa con dos asas.
 Tres modelos con la misma malla: mc_prop_copa_piston_oro / _plata / _bronce. El frente (placa) mira a +X.
 
-  blender -b --factory-startup --python tools/blender/create_piston_cup.py -- --out <carpeta> [--quick]
+  blender -b --factory-startup --python tools/blender/create_piston_cup.py -- --out <carpeta> [--quick]   # imagenes
+  python tools/blender/gen_piston_cup.py                                                                  # exportar
+
+--export escribe los XMODEL_BIN en el repo y en la raiz de BO3, las texturas en texture_assets/zm_montecalo/ y los
+bloques del GDT. Si el repo no cuelga de la raiz de BO3 (un worktree), solo escribe el repo y deja las texturas en --out.
 """
 import math
 import os
+import re
+import shutil
 import sys
 import tempfile
 
@@ -19,16 +25,18 @@ from mathutils import Matrix, Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import circuit_paint as P  # noqa: E402
+import circuit_export as X  # noqa: E402  (bloques del GDT y escritor de XMODEL_BIN)
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else os.path.join(tempfile.gettempdir(), "mc_copa")
 QUICK = "--quick" in argv
+EXPORT = "--export" in argv
 PI2 = 2 * math.pi
 METAL, BASE = 0, 1
 TILE = 32.0                                          # u. por repeticion del metal
 CUPS = {"oro": ("d9a02c", "1", "PRIMERO"), "plata": ("c3c8cc", "2", "SEGUNDO"), "bronce": ("b06a38", "3", "TERCERO")}
-# atlas de la peana (1024): placa arriba (v .5-1), laca abajo (v 0-.45)
-PLATE_V, LACQ_V = (.5, 1.0), (.02, .45)
+# atlas de la peana (1024): laca abajo y las tres placas arriba (oro, plata, bronce)
+LACQ_V, PLATE0, PLATE_H = (.02, .36), .4, .2
 
 
 class Mesh:
@@ -67,8 +75,8 @@ class Mesh:
         for use, ring, inv in ((caps[0], 0, True), (caps[1], -1, False)):
             if use:
                 r = prof[ring][0]
-                s = (.4 / 21) if mat == BASE else 1 / TILE
-                uv = [(.5 + r * math.cos(PI2 * k / seg) * s, .22 + r * math.sin(PI2 * k / seg) * s) for k in range(seg)]
+                s = (.32 / 21) if mat == BASE else 1 / TILE
+                uv = [(.5 + r * math.cos(PI2 * k / seg) * s, (.19 if mat == BASE else .5) + r * math.sin(PI2 * k / seg) * s) for k in range(seg)]
                 p = g[ring]
                 self.face(p[::-1] if inv else p, uv[::-1] if inv else uv, mat)
 
@@ -118,8 +126,9 @@ def ring_x(m, z, ro, ri, hw, seg=32):
     m.lathe([(ri, -hw + c), (ri + c, -hw), (ro - c, -hw), (ro, -hw + c), (ro, hw - c), (ro - c, hw), (ri + c, hw), (ri, hw - c), (ri, -hw + c)], seg, at=at)
 
 
-def cup():
+def cup(row):
     m = Mesh()
+    v0, v1 = PLATE0 + PLATE_H * row, PLATE0 + PLATE_H * (row + 1)
     # peana lacada en dos escalones
     m.lathe([(10.2, 0), (10.6, .4), (10.6, 1.0), (10, 1.5), (10, 6.0), (9.6, 6.5), (3, 6.5)], 48, BASE, caps=(True, True))
     # placa curva
@@ -129,7 +138,7 @@ def cup():
         r = 10.14
         q = [V((r * math.cos(t), r * math.sin(t), z)) for t, z in ((a, 1.8), (b, 1.8), (b, 5.7), (a, 5.7))]
         u0, u1 = k / n, (k + 1) / n
-        m.face(q, [(u0, PLATE_V[0]), (u1, PLATE_V[0]), (u1, PLATE_V[1]), (u0, PLATE_V[1])], BASE)
+        m.face(q, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], BASE)
     # corona de kart (dientes) y cubo
     z = 6.5
     teeth = lambda k, r: r - (.95 if k % 4 in (2, 3) and r > 8 else 0)      # noqa: E731
@@ -252,34 +261,45 @@ def paint_metal(hexa, S, seed):
     return np.clip(c, 0, 1), P.normal(h, 2.2), np.clip(g, .1, 1), 1 - grime * .5
 
 
-def paint_base(cup_id, S):
-    hexa, num, word = CUPS[cup_id]
+def paint_base(S):
     y, x = np.mgrid[0:S, 0:S] / S
     q = np.stack([np.cos(x * PI2), np.sin(x * PI2), y * 6], -1)
     n1, n2 = P.fbm(q, 1.6, 50), P.fbm(q, 6, 61)
     sc = scratches(S, 120, 70)
     c = np.broadcast_to(P.lin("0d0c0c"), (S, S, 3)) * (.8 + .5 * n1)[..., None]
     dust = P.smoothstep(.5, .75, n2) * .35
-    c = P.mix(P.mix(c, P.lin("6b5c48"), dust), P.lin("4a4642"), sc * .7)
+    c = np.array(P.mix(P.mix(c, P.lin("6b5c48"), dust), P.lin("4a4642"), sc * .7))
     g = .78 - .5 * dust - .3 * sc
     h = -sc * 1.0
     metal = np.zeros((S, S), np.float32)
-    # placa grabada (mitad de arriba), ancho real 12 u. por 3.9
-    H = S // 2
-    yy, xx = np.mgrid[0:H, 0:S] / np.array([H, S]).reshape(2, 1, 1)
-    d = np.minimum(np.minimum(xx, 1 - xx) * 12, np.minimum(yy, 1 - yy) * 3.9)
-    t = np.maximum(P.text_mask(S, H, [("COPA PISTÓN", P.IMP, .5, .72, .27, .80, 0)]),
-                   P.text_mask(S, H, [("GRAN PREMIO MONTECALO", P.ARN, .5, .43, .15, .84, 0), (num + "º  " + word, P.ARB, .5, .19, .15, .6, 0)]))
-    line = ((d > .16) & (d < .24)).astype(np.float32)
-    ink = np.maximum(t, line)
-    b = P.fbm(q[H:], 2.0, 90)
-    gr = P.smoothstep(.56, .74, P.fbm(q[H:], 3.5, 95))
-    pc = np.broadcast_to(P.lin(hexa), (H, S, 3)) * (.8 + .35 * b)[..., None]
-    pc = P.mix(P.mix(pc, P.lin("2a1d10"), gr * .6), P.lin("120c07"), ink * .92)
-    c = np.array(c)
-    c[H:], g[H:] = pc, .72 - .3 * gr - .4 * ink
-    h[H:], metal[H:] = -ink * 2.5 - sc[H:] * .6, (1 - ink) * (1 - gr * .7)
+    b, gr = P.fbm(q, 2.0, 90), P.smoothstep(.58, .78, P.fbm(q, 3.5, 95))
+    for row, (hexa, num, word) in enumerate(CUPS.values()):                  # placas grabadas, 12 x 3.9 u.
+        a0, a1 = round(S * (PLATE0 + PLATE_H * row)), round(S * (PLATE0 + PLATE_H * (row + 1)))
+        H, z = a1 - a0, slice(a0, a1)
+        T = round(S * 3.9 / 12)                                              # rotulo en su proporcion real; luego se encoge a la franja
+        yy, xx = np.mgrid[0:T, 0:S] / np.array([T, S]).reshape(2, 1, 1)
+        d = np.minimum(np.minimum(xx, 1 - xx) * 12, np.minimum(yy, 1 - yy) * 3.9)
+        t = np.maximum(P.text_mask(S, T, [("COPA PISTÓN", P.IMP, .5, .70, .27, .80, 0)]),
+                       P.text_mask(S, T, [("GRAN PREMIO MONTECALO", P.ARN, .5, .43, .15, .84, 0), (num + "º  " + word, P.ARB, .5, .19, .15, .6, 0)]))
+        ink = np.maximum(t, ((d > .16) & (d < .24)).astype(np.float32))
+        f = np.linspace(0, T, H + 1)
+        ink = np.stack([ink[int(f[k]):max(int(f[k]) + 1, int(np.ceil(f[k + 1])))].mean(0) for k in range(H)])
+        pc = np.broadcast_to(P.lin(hexa), (H, S, 3)) * (.8 + .35 * b[z])[..., None]
+        c[z] = P.mix(P.mix(pc, P.lin("2a1d10"), gr[z] * .45), P.lin("120c07"), ink * .92)
+        g[z] = .72 - .3 * gr[z] - .4 * ink
+        h[z] = -ink * 2.5 - sc[z] * .6
+        metal[z] = (1 - ink) * (1 - gr[z] * .6)
     return np.clip(c, 0, 1), P.normal(h, 2.0), np.clip(g, .1, 1), metal
+
+
+def game_maps(maps):
+    """BO3 no tiene 'metallic': el metal va con difuso oscuro y su color en el mapa especular."""
+    c, n, g, m = maps
+    m = m[..., None]
+    s = np.clip(.22 * (1 - m) + c * m, 0, 1)
+    n = np.array(n)
+    n[..., 1] = 1 - n[..., 1]                                                 # verde hacia abajo (DirectX)
+    return {"c": c * (1 - .8 * m), "n": n, "g": g, "s": s}
 
 
 def save(name, a, srgb):
@@ -297,16 +317,29 @@ def save(name, a, srgb):
     return im
 
 
-def material(name, maps):
+TEX, MATS = set(), {}
+
+
+def material(name, maps, shared=None):
+    """shared: nombre de las texturas _n y _g comunes."""
     m = bpy.data.materials.new("mc_mat_" + name)
     m.use_nodes = True
     nt = m.node_tree
     bs = nt.nodes["Principled BSDF"]
 
-    def tex(s, a):
+    def tex(s, a):                                                            # solo para las imagenes de Blender
         t = nt.nodes.new("ShaderNodeTexImage")
         t.image = save("mc_img_%s_%s" % (name, s), a, s == "c")
         return t.outputs[0]
+    if EXPORT:
+        for k, a in game_maps(maps).items():
+            own = shared if shared and k in "ng" else name
+            if (own, k) not in TEX:
+                TEX.add((own, k))
+                save("mc_img_%s_%s" % (own, k), a, k in "cs")
+        MATS[m.name] = {"colorMap": "mc_img_%s_c" % name, "specColorMap": "mc_img_%s_s" % name,
+                        "normalMap": "mc_img_%s_n" % (shared or name), "cosinePowerMap": "mc_img_%s_g" % (shared or name)}
+        return m
     nn, inv = nt.nodes.new("ShaderNodeNormalMap"), nt.nodes.new("ShaderNodeInvert")
     nt.links.new(tex("c", maps[0]), bs.inputs["Base Color"])
     nt.links.new(tex("n", maps[1]), nn.inputs["Color"])
@@ -387,17 +420,79 @@ def render(col):
         print("[RENDER]", sc.render.filepath)
 
 
+# --- exportar ----------------------------------------------------------------
+def export(objects):
+    in_bo3 = os.path.exists(os.path.join(X.BO3, "bin", "linker_modtools.exe"))
+    roots = [X.REPO] + ([X.BO3] if in_bo3 else [])
+    new = {}
+    for own, k in sorted(TEX):
+        n = "mc_img_%s_%s" % (own, k)
+        if k == "s":
+            new[n] = X.image(n, "g").replace('"Linear1ch"', '"sRGB3ch"').replace('"glossMap"', '"specularMap"')
+        else:
+            new[n] = X.image(n, k)
+    for n, maps in MATS.items():
+        new[n] = X.block(n, "material.gdf", dict(maps, glossSurfaceType="<custom>", materialCategory="Geometry", materialType="lit",
+                                                 surfaceType="metal", template="material.template", usage="<not in editor>"))
+    for ob in objects:
+        me = ob.data
+        me.calc_loop_triangles()
+        uv = me.uv_layers[0].data
+        tris = []
+        for t in me.loop_triangles:                                          # BO3 enrolla las caras en sentido horario
+            tris.append((t.material_index, [(me.loops[i].vertex_index, tuple(me.corner_normals[i].vector), (uv[i].uv[0], 1 - uv[i].uv[1]))
+                                            for i in (t.loops[0], t.loops[2], t.loops[1])]))
+        mats = [x.name for x in me.materials]
+        for root in roots:
+            d = os.path.join(root, "model_export", "zm_montecalo", "04_props")
+            os.makedirs(d, exist_ok=True)
+            X.write_xmodel_bin(os.path.join(d, ob.name + ".XMODEL_BIN"), [tuple(v.co) for v in me.vertices], tris, mats, ob.name)
+        # High: sin colision de bala no recibiria los disparos
+        new[ob.name] = X.block(ob.name, "xmodel.gdf", {
+            "BulletCollisionLOD": "High", "ShadowLOD": "Auto", "dropLOD": "Auto", "highLodDist": "0", "lodPresets": "custom",
+            "filename": "zm_montecalo\\\\04_props\\\\%s.XMODEL_BIN" % ob.name, "numLods": "4",
+            "autogenMediumLod": "1", "autogenMediumLodPercent": "50", "autogenLowLod": "1", "autogenLowLodPercent": "25",
+            "autogenLowestLod": "1", "autogenLowestLodPercent": "10", "materials": "".join(x + "\\r\\n" for x in mats),
+            "noCastShadow": "0", "scale": "1", "type": "rigid"})
+    path = os.path.join(X.REPO, "source_data", "zm_montecalo_assets.gdt")
+    raw = open(path, encoding="utf-8", newline="").read()
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    s = raw.replace("\r\n", "\n")
+
+    def find(n):
+        return re.search(r'\t"%s" \( "[^"]+" \)\n\t\{\n.*?\n\t\}\n' % re.escape(n), s, re.S)
+    pos = find("mc_prop_kart_overturned").end()
+    for n, b in new.items():
+        m = find(n)
+        a, z = (m.start(), m.end()) if m else (pos, pos)
+        s = s[:a] + b + "\n" + s[z:]
+        pos = a + len(b) + 1
+    if s.replace("\n", nl) != raw:
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            fh.write(s.replace("\n", nl))
+    # las texturas al final: build_and_deploy.ps1 mira si faltan para saber si hay que regenerar
+    if in_bo3:
+        dst = os.path.join(X.BO3, "texture_assets", "zm_montecalo")
+        os.makedirs(dst, exist_ok=True)
+        for own, k in TEX:
+            shutil.copy(os.path.join(OUT, "tex", "mc_img_%s_%s.tif" % (own, k)), dst)
+    print("[EXPORT]", len(new), "bloques del GDT,", len(TEX), "texturas ->", "BO3" if in_bo3 else OUT)
+
+
 def main():
     os.makedirs(os.path.join(OUT, "tex"), exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     col = bpy.context.scene.collection
-    mesh = cup()
-    S = 512 if QUICK else 1024
+    S = 512 if QUICK and not EXPORT else 1024
+    base = material("copa_peana", paint_base(S))
+    obs = []
     for i, (k, (hexa, _, _)) in enumerate(CUPS.items()):
-        mats = [material("copa_%s" % k, paint_metal(hexa, S, 11 + 40 * i)), material("copa_peana_%s" % k, paint_base(k, S))]
-        ob = build("mc_prop_copa_piston_" + k, mesh, mats, col)
-        ob.location.y = (0, -38, 38)[i]
-    render(col)
+        obs.append(build("mc_prop_copa_piston_" + k, cup(i), [material("copa_" + k, paint_metal(hexa, S, 11), "copa_metal"), base], col))
+        obs[-1].location.y = (0, -38, 38)[i]
+    if EXPORT:
+        export(obs)
+    else:
+        render(col)
 
 
 main()

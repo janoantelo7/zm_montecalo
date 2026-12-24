@@ -35,7 +35,7 @@ Ya tenemos `_zm_montecalo_ending.gsc` (helicóptero con `MoveTo`, `heli_exfil_tr
 - **Vehículo parado y NavMesh**: los zombis intentan cruzarlo aunque tenga collmap; no hay solución limpia ([2016](https://forum.modme.co/wiki/threads/2016.html)). Para las pilas de coches de la carretera, mejor clips de monstruo o `ai_clip`.
 - **Cambio de escenario al dar la corriente** (sonido de choque + ocultar/mostrar modelos) ([819](https://forum.modme.co/wiki/threads/819.html)).
 
-## Easter Egg (Cristales de Éter)
+## Easter Egg (y Copas Pistón, antes Cristales de Éter)
 - **Pasos por objetos a recoger** con contador `level.itemsCollected` ([436](https://forum.modme.co/wiki/threads/436.html), [1208](https://forum.modme.co/wiki/threads/1208.html)) y **disparables** con recompensa de arma flotante ([2587](https://forum.modme.co/wiki/threads/2587.html), [1130](https://forum.modme.co/wiki/threads/1130.html)).
 - **Paso ligado a ronda**: bucle `level waittill( "between_round_over" )` + `level.round_number` ([1205](https://forum.modme.co/wiki/threads/1205.html)).
 - **Canción del Easter Egg** con varios disparadores y sin solaparse ([860](https://forum.modme.co/wiki/threads/860.html), [1746](https://forum.modme.co/wiki/threads/1746.html)).

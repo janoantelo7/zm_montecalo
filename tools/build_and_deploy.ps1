@@ -218,6 +218,26 @@ $TextureGenerators = @(
         )
     },
     @{
+        # Necesita Blender (segundos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
+        Name    = "Copas Piston (gen_piston_cup.py)"
+        Script  = "tools\blender\gen_piston_cup.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_copa_oro_c.tif",
+            "mc_img_copa_oro_s.tif",
+            "mc_img_copa_plata_c.tif",
+            "mc_img_copa_plata_s.tif",
+            "mc_img_copa_bronce_c.tif",
+            "mc_img_copa_bronce_s.tif",
+            "mc_img_copa_metal_n.tif",
+            "mc_img_copa_metal_g.tif",
+            "mc_img_copa_peana_c.tif",
+            "mc_img_copa_peana_s.tif",
+            "mc_img_copa_peana_n.tif",
+            "mc_img_copa_peana_g.tif"
+        )
+    },
+    @{
         Name    = "Semaforos y silueta del Easter Egg (gen_eegg_gran_premio.py)"
         Script  = "tools\fase3\gen_eegg_gran_premio.py"
         Args    = @("--only-textures")

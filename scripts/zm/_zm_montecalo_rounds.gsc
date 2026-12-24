@@ -125,7 +125,7 @@ function private blood_moon_start()
 	exploder::exploder( montecalo_BLOOD_MOON_EXPLODER );
 	IPrintLnBold( "La Luna de Sangre se alza sobre Montecalo..." );
 
-	// Gancho para otros modulos (FX de cristales, audio de radio, CSC...)
+	// Gancho para otros modulos (FX de las copas, audio de radio, CSC...)
 	level notify( "montecalo_blood_moon_start" );
 }
 
@@ -207,7 +207,7 @@ function private trigger_miniboss_hook()
 //                                       los modulos Montecalo: focos, trampa,
 //                                       compuerta PaP, extraccion; las perks
 //                                       siguen necesitando el interruptor real)
-//   /set montecalo_dev_crystals 1   -> completa los cristales del EE (crystals_destroyed)
+//   /set montecalo_dev_crystals 1   -> da por rotas las Copas Piston (crystals_destroyed)
 //*****************************************************************************
 
 /#

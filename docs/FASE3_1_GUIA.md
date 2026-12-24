@@ -1,5 +1,7 @@
 # Fase 3.1 (Issue #15): cristales, focos y compuerta del Pack-a-Punch
 
+> **24-dic:** los cristales son ahora **Copas Pistón** (modelos propios de oro, plata y bronce). Esta guía es la original de la Fase 3.1; lo vigente (modelos, posiciones y pruebas) está en `RADIANT_CHECKLIST.md` §2.
+
 Guía paso a paso para Álvaro (aplicar en Radiant y compilar) y Jano (probar en partida). Los scripts (`_zm_montecalo_crystals.gsc` y `_zm_montecalo_power.gsc`) ya estaban en `main`. Lo que faltaba era colocar las entidades en el `.map`, y eso lo hace ahora el generador `tools/fase3/gen_fase3_1.py`.
 
 ## Qué coloca el generador

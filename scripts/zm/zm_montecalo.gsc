@@ -117,7 +117,7 @@ function main()
 	// Secretos de exploracion (cancion secreta + radios de lore)
 	zm_montecalo_secrets::init();
 
-	// HUD del circuito (zona actual, cristales/PaP, Luna de Sangre, desafios y extraccion)
+	// HUD del circuito (zona actual, electricidad/PaP, Luna de Sangre, desafios y extraccion)
 	zm_montecalo_hud::init();
 
 	// Megafonia: despues de los modulos cuyos avisos anuncia
