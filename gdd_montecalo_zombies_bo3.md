@@ -71,6 +71,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 * **Equipamiento:** **Speed Cola** (brillando en verde junto al contenedor central), acceso hacia la parte norte.
 
 ### Zona 4: Paddock Central / Búnker del Grupo 935 (Centro)
+* **Boxes (24-dic-2026):** las 4 carpas son de lona vieja, sucia y remendada, con parches cosidos, costuras abiertas, postes oxidados y cajas abandonadas en el extremo oeste.
 * **Ubicación:** La antigua zona de la carpa blanca, ahora fortificada con muros amarillos de peligro biológico, antenas parabólicas, generadores y una estructura metálica elevada.
 * **Elementos Clave:**
   * **Interruptor de Electricidad:** Dentro de la caseta militar central.

@@ -241,6 +241,15 @@ No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve
 
 ---
 
+### Boxes viejos (carpas del Paddock, 24-dic-2026)
+
+No hay que colocar nada a mano: `mc_bldg_box_west`, `mc_bldg_box_east` y `mc_env_box_crates` ya están en el `.map`. Para verlos en cada PC:
+
+1. Copiar esos 3 `.XMODEL_BIN` de `model_export/zm_montecalo/02_edificios/` del repo a `<BO3>\model_export\zm_montecalo\02_edificios\`, y el `.map` a `<BO3>\map_source\zm\`.
+2. Generar las texturas: `& $py tools\entorno\gen_paddock_tents.py --only-textures`.
+3. `gdtdb /update`, compilar el mapa (BSP + NavMesh), iluminar y linkear.
+4. Probar en partida: rotos y costuras se ven por las dos caras, no se ve la trasera del interruptor, los zombis cruzan las carpas de oeste a este y no se atascan en las cajas, y el teletransporte se usa sin estorbos.
+
 ## 11. Desafíos del Circuito / Trials (`_zm_montecalo_trials.gsc`)
 
 > **Fase 3.2 (Issue #16):** `tools/fase3/gen_fase3_2.py` coloca el terminal (kiosco nativo `p7_cai_sign_inteactive_kiosk` + `trigger_use`) en la Recta (≈ `-412, -476`) y una zona de control en la curva de la Juggernog (Curva Sur oeste, radio 300 u. alrededor de `-1700, -1650`). Guía: `docs/FASE3_2_GUIA.md`.
