@@ -114,7 +114,9 @@
       {"name": "sur_meta",     "xy": [ 1480, -1730], "face": 108, "active": true, "volumetric": true,  "sector": "recta_sur"},
       {"name": "sur_mid_e",    "xy": [  520, -2035], "face": 108, "active": true,  "sector": "recta_sur"},
       {"name": "sur_mid_w",    "xy": [ -350, -2260], "face": 108, "active": false, "sector": "recta_sur"},
-      {"name": "sur_sw",       "xy": [-1250, -2400], "face": 105, "active": true, "power": true,  "sector": "recta_sur"}
+      {"name": "sur_sw",       "xy": [-1250, -2400], "face": 105, "active": true, "power": true,  "sector": "recta_sur"},
+      {"name": "interior_curva_3", "xy": [-808, -846], "face": 165, "active": true, "sector": "recta_norte", "note": "pedida por Alvaro (24-dic): cesped entre las curvas 2 y 3"},
+      {"name": "interior_curva_8", "xy": [-1046, -1570], "face": 225, "active": true, "sector": "curva_oeste", "note": "pedida por Alvaro (24-dic): hormigon interior entre las curvas 4 y 8"}
     ],
     "fill_enabled": false,
     "fill_spacing": 1350,
@@ -122,7 +124,7 @@
     "fill_radius": 900,
     "fill_stops": 7.6,
     "fill_color": "0.50 0.64 0.88",
-    "note": "Iluminacion exterior 100% fisica inspirada en foto real del circuito: 14 farolas custom mc_env_farola_on/off (8 activas LED emisivo 9.9 stops + 6 apagadas), 5 proyectores de pared/alero mc_env_foco_led_on (2 en Bar + 3 en aleros de carpas), 2 postes de barandilla mc_env_foco_puente_on en puente, sin rellenos invisibles flotantes. SSI zm_factory, falloffdistance=12, bulbRadius=0.01, sin culling_cutoff."
+    "note": "Iluminacion exterior 100% fisica inspirada en foto real del circuito: 19 farolas custom mc_env_farola_on/off (13 activas LED emisivo 9.9 stops, 5 de ellas al dar la electricidad, + 6 apagadas), 5 proyectores de pared/alero mc_env_foco_led_on (2 en Bar + 3 en aleros de carpas), 2 postes de barandilla mc_env_foco_puente_on en puente, sin rellenos invisibles flotantes. SSI zm_factory, falloffdistance=12, bulbRadius=0.01, sin culling_cutoff."
   },
   "bar_south_door": {"s0": 40, "s1": 104},
   "shotgun_wall_t": 0.57

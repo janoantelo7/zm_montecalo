@@ -61,6 +61,8 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 * **Gran hoguera de neumáticos del Paddock (24-dic-2026, pedida por Álvaro):** una montaña de casi 300 neumáticos ardiendo, de unos 2,5 m de alto, con llamas y columna de humo negro, en el hueco sin salida entre la chicane y las dos barreras azules, junto a los boxes. Es decorado: no hace daño y no se puede entrar ni subir. La hoguera pequeña de la escapatoria suroeste se mantiene.
 * **Barrera azul saltable (24-dic-2026, pedida por Álvaro):** la mini barrera azul al oeste de los boxes bloquea al andar, pero el jugador puede saltarla. Los zombis la rodean. Las dos orillas son del Paddock, así que no se salta ninguna puerta de pago.
 
+* **Dos farolas más en el interior de la pista (24-dic-2026, pedidas por Álvaro):** una en el césped entre las curvas 2 y 3 y otra en el hormigón interior de la curva 8 ([plano](docs/CURVAS.md)). Iguales que las del perímetro y encendidas desde el principio. Son una excepción a lo que pidió Jano el 23-dic (no añadir más focos).
+
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
 * **Elementos:** Karts destruidos en llamas como cobertura ligera, una Copa Pistón de bronce en la esquina inferior derecha, barricadas de alambre de espino en los bordes.

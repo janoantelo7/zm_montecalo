@@ -35,6 +35,17 @@ E = '// === END_AUTO_MONTECALO_LIGHTS ==='
 LAYER = '000_Global/07_Iluminacion'
 
 # Offsets locales (en coordenadas del modelo, donde +X apunta en direccion `face`)
+_gid = [0]
+
+
+def guid():
+    """GUID propios (F2E1): los de la Fase 2 empiezan por F2E0 y antes se repetian con los de las luces."""
+    _gid[0] += 1
+    return '{F2E1%04X-F5B1-11F1-9084-50BBB5EE4073}' % _gid[0]
+
+
+F2.guid = guid
+
 POLE_ON_DEFAULT = 'mc_env_farola_on'
 POLE_OFF_DEFAULT = 'mc_env_farola_off'
 WALL_SPOT_DEFAULT = 'mc_env_foco_led_on'
