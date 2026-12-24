@@ -1,17 +1,11 @@
-kart
-{
-	mc_xa_kart_drive
-	mc_xa_kart_drive_l
-	mc_xa_kart_drive_r
-	mc_xa_kart_death
-}
-pilot
-{
-	mc_xa_kart_pilot_drive
-	mc_xa_kart_pilot_drive_l
-	mc_xa_kart_pilot_drive_r
-	mc_xa_kart_pilot_pain
-	mc_xa_kart_pilot_attack
-	mc_xa_kart_pilot_eject
-	mc_xa_kart_pilot_slump
-}
+mc_xa_kart_drive
+mc_xa_kart_drive_l
+mc_xa_kart_drive_r
+mc_xa_kart_death
+mc_xa_kart_pilot_drive
+mc_xa_kart_pilot_drive_l
+mc_xa_kart_pilot_drive_r
+mc_xa_kart_pilot_pain
+mc_xa_kart_pilot_attack
+mc_xa_kart_pilot_eject
+mc_xa_kart_pilot_slump

@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-24 (rama `chore/probar-piloto-kart`: El Piloto animado del PR #62 integrado con `main`, incluida la ambientación en 4 fases del PR #63).
+> **Actualizado:** 2026-12-24 (rama `feature/modelo-piloto-kart`, PR #62: El Piloto animado y probado in-game, integrado con `main` y la ambientación en 4 fases del PR #63).
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15).
@@ -19,7 +19,7 @@
 - **Terreno, charcos, vallas y Fase 2–3 (`01–11`, `03_Barreras`, `04_Charcos_FX`):** 180 Terrain Patches 17×17, carretera NO, valla de madera a 112 u. + 3 barricadas sur integradas, `mc_env_fence_low` con **barrera azul corrugada paralela** en ambos tramos y en el lado interior de la valla sur (`valla_sur_interior`), 5 zonas + `pap_cabin_zone`, 7 puertas, perks en casetas, 17 farolas + 7 focos, karts, Cristales, trampa chicane, Trials, extracción y `.mkv`.
 
 ## Qué falta / siguiente paso
-- **Mini-jefe "El Piloto" (issue #61, PR #62, `feature/modelo-piloto-kart`):** modelos propios de kart y piloto con huesos y 11 animaciones, generados en cada PC (`tools/blender/gen_kart_boss.py`). **Falta compilar y ver in-game** (`RADIANT_CHECKLIST.md` §9).
+- **Mini-jefe "El Piloto" (issue #61, PR #62, `feature/modelo-piloto-kart`):** modelos propios de kart y piloto con huesos y 11 animaciones, generados en cada PC (`tools/blender/gen_kart_boss.py`) y reproducidas en el cliente (`_zm_montecalo_kart_boss.csc`). **Probado in-game el 24-dic; falta fusionar el PR** (`RADIANT_CHECKLIST.md` §9).
 - **Probar en partida completa** las mecánicas de Fase 3, definir pasos finales del Easter Egg y opcionalmente sustituir `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).
 
 ## Reglas de ahorro de contexto para este repo
