@@ -114,6 +114,7 @@ Plano: `docs/img/fase2_zonas_final.png`.
 ## 4. Mecánicas de Juego
 * **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
   * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`). La Zona 5 (Carretera) no lleva perk: queda para la extracción. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
+  * **Luz de las máquinas (24-dic-2026, pedida por Álvaro; pendiente de prueba):** las perks se iluminan al activar la electricidad. En solitario, Quick Revive está encendida desde el principio.
 * **Copas Pistón (Mecánica Única):**
   * Tres trofeos con forma de pistón sobre una biela, de 46 u. de alto: bronce y plata en la Curva Sur, oro en la Recta de Meta.
   * Al dispararles se rompen y dan puntos extra, un power-up o un premio para todo el equipo. La última suelta Max Ammo. Son una recompensa opcional: no abren el Pack-a-Punch (solo pide electricidad) ni forman parte del Easter Egg "Gran Premio".
