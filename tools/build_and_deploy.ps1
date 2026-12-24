@@ -209,11 +209,12 @@ $TextureGenerators = @(
         )
     },
     @{
-        Name    = "Arboles del fondo real (gen_vista.py)"
+        Name    = "Arboles y terreno RGB del fondo real (gen_vista.py)"
         Script  = "tools\entorno\gen_vista.py"
         Args    = @("--only-textures")
         Outputs = @(
-            "mc_img_vista_trees_c.tif"
+            "mc_img_vista_trees_c.tif",
+            "mc_img_vista_terrain_c.tif"
         )
     }
 )
