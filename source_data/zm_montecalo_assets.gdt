@@ -6331,4 +6331,30 @@
 		"type" "delta"
 		"useBones" "1"
 	}
+	"mc_env_tyre_stacks_sur" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_tyre_stacks_sur.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mtl_p7_tire_rubber_worn\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_tyre_stacks_escapatoria" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_tyre_stacks_escapatoria.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mtl_p7_tire_rubber_worn\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
 }

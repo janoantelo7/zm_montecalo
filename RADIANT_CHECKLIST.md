@@ -91,6 +91,12 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] Los zombis la rodean sin quedarse atascados, sobre todo en la unión de la valla corta con la larga y detrás de los boxes.
 - [ ] Se ve y se dispara bien por encima.
 
+**Muros de neumáticos apilados (25-dic):** no hay que colocar nada a mano; `mc_env_tyre_stacks_sur` y `mc_env_tyre_stacks_escapatoria` y sus clips ya están en el `.map` (capas `000_Global/03_Barreras` y `01_Colisiones_Clip`). Copiar `map_source` y `model_export` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -UpdateGdt -CompileMap`, luz (`-ledSilent`) y `-Link`. En partida:
+- [ ] Hay pilas de neumáticos entre la recta sur y la curva sur, y en el borde norte de la escapatoria de los karts accidentados; ya no están la barrera azul baja ni los neumáticos a medio enterrar.
+- [ ] No se pueden saltar ni hay huecos por los que colarse, sobre todo junto a la puerta 4.
+- [ ] Los zombis las rodean sin quedarse atascados.
+- [ ] Las cajas de la escapatoria siguen en su sitio, sin los dos montones de sacos de detrás.
+
 **Barrera azul saltable y gran hoguera del Paddock (24-dic):** no hay que colocar nada a mano, ya está en el `.map`. Copiar `map_source` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -CompileMap -Link -Deploy`. No cambia ninguna luz de Radiant, pero conviene repetir la luz (`-ledSilent`) para que los neumáticos nuevos entren en el horneado. En partida:
 - [ ] La barrera azul al oeste de los boxes (de `x -186` a `x 130`, `y ≈ -865`) para al jugador andando y corriendo, y se pasa con un salto normal desde los dos lados.
 - [ ] Los zombis la rodean como antes y no se quedan parados cuando el jugador salta de un lado a otro.

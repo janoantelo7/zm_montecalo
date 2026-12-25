@@ -1,0 +1,18 @@
+{
+  "_nota": "Hileras de neumaticos apilados en lugar de tres barreras bajas que parecian saltables (25-dic-2026, elegido por Alvaro; sin cinta azul). La lee tools/entorno/gen_tyre_stacks.py. Los tramos viejos que se quitan estan en remove_axes de fence_low_config.json. Unidades de Radiant.",
+  "seed": 5,
+  "material": "mtl_p7_tire_rubber_worn",
+  "map_layer": "000_Global/03_Barreras",
+  "spacing_u": 25.4,
+  "tyre": {"height_u": 6.4, "segments": 14},
+  "tyres_per_stack": 7,
+  "uneven_ratio": 0.18,
+  "uneven_counts": [6, 8],
+  "jitter_u": 1.0,
+  "tilt_deg": 2.0,
+  "sink_u": 0.6,
+  "rows": [
+    {"model": "mc_env_tyre_stacks_sur", "note": "1WALL20: neumaticos a medio enterrar entre la recta sur y la curva sur", "axis": [[-1215, -1925], [-1195, -1932], [-1154, -1942], [-1113, -1953], [-1073, -1959], [-1031, -1962], [-991, -1965], [-951, -1965], [-912, -1963], [-873, -1961], [-833, -1958], [-792, -1952], [-752, -1947], [-715, -1941], [-672, -1935], [-632, -1930], [-594, -1925], [-555, -1920], [-514, -1915], [-475, -1909], [-434, -1900], [-396, -1891], [-365, -1885]]},
+    {"model": "mc_env_tyre_stacks_escapatoria", "note": "1WALL28 y 1WALL16 seguidos: borde norte de la escapatoria principal", "axis": [[-166, -1803], [-159, -1799], [-126, -1774], [-94, -1751], [-62, -1728], [-32, -1701], [-1, -1674], [28, -1648], [59, -1622], [89, -1594], [118, -1568], [153, -1546], [186, -1525], [221, -1506], [259, -1490], [300, -1478], [333, -1468], [344, -1465], [357, -1462], [398, -1464], [436, -1477], [473, -1490], [510, -1506], [549, -1516], [588, -1526], [627, -1535], [666, -1545], [690, -1551]]}
+  ]
+}

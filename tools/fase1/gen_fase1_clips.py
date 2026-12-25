@@ -85,6 +85,9 @@ MODELS = [
     ('mc_env_fence_wood_c', '05_entorno', None),
     # Valla a media altura entre carriles (24-dic-2026, tools/entorno/gen_fence_low.py)
     ('mc_env_fence_low', '05_entorno', None),
+    # Hileras de neumaticos apilados (25-dic-2026, tools/entorno/gen_tyre_stacks.py)
+    ('mc_env_tyre_stacks_sur', '05_entorno', None),
+    ('mc_env_tyre_stacks_escapatoria', '05_entorno', None),
 ]
 # Barreras que bloquean al andar pero se pueden saltar (24-dic-2026, pedido por Alvaro). El clip deja de subir
 # TOP_EXTRA y se queda a JUMP_TOP u. del suelo mas alto que pisa: por encima del escalon que se sube andando
