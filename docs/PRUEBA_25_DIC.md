@@ -1,8 +1,8 @@
 # Prueba del 25-dic: todo lo nuevo, de una sola vez
 
-Guía para Jano. La rama `feature/autobus-castillo` lleva **todo lo de hoy**: muros de neumáticos, 11 ventanas de zombis, carretera decorada, castillo, nacional y el **autobús al castillo**. **No hace falta probar aparte** la del PR 64 ni `feature/decorado-castillo-nacional`: ya van dentro.
+Guía para Jano. La rama `feature/autobus-castillo` lleva **todo lo de hoy**: muros de neumáticos, 11 ventanas de zombis, carretera decorada, castillo, nacional y el **autobús al castillo**. El PR 64 (neumáticos, ventanas y carretera decorada) ya está fusionado en `main`; el castillo, la nacional y el autobús solo están en esta rama, **sin PR**. **No hace falta probar aparte** ninguna otra rama: ya va todo dentro.
 
-**Estado:** el mapa compila (BSP y NavMesh) en el PC de Álvaro, quitando en una copia los modelos nativos que allí faltan. Falta iluminarlo, enlazar el mapa entero y probarlo en partida.
+**Estado:** el mapa compila (BSP y NavMesh) en el PC de Álvaro, quitando en una copia los modelos nativos que allí faltan. Los scripts y los modelos nuevos del autobús enlazan por separado. Falta iluminarlo, enlazar el mapa entero y probarlo en partida.
 
 ## Antes de empezar
 
@@ -108,6 +108,10 @@ Ya se sabe que las ruedas no giran, que el sonido es el del kart de El Piloto y 
 ### Rendimiento
 
 - [ ] FPS en la pasarela mirando al castillo, y en la carretera de fuera mirándola entera, comparados con la versión anterior.
+
+## Qué queda por decidir
+
+Esta versión es para probar, no la definitiva. Lo que ya hace y las preguntas abiertas (zombis y premio en el castillo, Thundergun, precio y descanso entre viajes, niebla) están en [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md) y se contestan en el [issue 65](https://github.com/janoantelo7/zm_montecalo/issues/65).
 
 ## Si algo falla
 

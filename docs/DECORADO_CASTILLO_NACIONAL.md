@@ -2,7 +2,7 @@
 
 > **25-dic, después:** el castillo ya tiene colisión y se visita en autobús. Todo eso está en [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md); este documento explica los modelos.
 
-> **Estado (25-dic-2026): aprobado por Álvaro y puesto en el `.map` como decorado, sin colisión. Compila; sin iluminar ni probar en partida.**
+> **Estado (25-dic-2026): aspecto y sitio aprobados por Álvaro, y puesto en el `.map`. Los modelos no llevan colisión propia: la pone `place_autobus.py`. Compila; sin iluminar ni probar en partida.**
 
 | Pieza | Script (se ejecuta dentro de Blender) | Tamaño |
 | :--- | :--- | :--- |

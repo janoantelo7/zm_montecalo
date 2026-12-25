@@ -48,6 +48,17 @@ Para rehacerlo tras cambiar la configuración: `gen_decorado.py`, `gen_vista.py`
 - **Visibilidad:** `umbra_volume` ahora llega hasta el castillo. Si la compilación tarda demasiado o bajan los FPS, `place_autobus.py --sin-umbra` lo deja como estaba.
 - **Luz:** el castillo tiene `volume_sun` y `reflection_probe` propios, sin ver todavía.
 
+## En qué se diferencia de la propuesta del issue 65
+
+| Propuesta | Esta versión |
+| :--- | :--- |
+| Construir una pieza para arrancar el autobús | Se paga el portón (1500) una vez y los viajes son gratis, sin límite ni descanso entre ellos |
+| Carretera en anillo alrededor del mapa | Va y vuelve por la nacional (decisión de Álvaro) |
+| Niebla y bosque tenebroso al salir del circuito | Sin niebla |
+| Thundergun en el castillo por 5000 | Sin nada que comprar. La Thundergun sigue siendo el premio del Easter Egg, en los aseos del Bar |
+| Defender el castillo (sugerencia) | Sin zombis: con todos fuera, la visita es un descanso gratis |
+
 ## Pendiente de decidir (issue 65)
 
-Zombis en el castillo, premios o piezas, modelo definitivo del autobús, sonido propio y ruedas que giren.
+- **Jano y Álvaro:** zombis en el castillo, dónde va la Thundergun u otro premio, si cada viaje cuesta o tiene descanso, y si se añaden la pieza y la niebla.
+- **Después de probarlo:** modelo definitivo del autobús, sonido propio y ruedas que giren.

@@ -490,7 +490,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 ---
 
-## 14e. Zombis por las ventanas de la valla (25-dic, sin compilar ni probar)
+## 14e. Zombis por las ventanas de la valla (25-dic, compila; sin probar en partida)
 
 Dentro del circuito ya no hay salidas del suelo: 11 ventanas de tablones (3 en la salida, 4 en la Curva Sur, 4 en la Recta). El Paddock no tiene valla propia y recibe a los zombis de las zonas vecinas. La carretera (Zona 5) sigue igual. Posiciones: `docs/ESTADO_MAPA_RADIANT.md` §5.
 
