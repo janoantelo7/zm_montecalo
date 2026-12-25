@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-25 (muros de neumáticos apilados, sin probar en partida; antes, mejoras de *The Giant* en scripts, sonido y mapa, y clips diagonales sin muros invisibles; sin probar en partida).
+> **Actualizado:** 2026-12-25 (carretera de fuera del circuito decorada y muros de neumáticos apilados, sin probar en partida; antes, mejoras de *The Giant* en scripts, sonido y mapa, y clips diagonales sin muros invisibles; sin probar en partida).
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15).
@@ -12,6 +12,7 @@
 - **Bar remodelado, deterioro y plaquetas rotas (`05_Interior_Bar`, `gen_bar_interior.py` + `gen_bar_textures.py` + `gen_start_zone_props.py`):** damero y mural envejecidos, falso techo 60×60 con 6 huecos rotos y tuberías en el plenum, **suciedad apocalíptica 5×5 *feathered*** (`water_stain_01/04`, manchas de suelo, tablones/basura sin colisión), **plaquetas rotas con mortero y cascotes 3D** en Bar (5 zonas) y Baño (3 recortes reales), 22 decals de sangre, barra en L, Quick Revive, Puerta 8 y neumáticos de `start_zone` pegados a barrera/esparcidos en parrilla.
 - **Ambientación completa estilo *The Giant* (`14_Ambientacion` + `07_Iluminacion`, probada in-game):**
   - Base (`place_ambientacion.py`): neumáticos tumbados, 3 bidones ardiendo, hoguera SO, garrafas y botellas rotas.
+  - **Carretera de fuera (`place_carretera_props.py`, `gen_car_wrecks.py`, 25-dic, sin probar):** 5 coches quemados (uno sustituye al nuevo de los troncos), 4 karts, 13 bidones (4 ardiendo) y ruedas y tablones. **Los coches no van a Git: los genera cada PC.**
   - **Gran hoguera del Paddock (`place_tyre_pyre.py`, `_zm_montecalo_tyre_pyre.csc`)** y **barrera azul saltable** al oeste de los boxes (`JUMPABLE` en `gen_fase1_clips.py`): compiladas, **falta verlas en partida** (`RADIANT_CHECKLIST.md`).
   - **Fase 1 (`place_giant_f1.py`):** 199 `mesh` decals (65 cintas curvas de goma/frenada de 2 ruedas en los 13 ápices/meta/carretera, grietas, blends de grava/barro/papeles, 8 drenajes, 6 bandas de precaución, 35 decals de zócalo/moho/escorrentías en fachadas del Bar y casetas de perks, 4 micro-historias de huellas de sangre) + **19 `misc_volume_decal`** en esquinas, pilares, fuego y barricadas.
   - **Fase 2 (`place_giant_f2.py`):** 138 props 3D sin estorbar *training* (69 micro-escombros, 14 cristales rotos, 22 madera/palés/sacos, 20 bajantes/conductos/cajas eléctricas/tablón en muros, 5 muebles de taller oxidados en boxes y 8 tramos de alambre de espino `p7_barbed_wire`).

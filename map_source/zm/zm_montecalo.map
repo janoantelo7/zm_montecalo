@@ -138799,6 +138799,239 @@ layer "000_Global/01_Suelo_Jugable"
  }
 }
 // === END_AUTO_MONTECALO_AMBIENTACION_WORLD ===
+// === BEGIN_AUTO_MONTECALO_CARRETERA_PROPS_WORLD ===
+// carretera clip mc_veh_wreck_sedan
+{
+ guid "{A4C20002-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 1072.21 -136.54 166.31 ) ( 1273.55 -239.73 166.31 ) ( 1267.97 -126.87 166.31 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1072.21 -136.54 247.52 ) ( 1267.97 -126.87 247.52 ) ( 1273.55 -239.73 247.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1072.21 -136.54 166.31 ) ( 1267.97 -126.87 166.31 ) ( 1267.97 -126.87 247.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1267.97 -126.87 166.31 ) ( 1273.55 -239.73 166.31 ) ( 1273.55 -239.73 247.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1273.55 -239.73 166.31 ) ( 1077.79 -249.4 166.31 ) ( 1077.79 -249.4 247.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1077.79 -249.4 166.31 ) ( 1072.21 -136.54 166.31 ) ( 1072.21 -136.54 247.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip mc_veh_wreck_compact
+{
+ guid "{A4C20004-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 601.98 -124.67 141.58 ) ( 570.05 16.78 141.58 ) ( 517.69 -29.68 141.58 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 601.98 -124.67 224.25 ) ( 517.69 -29.68 224.25 ) ( 570.05 16.78 224.25 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 601.98 -124.67 141.58 ) ( 517.69 -29.68 141.58 ) ( 517.69 -29.68 224.25 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 517.69 -29.68 141.58 ) ( 570.05 16.78 141.58 ) ( 570.05 16.78 224.25 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 570.05 16.78 141.58 ) ( 654.34 -78.21 141.58 ) ( 654.34 -78.21 224.25 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 654.34 -78.21 141.58 ) ( 601.98 -124.67 141.58 ) ( 601.98 -124.67 224.25 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip mc_veh_wreck_truck
+{
+ guid "{A4C20006-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -732.07 79.71 96.99 ) ( -992.32 215.18 96.99 ) ( -995.96 87.23 96.99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -732.07 79.71 290.05 ) ( -995.96 87.23 290.05 ) ( -992.32 215.18 290.05 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -732.07 79.71 96.99 ) ( -995.96 87.23 96.99 ) ( -995.96 87.23 290.05 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -995.96 87.23 96.99 ) ( -992.32 215.18 96.99 ) ( -992.32 215.18 290.05 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -992.32 215.18 96.99 ) ( -728.43 207.66 96.99 ) ( -728.43 207.66 290.05 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -728.43 207.66 96.99 ) ( -732.07 79.71 96.99 ) ( -732.07 79.71 290.05 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip mc_veh_wreck_compact
+{
+ guid "{A4C20008-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -2406.5 -398.19 55.09 ) ( -2263.12 -376.48 55.09 ) ( -2305.71 -320.92 55.09 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2406.5 -398.19 137.83 ) ( -2305.71 -320.92 137.83 ) ( -2263.12 -376.48 137.83 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2406.5 -398.19 55.09 ) ( -2305.71 -320.92 55.09 ) ( -2305.71 -320.92 137.83 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2305.71 -320.92 55.09 ) ( -2263.12 -376.48 55.09 ) ( -2263.12 -376.48 137.83 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2263.12 -376.48 55.09 ) ( -2363.91 -453.74 55.09 ) ( -2363.91 -453.74 137.83 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2363.91 -453.74 55.09 ) ( -2406.5 -398.19 55.09 ) ( -2406.5 -398.19 137.83 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip mc_prop_kart_overturned
+{
+ guid "{A4C2000A-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 1683.2 -231.58 184.28 ) ( 1595.55 -266.64 184.28 ) ( 1643.14 -296.16 184.28 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1683.2 -231.58 245.55 ) ( 1643.14 -296.16 245.55 ) ( 1595.55 -266.64 245.55 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1683.2 -231.58 184.28 ) ( 1643.14 -296.16 184.28 ) ( 1643.14 -296.16 245.55 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1643.14 -296.16 184.28 ) ( 1595.55 -266.64 184.28 ) ( 1595.55 -266.64 245.55 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1595.55 -266.64 184.28 ) ( 1635.61 -202.06 184.28 ) ( 1635.61 -202.06 245.55 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1635.61 -202.06 184.28 ) ( 1683.2 -231.58 184.28 ) ( 1683.2 -231.58 245.55 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip mc_prop_kart_destroyed
+{
+ guid "{A4C2000C-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 230.34 23.54 131.02 ) ( 316.01 -26.78 131.02 ) ( 305.26 36.31 131.02 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 230.34 23.54 188.41 ) ( 305.26 36.31 188.41 ) ( 316.01 -26.78 188.41 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 230.34 23.54 131.02 ) ( 305.26 36.31 131.02 ) ( 305.26 36.31 188.41 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 305.26 36.31 131.02 ) ( 316.01 -26.78 131.02 ) ( 316.01 -26.78 188.41 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 316.01 -26.78 131.02 ) ( 241.09 -39.55 131.02 ) ( 241.09 -39.55 188.41 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 241.09 -39.55 131.02 ) ( 230.34 23.54 131.02 ) ( 230.34 23.54 188.41 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip mc_prop_kart_destroyed
+{
+ guid "{A4C2000E-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1234.98 132.74 90.58 ) ( -1241.98 231.85 90.58 ) ( -1287.91 187.28 90.58 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1234.98 132.74 147.66 ) ( -1287.91 187.28 147.66 ) ( -1241.98 231.85 147.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1234.98 132.74 90.58 ) ( -1287.91 187.28 90.58 ) ( -1287.91 187.28 147.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1287.91 187.28 90.58 ) ( -1241.98 231.85 90.58 ) ( -1241.98 231.85 147.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1241.98 231.85 90.58 ) ( -1189.05 177.32 90.58 ) ( -1189.05 177.32 147.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1189.05 177.32 90.58 ) ( -1234.98 132.74 90.58 ) ( -1234.98 132.74 147.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip mc_prop_kart_overturned
+{
+ guid "{A4C20010-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1964.94 -15.09 71.42 ) ( -2054.68 -44.39 71.42 ) ( -2009.11 -76.93 71.42 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1964.94 -15.09 132.66 ) ( -2009.11 -76.93 132.66 ) ( -2054.68 -44.39 132.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1964.94 -15.09 71.42 ) ( -2009.11 -76.93 71.42 ) ( -2009.11 -76.93 132.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2009.11 -76.93 71.42 ) ( -2054.68 -44.39 71.42 ) ( -2054.68 -44.39 132.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2054.68 -44.39 71.42 ) ( -2010.51 17.46 71.42 ) ( -2010.51 17.46 132.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2010.51 17.46 71.42 ) ( -1964.94 -15.09 71.42 ) ( -1964.94 -15.09 132.66 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20012-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 1032.53 -115.02 163.23 ) ( 1015.42 -89.71 163.23 ) ( 1011.32 -110.92 163.23 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1032.53 -115.02 227.76 ) ( 1011.32 -110.92 227.76 ) ( 1015.42 -89.71 227.76 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1032.53 -115.02 163.23 ) ( 1011.32 -110.92 163.23 ) ( 1011.32 -110.92 227.76 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1011.32 -110.92 163.23 ) ( 1015.42 -89.71 163.23 ) ( 1015.42 -89.71 227.76 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1015.42 -89.71 163.23 ) ( 1036.63 -93.81 163.23 ) ( 1036.63 -93.81 227.76 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1036.63 -93.81 163.23 ) ( 1032.53 -115.02 163.23 ) ( 1032.53 -115.02 227.76 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20016-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -417.6 100.12 111.35 ) ( -435.83 124.63 111.35 ) ( -438.97 103.26 111.35 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -417.6 100.12 175.7 ) ( -438.97 103.26 175.7 ) ( -435.83 124.63 175.7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -417.6 100.12 111.35 ) ( -438.97 103.26 111.35 ) ( -438.97 103.26 175.7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -438.97 103.26 111.35 ) ( -435.83 124.63 111.35 ) ( -435.83 124.63 175.7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -435.83 124.63 111.35 ) ( -414.46 121.49 111.35 ) ( -414.46 121.49 175.7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -414.46 121.49 111.35 ) ( -417.6 100.12 111.35 ) ( -417.6 100.12 175.7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C2001A-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1709.57 -177.49 80.04 ) ( -1737.31 -164.69 80.04 ) ( -1729.84 -184.96 80.04 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1709.57 -177.49 144.6 ) ( -1729.84 -184.96 144.6 ) ( -1737.31 -164.69 144.6 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1709.57 -177.49 80.04 ) ( -1729.84 -184.96 80.04 ) ( -1729.84 -184.96 144.6 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1729.84 -184.96 80.04 ) ( -1737.31 -164.69 80.04 ) ( -1737.31 -164.69 144.6 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1737.31 -164.69 80.04 ) ( -1717.04 -157.22 80.04 ) ( -1717.04 -157.22 144.6 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1717.04 -157.22 80.04 ) ( -1709.57 -177.49 80.04 ) ( -1709.57 -177.49 144.6 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C2001E-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -2386.81 -591.56 48.54 ) ( -2411.39 -609.7 48.54 ) ( -2390.03 -612.92 48.54 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2386.81 -591.56 113.01 ) ( -2390.03 -612.92 113.01 ) ( -2411.39 -609.7 113.01 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2386.81 -591.56 48.54 ) ( -2390.03 -612.92 48.54 ) ( -2390.03 -612.92 113.01 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2390.03 -612.92 48.54 ) ( -2411.39 -609.7 48.54 ) ( -2411.39 -609.7 113.01 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2411.39 -609.7 48.54 ) ( -2408.17 -588.34 48.54 ) ( -2408.17 -588.34 113.01 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2408.17 -588.34 48.54 ) ( -2386.81 -591.56 48.54 ) ( -2386.81 -591.56 113.01 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20022-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 1666.97 -301.51 186.7 ) ( 1624.51 -299.74 186.7 ) ( 1634.71 -318.79 186.7 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1666.97 -301.51 227.04 ) ( 1634.71 -318.79 227.04 ) ( 1624.51 -299.74 227.04 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1666.97 -301.51 186.7 ) ( 1634.71 -318.79 186.7 ) ( 1634.71 -318.79 227.04 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1634.71 -318.79 186.7 ) ( 1624.51 -299.74 186.7 ) ( 1624.51 -299.74 227.04 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1624.51 -299.74 186.7 ) ( 1656.78 -282.47 186.7 ) ( 1656.78 -282.47 227.04 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1656.78 -282.47 186.7 ) ( 1666.97 -301.51 186.7 ) ( 1666.97 -301.51 227.04 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20024-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 1063.25 -135.82 165.06 ) ( 1047.65 -175.35 165.06 ) ( 1068.99 -171.96 165.06 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1063.25 -135.82 205.52 ) ( 1068.99 -171.96 205.52 ) ( 1047.65 -175.35 205.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1063.25 -135.82 165.06 ) ( 1068.99 -171.96 165.06 ) ( 1068.99 -171.96 205.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1068.99 -171.96 165.06 ) ( 1047.65 -175.35 165.06 ) ( 1047.65 -175.35 205.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1047.65 -175.35 165.06 ) ( 1041.92 -139.2 165.06 ) ( 1041.92 -139.2 205.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1041.92 -139.2 165.06 ) ( 1063.25 -135.82 165.06 ) ( 1063.25 -135.82 205.52 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20026-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 433.83 -43.75 137.36 ) ( 416.41 -18.65 137.36 ) ( 412.57 -39.91 137.36 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 433.83 -43.75 201.9 ) ( 412.57 -39.91 201.9 ) ( 416.41 -18.65 201.9 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 433.83 -43.75 137.36 ) ( 412.57 -39.91 137.36 ) ( 412.57 -39.91 201.9 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 412.57 -39.91 137.36 ) ( 416.41 -18.65 137.36 ) ( 416.41 -18.65 201.9 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 416.41 -18.65 137.36 ) ( 437.67 -22.49 137.36 ) ( 437.67 -22.49 201.9 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 437.67 -22.49 137.36 ) ( 433.83 -43.75 137.36 ) ( 433.83 -43.75 201.9 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20028-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( 406.3 -15.79 135.86 ) ( 368.02 2.69 135.86 ) ( 369.82 -18.84 135.86 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 406.3 -15.79 177.24 ) ( 369.82 -18.84 177.24 ) ( 368.02 2.69 177.24 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 406.3 -15.79 135.86 ) ( 369.82 -18.84 135.86 ) ( 369.82 -18.84 177.24 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 369.82 -18.84 135.86 ) ( 368.02 2.69 135.86 ) ( 368.02 2.69 177.24 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 368.02 2.69 135.86 ) ( 404.5 5.74 135.86 ) ( 404.5 5.74 177.24 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 404.5 5.74 135.86 ) ( 406.3 -15.79 135.86 ) ( 406.3 -15.79 177.24 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C2002A-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -373.82 125.03 112.16 ) ( -408.12 99.94 112.16 ) ( -388.28 91.41 112.16 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -373.82 125.03 152.89 ) ( -388.28 91.41 152.89 ) ( -408.12 99.94 152.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -373.82 125.03 112.16 ) ( -388.28 91.41 112.16 ) ( -388.28 91.41 152.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -388.28 91.41 112.16 ) ( -408.12 99.94 112.16 ) ( -408.12 99.94 152.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -408.12 99.94 112.16 ) ( -393.66 133.56 112.16 ) ( -393.66 133.56 152.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -393.66 133.56 112.16 ) ( -373.82 125.03 112.16 ) ( -373.82 125.03 152.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C2002C-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1688.11 -188 80.61 ) ( -1719.92 -159.83 80.61 ) ( -1724.04 -181.03 80.61 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1688.11 -188 122.11 ) ( -1724.04 -181.03 122.11 ) ( -1719.92 -159.83 122.11 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1688.11 -188 80.61 ) ( -1724.04 -181.03 80.61 ) ( -1724.04 -181.03 122.11 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1724.04 -181.03 80.61 ) ( -1719.92 -159.83 80.61 ) ( -1719.92 -159.83 122.11 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1719.92 -159.83 80.61 ) ( -1683.99 -166.8 80.61 ) ( -1683.99 -166.8 122.11 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1683.99 -166.8 80.61 ) ( -1688.11 -188 80.61 ) ( -1688.11 -188 122.11 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C2002E-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1894.09 35.75 75.24 ) ( -1919.51 1.7 75.24 ) ( -1898.04 -0.63 75.24 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1894.09 35.75 115.89 ) ( -1898.04 -0.63 115.89 ) ( -1919.51 1.7 115.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1894.09 35.75 75.24 ) ( -1898.04 -0.63 75.24 ) ( -1898.04 -0.63 115.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1898.04 -0.63 75.24 ) ( -1919.51 1.7 75.24 ) ( -1919.51 1.7 115.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1919.51 1.7 75.24 ) ( -1915.57 38.08 75.24 ) ( -1915.57 38.08 115.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1915.57 38.08 75.24 ) ( -1894.09 35.75 75.24 ) ( -1894.09 35.75 115.89 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20030-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -2371.25 -640.46 46.55 ) ( -2413.69 -638.27 46.55 ) ( -2403.68 -657.42 46.55 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2371.25 -640.46 87.88 ) ( -2403.68 -657.42 87.88 ) ( -2413.69 -638.27 87.88 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2371.25 -640.46 46.55 ) ( -2403.68 -657.42 46.55 ) ( -2403.68 -657.42 87.88 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2403.68 -657.42 46.55 ) ( -2413.69 -638.27 46.55 ) ( -2413.69 -638.27 87.88 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2413.69 -638.27 46.55 ) ( -2381.25 -621.32 46.55 ) ( -2381.25 -621.32 87.88 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2381.25 -621.32 46.55 ) ( -2371.25 -640.46 46.55 ) ( -2371.25 -640.46 87.88 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// carretera clip bidon
+{
+ guid "{A4C20032-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -2416.76 -776.86 39.99 ) ( -2440.18 -796.47 39.99 ) ( -2418.66 -798.38 39.99 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2416.76 -776.86 104.51 ) ( -2418.66 -798.38 104.51 ) ( -2440.18 -796.47 104.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2416.76 -776.86 39.99 ) ( -2418.66 -798.38 39.99 ) ( -2418.66 -798.38 104.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2418.66 -798.38 39.99 ) ( -2440.18 -796.47 39.99 ) ( -2440.18 -796.47 104.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2440.18 -796.47 39.99 ) ( -2438.28 -774.96 39.99 ) ( -2438.28 -774.96 104.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2438.28 -774.96 39.99 ) ( -2416.76 -776.86 39.99 ) ( -2416.76 -776.86 104.51 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// === END_AUTO_MONTECALO_CARRETERA_PROPS_WORLD ===
 }
 // entity 1
 {
@@ -142833,7 +143066,7 @@ layer "000_Global/04_Entorno_Nativo"
 guid "{C6200004-F5B3-11F1-9084-50BBB5EE4073}"
 layer "000_Global/04_Entorno_Nativo"
 "classname" "misc_model"
-"model" "veh_t7_civ_gt"
+"model" "mc_veh_wreck_sedan"
 "origin" "-2152.78 -712.03 63.58"
 "angles" "2.89 252.35 0"
 }
@@ -166174,3 +166407,787 @@ layer "000_Global/15_Mejoras_Giant"
 }
 }
 // === END_AUTO_MONTECALO_GIANT_F5 ===
+// === BEGIN_AUTO_MONTECALO_CARRETERA_PROPS_ENTS ===
+{
+guid "{A4C20001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_veh_wreck_sedan"
+"origin" "1168.455 -199.868 187.522"
+"angles" "357.804 2.858 358.532"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_veh_wreck_compact"
+"origin" "584.353 -52.075 160.252"
+"angles" "1.465 131.56 358.08"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_veh_wreck_truck"
+"origin" "-799.335 141.653 118.05"
+"angles" "1.455 178.366 359.849"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_veh_wreck_compact"
+"origin" "-2332.825 -385.813 73.825"
+"angles" "358.273 37.458 1.11"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_kart_overturned"
+"origin" "1639.375 -249.11 201.547"
+"angles" "359.152 238.175 1.527"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2000B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_kart_destroyed"
+"origin" "273.172 -1.62 148.414"
+"angles" "357.92 9.667 0.013"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2000D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_kart_destroyed"
+"origin" "-1238.477 182.299 107.66"
+"angles" "0.824 134.136 359.036"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2000F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_kart_overturned"
+"origin" "-2009.806 -29.737 88.664"
+"angles" "1.391 234.474 0.68"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20011-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "1023.974 -102.363 179.756"
+"angles" "2.521 169.064 0.316"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20013-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "1023.974 -102.363 210.356"
+"angles" "0 0 0"
+}
+{
+guid "{A4C20014-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "1023.974 -102.363 210.356"
+"angles" "0 0 0"
+}
+{
+guid "{A4C20015-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "-426.713 112.372 127.7"
+"angles" "1.493 171.639 359.624"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20017-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "-426.713 112.372 158.3"
+"angles" "0 0 0"
+}
+{
+guid "{A4C20018-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "-426.713 112.372 158.3"
+"angles" "0 0 0"
+}
+{
+guid "{A4C20019-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue_lt"
+"origin" "-1723.44 -171.091 96.605"
+"angles" "2.135 200.262 0.942"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2001B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "-1723.44 -171.091 127.205"
+"angles" "0 0 0"
+}
+{
+guid "{A4C2001C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "-1723.44 -171.091 127.205"
+"angles" "0 0 0"
+}
+{
+guid "{A4C2001D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "-2399.097 -600.626 65.009"
+"angles" "2.433 261.431 0.093"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2001F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_fire"
+"origin" "-2399.097 -600.626 95.609"
+"angles" "0 0 0"
+}
+{
+guid "{A4C20020-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "script_struct"
+"targetname" "montecalo_ambient_fx"
+"script_string" "kart_engine_embers"
+"origin" "-2399.097 -600.626 95.609"
+"angles" "0 0 0"
+}
+{
+guid "{A4C20021-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "1660.842 -292.129 214.83"
+"angles" "88.224 294.715 86.551"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20023-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue_lt"
+"origin" "1052.241 -138.302 193.306"
+"angles" "87.386 339.032 60.022"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20025-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "425.12 -31.199 153.899"
+"angles" "2.133 169.755 359.288"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20027-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "403.949 -5.172 165.035"
+"angles" "87.793 7.911 183.132"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20029-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue_lt"
+"origin" "-384.453 128.345 140.685"
+"angles" "88.438 5.883 119.159"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2002B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "-1687.502 -177.112 109.897"
+"angles" "87.673 348.166 179.149"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2002D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_green_drk"
+"origin" "-1905.23 35.834 103.69"
+"angles" "88.517 17.114 113.303"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2002F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue_lt"
+"origin" "-2377.234 -631.862 75.673"
+"angles" "87.487 79.117 231.523"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20031-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_barrel_metal_55gal_blue"
+"origin" "-2428.47 -786.668 56.512"
+"angles" "2.719 264.94 0.038"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20033-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "1068.554 -326.925 189.58"
+"angles" "86.643 330.422 329.693"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20034-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-2197.938 -549.057 72.682"
+"angles" "87.428 70.403 147.549"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20035-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1255.691 77.607 110.314"
+"angles" "88.802 5.36 183.135"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20036-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-997.488 98.475 116.19"
+"angles" "88.596 7.357 341.021"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20037-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "651.568 -234.119 165.763"
+"angles" "87.119 6.431 298.636"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20038-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1495.151 84.234 105.272"
+"angles" "88.73 357.401 81.294"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20039-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "2055.337 -634.88 216.556"
+"angles" "88.623 261.327 173.482"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2003A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1024.264 158.882 115.714"
+"angles" "88.624 5.84 155.537"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2003B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "1785.235 -255.573 206.69"
+"angles" "88.542 292.677 121.897"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2003C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-2067.805 -490.211 77.48"
+"angles" "87.271 64.931 277.039"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2003D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "1248.201 -398.169 200.268"
+"angles" "86.716 313.728 284.242"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2003E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-950.174 -55.08 116.783"
+"angles" "88.411 9.242 127.238"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2003F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "958.589 -126.721 180.419"
+"angles" "87.336 345.33 89.064"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20040-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "1386.839 -170.234 197.306"
+"angles" "87.862 317.773 86.743"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20041-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-2237.914 -495.172 74.296"
+"angles" "87.587 69.841 152.341"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20042-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_tire_rubber_worn"
+"origin" "-1566.33 -99.987 104.346"
+"angles" "88.499 341.399 311.667"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20043-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x12x96"
+"origin" "-959.232 36.645 114.724"
+"angles" "359.919 95.038 358.542"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20044-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_zm_der_plank_wood_2x12x96_dmg"
+"origin" "-633.393 -5.005 123.041"
+"angles" "358.822 327.035 0.889"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20045-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_plank_wood_broken_2x4x64"
+"origin" "-503.389 146.908 126.742"
+"angles" "0.805 242.662 1.293"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20046-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_2x4x128"
+"origin" "408.535 -165.038 153.253"
+"angles" "358.62 319.004 1.918"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20047-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x16x48"
+"origin" "-2308.309 -578.823 67.785"
+"angles" "357.923 41.93 1.367"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20048-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x12x96"
+"origin" "1460.853 -188.481 197.482"
+"angles" "358.338 277.47 1.163"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20049-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_zm_der_plank_wood_2x12x96_dmg"
+"origin" "-41.026 -220.839 137.14"
+"angles" "358.506 349.437 0.945"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2004A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_plank_wood_broken_2x4x64"
+"origin" "-1119.136 -90.098 110.054"
+"angles" "359.344 85.768 358.856"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2004B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_2x4x128"
+"origin" "23.69 -99 140.306"
+"angles" "0.403 273.144 1.803"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2004C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x16x48"
+"origin" "1766.953 -519.744 211.746"
+"angles" "358.202 277.284 359.845"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2004D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x12x96"
+"origin" "621.665 -194.204 162.326"
+"angles" "2.341 217.482 1.4"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2004E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_zm_der_plank_wood_2x12x96_dmg"
+"origin" "712.428 -211.639 166.709"
+"angles" "2.81 167.854 359.296"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2004F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_plank_wood_broken_2x4x64"
+"origin" "-1879.761 -270.606 89.601"
+"angles" "1.657 263.741 2.232"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20050-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_2x4x128"
+"origin" "911.949 -183.031 176.666"
+"angles" "2.707 187.316 0.972"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20051-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x16x48"
+"origin" "722.8 -166.574 167.262"
+"angles" "357.94 318.297 1.852"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20052-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x12x96"
+"origin" "2097.604 -632.646 214.143"
+"angles" "0.692 139.715 1.164"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20053-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_zm_der_plank_wood_2x12x96_dmg"
+"origin" "-118.978 -103.383 136.043"
+"angles" "0.875 136.814 358.564"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20054-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_plank_wood_broken_2x4x64"
+"origin" "-53.961 -87.519 138.051"
+"angles" "1.148 244.365 1.33"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20055-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_2x4x128"
+"origin" "-1280.706 18.952 107.494"
+"angles" "1.12 187.901 0.045"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20056-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_wood_plank_rustic01_2x16x48"
+"origin" "-1890.917 -101.424 92.003"
+"angles" "0.479 275.494 1.818"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20057-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_burn_02"
+"origin" "-1786.45 -15.439 95.739"
+"angles" "1.631 183.803 359.887"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20058-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_burn_03"
+"origin" "775.831 -136.086 169.763"
+"angles" "357.757 31.002 358.468"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20059-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_02"
+"origin" "-705.95 -3.013 121.17"
+"angles" "1.373 161.225 359.421"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2005A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_04"
+"origin" "-2106.722 -545.943 72.121"
+"angles" "0.676 323.285 2.619"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2005B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_burn_02"
+"origin" "-14.555 102.207 140.446"
+"angles" "1.692 208.233 0.602"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2005C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_burn_03"
+"origin" "295.462 -228.187 148.177"
+"angles" "2.243 201.546 0.129"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2005D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_02"
+"origin" "1615.498 -466.665 209.317"
+"angles" "0.378 181.035 2.192"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2005E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_wood_board_cluster_04"
+"origin" "-1695.143 -52.99 98.333"
+"angles" "358.859 310.521 1.234"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C2005F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-1292.528 108.344 109.79"
+"angles" "1.006 217.356 90.677"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20060-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-1027.765 219.324 115.957"
+"angles" "1.102 148.017 89.189"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20061-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "664.94 -192.909 166.809"
+"angles" "357.446 340.82 91.107"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20062-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "1017.865 -226.819 184.895"
+"angles" "358.65 41.532 87.359"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20063-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-1441.584 51.987 106.67"
+"angles" "1.103 152.113 89.494"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{A4C20064-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "mc_prop_jerrycan"
+"origin" "-1384.539 110.724 107.848"
+"angles" "359.492 294.897 91.107"
+"modelscale" "1"
+"static" "1"
+}
+// === END_AUTO_MONTECALO_CARRETERA_PROPS_ENTS ===

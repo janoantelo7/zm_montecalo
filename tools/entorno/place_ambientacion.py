@@ -69,6 +69,28 @@ def angles(R):
     return p, math.degrees(math.atan2(R[1, 0], R[0, 0])), math.degrees(math.atan2(R[2, 1], R[2, 2]))
 
 
+def avoid_list(text):
+    """[(x, y, distancia, que es)] de lo que no se puede tapar: spawns, perks, cajas, ventanas, armas, teletransporte."""
+    avoid = []
+    for m in re.finditer(r'^\{\n(?:(?!\{|\}).*\n)*?\}', text, re.M):
+        kv = dict(re.findall(r'^"([^"]+)" "([^"]*)"', m.group(0), re.M))
+        if 'origin' not in kv:
+            continue
+        x, y = [float(v) for v in kv['origin'].split()[:2]]
+        md, tn, sn = kv.get('model', ''), kv.get('targetname', ''), kv.get('script_noteworthy', '')
+        if 'location' in sn:
+            avoid.append((x, y, 56, 'spawn ' + sn))
+        elif 'vending_' in md or 'magic_box' in md or 'power_switch' in md or tn == 'treasure_chest_use':
+            avoid.append((x, y, 90, md.split('/')[-1] or tn))
+        elif 'barricade_reciever' in md:
+            avoid.append((x, y, 110, 'ventana'))
+        elif 'spawnable_weapon' in md or 'aether' in tn or 'electrical_box' in md or 'kiosk' in md:
+            avoid.append((x, y, 60, md.split('/')[-1] or tn))
+        elif tn.startswith(('mc_tp', 'heli_exfil_land')):
+            avoid.append((x, y, 90, tn))
+    return avoid
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -145,23 +167,7 @@ def main():
     print('[AMBIENTACION] neumaticos de pie tumbados: %d' % fixed)
 
     # ---------------------------------------------------------------- 2) que hay que respetar
-    avoid = []
-    for m in re.finditer(r'^\{\n(?:(?!\{|\}).*\n)*?\}', text, re.M):
-        kv = dict(re.findall(r'^"([^"]+)" "([^"]*)"', m.group(0), re.M))
-        if 'origin' not in kv:
-            continue
-        x, y = [float(v) for v in kv['origin'].split()[:2]]
-        md, tn, sn = kv.get('model', ''), kv.get('targetname', ''), kv.get('script_noteworthy', '')
-        if 'location' in sn:
-            avoid.append((x, y, 56, 'spawn ' + sn))
-        elif 'vending_' in md or 'magic_box' in md or 'power_switch' in md or tn == 'treasure_chest_use':
-            avoid.append((x, y, 90, md.split('/')[-1] or tn))
-        elif 'barricade_reciever' in md:
-            avoid.append((x, y, 110, 'ventana'))
-        elif 'spawnable_weapon' in md or 'aether' in tn or 'electrical_box' in md or 'kiosk' in md:
-            avoid.append((x, y, 60, md.split('/')[-1] or tn))
-        elif tn.startswith(('mc_tp', 'heli_exfil_land')):
-            avoid.append((x, y, 90, tn))
+    avoid = avoid_list(text)
     segs = [(c['a'], c['b'], 'puerta ' + c['label']) for c in ZL.CFG['cuts'] if c['kind'] == 'door']
     low = np.concatenate([np.array(parse(f)[0])[:, :2] for f in glob.glob(os.path.join(REPO, 'model_export', 'zm_montecalo', '03_barreras', 'mc_barr_plastic_*.XMODEL_BIN'))])
     bad = []

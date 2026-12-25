@@ -392,7 +392,22 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
 | **Gran hoguera del Paddock** (x21, generado por `place_tyre_pyre.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_pyre_fx` | `"pyre_flame_lg"`, `"pyre_flame_md"`, `"pyre_flame_base"`, `"pyre_embers_core"`, `"pyre_embers_air"`, `"pyre_smoke_col"`, `"pyre_smoke_puff"` y `"pyre_glow"` | Los enciende cada cliente (`_zm_montecalo_tyre_pyre.csc`). Mover o quitar en `tyre_pyre_config.json`, no a mano. |
 | **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
+| **Bidones ardiendo de la carretera** (x4, generado por `place_carretera_props.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_fire"` y `"kart_engine_embers"` | En `1024 -102`, `-427 112`, `-1723 -171` y `-2399 -601`. Sin entidad `light`. |
 | **Atmósfera viva estilo *The Giant*** (x33 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
+
+---
+
+### Carretera de fuera del circuito (25-dic, **sin probar en partida**)
+
+**No hay que colocar nada a mano en Radiant.** Con Radiant cerrado y la rama en la carpeta del mapa:
+1. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (la primera vez genera los 3 coches quemados en `model_export\zm_montecalo\07_coches_quemados`; tarda menos de un minuto). Hace falta compilar con NavMesh porque hay clips nuevos.
+2. `tools\build_and_deploy.ps1 -Link -Deploy`. No hay luces nuevas, así que no hace falta `-ledSilent` por este cambio.
+
+**Qué mirar en partida:**
+- [ ] El coche de al lado de los troncos se ve quemado y destrozado, sin cristales.
+- [ ] El sedán, los dos compactos y la cabina de camión no flotan ni se ven de color liso o con el damero de textura que falta.
+- [ ] Se puede correr toda la carretera con una horda detrás; los zombis rodean los coches y no se atascan.
+- [ ] Arden 4 bidones y no baja el rendimiento al mirar la carretera entera.
 
 ---
 
