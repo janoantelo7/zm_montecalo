@@ -183,8 +183,8 @@ $TextureGenerators = @(
         )
     },
     @{
-        Name    = "Reloj Cabina PaP (gen_pap_clock.py)"
-        Script  = "tools\pap_cabin\gen_pap_clock.py"
+        Name    = "Reloj del Pack-a-Punch (gen_pap_clock.py)"
+        Script  = "tools\teletransportador\gen_pap_clock.py"
         Args    = @("--only-textures")
         Outputs = @(
             "mc_img_pap_clock_face_c.tif",
@@ -417,9 +417,7 @@ $SoundGenerators = @(
             "mc_pa_teleport.wav",
             "mc_pa_trap.wav",
             "mc_pa_kart.wav",
-            "mc_pa_blood_moon.wav",
-            "mc_pa_exfil.wav",
-            "mc_pa_heli.wav"
+            "mc_pa_blood_moon.wav"
         )
     },
     @{
@@ -969,6 +967,14 @@ if ($SyncMap -eq "FromBO3") {
     }
     Copy-Item -Path $RepoMapPath -Destination $Bo3MapPath -Force
     Write-Ok "Copiado $RepoMapPath -> $Bo3MapPath"
+    # Prefabs propios (ventanas sin temblor de camara): el .map los busca en la raiz de BO3
+    $RepoPrefabs = Join-Path $RepoRoot "map_source\_prefabs\$MapName"
+    if (Test-PathSafe $RepoPrefabs) {
+        $Bo3Prefabs = Join-Path $ModToolsRoot "map_source\_prefabs\$MapName"
+        if (-not (Test-PathSafe $Bo3Prefabs)) { New-Item -ItemType Directory -Path $Bo3Prefabs -Force | Out-Null }
+        Copy-Item -Path (Join-Path $RepoPrefabs "*") -Destination $Bo3Prefabs -Recurse -Force
+        Write-Ok "Sincronizado map_source\_prefabs\$MapName -> $Bo3Prefabs"
+    }
     $RepoModels = Join-Path $RepoRoot "model_export\$MapName"
     $Bo3Models = Join-Path $ModToolsRoot "model_export\$MapName"
     if (Test-PathSafe $RepoModels) {

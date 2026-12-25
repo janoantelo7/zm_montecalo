@@ -60,7 +60,6 @@
 #using scripts\zm\_zm_montecalo_power;
 #using scripts\zm\_zm_montecalo_teleporter;
 #using scripts\zm\_zm_montecalo_traps;
-#using scripts\zm\_zm_montecalo_ending;
 #using scripts\zm\_zm_montecalo_carretera;
 #using scripts\zm\_zm_montecalo_rounds;
 #using scripts\zm\_zm_montecalo_kart_boss;
@@ -70,8 +69,8 @@
 #using scripts\zm\_zm_montecalo_hud;
 #using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
-#using scripts\zm\_zm_montecalo_bus;
 #using scripts\zm\_zm_montecalo_castillo;
+#using scripts\zm\_zm_montecalo_wallbuys;
 
 //*****************************************************************************
 // MAIN
@@ -106,15 +105,14 @@ function main()
 	zm_montecalo_power::init();
 	zm_montecalo_teleporter::init();
 	zm_montecalo_traps::init();
-	zm_montecalo_ending::init();
-	zm_montecalo_carretera::init();   // Zona 5: FX del estrellado, fuego y aviso de la puerta 6
+	zm_montecalo_carretera::init();   // Zona 5: FX y fuego del helicoptero estrellado
 	zm_montecalo_perks::init();
 	zm_montecalo_trials::init();
 
 	// Secretos de exploracion (cancion secreta + radios de lore)
 	zm_montecalo_secrets::init();
 
-	// HUD del circuito (zona actual, electricidad/PaP, Luna de Sangre, desafios y extraccion)
+	// HUD del circuito (zona actual, electricidad/PaP, Luna de Sangre y desafios)
 	zm_montecalo_hud::init();
 
 	// Megafonia: despues de los modulos cuyos avisos anuncia
@@ -126,11 +124,11 @@ function main()
 	// Easter Egg: despues de los modulos que usa (Desafios, trampa, rondas y El Piloto)
 	zm_montecalo_eegg::init();
 
-	// Autobus de la parada de la valla sur al Castillo de Vimianzo
-	zm_montecalo_bus::init();
-
-	// Thundergun a la venta en el patio del castillo
+	// Patio del castillo: jugadores a salvo de los zombis y Thundergun a la venta
 	zm_montecalo_castillo::init();
+
+	// Zona de compra de las armas de pared
+	zm_montecalo_wallbuys::init();
 }
 
 // Tabla de frases. Los audios (alias vox_plr_*) los saca del juego tools/sonido/extract_player_vox.py

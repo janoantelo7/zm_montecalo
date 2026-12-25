@@ -158,14 +158,14 @@ class Spots:
             md, tn, sn = kv.get('model', ''), kv.get('targetname', ''), kv.get('script_noteworthy', '')
             g = self.grid.ground.z(x, y)
             if g is not None and z > g + 90:
-                continue                        # colgado o en la cabina
+                continue                        # colgado
             if 'barricade_reciever' in md:
                 r = 110
             elif 'vending_' in md or 'magic_box' in md or 'power_switch' in md or tn == 'treasure_chest_use' or tn.startswith('mc_tp'):
                 r = 75
             elif 'spawnable_weapon' in md or 'aether' in tn or 'electrical_box' in md or 'kiosk' in md:
                 r = 60
-            elif 'location' in sn or 'initial_spawn' in tn or tn.startswith('heli_exfil'):
+            elif 'location' in sn or 'initial_spawn' in tn:
                 r = 48
             elif 'fx' in tn or tn == 'kart_engine_fx':
                 r = 30
@@ -287,10 +287,7 @@ def build(text):
     s0, s1 = min(p[0] for p in sx), max(p[0] for p in sx); t0, t1 = min(p[1] for p in sx), max(p[1] for p in sx)
     bar = [BAR.W2(s0, t0), BAR.W2(s1, t0), BAR.W2(s1, t1), BAR.W2(s0, t1)]
     print('[GIANT_F5] Bar %s' % [tuple(round(c) for c in p) for p in bar])
-    a = math.radians(-11.838); ca, sa = math.cos(a), math.sin(a)     # cabina PaP sobre el Bar
-    cab = [(2020 + dx * ca - dy * sa, -970 + dx * sa + dy * ca) for dx, dy in ((-140, -156), (88, -156), (88, 156), (-140, 156))]
-    for poly, z0, z1, room in ((bar, 216, 362, 'mc_room_bar'), (cab, 374, 494, 'mc_room_cabin')):
-        new += room_trigger(room, [prism(poly, z0, z1, 'trigger')])
+    new += room_trigger('mc_room_bar', [prism(bar, 216, 362, 'trigger')])
     a = math.radians(-11.443); ca, sa = math.cos(a), math.sin(a)    # carpas de Boxes (gen_paddock_tents.py)
     tents = [prism([(105.20 + dx * ca - dy * sa, -972.25 + dx * sa + dy * ca) for dx, dy in ((0, -94), (765, -94), (765, 114), (0, 114))],
                    120, 300, 'trigger')]

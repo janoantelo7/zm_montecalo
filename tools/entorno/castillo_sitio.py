@@ -1,5 +1,5 @@
-"""castillo_sitio.py - Sitio del castillo en el mapa: tramo de la nacional hasta el puente, explanada del autobus y
-movimiento de tierras. Solo numpy: lo usan gen_vista.py, gen_nacional.py y gen_castillo_export.py.
+"""castillo_sitio.py - Sitio del castillo en el mapa: tramo de la nacional hasta el puente, explanada y
+movimiento de tierras. Solo numpy: lo usan gen_vista.py, gen_nacional.py y place_castillo.py.
 
 Metros del mapa. Ajustes en `vista_config.json` -> `castillo`. El tramo nuevo se antepone a `nacional.eje_m`
 (abscisa 0 = explanada), asi que las lineas, los arboles y el terreno lo siguen como al resto de la nacional.

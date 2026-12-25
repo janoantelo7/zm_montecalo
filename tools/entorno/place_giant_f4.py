@@ -1,12 +1,11 @@
 """place_giant_f4.py - Fase 4 de ambientacion inspirada en The Giant (reflection_probe locales).
 
 Que anade en el .map (100% idempotente, bloque BEGIN/END_AUTO_MONTECALO_GIANT_F4_ENTS
-en la capa `000_Global/07_Iluminacion`, complementando las 5 probes existentes con 12
+en la capa `000_Global/07_Iluminacion`, complementando las 5 probes existentes con 11
 probes locales de menor volumen para interiores cerrados y sectores iluminados):
   Interiores (evitan que el suelo de plaqueta/sangre refleje el cielo exterior):
     1. Salon principal del Bar (centro + barra en L + damero)
     2. Bano / Aseos del Bar (reflejo verdoso del fluorescente sobre plaquetas y sangre)
-    3. Cabina PaP encima del Bar (Pack-a-Punch + reloj + ventanales)
     4. Carpa Oeste de Boxes (teletransporte + cajas viejas + foco alero)
     5. Carpa Este de Boxes (electricidad + Double Tap 2 + focos norte/sur)
   Exteriores locales (reflejos reales de farolas, puente y fuego en charcos y asfalto):
@@ -129,13 +128,6 @@ def build_probes(xs, ys, g, start_idx):
     add('bar_bano', (ax, ay, 286.0),
         (68.0, 188.0, 66.0), (68.0, 182.0, 74.0),
         (12.0, 12.0, 10.0), (12.0, 12.0, 10.0),
-        yaw=BAR.WALL_YAW, res='4x')
-
-    # 3. Cabina PaP encima del Bar (s=4..244, t=24..348, z=374..496; centro s=128, t=186, z=434)
-    px, py = BAR.W2(128.0, 186.0)
-    add('pap_cabin', (px, py, 434.0),
-        (126.0, 164.0, 62.0), (122.0, 164.0, 64.0),
-        (16.0, 16.0, 12.0), (16.0, 16.0, 12.0),
         yaw=BAR.WALL_YAW, res='4x')
 
     # 4. Carpa Oeste de Boxes (S=0..382, T=-94..+114; centro S=191, T=10)

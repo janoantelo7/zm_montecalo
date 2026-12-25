@@ -177,7 +177,7 @@ def main():
     else:
         rep.append('torre de vigilancia: desactivada en fase3_1_config.json')
 
-    # c) compuerta del PaP (desactivable desde fase3_1_config.json cuando el PaP va en cabina por teletransporte)
+    # c) compuerta del PaP (desactivable desde fase3_1_config.json el PaP esta en el castillo)
     g = CFG3.get('pap_gate', {})
     if g.get('enabled', True):
         px, py, pz = [float(v) for v in doc.get_kv(G_PAP, 'origin').split()]
@@ -227,7 +227,7 @@ def main():
         if blocked:
             rep.append('AVISO: el anillo del PaP pisa %d celdas ocupadas (carpa o barrera). Revisalo en Radiant o baja "half".' % blocked)
     else:
-        rep.append('compuerta PaP: desactivada (PaP en Cabina de Direccion de Carrera via teletransporte)')
+        rep.append('compuerta PaP: desactivada (PaP en el patio del castillo)')
 
     new.append(E_ENTS)
     world.append(E_WORLD)

@@ -1,10 +1,10 @@
-"""castillo_colision.py - suelo y limites invisibles del castillo (el modelo no tiene colision). Lo usa place_autobus.py.
+"""castillo_colision.py - suelo y limites invisibles del castillo (el modelo no tiene colision). Lo usa place_castillo.py.
 
 Parte de castillo_colision_malla.npz, el volumen liso del 25-dic: remodelar piedras o tejas no mueve la colision.
-Lo convierte en celdas de 8 u, recorre andando lo que se alcanza desde la parada (escalones de hasta 16 u) y
-devuelve cajas en los ejes del castillo: suelos agrupados por cota y muros en el borde, para que nadie caiga ni se salga.
+Lo convierte en celdas de 8 u y recorre andando lo que se alcanza desde el patio (escalones de hasta 16 u): patio, escalera
+y adarve. El arco de entrada esta cerrado (ARCO). Devuelve cajas en los ejes del castillo: suelos agrupados por cota y
+muros en el borde, para que nadie caiga ni se salga.
 """
-import json
 import math
 import os
 import sys
@@ -13,9 +13,6 @@ from collections import deque
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', 'bar_interior')]
-import castillo_sitio as CS  # noqa: E402
-from xbin_mesh import parse  # noqa: E402
 
 M = 39.37007874
 C = 8.0
@@ -23,18 +20,14 @@ X0, Y0, X1, Y1 = -560, -1320, 900, 640
 Z0, DZ, NZ = -120.0, 2.0, 260
 NX, NY = int((X1 - X0) / C), int((Y1 - Y0) / C)
 STEP, QZ, WALL = 8, 4.0, 130.0                                             # escalon en capas de 2 u, redondeo, alto del muro
+PATIO = (330, 60)                                                          # punto de partida, en unidades
+ARCO = ((-2.3, -4.7), (1.5, -7.5))                                         # muro del arco de entrada, en metros
 ESCALERA = (6.6, 16.0, -7.6, 1.2)                                          # unica zona con cotas entre el patio y el adarve
 
 
-def voxels(S, models):
+def voxels():
     m = np.load(os.path.join(HERE, 'castillo_colision_malla.npz'))         # volumen liso aprobado: no cambia con el aspecto
-    V, T = m['v'].astype(float), m['t'].astype(int)
-    v, t = parse(os.path.join(models, 'mc_env_nacional.XMODEL_BIN'))
-    W, T2 = np.array([q[:3] for q in v], float), np.array([list(q[0]) for q in t])
-    W[:, :2] = (W[:, :2] - S.c * M) @ S.rot
-    W[:, 2] -= S.z0 * M
-    ctr = W[T2].mean(1)
-    P = np.concatenate([V[T], W[T2[np.hypot(ctr[:, 0] - 18 * M, ctr[:, 1] + 30 * M) < 25 * M]]])
+    P = m['v'].astype(float)[m['t'].astype(int)]
     sol, flo = np.zeros((NY, NX, NZ), bool), np.zeros((NY, NX, NZ), bool)
     for p in P:
         e1, e2 = p[1] - p[0], p[2] - p[0]
@@ -53,27 +46,20 @@ def voxels(S, models):
     return sol, flo
 
 
-def allowed(S, gate, u, lx, ly, z):
-    """Recorte a mano: puente entre barandillas, sin ladera exterior ni monticulos pegados al muro."""
-    if ly < -10.4 and (lx < -3.2 or lx > 16.2 and ly > -16.5) or lx > 15.9 and ly > -17 and z < 0:
-        return False
-    r = np.array([lx, ly]) - gate
-    w, s = r @ u, abs(r @ np.array([-u[1], u[0]]))
-    if w > S.acera - .1 or w > 0 and s > 8.4:                              # acera de la parada
-        return False
-    d = np.array([lx, ly]) - CS.P0
-    al, b = d @ CS.U, abs(d[0] * CS.U[1] - d[1] * CS.U[0])
-    if al > .6 and w <= .15 and b > 1.45:
+def allowed(lx, ly, z):
+    """Recorte a mano: nada mas alla del porton, y entre el patio y el adarve solo la escalera."""
+    a, b = np.array(ARCO)
+    d = (b - a) / np.hypot(*(b - a))
+    r = np.array([lx, ly]) - a
+    if -1 < r @ d < np.hypot(*(b - a)) + 1 and r @ [-d[1], d[0]] < .3:
         return False
     e = ESCALERA
     return not (40 < z < 236 and not (e[0] < lx < e[1] and e[2] < ly < e[3]))
 
 
-def reach(S, sol, flo):
+def reach(sol, flo):
     cs = np.cumsum(np.pad(sol, ((0, 0), (0, 0), (1, 45))), 2)
-    gate, u = S.rot.T @ (S.gate - S.c), S.rot.T @ S.u
-    st = (gate + u * 2) * M
-    s = (int((st[1] - Y0) / C), int((st[0] - X0) / C))
+    s = (int((PATIO[1] - Y0) / C), int((PATIO[0] - X0) / C))
     k = int(np.nonzero(flo[s])[0].max())
     seen, dq = {(*s, k)}, deque([(*s, k)])
     while dq:
@@ -87,7 +73,7 @@ def reach(S, sol, flo):
                 z = int(q) + lo
                 if cs[a, b, min(z + 36, NZ + 40)] - cs[a, b, z + 11]:      # 22..72 u libres por encima
                     continue
-                if (a, b, z) not in seen and allowed(S, gate, u, ((b + .5) * C + X0) / M, ((a + .5) * C + Y0) / M, z * DZ + Z0):
+                if (a, b, z) not in seen and allowed(((b + .5) * C + X0) / M, ((a + .5) * C + Y0) / M, z * DZ + Z0):
                     seen.add((a, b, z))
                     dq.append((a, b, z))
                 break
@@ -126,9 +112,9 @@ def rects(cells):
     return out
 
 
-def build(S, models):
+def build():
     """Lista de (tipo, x0, y0, x1, y1, z0, z1) en unidades y ejes del castillo."""
-    lev = reach(S, *voxels(S, models))
+    lev = reach(*voxels())
     # quita celdas sueltas de un solo hueco: rellena agujeros rodeados de suelo a la misma altura
     for _ in range(2):
         add = {}
@@ -187,13 +173,9 @@ def check(boxes, start):
 
 
 if __name__ == '__main__':
-    cfg = json.load(open(os.path.join(HERE, 'vista_config.json'), encoding='utf-8'))
-    S = CS.Sitio(cfg)
-    bx, lev = build(S, os.path.join(HERE, '..', '..', 'model_export', 'zm_montecalo', '05_entorno'))
-    g, u = S.rot.T @ (S.gate - S.c), S.rot.T @ S.u
-    st = (g + u * 2) * M
-    c = (int((st[1] - Y0) / C), int((st[0] - X0) / C))
-    seen, falls = check(bx, (*c, lev[c][-1]))
+    bx, lev = build()
+    c = (int((PATIO[1] - Y0) / C), int((PATIO[0] - X0) / C))
+    seen, falls = check(bx, (*c, lev[c][0]))
     z = np.array([q[2] for q in seen])
     print('cajas', {k: sum(b[0] == k for b in bx) for k in ('suelo', 'muro')}, 'celdas', sum(map(len, lev.values())), 'alcanzadas', len(seen),
           'caidas', falls, 'patio', int((abs(z) < 12).sum()), 'adarve', int((z > 240).sum()))

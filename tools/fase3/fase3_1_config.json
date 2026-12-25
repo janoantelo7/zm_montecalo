@@ -27,6 +27,6 @@
     "sink": 136,
     "model": "p7_barricade_concrete_modular_01",
     "step": 96,
-    "note": "DESACTIVADO (2026-12-22): el Pack-a-Punch ahora esta en la Cabina de Direccion de Carrera encima del Bar, accesible via teletransporte de doble enlace estilo Kino der Toten (tools/pap_cabin/gen_pap_cabin.py)."
+    "note": "DESACTIVADO: el Pack-a-Punch esta en el patio del castillo (tools/entorno/place_castillo.py) y se llega con el teletransportador."
   }
 }

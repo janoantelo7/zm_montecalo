@@ -446,7 +446,7 @@ walls = {
 for name, (line, z, h, mh, mw, pt, th) in walls.items():
     t = Part(name, .10)
     line = smooth(line, 1) if name in ('muralla_sureste', 'muralla_noreste') else line
-    if name == 'muralla_suroeste':                                        # paso de verdad en la puerta exterior (autobus)
+    if name == 'muralla_suroeste':                                        # paso de verdad en la puerta exterior
         q0, q1 = (Vector(line[1]).lerp(Vector(line[2]), k) for k in (.6 - .15, .6 + .15))
         if K.SIMPLE:
             for pts, lo, hi in ((line[:2] + [tuple(q0)], BASE, z), ([tuple(q0), tuple(q1)], 1.75, z), ([tuple(q1), line[2]], BASE, z),
@@ -649,6 +649,31 @@ else:
     t.prism([tuple(p) for p in (g0 - gn * .45, g1 - gn * .45, g1 + gn * .45, g0 + gn * .45)], -.2, 4.25, 'sillar', modo='sillar')
     paso(t, g0 + gd * c_, gd, .9, -.2, 2 * r_, sp + .2, r_)
 t.box((g0 + g1) / 2, gd, gl, 1.15, 4.25, 4.4, 'sillar')
+# porton cerrado: solo se juega en el patio (el limite de colision esta en castillo_colision.py)
+
+
+def porton(x0, x1, s0, s1, mat, n=1):
+    """Trozo del porton entre dos abscisas del arco: sube hasta la curva. s = distancia al eje del muro, + hacia el patio."""
+    alto = lambda x: sp + math.sqrt(max(0, r_ * r_ - x * x))
+    xs = np.linspace(x0, x1, n + 1)
+    prof = [(x0, 0), (x1, 0)] + [(x, alto(x)) for x in xs[::-1]]
+    m_ = len(prof)
+    t.solid([(*(g0 + gd * (c_ + a) + gn * s_), z) for s_ in (s0, s1) for a, z in prof], [tuple(range(m_)), tuple(range(m_, 2 * m_))[::-1]]
+            + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)], mat)
+
+
+porton(-r_, r_, .09, .12, 'hierro', 12)                                    # alma: tapa las juntas
+if not K.SIMPLE:
+    for k in range(8):                                                     # tablones, cuatro por hoja
+        x_ = -r_ + 2 * r_ * k / 8
+        porton(x_ + .004, x_ + 2 * r_ / 8 - (.014 if k == 3 else .004), .12, .165 + .006 * (k % 2), 'madera', 2)
+        porton(x_ + .004, x_ + 2 * r_ / 8 - .004, .045, .09, 'madera', 2)
+    for z in (.3, 1.05, 1.72):                                             # herrajes
+        for k in (-1, 1):
+            t.box(g0 + gd * (c_ + k * r_ * .5) + gn * .18, gd, r_ * .92, .03, z, z + .09, 'hierro')
+    t.box(g0 + gd * c_ + gn * .2, gd, 1.05, .06, 1.24, 1.36, 'madera')     # tranca
+    for k in (-1, 1):
+        t.box(g0 + gd * (c_ + k * .36) + gn * .21, gd, .06, .1, 1.2, 1.4, 'hierro')
 t.done()
 
 t = Part('patio')

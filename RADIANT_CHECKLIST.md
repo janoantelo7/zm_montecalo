@@ -1,6 +1,6 @@
 # Radiant Checklist — `zm_montecalo`
 
-> **Para probar todo lo del 25-dic de una vez (neumáticos, ventanas, carretera, castillo, nacional y autobús):** seguir [`docs/PRUEBA_25_DIC.md`](docs/PRUEBA_25_DIC.md). Tiene los pasos seguidos y qué mirar.
+> **Para probar todo lo del 25-dic de una vez (neumáticos, ventanas, carretera, castillo y nacional):** seguir [`docs/PRUEBA_25_DIC.md`](docs/PRUEBA_25_DIC.md). Tiene los pasos seguidos y qué mirar.
 
 Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_montecalo` funcionen sin errores.
 
@@ -18,8 +18,8 @@ Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectad
 | **Curva Sur / Curvas Técnicas** | `info_volume` | `curva_sur_zone` | `player_volume` | Ruta oeste del circuito (muros de neumáticos / Juggernog). |
 | **Recta de Meta / Boxes** | `info_volume` | `recta_meta_zone` | `player_volume` | Ruta este paralela a la carretera (Speed Cola). |
 | **Paddock Central** | `info_volume` | `paddock_central_zone` | `player_volume` | Centro del circuito (Electricidad, Caja Misteriosa, Pack-a-Punch). |
-| **Carretera / Helicóptero (Zona 5)** | `info_volume` | `carretera_heli_zone` | `player_volume` | Fuera de la valla, junto al helicóptero estrellado. Contiene `heli_exfil_trigger`. |
-| **Castillo y nacional (25-dic)** | `info_volume` | `castillo_zone` | `player_volume` | `target castillo_zone_spawners`. Con alguien allí `start_zone` sigue activa, pero no al revés. La escribe `place_autobus.py` y sus salidas, `place_castillo_zombis.py`. |
+| **Carretera / Helicóptero (Zona 5)** | `info_volume` | `carretera_heli_zone` | `player_volume` | Fuera de la valla, junto al helicóptero estrellado. |
+| **Castillo (25-dic)** | `info_volume` | `castillo_zone` | `player_volume` | Patio, escalera y muralla. Sin `target`: no salen zombis. Con alguien allí `start_zone` sigue activa. La escribe `place_castillo.py`. |
 
 ### Puertas / Escombros Comprables (Debris / Doors)
 
@@ -62,15 +62,14 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 | Elemento | Tipo de Entidad | `targetname` | Propiedades opcionales | Comportamiento |
 | :--- | :--- | :--- | :--- | :--- |
-| **Interruptor de Electricidad** | Prefab estándar `power_switch` | *(del prefab)* | Activa el flag global `power_on` | Requerido para focos, trampa, compuerta PaP y extracción. |
+| **Interruptor de Electricidad** | Prefab estándar `power_switch` | *(del prefab)* | Activa el flag global `power_on` | Requerido para focos, trampa y transportador. |
 | **Focos de Torres de Vigilancia** | `script_model` | `watchtower_spotlight` | — | Al activarse `power_on` barren en bucle **90° de arco centrados** en la orientación que tienen en Radiant (de −45° a +45° en Yaw). Orienta el foco hacia el centro de lo que tiene que iluminar. Es solo el modelo: no lleva luz real (una luz de Radiant no gira con él). **Ahora no hay ninguno en el mapa** (retirado el 23-dic, PR 52); el script funciona igual sin él. |
-| **Compuerta del Pack-a-Punch** *(desactivada 22-dic)* | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | Sustituida por la Cabina PaP con teletransporte (`gen_pap_cabin.py`). `fase3_1_config.json` deja `"enabled": false`. |
-| **Teletransporte Cabina PaP (principal)** | `trigger_use` | `mc_tp_main_trigger` | — | En `mc_bldg_box_west` (Paddock). Tras `power_on`, inicia el enlace hacia el Bar (sin límite de tiempo); una vez enlazado teletransporta al grupo cercano (`<= 125 u.`) a `mc_tp_cabin_dest`. |
-| **Teletransporte Cabina PaP (enlace Bar)** | `trigger_use` | `mc_tp_link_trigger` | — | En esquina NO del Bar (`1934.8, -841.0`). Completa el enlace (sin temporizador). |
-| **Salida rápida Cabina PaP** | `trigger_use` | `mc_tp_exit_trigger` | — | Dentro de la Cabina encima del Bar. Devuelve al equipo a `mc_tp_bar_dest` antes de que la aguja del reloj complete la vuelta de 35 s. |
+| **Compuerta del Pack-a-Punch** *(desactivada 22-dic)* | `script_brushmodel` o `script_model` | `pap_gate` | `script_vector`: desplazamiento en unidades (por defecto `0 0 128`) | El Pack-a-Punch está en el patio del castillo (`place_castillo.py`). `fase3_1_config.json` deja `"enabled": false`. |
+| **Transportador al castillo (principal)** | `trigger_use` | `mc_tp_main_trigger` | — | En `mc_bldg_box_west` (Paddock). Tras `power_on`, inicia el enlace hacia el Bar (sin límite de tiempo); una vez enlazado teletransporta al grupo cercano (`<= 125 u.`) a `mc_tp_castle_dest`. |
+| **Transportador al castillo (enlace Bar)** | `trigger_use` | `mc_tp_link_trigger` | — | En esquina NO del Bar (`1934.8, -841.0`). Completa el enlace (sin temporizador). |
+| **Vuelta desde el castillo** | `trigger_use` | `mc_tp_exit_trigger` | — | Panel junto al pad del patio. Devuelve al equipo a `mc_tp_bar_dest` antes de que la aguja del reloj complete los 35 s. |
 | **Aguja del reloj físico PaP** | `script_model` | `mc_tp_clock_hand` | `model: mc_prop_pap_clock_hand` | Montada sobre `mc_prop_pap_clock_face` encima del PaP; gira `360°` en sentido horario durante 35 s con tictac en los últimos 10 s. |
-| **Destinos / FX teletransporte** | `script_struct` | `mc_tp_cabin_dest` (×4), `mc_tp_bar_dest` (×4), `mc_tp_main_fx`, `mc_tp_link_fx`, `mc_tp_cabin_fx` | — | Puntos de llegada/regreso sin solape y anclajes para los FX `dlc0/factory/fx_teleporter_*` y luces verde/roja. |
-| **Zona Cabina PaP** | `info_volume` | `pap_cabin_zone` | `script_noteworthy "player_volume"` (sin `target`) | Volumen de la Cabina encima del Bar (0 spawners propios, adyacente `always_on` a `start_zone`). |
+| **Destinos / FX teletransporte** | `script_struct` | `mc_tp_castle_dest` (×4), `mc_tp_bar_dest` (×4), `mc_tp_main_fx`, `mc_tp_link_fx`, `mc_tp_castle_fx` | — | Puntos de llegada/regreso sin solape y anclajes para los FX `dlc0/factory/fx_teleporter_*` y luces verde/roja. |
 | **Compuertas del Puente Peatonal** | `script_brushmodel` + `script_model` (`mc_env_bridge_gate`) | `bridge_power_gate` | `script_vector`: `0 0 -84` | Bloquean ambos extremos del puente (`u = -495` oeste y `u = +488` este) hasta activar `power_on`. Al encender la electricidad activan `enter_paddock_from_bridge`, bajan, eliminan los `trigger_use` `bridge_power_hint` y llaman a `ConnectPaths()`. |
 | **Aviso de Puente Bloqueado** | `trigger_use` | `bridge_power_hint` | — | Muestra *"Activa la electricidad para abrir el puente"* antes de `power_on` y se elimina al abrirse. |
 
@@ -126,31 +125,20 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 5. Final / Extracción en Helicóptero (`_zm_montecalo_ending.gsc`)
+## 5. Helicóptero estrellado (decorado)
 
-| Elemento | Tipo de Entidad | `targetname` | Detalles |
-| :--- | :--- | :--- | :--- |
-| **Trigger de Extracción** (radio) | `trigger_use` | `heli_exfil_trigger` | Junto a la puerta del helicóptero estrellado. Requiere `power_on`. Coste `25000`. Inicia aguante de 90 s + embarque de 15 s (ver flujo abajo). |
-| **Área de extracción / aterrizaje** | `trigger_multiple` | `heli_exfil_zone` | Quién cuenta como "a bordo". Si no existe, radio de 700 u. alrededor de `heli_exfil_trigger`. |
-| **Punto de aterrizaje** *(Fase 3.3)* | `script_struct` | `heli_exfil_land` | Donde apoyan los patines del helicóptero de rescate. Sin él, el helicóptero de rescate no aparece (la extracción funciona igual). |
-| **Helicóptero de rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el centro de los patines) | `heli_exfil_rescue` | Construido aparcado en el cielo (fuera del NavMesh). El script lo esconde, lo vuelve no sólido y lo baja a `heli_exfil_land` en los últimos 10 s del aguante. |
-| **Rotor del rescate** *(Fase 3.3, opcional)* | `script_brushmodel` (con brush `origin` en el eje del mástil) | `heli_exfil_rescue_rotor` | Se mueve con el cuerpo y gira 360° cada 0,5 s. |
+El final comprable en helicóptero se quitó el 25-dic (Álvaro). Queda el helicóptero estrellado: brushes, luz `heli_wreck_fire_light` y 4 `montecalo_fx_marker`, en la capa `000_Global/11_Helicoptero_Estrellado`. Lo coloca `tools/fase3/gen_fase3_3.py` con `fase3_3_config.json`. Las Mod Tools no traen ningún modelo de helicóptero: cuando haya uno propio, poner su nombre en `wreck.model`.
 
-**Todo lo de esta sección lo coloca `tools/fase3/gen_fase3_3.py`** (capa `000_Global/11_Fase3_Extraccion`), junto con el helicóptero estrellado de brushes, una luz de fuego y marcadores `montecalo_fx_marker` para los FX. Pasos y pruebas en `docs/FASE3_3_GUIA.md`. **No hay ningún xmodel de helicóptero en las Mod Tools** (comprobado en `gdt.db`): los dos son graybox de brushes hasta que haya modelos de Blender.
-
-### 5b. Zona 5 viva: FX automáticos, fuego y aviso (`_zm_montecalo_carretera.gsc`, 16-dic)
+### 5b. Zona 5 viva: FX automáticos y fuego (`_zm_montecalo_carretera.gsc`, 16-dic)
 
 **No hay que colocar nada nuevo en Radiant.** El script reutiliza los `montecalo_fx_marker` que ya puso `gen_fase3_3.py`:
 
 | Marcador (`script_noteworthy`) | Qué hace el script |
 | :--- | :--- |
 | `fx (siempre): <fx>` (4 en el estrellado) | Enciende el FX al cargar el mapa y no lo apaga (fuego + columna de humo negro). |
-| `exploder fx_montecalo_exfil_flares: <fx>` (4 esquinas) | Bengalas rojas durante el aguante y el embarque; se apagan si la extracción falla. |
-| `exploder fx_montecalo_exfil_landing: <fx>` (centro) | Polvo del rotor mientras el helicóptero de rescate está posado. |
 | Cualquier `fx (siempre): fire/...` a ras de suelo | Quema: 10 de daño cada 0,5 s a quien se meta a menos de 48 u. (no afecta a caídos). Hoy solo el fuego junto a la cola, en (2205, -513). |
 
-- **No crees exploders ni entidades FX a mano** para la Zona 5 (paso 4 de `docs/FASE3_3_GUIA.md` ya no hace falta). Si ya los creaste, bórralos o las bengalas saldrán dobles.
-- Al abrir la **puerta 6** (`enter_carretera_heli`) o la **puerta 8** (`enter_carretera_bar`) sale un mensaje único que apunta a la radio del helicóptero (`heli_exfil_trigger`): con luz dice que ya se puede pedir la extracción; sin luz, que hay que encenderla.
+- **No crees exploders ni entidades FX a mano** para la Zona 5.
 - Si cambias el nombre de un FX en un marcador, añádelo también al `#precache` de `_zm_montecalo_carretera.gsc` y a `zone_source/zm_montecalo.zone`, o no se verá.
 - Para probar: solo hace falta **linkear** (`tools/build_and_deploy.ps1 -Link`), no recompilar el `.map` ni iluminar.
 
@@ -191,29 +179,24 @@ Cinco pasos en orden tras `power_on`; cada uno activa su flag `eegg_step_<N>_don
 - `/set montecalo_dev_points 50000`: da puntos a todos los jugadores.
 - `/set montecalo_dev_power 1`: activa `power_on` para los módulos de Montecalo (las perks siguen necesitando el interruptor real).
 - `/set montecalo_dev_crystals 1`: activa `crystals_destroyed` (da por rotas las Copas Pistón).
-- `/set montecalo_dev_exfil_fast 1`: el aguante de la extracción dura 20 s en vez de 90 (lo lee `_zm_montecalo_ending.gsc` al pagar).
 
 ---
 
-**Flujo de la extracción (Zona 5, ver sección 5):** aguante 90 s (contador en pantalla, los zombis siguen spawneando; en los últimos 10 s baja el helicóptero de rescate si existe) → helicóptero aterriza 15 s (se puede revivir a caídos) → éxito si hay ≥1 jugador vivo (no caído) dentro del área; los caídos o ausentes se quedan atrás. Si nadie es extraíble, falla y el trigger se reabre a los 20 s (sin reembolso). Si sale bien, el helicóptero despega (6 s) antes del fin de partida; si falla, se va vacío y se esconde. Flags nuevos: `exfil_started`, `exfil_success`. Notifies: `montecalo_exfil_holdout_done`, `montecalo_exfil_rotor_stop`. El área (`heli_exfil_zone`) está en la tabla de la sección 5.
-
 ## 8. FX de Cliente y Atmósfera (`_zm_montecalo_fx.gsc` / `.csc`)
 
-Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pasa nada). **Excepción, Zona 5:** las bengalas y el polvo de la extracción ya los enciende el servidor desde los marcadores (`_zm_montecalo_carretera.gsc`, §5b), así que esos dos exploders **no hay que crearlos**.
+Los FX de cliente se disparan con **exploders de Radiant** (si no existen, no pasa nada). El fuego y el humo de la Zona 5 los enciende el servidor (§5b).
 
 | Exploder (`script_exploder` / nombre) | Cuándo se dispara | Notas |
 | :--- | :--- | :--- |
 | `fx_montecalo_blood_moon` | Servidor, durante rondas de perros | Niebla/humo rojo-verde (ya existente). |
 | ~~`fx_montecalo_lightning`~~ | — | **Ya no se usa (24-dic):** el relámpago cambia el cielo por script (`zm_factory_lightning_ukko`) y suena `mc_amb_thunder`. |
 | ~~`fx_montecalo_crystal_break_<id>`~~, ~~`fx_montecalo_trap_active`~~ | — | **Ya no se usan (24-dic):** esos FX los lanza el script en la posición de la copa o de la trampa. |
-| `fx_montecalo_exfil_flares` *(no crear, ver §5b)* | Durante el aguante y el embarque de la extracción | Bengalas en las 4 esquinas de la zona de aterrizaje (`light/fx_light_flashing_red_factory_zmb`). Se detiene si falla. |
-| `fx_montecalo_exfil_landing` *(no crear, ver §5b)* | Cuando el helicóptero de rescate se posa (estado 3) | Polvo del rotor en el centro del aterrizaje (`dirt/fx_dust_swirl_debris_500`). Se detiene al despegar o fallar. |
 
 **Cielo e iluminación base (Fase 1, ya en el `.map`):** `skyboxmodel` = `skybox_zm_factory`, `ssi` = `zm_factory` en `worldspawn` y `volume_sun`. Un único `reflection_probe` en caja (`box 1`) que cubre todo el circuito: un probe sin caja o con una caja que no encaja da `Invalid Setup` y cancela el Light. Después de cambiar el cielo, hay que volver a iluminar antes de linkear.
 
 **Sin niebla de mundo (24-dic):** `volume_worldfog`, `volume_litfog` y los 2 `volume_exposure` de `place_giant_f5.py` se quitaron porque en partida la pista quedaba tapada por un gris uniforme. La Luna de Sangre se queda sin su banco de niebla. No volver a ponerlos sin probarlos antes en el juego. Salen del `.led`: tras quitarlos hay que repetir la pasada de luz (`-ledSilent`) o siguen viéndose.
 
-**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_exfil_state` (2 bits: 0 reposo, 1 aguante, 2 éxito, 3 helicóptero posado), `montecalo_power` (1 bit: electricidad dada). Mantener idénticos en `.gsc` y `.csc`.
+**Clientfields** (todos `world`, `VERSION_SHIP`): `montecalo_blood_moon` (1 bit), `montecalo_crystal_hit` (6 bits), `montecalo_trap_active` (1 bit), `montecalo_power` (1 bit: electricidad dada). Mantener idénticos en `.gsc` y `.csc`.
 
 ## 9. Mini-jefe "El Piloto" (zombi en kart, `_zm_montecalo_kart_boss.gsc`)
 
@@ -254,7 +237,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone`, `carretera_heli_zone` | Igual que la inicial, `chest_curva`, `chest_recta` y `chest_carretera` | ✅ (`chest_carretera` desde el 24-dic) |
 | **Armas de pared nuevas** (24-dic) | Bar, Recta, Paddock, Carretera | `spawnable_weapon_frag_grenade`, `_smg_fastfire`, `_ar_longburst`, `_ar_marksman` | ✅ `place_giant_f5.py`, pendiente de prueba |
 | **Reaparición por zona** (24-dic) | Las 5 zonas | `player_respawn_point` con `script_noteworthy` = zona, y 4 structs `<zona>_respawns` | ✅ `place_giant_f5.py`. El de `start_zone` tenía `start_room`, que no es ninguna zona. |
-| **Pack-a-Punch** | `pap_cabin_zone` | Prefab de PaP | ✅ Encima del Bar (`2082.71, -983.36, 374`, `yaw 348.16`) dentro de la Cabina de Dirección de Carrera (`tools/pap_cabin/gen_pap_cabin.py`), accesible por teletransporte de doble enlace tras `power_on`. |
+| **Pack-a-Punch** | `castillo_zone` | Prefab de PaP | ✅ Patio del castillo (`-15462.6, -10227.31, 531.5`, `yaw 92.19`). Se llega con el transportador tras `power_on`. Lo mueve `tools/entorno/place_castillo.py`. |
 | **Barricadas reparables** (x11) | `start_zone` (3), `curva_sur_zone` (4), `recta_meta_zone` (4) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string` único por ventana) | ✅ 25-dic: 8 nuevas y nombre propio para cada una (pruebas en §14e). Las 3 de la valla sur son de la Fase 2.5. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
 
 ---
@@ -280,13 +263,12 @@ Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no
 | Monte con bosque detrás de la carretera de la Zona 5 | Desde el puente y la Recta, hacia el norte del mapa |
 | Carretera nacional, valle y colinas | Desde el puente y la terraza del Bar, hacia el sur del mapa |
 | Sin rendijas donde acaba el suelo jugable | Zona 5 y vallas sur y oeste |
-| El helicóptero de rescate no atraviesa árboles | Extracción completa |
 | FPS y tiempo de compilación | Comparar con `main` desde el puente |
 | La luz del circuito no cambia | Curva sur y paddock |
 
 ### Castillo de Vimianzo y nacional hasta su puente (25-dic, sin probar)
 
-Tampoco hay que colocar nada a mano: todo está en el `.map`, capa `14_Fondo_Real`. La colisión del castillo y el autobús están en `16_Autobus` (§14f). **El castillo remodelado son 4 modelos en el mismo punto y giro** (`mc_env_castillo`, `_torres`, `_patio`, `_foso`): los coloca `gen_vista.py`, tras `gen_decorado.py`.
+Tampoco hay que colocar nada a mano: todo está en el `.map`, capa `14_Fondo_Real`. La colisión del patio está en `16_Castillo` (§14f). **El castillo remodelado son 4 modelos en el mismo punto y giro** (`mc_env_castillo`, `_torres`, `_patio`, `_foso`): los coloca `gen_vista.py`, tras `gen_decorado.py`.
 
 1. `build_and_deploy.ps1 -SyncMap ToBO3` (copia el `.map` y los modelos del repo a la raíz de BO3).
 2. `build_and_deploy.ps1 -UpdateGdt -CompileMap`. Si faltan las texturas `mc_img_castillo_*` y `mc_img_nacional_*`, las genera solo (necesita Blender, segundos).
@@ -387,13 +369,12 @@ Solo suena una radio a la vez; se pueden volver a escuchar. Cada cinta nueva mue
 
 ## 14. HUD del Circuito (`_zm_montecalo_hud.gsc`)
 
-No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_volume` de zonas, los contadores de las Copas Pistón (`_zm_montecalo_crystals.gsc`), la Luna de Sangre (`_zm_montecalo_rounds.gsc`), los Desafíos (`_zm_montecalo_trials.gsc`), el Nitro (`_zm_montecalo_overdrive.gsc`) y la Extracción (`_zm_montecalo_ending.gsc`).
+No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_volume` de zonas, los contadores de las Copas Pistón (`_zm_montecalo_crystals.gsc`), la Luna de Sangre (`_zm_montecalo_rounds.gsc`), los Desafíos (`_zm_montecalo_trials.gsc`), y el Nitro (`_zm_montecalo_overdrive.gsc`).
 
 - **Zona actual (por jugador):** esquina superior izquierda (`y=12`, con indicador `[NITRO]` activo) + banner centrado arriba (`y=22`) con fundido suave al entrar en una zona nueva (`Curva Sur`, `Curvas Técnicas`, `Recta de Meta`, `Paddock Central`, `Carretera`).
 - **Electricidad / PaP:** esquina superior izquierda (`y=30`).
 - **Aviso de Luna de Sangre:** indicador pulsante en rojo (`y=46`) durante las rondas de perros.
 - **Estado de Desafíos / Trials:** esquina superior izquierda (`y=62`: activo, recompensa lista en el terminal, recargando o total completados) + marcador centrado (`y=102`, progreso `X/N`) y cuenta atrás nativa `SetTimer` debajo (`y=118`) mientras dura un reto.
-- **Cuenta atrás de Extracción:** banner y temporizador nativo `MM:SS` (`SetTimer`) centrados arriba (`y=64`/`y=80`), dorado en fase de aguante y verde en fase de embarque (sin solaparse con los subtítulos de radio en `y=130`).
 
 ---
 
@@ -435,9 +416,9 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | :--- | :--- | :--- |
 | **Farolas con la electricidad** (5 de las 11 que ya había: `oeste_nw`, `norte_02`, `sur_sw`, `carretera_nw`, `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
 | **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
-| **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, Luna de Sangre y extracción (`_zm_montecalo_pa.gsc`). |
+| **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, y Luna de Sangre (`_zm_montecalo_pa.gsc`). |
 | **Sonido ambiente** (12) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas y crujidos de metal. |
-| **Reverberación** (Bar, Cabina PaP y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_cabin`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
+| **Reverberación** (Bar y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
 | **Zombis rezagados** | Solo script (`_zm_montecalo_cleanup.gsc`) | Los que quedan muy lejos o en zonas sin jugadores reaparecen cerca. |
 
 **Para probarlo**, con la prueba del kart terminada y esta rama puesta en la carpeta del mapa:
@@ -507,25 +488,21 @@ Dentro del circuito ya no hay salidas del suelo: 11 ventanas de tablones (3 en l
 
 ---
 
-## 14f. Autobús al castillo (25-dic, **sin probar en partida**)
+## 14f. Patio del castillo con el Pack-a-Punch (25-dic, **sin probar en partida**)
 
-No hay que colocar nada a mano: `tools/entorno/place_autobus.py` lo deja en el `.map`, capa `000_Global/16_Autobus`. Hay que **compilar, iluminar y enlazar** (pasos en `docs/PRUEBA_25_DIC.md`). Reglas y ajustes en `docs/AUTOBUS_CASTILLO.md`.
+No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el `.map`, capa `000_Global/16_Castillo`. Hay que **compilar, iluminar y enlazar** (pasos en `docs/PRUEBA_25_DIC.md`). Reglas y ajustes en `docs/CASTILLO_PAP.md`.
 
 | Entidad | Datos |
 | :--- | :--- |
-| Portón de la valla sur | `trigger_use` `zombie_door`, `target porton_bus`, `zombie_cost 1500`, `script_flag enter_parada_bus` |
-| Hojas del portón | 2 `script_model` `mc_env_porton_hoja` con `script_angles` + `script_brushmodel` `clip` |
-| Zona | `castillo_zone`, con `target castillo_zone_spawners` |
-| Zombis del castillo | 12 `script_struct` `castillo_zone_spawners` con `riser_location` y `script_string find_flesh` |
-| Perros del castillo | 8 `script_struct` `castillo_zone_spawners` con `dog_location` |
-| Semillas de NavMesh | 3 `actor_spawner_zm_factory_zombie` con `script_noteworthy castillo_navmesh_seed` (no usar `zombie_spawner`) y 3 `node_pathnode`. **No borrarlas** |
-| Thundergun | `misc_model` `mc_prop_wallbuy_thundergun` + `script_struct` `castillo_thundergun` en la pared de la torre. El arma y la compra las crea `_zm_montecalo_castillo.gsc` |
-| Autobús, asientos y puntos de subida | Los crea `_zm_montecalo_bus.gsc`. En Radiant no se ven |
-| Luz | `mc_light_parada_bus`, floja y cálida, en la farola vieja |
+| Colisión | Brushes `clip` del patio, la escalera, la muralla y la puerta cerrada |
+| Pack-a-Punch | El prefab de siempre, contra el muro este |
+| Reloj | `mc_prop_pap_clock_face` y aguja `script_model` `mc_tp_clock_hand` |
+| Llegada | 4 `script_struct` `mc_tp_castle_dest` y 1 `mc_tp_castle_fx` sobre el pad |
+| Panel de vuelta | `trigger_use` `mc_tp_exit_trigger` |
+| Thundergun | `misc_model` `mc_prop_wallbuy_thundergun` + `script_struct` `castillo_thundergun`. El arma y la compra las crea `_zm_montecalo_castillo.gsc` |
+| Luz | `mc_light_castillo_pap`, un foco de pared con sombra sobre el Pack-a-Punch |
 
-Las cuatro últimas filas de zombis y Thundergun las pone `tools/entorno/place_castillo_zombis.py`, que se puede relanzar sobre cualquier `.map`. **Después de compilar, pasar `tools/entorno/check_navmesh.py`**: sin NavMesh en el castillo no salen zombis allí (`docs/AUTOBUS_CASTILLO.md`).
-
-El recorrido (`_zm_montecalo_bus_path.gsc`) es un archivo **generado**: no se edita a mano.
+**Ventanas:** las 11 usan el prefab propio `_prefabs/zm_montecalo/barricade_reciever_wood_sin_temblor.map` (barrera `mc_basicwoodbarrier`, sin temblor de cámara al reparar). `-SyncMap ToBO3` lo copia a BO3. No volver a poner el prefab de fábrica.
 
 ---
 
@@ -533,9 +510,7 @@ El recorrido (`_zm_montecalo_bus_path.gsc`) es un archivo **generado**: no se ed
 
 - `always_on`: Activo desde el inicio (`start_zone`).
 - `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`, `enter_paddock_from_bridge`, `enter_carretera_bar`: Desbloquean la adyacencia entre zonas.
-- `enter_parada_bus`: portón de la parada del autobús abierto. No une zonas.
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
-- `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).
 - `eegg_step_1_done` … `eegg_step_5_done` / `eegg_complete`: progreso del Easter Egg (`_zm_montecalo_eegg.gsc`).
 - `trial_active` / `trial_cooldown` / `trial_reward_ready`: estado de los Desafíos del Circuito (`_zm_montecalo_trials.gsc`).

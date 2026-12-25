@@ -5,7 +5,7 @@ en la capa `000_Global/14_Ambientacion`, sin colision y sin tocar luces estatica
   1. Goteras con fisica (`water_drip_phys`, `water_drip_slow`) cayendo exactamente desde los
      huecos rotos del falso techo del Bar y del Bano (gen_bar_interior.py).
   2. Motas de polvo flotando en haces de luz (`dust_motes_lamp`) bajo los plafones LED del Bar,
-     Bano, Cabina PaP y focos de Boxes + polvo cayendo (`dust_fall_sm`) por los huecos rotos.
+     Bano y focos de Boxes + polvo cayendo (`dust_fall_sm`) por los huecos rotos.
   3. Chispas electricas (`elec_sparks_sm`, `elec_sparks_wind`) junto al cuadro de electricidad
      de boxes, consola de teletransporte, compuerta electrica del puente y 2 farolas apagadas.
   4. Atmosfera exterior viva: parpadeo calido de fuego (`barrel_fire_light`) en los 3 bidones
@@ -181,11 +181,6 @@ def build_phase3_entities(xs, ys, g, surf, amb_cfg, f2_cfg, start_idx):
     ):
         wx, wy = BAR.W2(ls, lt)
         add_fx('dust_motes_lamp', wx, wy, lz, cat='fx_bar', label=lbl)
-
-    # Motas de polvo en la Cabina PaP encima del Bar (plafones cab_led_pap y cab_led_desk)
-    for ls, lt, lbl in ((194.0, 186.0, 'motes_pap_cabin'), (88.0, 186.0, 'motes_pap_desk')):
-        wx, wy = BAR.W2(ls, lt)
-        add_fx('dust_motes_lamp', wx, wy, 456.0, cat='fx_bar', label=lbl)
 
     # Motas de polvo bajo focos de las carpas de Boxes + polvo cayendo del techo rasgado oeste
     for spot in f2_cfg.get('lighting', {}).get('paddock_spots', []):

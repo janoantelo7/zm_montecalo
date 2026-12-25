@@ -1,38 +1,22 @@
 """
-gen_fase3_3.py  (Fase 3.3 - Issue #17: SOLO la extraccion en helicoptero)
-=========================================================================
-Edita `<BO3_ROOT>/map_source/zm/zm_montecalo.map` de forma idempotente (se puede
-ejecutar las veces que haga falta: borra lo que genero la vez anterior y lo vuelve
-a crear). Todo sale de `tools/fase3/fase3_3_config.json`. El Easter Egg NO se toca.
+gen_fase3_3.py  (Zona 5: helicoptero estrellado, decorado)
+==========================================================
+Edita `<BO3_ROOT>/map_source/zm/zm_montecalo.map` de forma idempotente. Todo sale de
+`tools/fase3/fase3_3_config.json`. El final de pago (radio, aterrizaje y helicoptero de
+rescate) se quito el 25-dic-2026: aqui solo queda el helicoptero estrellado.
 
-Requisitos: haber ejecutado antes la Fase 2 (usa las zonas de tools/fase2/zonelib.py)
-y tener el .map CERRADO en Radiant. Es independiente de las Fases 3.1 y 3.2 (capas 09 y 10);
-se pueden aplicar en cualquier orden. La capa nueva se coloca antes de "No Comp".
+Que coloca (capa `000_Global/11_Helicoptero_Estrellado`, dentro de carretera_heli_zone):
+  a) Graybox de brushes en el worldspawn (cabina, morro, cola partida, palas tiradas) con
+     material quemado, y una luz naranja de fuego. Si en el config se pone `wreck.model`,
+     coloca ese xmodel (misc_model) en su lugar.
+  b) Marcadores `script_struct` `montecalo_fx_marker`: fuego y humo, los arranca
+     scripts/zm/_zm_montecalo_carretera.gsc.
 
-Que coloca (capa `000_Global/11_Fase3_Extraccion`, todo dentro de carretera_heli_zone):
-  a) Helicoptero estrellado: graybox de brushes en el worldspawn (cabina, morro,
-     cola partida, palas tiradas) con material quemado, y una luz naranja de fuego.
-     Si en el config se pone `wreck.model`, coloca ese xmodel (misc_model) en su lugar.
-  b) Radio de la extraccion: `trigger_use` con `targetname heli_exfil_trigger` junto a
-     la puerta del helicoptero estrellado + una caja de madera que la marca.
-  c) Zona de aterrizaje: `script_struct` `heli_exfil_land` (punto donde se posa el
-     helicoptero de rescate), `trigger_multiple` `heli_exfil_zone` (quien cuenta como
-     "a bordo") y 4 sacos terreros en las esquinas.
-  d) Helicoptero de rescate: `script_brushmodel` `heli_exfil_rescue` (cuerpo) y
-     `heli_exfil_rescue_rotor` (rotor), cada uno con su brush `origin`, construidos
-     APARCADOS en el cielo (encima y al norte del aterrizaje, fuera del NavMesh).
-     _zm_montecalo_ending.gsc los esconde al empezar y los baja al final del aguante.
-  e) Marcadores `script_struct` `montecalo_fx_marker` (script_noteworthy = efecto que
-     va ahi) para colocar a mano los FX y exploders en Radiant (ver docs/FASE3_3_GUIA.md).
-
-Uso (en la raiz del repo, dentro de la carpeta de BO3):
-  & "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe" tools\\fase3\\gen_fase3_3.py --dry-run
-  & "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe" tools\\fase3\\gen_fase3_3.py
-Opciones: --dry-run (no escribe), --map <ruta> (otro .map), --png <ruta> (dibujo).
+Requisitos: haber ejecutado antes la Fase 2 y tener el .map CERRADO en Radiant.
+Uso: <python con numpy> tools/fase3/gen_fase3_3.py [--dry-run] [--map <ruta>]
 """
 import os, sys, re, math, json, argparse
 
-import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -41,7 +25,7 @@ import zonelib as ZL                     # noqa: E402
 import gen_fase2 as G2                   # noqa: E402
 
 CFG3 = json.load(open(os.path.join(HERE, 'fase3_3_config.json'), encoding='utf-8-sig'))
-LAYER = '000_Global/11_Fase3_Extraccion'
+LAYER = '000_Global/11_Helicoptero_Estrellado'
 B_WORLD = '// === BEGIN_AUTO_MONTECALO_FASE3_3_WORLD ==='
 E_WORLD = '// === END_AUTO_MONTECALO_FASE3_3_WORLD ==='
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_FASE3_3_ENTS ==='
@@ -71,17 +55,6 @@ HELI_BODY = [
     (-345, -305, 0, 4, 95, 200, 'body', 'deriva'),
     (-335, -315, 10, 2, 140, 196, 'trim', 'rotor_cola'),
 ]
-HELI_SKIDS = [
-    (-90, 110, 52, 3, 0, 6, 'trim', 'patin_izq'),
-    (-90, 110, -52, 3, 0, 6, 'trim', 'patin_der'),
-    (-64, -56, 52, 3, 6, 30, 'trim', 'soporte'),
-    (56, 64, 52, 3, 6, 30, 'trim', 'soporte'),
-    (-64, -56, -52, 3, 6, 30, 'trim', 'soporte'),
-    (56, 64, -52, 3, 6, 30, 'trim', 'soporte'),
-]
-MAST_U = -15.0
-ROTOR_Z = (188, 192)
-ROTOR_HALF = 260
 ROTOR_W = 10
 
 
@@ -113,10 +86,6 @@ def part(cx, cy, cz, yaw, u0, u1, vc, hw, z0, z1, tex, comment, du=0.0, dv=0.0, 
     return brush(oriented_box(a, b, hw, cz + z0, cz + z1), tex, layer=LAYER, comment='fase3_3 ' + comment)
 
 
-def origin_brush(x, y, z, h=8):
-    return brush(aabb(x - h, y - h, x + h, y + h, z - h, z + h), 'origin', layer=LAYER, comment='fase3_3 origin')
-
-
 def seg_blocked(grid, a, b, w):
     n = 0
     for (j, i) in grid.seg_cells(a, b, w):
@@ -129,7 +98,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--map', default=ZL.MAP_PATH)
-    ap.add_argument('--png', default=os.path.join(HERE, 'fase3_3_preview.png'))
     a = ap.parse_args()
 
     with open(a.map, 'r', encoding='utf-8', newline='') as fh:
@@ -138,10 +106,6 @@ def main():
     text = raw.replace('\r\n', '\n')
     if 'BEGIN_AUTO_MONTECALO_FASE2_ENTS' not in text:
         sys.exit('[FASE3.3] El .map no tiene la Fase 2 (zonas). Ejecuta antes tools/fase2/gen_fase2.py.')
-    for tn in ('heli_exfil_trigger', 'heli_exfil_zone', 'heli_exfil_rescue'):
-        if ('"targetname" "%s"' % tn) in re.sub(re.escape(B_ENTS) + r'.*?' + re.escape(E_ENTS), '', text, flags=re.S):
-            sys.exit('[FASE3.3] Ya hay un "%s" puesto a mano en el .map. Borralo en Radiant antes de usar el generador.' % tn)
-
     # limpiar la generacion anterior
     text = re.sub(re.escape(B_WORLD) + r'.*?' + re.escape(E_WORLD) + r'\n', '', text, flags=re.S)
     text = re.sub(re.escape(B_ENTS) + r'.*?' + re.escape(E_ENTS) + r'\n?', '', text, flags=re.S)
@@ -164,43 +128,10 @@ def main():
     warn = []
     world = [B_WORLD]
     new = [B_ENTS]
-    marks = []
 
-    W, T, L, R = CFG3['wreck'], CFG3['terminal'], CFG3['landing'], CFG3['rescue']
+    W = CFG3['wreck']
 
-    # ---------------------------------------------------------------- c) aterrizaje (primero: es lo mas grande)
-    lh = L['half']
-    lx, ly = G2.nearest_cell(G2.free_spots(grid, zmask, lh * 1.05), *L['target'])
-    lz = G2.zgr(grid, lx, ly)
-    new += ent([('classname', 'script_struct'), ('targetname', 'heli_exfil_land'),
-                ('origin', '%s %s %s' % (fm(lx), fm(ly), fm(lz))), ('angles', '0 %s 0' % fm(R['yaw']))])
-    trig_zone = brush(aabb(lx - lh, ly - lh, lx + lh, ly + lh, lz - 16, lz + L['height']), 'trigger', layer=LAYER)
-    new += ent([('classname', 'trigger_multiple'), ('targetname', 'heli_exfil_zone'), ('spawnflags', '0')], [trig_zone])
-    for (cu, cv) in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
-        px, py = lx + cu * (lh - 24), ly + cv * (lh - 24)
-        new += ent([('classname', 'misc_model'), ('model', L['corner_model']),
-                    ('origin', '%s %s %s' % (fm(px), fm(py), fm(G2.zgr(grid, px, py)))),
-                    ('angles', '0 %s 0' % fm(yaw_of(px - lx, py - ly) + 90)),
-                    ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
-                    ('modelscale', '1'), ('static', '1')])
-        new += ent([('classname', 'script_struct'), ('targetname', 'montecalo_fx_marker'),
-                    ('script_noteworthy', 'exploder fx_montecalo_exfil_flares: light/fx_light_flashing_red_factory_zmb'),
-                    ('origin', '%s %s %s' % (fm(px), fm(py), fm(G2.zgr(grid, px, py) + 40)))])
-    new += ent([('classname', 'script_struct'), ('targetname', 'montecalo_fx_marker'),
-                ('script_noteworthy', 'exploder fx_montecalo_exfil_landing: dirt/fx_dust_swirl_debris_500'),
-                ('origin', '%s %s %s' % (fm(lx), fm(ly), fm(lz + 8)))])
-    marks.append(('box', lx, ly, lh, (80, 160, 255)))
-    rep.append('aterrizaje -> (%s, %s, z %s), area heli_exfil_zone de %s x %s u.' % (fm(lx), fm(ly), fm(lz), 2 * lh, 2 * lh))
-
-    # ---------------------------------------------------------------- a) helicoptero estrellado
-    ok = G2.free_spots(grid, zmask, W['clear'])
-    far = np.zeros_like(ok)
-    js, is_ = np.nonzero(ok)
-    px_ = ZL.X0 + (is_ + .5) * ZL.C
-    py_ = ZL.Y0 + (js + .5) * ZL.C
-    good = (px_ - lx) ** 2 + (py_ - ly) ** 2 >= L['min_dist_wreck'] ** 2
-    far[js[good], is_[good]] = True
-    wx, wy = G2.nearest_cell(far, *W['target'])
+    wx, wy = W['pos']
     wz = G2.zgr(grid, wx, wy) - 10      # medio enterrado
     wyaw = W['yaw']
     mats = {'body': W['material'], 'trim': W['trim']}
@@ -250,51 +181,6 @@ def main():
         if n:
             warn.append('el helicoptero estrellado pisa %d celdas ocupadas (valla o barrera). Cambia wreck.yaw o wreck.target.' % n)
             break
-    marks.append(('dot', wx, wy, 10, (255, 120, 30)))
-
-    # ---------------------------------------------------------------- b) radio / heli_exfil_trigger
-    side = 1 if T.get('side', 1) >= 0 else -1
-    tx, ty = to_world(wx, wy, wyaw, 0, side * (50 + T['gap']))
-    if seg_blocked(grid, (tx - 1, ty), (tx + 1, ty), 2 * T['half']):
-        side = -side
-        tx, ty = to_world(wx, wy, wyaw, 0, side * (50 + T['gap']))
-        rep.append('la radio va al otro lado del helicoptero (el lado pedido estaba bloqueado)')
-    tz = G2.zgr(grid, tx, ty)
-    th = T['half']
-    trig = brush(aabb(tx - th, ty - th, tx + th, ty + th, tz - 8, tz + T['height']), 'trigger', layer=LAYER)
-    new += ent([('classname', 'trigger_use'), ('targetname', 'heli_exfil_trigger'), ('cursorhint', 'HINT_NOICON'),
-                ('spawnflags', '0')], [trig])
-    cx, cy = to_world(wx, wy, wyaw, 0, side * (50 + T['gap'] + 8))
-    new += ent([('classname', 'misc_model'), ('model', T['crate_model']),
-                ('origin', '%s %s %s' % (fm(cx), fm(cy), fm(G2.zgr(grid, cx, cy)))), ('angles', '0 %s 0' % fm(wyaw)),
-                ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
-                ('modelscale', '1'), ('static', '1')])
-    marks.append(('dot', tx, ty, 5, (255, 255, 0)))
-    rep.append('radio heli_exfil_trigger -> (%s, %s, z %s), a %s u. del aterrizaje'
-               % (fm(tx), fm(ty), fm(tz), fm(math.hypot(tx - lx, ty - ly))))
-
-    # ---------------------------------------------------------------- d) helicoptero de rescate (aparcado)
-    ox, oy, oz = R['park_offset']
-    hx, hy, hz = lx + ox, ly + oy, lz + oz
-    ryaw = R['yaw']
-    rm = {'body': R['material'], 'trim': R['trim']}
-    body = [part(hx, hy, hz, ryaw, *p[:6], tex=rm[p[6]], comment='rescate ' + p[7]) for p in HELI_BODY + HELI_SKIDS]
-    body.append(origin_brush(hx, hy, hz))      # origen = centro de los patines, a ras de suelo
-    new += ent([('classname', 'script_brushmodel'), ('targetname', 'heli_exfil_rescue'), ('spawnflags', '0')], body)
-    mx, my = to_world(hx, hy, ryaw, MAST_U, 0)
-    rz0, rz1 = ROTOR_Z
-    rotor = []
-    for k in range(2):
-        ang = ryaw + 45 + 90 * k
-        a3 = to_world(mx, my, ang, -ROTOR_HALF, 0)
-        b3 = to_world(mx, my, ang, ROTOR_HALF, 0)
-        rotor.append(brush(oriented_box(a3, b3, ROTOR_W, hz + rz0, hz + rz1), R['trim'], layer=LAYER, comment='fase3_3 rescate pala %d' % (k + 1)))
-    rotor.append(origin_brush(mx, my, hz + (rz0 + rz1) / 2.0))
-    new += ent([('classname', 'script_brushmodel'), ('targetname', 'heli_exfil_rescue_rotor'), ('spawnflags', '0')], rotor)
-    rep.append('helicoptero de rescate aparcado en (%s, %s, z %s); bajara a heli_exfil_land' % (fm(hx), fm(hy), fm(hz)))
-    if hz + 200 > 1150:
-        warn.append('el helicoptero de rescate aparcado toca el techo de la caja de cielo (z 1200): baja rescue.park_offset[2].')
-
     new.append(E_ENTS)
     world.append(E_WORLD)
 
@@ -303,32 +189,6 @@ def main():
     while doc.lines and doc.lines[-1] == '':
         doc.lines.pop()
     doc.lines += new + ['']
-
-    # dibujo de comprobacion (rejilla recalculada con lo nuevo)
-    try:
-        grid = ZL.Grid(doc.text())
-        img = np.zeros((ZL.NY, ZL.NX, 3), np.uint8) + 30
-        for z, m in masks.items():
-            if m is None:
-                continue
-            img[m] = ZL.COL.get(z, (120, 120, 120))
-            img[m] = (img[m] * 0.45).astype(np.uint8)
-        img[zmask] = (110, 110, 40)
-        img[grid.blk] = (200, 200, 200)
-        for (kind, x, y, r, col) in marks:
-            j, i = ZL.cell(x, y)
-            rr = int(r / ZL.C) if kind == 'box' else int(r)
-            if kind == 'box':
-                img[max(0, j - rr):j + rr + 1, max(0, i - rr)] = col
-                img[max(0, j - rr):j + rr + 1, min(ZL.NX - 1, i + rr)] = col
-                img[max(0, j - rr), max(0, i - rr):i + rr + 1] = col
-                img[min(ZL.NY - 1, j + rr), max(0, i - rr):i + rr + 1] = col
-            else:
-                img[max(0, j - rr):j + rr + 1, max(0, i - rr):i + rr + 1] = col
-        ZL.png(a.png, img[::-1])
-        rep.append('dibujo: %s' % a.png)
-    except Exception as e:  # el dibujo es solo ayuda
-        rep.append('dibujo no generado (%s)' % e)
 
     for r in rep:
         print('[FASE3.3]', r)

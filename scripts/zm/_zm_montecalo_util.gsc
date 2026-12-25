@@ -87,7 +87,7 @@ function spawn_use_trigger( v_origin, n_radius, n_height, str_hint )
 	return e_trig;
 }
 
-// Texto de servidor centrado arriba (mismo estilo que el contador de la extraccion).
+// Texto de servidor centrado arriba.
 function create_server_hud( n_y, n_scale )
 {
 	hud_text = hud::createServerFontString( "objective", n_scale );

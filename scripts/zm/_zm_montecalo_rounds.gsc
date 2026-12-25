@@ -205,7 +205,7 @@ function private trigger_miniboss_hook()
 //   /set montecalo_dev_points <n>   -> da <n> puntos a todos los jugadores
 //   /set montecalo_dev_power 1      -> activa el flag power_on (solo afecta a
 //                                       los modulos Montecalo: focos, trampa,
-//                                       compuerta PaP, extraccion; las perks
+//                                       compuerta PaP; las perks
 //                                       siguen necesitando el interruptor real)
 //   /set montecalo_dev_crystals 1   -> da por rotas las Copas Piston (crystals_destroyed)
 //*****************************************************************************

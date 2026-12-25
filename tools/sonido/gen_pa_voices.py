@@ -31,8 +31,6 @@ LINES = {
     "mc_pa_trap": "Peligro. Barrera activada. Despejen la pista.",
     "mc_pa_kart": "Bandera roja. Vehículo no autorizado en pista.",
     "mc_pa_blood_moon": "Aviso a todos los pilotos. Visibilidad reducida en el circuito.",
-    "mc_pa_exfil": "Evacuación solicitada. Diríjanse a la carretera nacional.",
-    "mc_pa_heli": "El helicóptero ha aterrizado. Embarquen de inmediato.",
 }
 
 PS = r"""

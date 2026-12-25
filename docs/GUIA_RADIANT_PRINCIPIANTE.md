@@ -1,6 +1,6 @@
 # Guía de Radiant para principiantes — `zm_montecalo`
 
-Objetivo de esta guía: pasar de "nunca he abierto Radiant" a **probar en partida** las perks del GDD, la Zona 5 (carretera + helicóptero) y la extracción. Está pensada para seguirla en orden, con el PC delante.
+Objetivo de esta guía: pasar de "nunca he abierto Radiant" a **probar en partida** las perks del GDD y la Zona 5 (carretera + helicóptero). Está pensada para seguirla en orden, con el PC delante.
 
 > **Cómo leer las marcas**
 > - ⚠️ **Suposición**: no lo he podido comprobar en tu PC; si no coincide, dímelo y lo ajustamos.
@@ -38,7 +38,7 @@ Objetivo de esta guía: pasar de "nunca he abierto Radiant" a **probar en partid
 
 - **Vista 3D (cámara)**: ves el mapa como en el juego.
 - **Vista 2D (rejilla / grid)**: el mapa visto desde arriba, en cuadrícula. Aquí es donde se colocan y mueven las cosas con precisión. Con **Ctrl + Tab** cambias entre vista desde arriba, de frente y de lado.
-- **Ventana de entidad (Entity / KVP)**: se abre con la tecla **N** teniendo algo seleccionado. Muestra los pares **clave → valor** (KVP), por ejemplo `targetname → heli_exfil_trigger`. Casi todo lo que piden los scripts se escribe aquí.
+- **Ventana de entidad (Entity / KVP)**: se abre con la tecla **N** teniendo algo seleccionado. Muestra los pares **clave → valor** (KVP), por ejemplo `targetname → chicane_trap_damage`. Casi todo lo que piden los scripts se escribe aquí.
 
 ### Moverte
 
@@ -124,17 +124,9 @@ La lista completa de `script_flag` de todas las puertas está en `RADIANT_CHECKL
 
 ---
 
-## 4. El trigger de extracción `heli_exfil_trigger`
+## 4. Final de la partida
 
-Es la zona del helicóptero donde el jugador pulsa F para pagar 25 000 puntos y terminar la partida.
-
-1. En la vista 2D, en un hueco vacío junto al helicóptero, **arrastra con clic izquierdo** para dibujar una caja (un *brush*). Ajusta la altura en vista de lado: que cubra desde el suelo hasta la altura de una persona.
-2. Con la caja seleccionada, **clic derecho en la vista 2D → trigger → trigger_use**.
-3. **N** y añade: `targetname` → `heli_exfil_trigger` (escribe la clave en *Key*, el valor en *Value* y pulsa Intro).
-4. Comprueba que la caja está **dentro** del volumen `carretera_heli_zone`.
-5. **Ctrl + S**.
-
-El texto ("Pulsa F para Extracción...") y el precio los pone el script; no hay que escribir nada más.
+No hay final comprable: se quitó el 25-dic-2026. No hay que colocar nada.
 
 ---
 
@@ -157,7 +149,7 @@ El texto ("Pulsa F para Extracción...") y el precio los pone el script; no hay 
    - `/developer 1`
    - `/set montecalo_dev_points 50000` → te da puntos para comprar puertas y perks.
 3. Activa la luz en el interruptor del Paddock, compra cada perk.
-4. Abre la puerta `enter_carretera_heli`, ve al helicóptero y usa el trigger: debe salir el mensaje de extracción y terminar la partida.
+4. Abre la puerta `enter_carretera_heli`, y comprueba que el helicóptero estrellado arde y echa humo.
 
 ---
 

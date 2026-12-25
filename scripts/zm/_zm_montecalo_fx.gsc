@@ -23,7 +23,6 @@
 //   world  montecalo_blood_moon   1 bit  -> 1 durante la Luna de Sangre
 //   world  montecalo_crystal_hit  6 bits -> id de la copa rota (1..63)
 //   world  montecalo_trap_active  1 bit  -> 1 mientras la trampa esta activa
-//   world  montecalo_exfil_state  2 bits -> 0 reposo, 1 aguante, 2 exito, 3 helicoptero posado
 //   world  montecalo_power        1 bit  -> 1 con la electricidad activa (zumbido de farolas...)
 //
 // Los FX de ambiente (karts, niebla, polvo, bidones...) los lanza el cliente
@@ -41,7 +40,6 @@ function __init__()
 	clientfield::register( "world", "montecalo_blood_moon",  VERSION_SHIP, 1, "int" );
 	clientfield::register( "world", "montecalo_crystal_hit", VERSION_SHIP, 6, "int" );
 	clientfield::register( "world", "montecalo_trap_active", VERSION_SHIP, 1, "int" );
-	clientfield::register( "world", "montecalo_exfil_state", VERSION_SHIP, 2, "int" );
 	clientfield::register( "world", "montecalo_power", VERSION_SHIP, 1, "int" );
 
 	// El mini-jefe del kart los lleva en el tubo de escape: siguen en el servidor
@@ -105,13 +103,4 @@ function trap_state( b_active )
 	{
 		level clientfield::set( "montecalo_trap_active", 0 );
 	}
-}
-
-// 0 = reposo, 1 = aguante en curso, 2 = extraccion con exito, 3 = helicoptero de rescate posado
-function exfil_state( n_state )
-{
-	level clientfield::set( "montecalo_exfil_state", n_state );
-
-	// FX de servidor de la Zona 5 (_zm_montecalo_carretera.gsc): bengalas y polvo del rotor
-	level notify( "montecalo_exfil_state", n_state );
 }

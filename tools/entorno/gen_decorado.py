@@ -40,15 +40,14 @@ def launch():
                             os.path.abspath(__file__), '--'] + sys.argv[1:], stderr=subprocess.STDOUT)
 
 
-UP = ('mc_nacional_asfalto', 'mc_nacional_pintura', 'mc_nacional_arcen', 'mc_nacional_amarillo')     # se ven desde arriba
+UP = ('mc_nacional_asfalto', 'mc_nacional_pintura', 'mc_nacional_arcen')     # se ven desde arriba
 THIN = ('mc_nacional_bionda', 'mc_castillo_palma')                                                    # laminas: dos caras
 CASTILLO = {'mc_env_castillo': ('torre_homenaje', 'muralla_', 'entrada_'), 'mc_env_castillo_torres': ('torre_este', 'torre_norte', 'torre_oeste'),
             'mc_env_castillo_patio': ('alas_', 'patio', 'hierbajos'), 'mc_env_castillo_foso': ('foso_', 'puente_', 'palmera')}
 MODELS = {**{k: ('castillo', lambda n, v=v: n.startswith(v)) for k, v in CASTILLO.items()},
-          'mc_env_nacional': ('nacional', lambda n: n in ('nacional_calzada', 'nacional_marcas', 'nacional_explanada', 'nacional_raqueta',
-                                                              'txt_BUS')),
+          'mc_env_nacional': ('nacional', lambda n: n in ('nacional_calzada', 'nacional_marcas', 'nacional_explanada')),
           'mc_env_nacional_detalles': ('nacional', lambda n: n in ('nacional_bionda', 'nacional_hitos_y_senales')
-                                       or n.startswith('txt_') and n != 'txt_BUS')}
+                                       or n.startswith('txt_'))}
 
 
 def uv_text(c):

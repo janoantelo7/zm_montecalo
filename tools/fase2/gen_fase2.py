@@ -565,7 +565,7 @@ def main():
         sstr = c['script_string']        # unico por ventana: el juego usa la primera que coincide
         new += ent([
             ('classname', 'misc_prefab'),
-            ('model', '_prefabs/zm/zm_core/barricade_reciever_wood.map'),
+            ('model', '_prefabs/zm_montecalo/barricade_reciever_wood_sin_temblor.map'),
             ('origin', '%s %s %s' % (fm(mx), fm(my), fm(mz))),
             ('angles', '0 %s 0' % fm(byaw)),
             ('script_string', sstr),

@@ -32,20 +32,13 @@ function zone_init()
 	zm_zonemgr::add_adjacent_zone( "start_zone", "paddock_central_zone", "enter_paddock_from_bridge" );
 
 	// Zona 5 (GDD): Carretera Nacional y Helicoptero Estrellado, fuera de la valla.
-	// Se accede desde la Recta de Meta por la valla perimetral rota. Aqui esta
-	// el trigger de extraccion (heli_exfil_trigger) de _zm_montecalo_ending.gsc,
-	// asi que necesita zona propia para que spawneen zombis mientras se extrae.
+	// Se accede desde la Recta de Meta por la valla perimetral rota.
 	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "carretera_heli_zone", "enter_carretera_heli" );
 
 	// Puerta 8 (salida norte del Bar hacia la carretera general, 750 pts)
 	zm_zonemgr::add_adjacent_zone( "start_zone", "carretera_heli_zone", "enter_carretera_bar" );
 
-	// Cabina de Direccion de Carrera (PaP encima del Bar): sin spawners propios;
-	// adyacente always_on a start_zone para que los zombis se mantengan activos abajo.
-	zm_zonemgr::add_adjacent_zone( "start_zone", "pap_cabin_zone", "always_on" );
-
-	// Carretera del autobus y Castillo de Vimianzo, con salidas propias en el castillo. En un solo
-	// sentido: con alguien alli start_zone sigue activa, pero desde start_zone no se activa el
-	// castillo. El reparto entre los dos sitios lo hace _zm_montecalo_cleanup.gsc.
+	// Patio del Castillo de Vimianzo (Pack-a-Punch), sin spawners propios. En un solo sentido: con
+	// alguien alli start_zone sigue activa, para que los zombis del circuito esperen a que vuelvan.
 	zm_zonemgr::add_adjacent_zone( "castillo_zone", "start_zone", "always_on", true );
 }

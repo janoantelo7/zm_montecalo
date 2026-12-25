@@ -1,8 +1,8 @@
 # Castillo de Vimianzo y nacional AC-432
 
-> **25-dic, después:** el castillo ya tiene colisión y se visita en autobús. Todo eso está en [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md); este documento explica los modelos.
+> **25-dic, después:** el patio es jugable: allí está el Pack-a-Punch y se llega con el transportador. Todo eso está en [`CASTILLO_PAP.md`](CASTILLO_PAP.md); este documento explica los modelos.
 
-> **Estado (25-dic-2026): aspecto y sitio aprobados por Álvaro, y puesto en el `.map`. Los modelos no llevan colisión propia: la pone `place_autobus.py`. Compila; sin iluminar ni probar en partida.**
+> **Estado (25-dic-2026): aspecto y sitio aprobados por Álvaro, y puesto en el `.map`. Los modelos no llevan colisión propia: la pone `place_castillo.py`. Compila; sin iluminar ni probar en partida.**
 
 | Pieza | Script (se ejecuta dentro de Blender) | Tamaño |
 | :--- | :--- | :--- |
@@ -14,7 +14,7 @@
 > **Ya está en el `.map`**, iluminado, enlazado e instalado en el PC de Jano (25-dic, 16:34). Falta probarlo en partida.
 
 - **Qué cambia:** cada sillar es una pieza con bisel y junta; las puertas y ventanas tienen fondo, jambas y dovelas; tejas curvas, ménsulas, losas sueltas, escudo, hierbajos y palmera nuevos.
-- **Qué no cambia:** sitio, medidas y colisión. `castillo_colision.py` ya no lee el modelo, sino `castillo_colision_malla.npz` (el volumen liso aprobado): da las mismas 1461 cajas.
+- **Qué no cambia:** sitio, medidas y colisión. `castillo_colision.py` ya no lee el modelo, sino `castillo_colision_malla.npz` (el volumen liso aprobado). Desde el portón cerrado solo cubre patio, escalera y muralla (961 cajas).
 - **Pared de la Thundergun:** la cara de la torre del homenaje que da al patio queda enrasada (sin relieve) 1,25 m a cada lado del arma y hasta 2,5 m de alto (`K.LISO` en `gen_castillo.py`).
 
 | Material | Dónde |
@@ -42,15 +42,14 @@ Las texturas propias salen de `castillo_texturas.py` con normal y brillo, y no v
 | Centro del castillo | -389,4, -275,0 m del mapa, patio a 13,5 m, a 490 m de la pasarela, escala 1 |
 | Giro | 76°: el adarve de la escalera jugable (muralla sureste) mira al circuito y el puente a la carretera |
 | Tramo nuevo de la nacional | 151 m, 12 m de ancho, pendiente máxima 8,2 %, radio mínimo 66 m |
-| Explanada | Círculo de 14,5 m de radio con frente recto de 17 m ante la verja: un autobús de 12 m da la vuelta con radio de giro de 12,5 m |
-| Parada | Acera de 4 m entre la verja y el bordillo, cajón amarillo de 13 x 3 m y poste. La puerta derecha del autobús queda frente al puente |
+| Explanada | Círculo de asfalto de 14,5 m de radio delante de la verja. Ya no hay parada de autobús |
+| Puerta de entrada | Portón de dos hojas cerrado, en el modelo |
 | Reja | Cierra la pasarela de la torre este hacia la muralla noreste, que mira al borde del mapa |
 | Luces | 3 `PRIMARY_OMNI` sin sombra, `stops 9.4`, radio 1500 u., al pie de la muralla que se ve desde la pasarela |
 
 - **Ajustes:** `tools/entorno/vista_config.json` → `castillo`. La forma la calcula `castillo_sitio.py`, compartido por la carretera y el terreno.
 - **Para rehacerlo:** `gen_decorado.py` (modelos, texturas y GDT; abre Blender) y después `gen_vista.py` (terreno, árboles, entidades y luces).
 - **Modelos:** `mc_env_castillo` (murallas y torre del homenaje), `mc_env_castillo_torres`, `_patio` y `_foso`, cada uno con su versión lejana `*_lod1`; `mc_env_nacional`, `mc_env_nacional_detalles` y `mc_env_vista_castillo`. Sustituyen a `mc_env_vista_road`.
-- **Para hacerlo jugable (issue 65):** colisión, zona, `umbra_volume`, `volume_sun` y autobús ya están (`place_autobus.py`). Falta navmesh, porque aún no hay zombis allí.
 
 ## Qué es real y qué es supuesto
 
@@ -92,4 +91,4 @@ Pedida por Álvaro para poder subir jugando. Va en `patio_escaleras`:
 - Rellano de 1,8 x 1,5 m a 6,4 m, a ras del adarve, con la barandilla abierta en esos 1,8 m.
 - Comprobado con rayos en Blender: suelo continuo desde el patio hasta el adarve y nada por encima a menos de 1,9 m. **Sin probar en el juego.**
 - El adarve queda abierto entre la torre este y la del homenaje, pero ninguna de las dos tiene puerta a esa altura.
-- Estas medidas valen a escala 1. A escala 1,5 los peldaños miden 15 unidades. La colisión la pone `place_autobus.py` peldaño a peldaño.
+- Estas medidas valen a escala 1. A escala 1,5 los peldaños miden 15 unidades. La colisión la pone `place_castillo.py` peldaño a peldaño.

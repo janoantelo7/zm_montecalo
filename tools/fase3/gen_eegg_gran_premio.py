@@ -8,7 +8,7 @@ Modelos (`model_export/zm_montecalo/05_entorno/`):
   - `mc_prop_semaforo_off` / `_red` / `_green`: semaforo de salida de 3 focos. Mira a +X y
     el origen es el centro de la placa trasera (se apoya en un mastil o viga).
   - `mc_prop_wallbuy_thundergun`: silueta de tiza (mira a +X). La coloca en el castillo
-    `tools/entorno/place_castillo_zombis.py`.
+    `tools/entorno/place_castillo.py`.
 
 Entidades del .map (capa `000_Global/15_Easter_Egg`):
   - 3 `trigger_damage` "eegg_gp_light" + 3 `script_model` "eegg_gp_light_model" (script_int 1..3)
@@ -41,7 +41,7 @@ FOLDER = '05_entorno'
 MAP_REL = os.path.join('map_source', 'zm', 'zm_montecalo.map')
 
 LAYER = '000_Global/15_Easter_Egg'
-LAYER_AFTER = '000_Global/11_Fase3_Extraccion'
+LAYER_AFTER = '000_Global/11_Helicoptero_Estrellado'
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ==='
 E_ENTS = '// === END_AUTO_MONTECALO_EEGG_ENTS ==='
 

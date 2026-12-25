@@ -1,6 +1,6 @@
 # Easter Egg: "El Gran Premio de Montecalo" (issue #39)
 
-Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der Toten*: sin cronómetros ni mantener pulsado, todo se hace jugando. La partida **no** acaba al completarlo y la extracción en helicóptero (25 000) sigue aparte.
+Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der Toten*: sin cronómetros ni mantener pulsado, todo se hace jugando. La partida **no** acaba al completarlo.
 
 ## Pasos
 
@@ -16,7 +16,7 @@ Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der T
 ## Recompensa
 
 - Todas las perks gratis a cada jugador vivo y munición al máximo. Ya no da +5000 puntos.
-- La **Thundergun ya no es parte del premio** (Álvaro, 25-dic): se compra por 5000 en el Castillo de Vimianzo, sin hacer el Easter Egg. Ver `docs/AUTOBUS_CASTILLO.md`.
+- La **Thundergun ya no es parte del premio** (Álvaro, 25-dic): se compra por 5000 en el Castillo de Vimianzo, sin hacer el Easter Egg. Ver `docs/CASTILLO_PAP.md`.
 
 ## Dónde está cada cosa
 
