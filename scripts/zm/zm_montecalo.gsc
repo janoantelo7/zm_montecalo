@@ -71,6 +71,7 @@
 #using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
 #using scripts\zm\_zm_montecalo_bus;
+#using scripts\zm\_zm_montecalo_castillo;
 
 //*****************************************************************************
 // MAIN
@@ -127,6 +128,9 @@ function main()
 
 	// Autobus de la parada de la valla sur al Castillo de Vimianzo
 	zm_montecalo_bus::init();
+
+	// Thundergun a la venta en el patio del castillo
+	zm_montecalo_castillo::init();
 }
 
 // Tabla de frases. Los audios (alias vox_plr_*) los saca del juego tools/sonido/extract_player_vox.py
@@ -139,7 +143,7 @@ function custom_add_weapons()
 {
 	zm_weapons::load_weapon_spec_from_table("gamedata/weapons/zm/zm_levelcommon_weapons.csv", 1);
 
-	// La Thundergun es la recompensa del Easter Egg: fuera de la caja misteriosa
-	zm_montecalo_eegg_reward::remove_gun_from_box();
+	// La Thundergun solo se compra en el castillo: fuera de la caja misteriosa
+	zm_montecalo_castillo::remove_gun_from_box();
 }
 

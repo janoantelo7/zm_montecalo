@@ -19,7 +19,7 @@ Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectad
 | **Recta de Meta / Boxes** | `info_volume` | `recta_meta_zone` | `player_volume` | Ruta este paralela a la carretera (Speed Cola). |
 | **Paddock Central** | `info_volume` | `paddock_central_zone` | `player_volume` | Centro del circuito (Electricidad, Caja Misteriosa, Pack-a-Punch). |
 | **Carretera / Helicóptero (Zona 5)** | `info_volume` | `carretera_heli_zone` | `player_volume` | Fuera de la valla, junto al helicóptero estrellado. Contiene `heli_exfil_trigger`. |
-| **Castillo y nacional (25-dic)** | `info_volume` | `castillo_zone` | `player_volume` | Sin spawners, adyacente `always_on` a `start_zone`. La escribe `place_autobus.py`. |
+| **Castillo y nacional (25-dic)** | `info_volume` | `castillo_zone` | `player_volume` | `target castillo_zone_spawners`. Con alguien allí `start_zone` sigue activa, pero no al revés. La escribe `place_autobus.py` y sus salidas, `place_castillo_zombis.py`. |
 
 ### Puertas / Escombros Comprables (Debris / Doors)
 
@@ -169,12 +169,9 @@ Cinco pasos en orden tras `power_on`; cada uno activa su flag `eegg_step_<N>_don
 | **2** | Terminal de Desafíos | `trigger_use` | `montecalo_trial_terminal` | El de la sección de Desafíos. 3 Desafíos distintos. |
 | **3** | Trampa de la chicane | `trigger_multiple` | `chicane_trap_damage` | Ver sección 4. 15 bajas en total. No cambiar el `targetname`: así se reconocen las bajas. |
 | **5** | Luna de Sangre + El Piloto reforzado | — | — | Usa los puntos de aparición de El Piloto (sección 9). |
-| **Recompensa** | Silueta de tiza | `misc_model` `mc_prop_wallbuy_thundergun` | — | Pared este de los aseos, visible desde la ronda 1. |
-| **Recompensa** | Sitio de la Thundergun | `script_struct` | `eegg_gp_thundergun` | `angles` = hacia donde apunta el cañón. El arma y el trigger de compra los crea el script. |
-| **Recompensa** | Fluorescente de los aseos | `script_struct` | `eegg_gp_tube` | Chispas y zumbido. |
 | **Recompensa** | Punto de power-up *(opcional, sin colocar)* | `script_struct` | `eegg_reward_drop` | Suelta un `free_perk` (o `full_ammo`). |
 
-**Notifies:** `montecalo_eegg_light_hit`, `montecalo_eegg_trap_kill`, `montecalo_eegg_complete`. **Sonidos:** `mc_eegg_light_red`, `mc_eegg_light_green`, `mc_eegg_tube` (`tools/sonido/gen_eegg_sounds.py`).
+**Notifies:** `montecalo_eegg_light_hit`, `montecalo_eegg_trap_kill`, `montecalo_eegg_complete`. **Sonidos:** `mc_eegg_light_red`, `mc_eegg_light_green` (`tools/sonido/gen_eegg_sounds.py`).
 
 ---
 
@@ -518,9 +515,15 @@ No hay que colocar nada a mano: `tools/entorno/place_autobus.py` lo deja en el `
 | :--- | :--- |
 | Portón de la valla sur | `trigger_use` `zombie_door`, `target porton_bus`, `zombie_cost 1500`, `script_flag enter_parada_bus` |
 | Hojas del portón | 2 `script_model` `mc_env_porton_hoja` con `script_angles` + `script_brushmodel` `clip` |
-| Zona | `castillo_zone`, sin spawners |
+| Zona | `castillo_zone`, con `target castillo_zone_spawners` |
+| Zombis del castillo | 12 `script_struct` `castillo_zone_spawners` con `riser_location` y `script_string find_flesh` |
+| Perros del castillo | 8 `script_struct` `castillo_zone_spawners` con `dog_location` |
+| Semillas de NavMesh | 3 `actor_spawner_zm_factory_zombie` con `script_noteworthy castillo_navmesh_seed` (no usar `zombie_spawner`) y 3 `node_pathnode`. **No borrarlas** |
+| Thundergun | `misc_model` `mc_prop_wallbuy_thundergun` + `script_struct` `castillo_thundergun` en la pared de la torre. El arma y la compra las crea `_zm_montecalo_castillo.gsc` |
 | Autobús, asientos y puntos de subida | Los crea `_zm_montecalo_bus.gsc`. En Radiant no se ven |
 | Luz | `mc_light_parada_bus`, floja y cálida, en la farola vieja |
+
+Las cuatro últimas filas de zombis y Thundergun las pone `tools/entorno/place_castillo_zombis.py`, que se puede relanzar sobre cualquier `.map`. **Después de compilar, pasar `tools/entorno/check_navmesh.py`**: sin NavMesh en el castillo no salen zombis allí (`docs/AUTOBUS_CASTILLO.md`).
 
 El recorrido (`_zm_montecalo_bus_path.gsc`) es un archivo **generado**: no se edita a mano.
 

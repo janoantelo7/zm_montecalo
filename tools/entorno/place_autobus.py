@@ -105,9 +105,10 @@ def main():
     ents.append(ent('porton_trig', [('classname', 'trigger_use'), ('targetname', 'zombie_door'), ('target', 'porton_bus'), ('script_flag', 'enter_parada_bus'),
                                     ('zombie_cost', g['coste']), ('cursorhint', 'HINT_ACTIVATE')],
                     [prism('porton_trig_b', ab(-g['ancho'] / 2 - 6, g['ancho'] / 2 + 6, -56, 30), z0 - 10, z0 + 110, 'trigger', LAYER)]))
-    # zona del viaje y del castillo: sin puntos de aparicion de zombis
+    # zona del viaje y del castillo; sus salidas de zombis las pone place_castillo_zombis.py, que va despues
     vol = [box(-17500, -13500, -2736, -2000), box(-2736, -5600, 4200, -2496), box(2992, -2496, 4200, -1500)]
-    ents.append(ent('castillo_zone', [('classname', 'info_volume'), ('script_noteworthy', 'player_volume'), ('targetname', 'castillo_zone')],
+    ents.append(ent('castillo_zone', [('classname', 'info_volume'), ('script_noteworthy', 'player_volume'),
+                                      ('target', 'castillo_zone_spawners'), ('targetname', 'castillo_zone')],
                     [prism('castillo_zone_%d' % i, q, -900, 1600, 'volume', LAYER) for i, q in enumerate(vol)]))
     f = CFG['farola']
     ents.append(ent('luz_farola', [('classname', 'light'), ('name', 'mc_light_parada_bus'), org(*pt(f['a'], f['b'] + 34), top + f['alto'] - 14),

@@ -16,7 +16,7 @@ Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der T
 ## Recompensa
 
 - Todas las perks gratis a cada jugador vivo y munición al máximo. Ya no da +5000 puntos.
-- El fluorescente de los aseos del Bar chispea y la **Thundergun** queda a la venta en la pared: **5000** puntos (munición 2500, mejorada 4500). La silueta de tiza se ve desde la ronda 1.
+- La **Thundergun ya no es parte del premio** (Álvaro, 25-dic): se compra por 5000 en el Castillo de Vimianzo, sin hacer el Easter Egg. Ver `docs/AUTOBUS_CASTILLO.md`.
 
 ## Dónde está cada cosa
 
@@ -25,16 +25,15 @@ Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der T
 | Semáforo 1 | Recta, en el mástil de una farola apagada (-960, -165) |
 | Semáforo 2 | Puente oxidado, colgado bajo el tablero (1495, -1171) |
 | Semáforo 3 | Curva Sur, en el mástil de una farola apagada (-2020, -2120) |
-| Silueta y Thundergun | Aseos del Bar, pared este (≈ 2396, -1009) |
 
 Todo sale de `tools/fase3/eegg_gran_premio_config.json`. Para mover algo, cambia ahí el valor y ejecuta `tools/fase3/gen_eegg_gran_premio.py` (con el `.map` cerrado en Radiant).
 
 ## Decisiones tomadas al programarlo (se pueden cambiar)
 
-- **La Thundergun sale de la caja misteriosa**, para que solo se consiga con el Easter Egg. Venía en la tabla de armas de zombis. Para devolverla a la caja, quita la llamada a `remove_gun_from_box()` en `zm_montecalo.gsc`.
+- **La Thundergun no sale en la caja misteriosa**, para que solo se consiga en el castillo. Venía en la tabla de armas de zombis. Para devolverla a la caja, quita la llamada a `remove_gun_from_box()` en `zm_montecalo.gsc`.
 - La Luna de Sangre del paso 5 es solo ambientación: no fuerza una ronda de perros, porque eso rompería el orden de las rondas.
 - El Piloto reforzado solo recibe daño de los jugadores. La Thundergun le quita un 25 % de la vida de cerca y un 5 % de lejos (también a los Pilotos normales, que si no morirían de un disparo).
-- Los números (3 Desafíos, 15 bajas, vida, tamaño y precios) son `#define` al principio de `_zm_montecalo_eegg.gsc`, `_zm_montecalo_eegg_reward.gsc` y `_zm_montecalo_kart_boss.gsc`.
+- Los números (3 Desafíos, 15 bajas, vida y tamaño) son `#define` al principio de `_zm_montecalo_eegg.gsc` y `_zm_montecalo_kart_boss.gsc`.
 
 ## Cómo compilarlo
 
@@ -54,8 +53,7 @@ No se han añadido luces, así que no hace falta `-ledSilent` por este cambio. S
 - [ ] La trampa cuenta las bajas (avisos 5/15 y 10/15).
 - [ ] Un arma normal no cambia los semáforos; una mejorada sí. **Es lo más importante de probar**: Treyarch no tiene ningún ejemplo igual.
 - [ ] Sale El Piloto grande con la Luna de Sangre, y al morir se apaga la Luna y siguen las rondas.
-- [ ] Llegan las perks, y en los aseos aparece el arma derecha, pegada a la pared y encima de la silueta. Si queda girada o descentrada, ajusta `gun` en el config.
-- [ ] La compra cobra 5000, la recarga cobra 2500 / 4500 y no cobra si la munición está llena.
+- [ ] Llegan las perks y la munición. En los aseos no aparece nada.
 - [ ] La Thundergun no sale en la caja.
 
 Para probar rápido, baja un momento `EEGG_TRIALS_NEEDED` y `EEGG_TRAP_KILLS` a 1 y vuelve a enlazar (no lo subas así).

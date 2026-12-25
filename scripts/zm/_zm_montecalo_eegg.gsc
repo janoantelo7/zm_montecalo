@@ -275,8 +275,8 @@ function private light_think( e_model, b_green )
 }
 
 // Chispazo breve. Va sobre una entidad propia para poder cortarlo aunque el FX
-// sea en bucle. Tambien lo usa la recompensa para el fluorescente de los aseos.
-function play_sparks( v_origin )
+// sea en bucle.
+function private play_sparks( v_origin )
 {
 	level thread sparks_think( v_origin );
 }

@@ -44,7 +44,8 @@ function zone_init()
 	// adyacente always_on a start_zone para que los zombis se mantengan activos abajo.
 	zm_zonemgr::add_adjacent_zone( "start_zone", "pap_cabin_zone", "always_on" );
 
-	// Carretera del autobus y Castillo de Vimianzo: igual que la cabina, sin spawners. Con alguien
-	// alli, start_zone sigue activa y la ronda no se queda sin puntos de aparicion.
-	zm_zonemgr::add_adjacent_zone( "start_zone", "castillo_zone", "always_on" );
+	// Carretera del autobus y Castillo de Vimianzo, con salidas propias en el castillo. En un solo
+	// sentido: con alguien alli start_zone sigue activa, pero desde start_zone no se activa el
+	// castillo. El reparto entre los dos sitios lo hace _zm_montecalo_cleanup.gsc.
+	zm_zonemgr::add_adjacent_zone( "castillo_zone", "start_zone", "always_on", true );
 }
