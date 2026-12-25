@@ -35,7 +35,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + muro de sacos terreros `p7_sandbag_stack_44_middle` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
 
-> **Spawners y barricadas (Fase 2 + 2.5):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` (`script_string find_flesh` para interiores; `script_string start_south_barricades` para los 3 risers exteriores tras las 3 barricadas reparables `barricade_reciever_wood.map` en la valla sur de `start_zone`) o `dog_location` para perros (siempre interiores). Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
+> **Spawners y barricadas (Fase 2 + 2.5):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` o `dog_location` para perros (siempre interiores). **Desde el 25-dic, dentro del circuito solo hay risers por fuera de la valla**, uno por cada ventana `barricade_reciever_wood.map`, con el mismo `script_string` que ella. **Ese nombre es único por ventana** (`ventana_sur_1`, `ventana_curva_1`, `ventana_recta_1`…): si dos lo comparten, el juego solo usa la primera. `script_string find_flesh` (salir del suelo) queda solo en `carretera_heli_zone`. Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
 
 ---
 
@@ -90,6 +90,12 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] No se puede saltar, y no queda ninguna pared invisible donde estaban las barreras quitadas.
 - [ ] Los zombis la rodean sin quedarse atascados, sobre todo en la unión de la valla corta con la larga y detrás de los boxes.
 - [ ] Se ve y se dispara bien por encima.
+
+**Muros de neumáticos apilados (25-dic):** no hay que colocar nada a mano; `mc_env_tyre_stacks_sur` y `mc_env_tyre_stacks_escapatoria` y sus clips ya están en el `.map` (capas `000_Global/03_Barreras` y `01_Colisiones_Clip`). Copiar `map_source` y `model_export` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -UpdateGdt -CompileMap`, luz (`-ledSilent`) y `-Link`. En partida:
+- [ ] Hay pilas de neumáticos entre la recta sur y la curva sur, y en el borde norte de la escapatoria de los karts accidentados; ya no están la barrera azul baja ni los neumáticos a medio enterrar.
+- [ ] No se pueden saltar ni hay huecos por los que colarse, sobre todo junto a la puerta 4.
+- [ ] Los zombis las rodean sin quedarse atascados.
+- [ ] Las cajas de la escapatoria siguen en su sitio, sin los dos montones de sacos de detrás.
 
 **Barrera azul saltable y gran hoguera del Paddock (24-dic):** no hay que colocar nada a mano, ya está en el `.map`. Copiar `map_source` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -CompileMap -Link -Deploy`. No cambia ninguna luz de Radiant, pero conviene repetir la luz (`-ledSilent`) para que los neumáticos nuevos entren en el horneado. En partida:
 - [ ] La barrera azul al oeste de los boxes (de `x -186` a `x 130`, `y ≈ -865`) para al jugador andando y corriendo, y se pasa con un salto normal desde los dos lados.
@@ -249,7 +255,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Armas de pared nuevas** (24-dic) | Bar, Recta, Paddock, Carretera | `spawnable_weapon_frag_grenade`, `_smg_fastfire`, `_ar_longburst`, `_ar_marksman` | ✅ `place_giant_f5.py`, pendiente de prueba |
 | **Reaparición por zona** (24-dic) | Las 5 zonas | `player_respawn_point` con `script_noteworthy` = zona, y 4 structs `<zona>_respawns` | ✅ `place_giant_f5.py`. El de `start_zone` tenía `start_room`, que no es ninguna zona. |
 | **Pack-a-Punch** | `pap_cabin_zone` | Prefab de PaP | ✅ Encima del Bar (`2082.71, -983.36, 374`, `yaw 348.16`) dentro de la Cabina de Dirección de Carrera (`tools/pap_cabin/gen_pap_cabin.py`), accesible por teletransporte de doble enlace tras `power_on`. |
-| **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
+| **Barricadas reparables** (x11) | `start_zone` (3), `curva_sur_zone` (4), `recta_meta_zone` (4) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string` único por ventana) | ✅ 25-dic: 8 nuevas y nombre propio para cada una (pruebas en §14e). Las 3 de la valla sur son de la Fase 2.5. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
 
 ---
 
@@ -386,7 +392,22 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
 | **Gran hoguera del Paddock** (x21, generado por `place_tyre_pyre.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_pyre_fx` | `"pyre_flame_lg"`, `"pyre_flame_md"`, `"pyre_flame_base"`, `"pyre_embers_core"`, `"pyre_embers_air"`, `"pyre_smoke_col"`, `"pyre_smoke_puff"` y `"pyre_glow"` | Los enciende cada cliente (`_zm_montecalo_tyre_pyre.csc`). Mover o quitar en `tyre_pyre_config.json`, no a mano. |
 | **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
+| **Bidones ardiendo de la carretera** (x4, generado por `place_carretera_props.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_fire"` y `"kart_engine_embers"` | En `1024 -102`, `-427 112`, `-1723 -171` y `-2399 -601`. Sin entidad `light`. |
 | **Atmósfera viva estilo *The Giant*** (x33 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
+
+---
+
+### Carretera de fuera del circuito (25-dic, **sin probar en partida**)
+
+**No hay que colocar nada a mano en Radiant.** Con Radiant cerrado y la rama en la carpeta del mapa:
+1. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (la primera vez genera los 3 coches quemados en `model_export\zm_montecalo\07_coches_quemados`; tarda menos de un minuto). Hace falta compilar con NavMesh porque hay clips nuevos.
+2. `tools\build_and_deploy.ps1 -Link -Deploy`. No hay luces nuevas, así que no hace falta `-ledSilent` por este cambio.
+
+**Qué mirar en partida:**
+- [ ] El coche de al lado de los troncos se ve quemado y destrozado, sin cristales.
+- [ ] El sedán, los dos compactos y la cabina de camión no flotan ni se ven de color liso o con el damero de textura que falta.
+- [ ] Se puede correr toda la carretera con una horda detrás; los zombis rodean los coches y no se atascan.
+- [ ] Arden 4 bidones y no baja el rendimiento al mirar la carretera entera.
 
 ---
 
@@ -425,7 +446,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] Subida a meta: se puede correr pegado a la valla sur, bajo el arco y junto al cartel del cordón sin chocar con nada invisible. Igual en la valla norte. No hay que colocar nada en Radiant; sí compilar el `.map` con NavMesh y enlazar.
 - [ ] Las vallas y las puertas de pago siguen cerrando: no se puede salir del mapa ni cambiar de zona sin pagar.
 
-**Aplazado:** más ventanas de zombis (hay que recortar la valla de madera y su barrera azul recién hechas), convertir el decorado en prefabs y optimizar por FPS (hace falta medir en partida).
+**Aplazado:** convertir el decorado en prefabs y optimizar por FPS (hace falta medir en partida).
 
 ---
 
@@ -447,6 +468,26 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] Se quejan al recibir daño.
 - [ ] La voz se oye por encima de los disparos sin molestar (volumen: `VolMin`/`VolMax` en `extract_player_vox.py`).
 - [ ] En cooperativo, cada jugador tiene su voz y se oye a los compañeros cerca.
+
+---
+
+## 14e. Zombis por las ventanas de la valla (25-dic, sin compilar ni probar)
+
+Dentro del circuito ya no hay salidas del suelo: 11 ventanas de tablones (3 en la salida, 4 en la Curva Sur, 4 en la Recta). El Paddock no tiene valla propia y recibe a los zombis de las zonas vecinas. La carretera (Zona 5) sigue igual. Posiciones: `docs/ESTADO_MAPA_RADIANT.md` §5.
+
+**Para compilar:** cambian `.map`, cuatro modelos de valla y un script. Tras copiar `map_source/` y `model_export/` a la raíz de BO3:
+1. `tools\build_and_deploy.ps1 -CompileMap` (con NavMesh).
+2. Pasada de luz `-ledSilent +low +localprobes` desde `bin`, pulsando **No** al guardar.
+3. `tools\build_and_deploy.ps1 -Link -Deploy`.
+
+**En partida:**
+- [ ] Ronda 1: los zombis usan las **tres** ventanas de la salida y ninguno sale del suelo.
+- [ ] Al abrir la puerta 1 se usan las 4 de la Curva Sur, y al abrir la 2, las 4 de la Recta.
+- [ ] En cada ventana nueva rompen los tablones, saltan y no se quedan atascados. Si en una se quedan fuera parados, falla el NavMesh en ese punto: apuntar cuál es.
+- [ ] Los tablones se reparan desde dentro y el jugador no puede cruzar la ventana (importa sobre todo en la valla norte: se saltaría la puerta 6).
+- [ ] En el Paddock llegan zombis suficientes desde las zonas vecinas.
+- [ ] En las ventanas de la valla norte, el muro de hormigón puede asomar unos 5 u. por encima del alféizar: ver si molesta.
+- [ ] La lona de Éter Cola se ve bien en su sitio nuevo (valla sur, junto a la de El Piloto).
 
 ---
 

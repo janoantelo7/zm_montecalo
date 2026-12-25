@@ -1,0 +1,50 @@
+{
+ "_nota": "Decorado de la carretera de fuera del circuito (25-dic-2026). La lee place_carretera_props.py. s = distancia desde la pila de coches del norte (0) hasta la de troncos del sur (6046); d = separacion del eje (+ monte, - valla del circuito). El asfalto llega a d = 148. giro: grados respecto a la carretera.",
+ "layer": "000_Global/14_Ambientacion",
+ "min_paso": 150,
+ "sustituir": {"guid": "C6200004-F5B3-11F1-9084-50BBB5EE4073", "model": "mc_veh_wreck_sedan", "_nota": "El coche nuevo de al lado de los troncos. Conserva sitio y clip."},
+ "reservado": {
+  "_nota": "Salidas de zombis de la valla (rama fix/zombis-por-barreras): [ventana x, y, salida x, y]. Sin colisiones en un pasillo de `ancho` u. que sale `largo` u. hacia la carretera.",
+  "ancho": 160, "largo": 160,
+  "salidas": [[-1349, -207, -1366, -119], [-621, -196, -614, -107], [579, -425, 596, -337], [1093, -529, 1113, -441], [-2040, -1510, -2129, -1499]]
+ },
+ "coches": [
+  {"model": "mc_veh_wreck_sedan", "s": 1800, "d": 92, "giro": 194},
+  {"model": "mc_veh_wreck_compact", "s": 2400, "d": 128, "giro": -38},
+  {"model": "mc_veh_wreck_truck", "s": 3790, "d": 98, "giro": 5},
+  {"model": "mc_veh_wreck_compact", "s": 5370, "d": 126, "giro": 152}
+ ],
+ "karts": [
+  {"model": "mc_prop_kart_overturned", "s": 1330, "d": 138, "giro": 70},
+  {"model": "mc_prop_kart_destroyed", "s": 2715, "d": 122, "giro": 200},
+  {"model": "mc_prop_kart_destroyed", "s": 4210, "d": 122, "giro": -50},
+  {"model": "mc_prop_kart_overturned", "s": 4960, "d": 128, "giro": 25}
+ ],
+ "bidones_fuego": [
+  {"s": 1960, "d": 160},
+  {"s": 3420, "d": 120},
+  {"s": 4760, "d": -120},
+  {"s": 5560, "d": 130}
+ ],
+ "bidones": [
+  {"s": 1300, "d": 100, "pose": "tumbado", "giro": 40},
+  {"s": 1925, "d": 130, "pose": "tumbado", "giro": 110},
+  {"s": 2560, "d": 120, "pose": "pie", "giro": 0},
+  {"s": 2585, "d": 142, "pose": "tumbado", "giro": 15},
+  {"s": 3380, "d": 142, "pose": "tumbado", "giro": 75},
+  {"s": 4725, "d": -138, "pose": "tumbado", "giro": -30},
+  {"s": 4850, "d": 140, "pose": "tumbado", "giro": 60},
+  {"s": 5585, "d": 104, "pose": "tumbado", "giro": -55},
+  {"s": 5740, "d": 140, "pose": "pie", "giro": 0}
+ ],
+ "sueltos": {
+  "_nota": "Sin colision (menos de 7 u. de alto): se reparten al azar con semilla fija, a mas de `aire` u. de cualquier otro objeto.",
+  "semilla": 25, "aire": 34, "s": [760, 5900], "d": [-190, 185],
+  "grupos": [
+   {"n": 16, "models": ["p7_tire_rubber_worn"]},
+   {"n": 20, "models": ["p7_wood_plank_rustic01_2x12x96", "p7_zm_der_plank_wood_2x12x96_dmg", "p7_plank_wood_broken_2x4x64", "p7_debris_wood_board_2x4x128", "p7_wood_plank_rustic01_2x16x48"]},
+   {"n": 8, "models": ["p7_debris_wood_board_cluster_burn_02", "p7_debris_wood_board_cluster_burn_03", "p7_debris_wood_board_cluster_02", "p7_debris_wood_board_cluster_04"]},
+   {"n": 6, "models": ["mc_prop_jerrycan"]}
+  ]
+ }
+}

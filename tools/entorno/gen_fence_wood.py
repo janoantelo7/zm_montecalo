@@ -21,7 +21,7 @@ Alturas (24-dic-2026): se miden desde el SUELO JUGABLE (Terrain Patches del .map
 poste original. Asi el norte (que arranca encima del muro azul y blanco) y el sur y el oeste (cuyo muro
 esta enterrado) acaban a la misma altura. Si cambia el terreno, hay que volver a lanzar este script.
 
-Entradas de zombis: `mc_env_fence_window` es el marco de las 3 ventanas (postes, alfeizar de tablones,
+Entradas de zombis: `mc_env_fence_window` es el marco de las ventanas (postes, alfeizar de tablones,
 dintel, tablas rotas y espino), en el plano de la valla. Los clips y el prefab de los tablones que se
 reparan los coloca tools/fase2/place_fence_windows.py.
 
@@ -33,7 +33,7 @@ Que hace (idempotente):
   2. 3 XModels `mc_env_fence_wood_a/b/c` (origen 0,0,0, como las barreras) y `mc_env_fence_window` en
      <BO3>\\model_export\\zm_montecalo\\05_entorno\\ y copia en el repo.
   3. Imagenes, materiales y xmodels en source_data\\zm_montecalo_assets.gdt (fusiona por nombre).
-  4. 3 misc_model de valla + 3 de ventana en el .map (bloque BEGIN/END_AUTO_MONTECALO_FENCE_WOOD, capa 03_Barreras)
+  4. 3 misc_model de valla + 1 por ventana en el .map (bloque BEGIN/END_AUTO_MONTECALO_FENCE_WOOD, capa 03_Barreras)
      y copia el .map al repo. Con --no-map no toca el .map.
 
 Despues (ver docs/ESTADO_MAPA_RADIANT.md): cut_barriers.py (quita malla y postes metalicos
@@ -189,7 +189,8 @@ def openings(cfg):
         (ax, ay), (bx, by) = c['a'], c['b']
         L = math.hypot(bx - ax, by - ay)
         out.append(dict(label=c['label'], a=(ax, ay), u=((bx - ax) / L, (by - ay) / L), L=L, d=float(c['breach']),
-                        window=c['label'].startswith(cfg['openings']['windows_prefix'])))
+                        window=c['label'].startswith(cfg['openings']['windows_prefix']),
+                        own_rnd=bool(c.get('keep_walls'))))
     return out
 
 
@@ -229,7 +230,7 @@ def free_spans(a, b, ops, extra, step=2.0):
 def build_fence(posts, cfg, ops, rnd, ground):
     H = cfg['heights']
     B, P, BT, Z, W = cfg['boards'], cfg['posts'], cfg['battens'], cfg['z_brace'], cfg['wire']
-    mesh = Mesh(cfg['uv_tile_units'])
+    mesh = out = Mesh(cfg['uv_tile_units'])
     cen = cfg['track_center']
     extra = cfg['openings']['extra_m'] * M
     tops = []
@@ -243,7 +244,18 @@ def build_fence(posts, cfg, ops, rnd, ground):
             continue
         stick(mesh, (p[0], p[1], min(z, g) - P['bury_m'] * M), add((p[0], p[1], top), lean), P['size_m'] * M, P['size_m'] * M, 1, rnd)
     nbays = 0
+    # Las ventanas `keep_walls` llegaron despues: sus tramos usan su propio azar para que abrir una no
+    # cambie los tablones (ni los clips) del resto de la valla.
+    old_ops = [o for o in ops if not o['own_rnd']]
+    jobs = []
     for i in range(len(posts) - 1):
+        a, b = posts[i][0], posts[i + 1][0]
+        if free_spans(a, b, ops, extra)[0] != free_spans(a, b, old_ops, extra)[0]:
+            jobs.append((i, old_ops, Mesh(cfg['uv_tile_units']), rnd))      # solo gasta el azar de siempre
+            jobs.append((i, ops, mesh, random.Random(cfg['seed'] * 1000 + i)))
+        else:
+            jobs.append((i, ops, mesh, rnd))
+    for i, ops, mesh, rnd in jobs:
         (a, ba), (b, bb) = posts[i], posts[i + 1]    # ba, bb = pie del poste original (tope del muro)
         za, zb = gs[i], gs[i + 1]
         L = math.hypot(b[0] - a[0], b[1] - a[1])
@@ -271,7 +283,7 @@ def build_fence(posts, cfg, ops, rnd, ground):
         if low < 8.0:
             low = min(dips) + H['bottom_u']
         high = H['boards_top_u']
-        nbays += 1
+        nbays += out is mesh
         for (t0, t1, op0, op1) in spans:
             if (t1 - t0) * L < 6.0:
                 continue
@@ -329,7 +341,7 @@ def build_fence(posts, cfg, ops, rnd, ground):
                 zl, zh = zh, zl
             z0, z1 = Zt(0.10) + zl, Zt(0.90) + zh
             stick(mesh, (pa[0], pa[1], z0), (pb[0], pb[1], z1), Z['thick_m'] * M, Z['width_m'] * M, 1, rnd)
-    return mesh, nbays, hits
+    return out, nbays, hits
 
 # --------------------------------------------------------------------------- entrada de zombis
 

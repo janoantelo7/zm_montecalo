@@ -19,7 +19,8 @@ def lz4_block(src, usize):
                 if b != 255: break
         ml += 4
         s = len(dst) - off
-        for k in range(ml): dst.append(dst[s+k])
+        if off >= ml: dst += dst[s:s+ml]
+        else: dst += (bytes(dst[s:]) * (ml // off + 1))[:ml]  # copia solapada
     return bytes(dst)
 
 def load(path):

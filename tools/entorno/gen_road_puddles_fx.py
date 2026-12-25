@@ -102,7 +102,6 @@ PROP_CRATE_LONG = 'p7_crate_wood_01'
 PROP_CRATE_SHORT = 'p7_crate_wood_01_short'
 PROP_CRATE_OPEN = 'p7_crate_wood_01_short_open'
 PROP_CRATE_LID = 'p7_crate_wood_01_short_open_lid'
-PROP_SANDBAG = 'p7_sandbag_stack_44_middle'
 PROP_TIRE = 'p7_tire_rubber_worn'
 
 FAROLA_LIGHT_LOCAL = (56.0, 0.0, 331.0)
@@ -513,7 +512,7 @@ def collect_runoff_scene(xs, ys, g):
 
     Devuelve: (models, clips, flare_brushes, flare_lights, flare_fx_structs)
       - Centro de la escapatoria Z1 despejado para entrenar/cruzar.
-      - Borde derecho (norte, junto a pianos/PaP): 2 pilas de sacos + 3 cajas de armas + tapa + bengala roja.
+      - Borde derecho (norte, junto a pianos/PaP): 3 cajas de armas + tapa + bengala roja.
       - Fondo-derecha: kart volcado + extintor tumbado hacia el kart ardiendo + 3 neumaticos sueltos.
     """
     models = []  # (model, x, y, z, (pitch, yaw, roll), scale)
@@ -536,13 +535,9 @@ def collect_runoff_scene(xs, ys, g):
     ez = gz(ex, ey)
     models.append((PROP_EXTINGUISHER, ex, ey, ez + 5.5, (90.0, 62.0, 0.0), 1.0))
 
-    # 3) Cajas de armas de madera + tapa + 2 pilas de sacos pegadas al borde norte (derecho en la vista)
+    # 3) Cajas de armas de madera + tapa pegadas al borde norte (derecho en la vista)
     # Direccion del piano norte en X=450..630: yaw ~ 166 deg (-14 deg)
-    # Sacos traseros (p7_sandbag_stack_44_middle tiene lado largo en Y -> yaw_off = -90 -> 76 deg)
-    for sx, sy, syaw in ((502.0, -1506.0, 76.0), (558.0, -1520.0, 76.0)):
-        sz = gz(sx, sy)
-        sp, syw, sr = terrain_slope_angles(xs, ys, g, sx, sy, syaw)
-        models.append((PROP_SANDBAG, sx, sy, sz - 0.5, (sp, syw, sr), 0.92))
+    # (Los 2 sacos traseros se quitaron el 25-dic-2026: ahi va el muro de neumaticos de gen_tyre_stacks.py)
 
     # Caja larga + caja corta base + caja corta abierta apilada + tapa apoyada
     c1x, c1y = 548.0, -1536.0
@@ -558,7 +553,7 @@ def collect_runoff_scene(xs, ys, g):
     lidx, lidy = 516.0, -1546.0
     models.append((PROP_CRATE_LID, lidx, lidy, gz(lidx, lidy) + 1.5, (12.0, 146.0, 0.0), 0.72))
 
-    # Clip unico limpio para NavMesh envolviendo cajas + sacos (sin molestar al pasillo central)
+    # Clip unico limpio para NavMesh envolviendo las cajas (sin molestar al pasillo central)
     cz_mid = gz(526.0, -1524.0)
     clips.append((526.0, -1524.0, cz_mid - 8.0, cz_mid + 56.0, 58.0, 28.0, 166.0))
 

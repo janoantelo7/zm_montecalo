@@ -64,3 +64,6 @@ sound/zone/
 # (malla de zombi de las Mod Tools; las UV del kart dependen de la version de Blender)
 model_export/zm_montecalo/06_mini_jefe/
 xanim_export/
+
+# Coches quemados de la carretera: malla de las Mod Tools, cada PC los genera con tools/entorno/gen_car_wrecks.py
+model_export/zm_montecalo/07_coches_quemados/

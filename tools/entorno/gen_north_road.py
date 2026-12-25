@@ -81,6 +81,7 @@ XM_LOG_PILE = 'mc_env_log_pile_west'
 CAR_DEAD = 'veh_t7_city_car_static_dead'     # 130 x 72 x 61 u.
 CAR_COMPACT = 'veh_t7_civ_car_compact'       # 134 x 69 x 62 u.
 CAR_GT = 'veh_t7_civ_gt'                     # 204 x 90 x 56 u.
+CAR_WRECK = 'mc_veh_wreck_sedan'             # sedan quemado (gen_car_wrecks.py), mismo sitio que ocupaba el GT
 
 TREE_TALL = 'p7_foliage_tree_albizia_tall_full'
 TREE_MED = 'p7_foliage_tree_olive_small'
@@ -654,7 +655,7 @@ def build_parked_cars(pts, tang, out_n, s_cum, xs, ys, zs):
         ('parked_bar_w',    CAR_DEAD,    1540.0, -118.0,  -4.0, 68.0, 38.0),
         ('parked_north_e',  CAR_COMPACT, 2120.0, -114.0,   6.0, 70.0, 37.0),
         ('parked_north_w',  CAR_DEAD,    3420.0, -112.0,  -8.0, 68.0, 38.0),
-        ('parked_west_sw',  CAR_GT,      5640.0, -128.0, -12.0, 104.0, 47.0),
+        ('parked_west_sw',  CAR_WRECK,   5640.0, -128.0, -12.0, 104.0, 47.0),
     ]
 
     ents = []
