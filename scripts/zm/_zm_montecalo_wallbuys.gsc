@@ -141,9 +141,10 @@ function private resize_triggers()
 		s_stub.origin = s_wallbuy.origin - AnglesToRight( s_wallbuy.angles ) * WALLBUY_OFFSET;
 		s_stub.radius = undefined;          // se recalcula al registrar
 
-		// Basta con mirar hacia el arma, sin apuntarle justo
+		// Sin requisito de angulo: require_look_toward comprueba AnglesToForward
+		// (paralelo a la pared), lo que solo permitia comprar mirando de lado.
 		s_stub.require_look_at = false;
-		s_stub.require_look_toward = true;
+		s_stub.require_look_toward = false;
 
 		// Dinamico: no depende de en que zona se registro
 		zm_unitrigger::reregister_unitrigger_as_dynamic( s_stub );
