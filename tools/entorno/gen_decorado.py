@@ -47,6 +47,11 @@ MODELS = {'mc_env_castillo': ('castillo', lambda n: n != 'relieve_real'),
                                        or n.startswith('txt_') and n != 'txt_BUS')}
 
 
+def uv_text(c):
+    """Los textos traen las UV vacias: color liso, vale una proyeccion simple en metros."""
+    return ((c.x + c.y) / 2, (c.z + c.y - c.x) / 2)
+
+
 def collect(pick):
     """Junta los objetos en un solo modelo: vertices en unidades de BO3, triangulos con normal y UV por esquina."""
     import numpy as np
@@ -60,7 +65,7 @@ def collect(pick):
         me.calc_loop_triangles()
         base = len(verts)
         verts += [tuple(c * 39.37007874 for c in v.co) for v in me.vertices]
-        uvs = me.uv_layers.active.data if me.uv_layers else None
+        uvs = me.uv_layers.active.data if me.uv_layers and o.type == 'MESH' else None
         nrm = me.corner_normals
         for t in me.loop_triangles:
             p = [me.vertices[i].co for i in t.vertices]                    # astillas: el conversor las rechaza
@@ -73,7 +78,7 @@ def collect(pick):
             c = []
             for vi, li in zip(t.vertices, t.loops):
                 n = np.array(nrm[li].vector) * (-1 if flip else 1)
-                uv = (uvs[li].uv[0], 1 - uvs[li].uv[1]) if uvs else (0.0, 0.0)
+                uv = (uvs[li].uv[0], 1 - uvs[li].uv[1]) if uvs else uv_text(me.vertices[vi].co)
                 c.append((base + vi, tuple(n), uv))
             if not flip:                                                   # mismo sentido que Mesh.add de gen_vista.py
                 c = [c[0], c[2], c[1]]
