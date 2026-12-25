@@ -2,6 +2,8 @@
 
 Guía para Álvaro y Jano. La rama `feature/pap-castillo` lleva **todo lo de hoy**: Pack-a-Punch en el castillo, muros de neumáticos, 11 ventanas de zombis y carretera decorada. **Sin PR.** No hace falta probar aparte ninguna otra rama. La versión con autobús se conserva en `feature/castillo-completo`.
 
+**Estado:** compilado, iluminado, enlazado e instalado en el PC de Jano (25-dic, 17:41). Allí se puede ir directo a «Qué mirar en partida».
+
 ## Antes de empezar
 
 - [ ] **Radiant cerrado.**
