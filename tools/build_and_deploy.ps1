@@ -415,13 +415,12 @@ $SoundGenerators = @(
         )
     },
     @{
-        Name    = "Semaforos y fluorescente del Easter Egg (gen_eegg_sounds.py)"
+        Name    = "Semaforos del Easter Egg (gen_eegg_sounds.py)"
         Script  = "tools\sonido\gen_eegg_sounds.py"
         Args    = @()
         Outputs = @(
             "mc_eegg_light_red.wav",
-            "mc_eegg_light_green.wav",
-            "mc_eegg_tube.wav"
+            "mc_eegg_light_green.wav"
         )
     }
 )

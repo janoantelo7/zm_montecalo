@@ -67,13 +67,25 @@ El portón está en la valla sur, cerca de la salida, y cuesta 1500. Lo primero 
 - [ ] En el castillo se cruza el puente y se pisa el patio, la escalera y el adarve sin caerse por ningún sitio.
 - [ ] Avisa a los 60, 30 y 10 s, y a los 2 minutos vuelve con todos, también con quien se haya quedado en el adarve.
 - [ ] Al volver, todos bajan en la parada y se puede hacer otro viaje.
-- [ ] En solitario no aparecen zombis mientras se está fuera, y la ronda sigue al volver.
+- [ ] En solitario no aparecen zombis mientras se está fuera, y la ronda sigue al volver. (Con la rama de los zombis, solo durante el viaje.)
 - [ ] Con dos jugadores, si uno se queda en el circuito, los zombis van solo a por él.
 - [ ] Un jugador abatido en el autobús o en el castillo vuelve igual y se le puede revivir.
 - [ ] El castillo y la carretera no desaparecen ni parpadean durante el viaje, y el castillo no se ve negro ni quemado.
 - [ ] Si algún zombi sale por el portón, llega a la parada y no se atasca.
 
-Ya se sabe que las ruedas no giran, que el sonido es el del kart de El Piloto y que en el castillo no hay nada que hacer todavía.
+Ya se sabe que las ruedas no giran y que el sonido es el del kart de El Piloto.
+
+### Zombis y Thundergun del castillo (rama `feature/zombis-castillo`)
+
+Van en una rama aparte, sobre esta. Cómo juntarla y qué compilar: [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md). Antes de jugar, pasar `check_navmesh.py`: si dice «FALTA», en el castillo no saldrán zombis.
+
+- [ ] Al llegar al castillo, en unos segundos salen zombis del suelo y van a por los jugadores.
+- [ ] Llegan a todas partes: patio, escalera, adarve, paso bajo la torre y puente.
+- [ ] En solitario, los que quedaban en el circuito desaparecen de allí y salen en el castillo. Al volver, al revés, y la ronda se puede terminar en los dos sitios.
+- [ ] Con dos jugadores separados, a los dos les salen zombis y ninguno se queda parado.
+- [ ] En una ronda de perros, los perros aparecen en el castillo.
+- [ ] La Thundergun está en la pared de la torre, en el patio, recta y visible. Cobra 5000, y 2500 o 4500 por la munición. Con la munición llena no cobra.
+- [ ] En los aseos del Bar ya no hay ni silueta ni Thundergun, tampoco al acabar el Easter Egg.
 
 ### Ventanas de zombis (lo más importante)
 
@@ -111,7 +123,7 @@ Ya se sabe que las ruedas no giran, que el sonido es el del kart de El Piloto y 
 
 ## Qué queda por decidir
 
-Esta versión es para probar, no la definitiva. Lo que ya hace y las preguntas abiertas (zombis y premio en el castillo, Thundergun, precio y descanso entre viajes, niebla) están en [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md) y se contestan en el [issue 65](https://github.com/janoantelo7/zm_montecalo/issues/65).
+Esta versión es para probar, no la definitiva. Lo que ya hace y las preguntas abiertas (precio y descanso entre viajes, niebla, pieza para arrancarlo) están en [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md) y se contestan en el [issue 65](https://github.com/janoantelo7/zm_montecalo/issues/65).
 
 ## Si algo falla
 

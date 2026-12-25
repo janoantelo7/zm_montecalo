@@ -23,6 +23,7 @@
 #define BUS_FULL_TIME       3       // segundos si ya han subido todos
 #define BUS_FLOOR_Z         33      // altura del piso del autobus sobre el suelo
 #define BUS_MAX_SEATS       4
+#define BUS_CASTLE_X        -9000   // al oeste de esta X es el castillo; al este, el circuito
 
 //*****************************************************************************
 // BUS - Autobus de la parada del circuito al castillo de Vimianzo (primera version)
@@ -35,14 +36,19 @@
 //    Quien no haya subido al acabar vuelve tambien: nadie se queda alli.
 // 4. De vuelta en la parada bajan todos y el autobus queda listo para otro viaje.
 //
-// Los que viajan no son objetivo de los zombis. Si TODOS los jugadores vivos estan
-// fuera, no salen zombis nuevos hasta que vuelva alguno. En el castillo no hay zombis.
+// Los que van sentados no son objetivo de los zombis. En el castillo si: al bajar, la
+// ronda sigue alli (_zm_montecalo_cleanup.gsc reparte los zombis entre los dos sitios).
+// Solo mientras TODOS los jugadores vivos van de viaje no salen zombis nuevos.
+//
+// Si el castillo no tiene NavMesh, los zombis no podrian andar: se queda sin ellos y la
+// visita es un descanso, en vez de romper la ronda (ver open_castle_spots).
 //*****************************************************************************
 
 function init()
 {
 	level.montecalo_bus_state = "parada";
 	level.montecalo_bus_paused_spawns = false;
+	level.montecalo_castle_open = false;    // true = los zombis pueden andar por el castillo
 
 	// Los viajeros nunca mueren por estar fuera de la zona jugable
 	level.player_out_of_playable_area_monitor_callback = &out_of_area_can_kill;
@@ -78,6 +84,7 @@ function private bus_main()
 		wait( 0.05 );
 	}
 	level flag::wait_till( "initial_blackscreen_passed" );
+	open_castle_spots();
 
 	a_out = zm_montecalo_bus_path::get_path_out();
 	a_back = zm_montecalo_bus_path::get_path_back();
@@ -117,6 +124,29 @@ function private bus_main()
 		board_everyone_left();
 		e_bus drive( a_back );
 		unload( zm_montecalo_bus_path::get_circuit_spots(), zm_montecalo_bus_path::get_circuit_yaw(), true );
+	}
+}
+
+// Desactiva las salidas del castillo que no tengan NavMesh al lado
+function private open_castle_spots()
+{
+	n_bad = 0;
+	foreach ( s_spot in struct::get_array( "castillo_zone_spawners", "targetname" ) )
+	{
+		if ( isdefined( GetClosestPointOnNavMesh( s_spot.origin, 64, 15 ) ) )
+		{
+			level.montecalo_castle_open = true;
+		}
+		else
+		{
+			s_spot.is_enabled = false;      // la respeta create_spawner_list() de _zm_zonemgr
+			n_bad++;
+		}
+	}
+
+	if ( n_bad > 0 || !level.montecalo_castle_open )
+	{
+		zm_montecalo_util::log( "[Autobus] ", "Salidas del castillo sin NavMesh: " + n_bad );
 	}
 }
 
@@ -270,11 +300,7 @@ function private board()
 	}
 
 	self.montecalo_bus_seat = e_seat;
-	if ( !IS_TRUE( self.montecalo_bus_ignored ) )
-	{
-		self.montecalo_bus_ignored = true;
-		self zm_utility::increment_ignoreme();
-	}
+	self set_ignored( true );
 
 	self SetOrigin( e_seat.origin );
 	self SetPlayerAngles( ( 0, e_seat.angles[1], 0 ) );
@@ -344,6 +370,10 @@ function private unload( a_spots, n_yaw, b_home )
 		{
 			e_player clear_rider();
 		}
+		else if ( level.montecalo_castle_open )
+		{
+			e_player set_ignored( false );      // en el castillo tambien los persiguen
+		}
 	}
 
 	if ( b_home )
@@ -371,6 +401,21 @@ function private board_everyone_left()
 	}
 }
 
+// self = jugador. Los zombis no van a por quien va sentado en el autobus.
+function private set_ignored( b_ignored )
+{
+	if ( b_ignored && !IS_TRUE( self.montecalo_bus_ignored ) )
+	{
+		self.montecalo_bus_ignored = true;
+		self zm_utility::increment_ignoreme();
+	}
+	else if ( !b_ignored && IS_TRUE( self.montecalo_bus_ignored ) )
+	{
+		self.montecalo_bus_ignored = undefined;
+		self zm_utility::decrement_ignoreme();
+	}
+}
+
 // self = jugador. Deja de ser viajero; se puede llamar mas de una vez.
 function private clear_rider()
 {
@@ -380,11 +425,7 @@ function private clear_rider()
 		self.montecalo_bus_seat = undefined;
 	}
 	self.montecalo_bus_away = undefined;
-	if ( IS_TRUE( self.montecalo_bus_ignored ) )
-	{
-		self.montecalo_bus_ignored = undefined;
-		self zm_utility::decrement_ignoreme();
-	}
+	self set_ignored( false );
 }
 
 //*****************************************************************************
@@ -431,6 +472,45 @@ function private get_away()
 	return a_away;
 }
 
+// true = lado del castillo; false = lado del circuito
+function is_castle_side( v_pos )
+{
+	return ( v_pos[0] < BUS_CASTLE_X );
+}
+
+// Hay algun jugador vivo o abatido en el mismo lado que v_pos
+function is_anyone_on_side( v_pos )
+{
+	b_castle = is_castle_side( v_pos );
+	foreach ( e_player in get_living() )
+	{
+		if ( is_castle_side( e_player.origin ) == b_castle )
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// Jugadores a por los que pueden ir los zombis: en pie y sin ir sentados en el autobus
+function get_huntable()
+{
+	a_huntable = [];
+	foreach ( e_player in get_living() )
+	{
+		if ( isdefined( e_player.montecalo_bus_seat ) || !zm_utility::is_player_valid( e_player ) )
+		{
+			continue;
+		}
+		if ( IS_TRUE( e_player.montecalo_bus_away ) && !level.montecalo_castle_open )
+		{
+			continue;
+		}
+		a_huntable[ a_huntable.size ] = e_player;
+	}
+	return a_huntable;
+}
+
 function private announce( a_players, str_text )
 {
 	foreach ( e_player in a_players )
@@ -439,7 +519,7 @@ function private announce( a_players, str_text )
 	}
 }
 
-// Con todos fuera no salen zombis: la ronda espera a que vuelva alguno.
+// Con todos de viaje no salen zombis: la ronda espera a que baje alguno.
 // Tambien suelta a los que han muerto durante el viaje.
 function private watch_away_players()
 {
@@ -463,7 +543,7 @@ function private watch_away_players()
 		}
 
 		n_living = get_living().size;
-		b_all_away = ( n_living > 0 && get_away().size >= n_living );
+		b_all_away = ( n_living > 0 && get_away().size >= n_living && get_huntable().size == 0 );
 		if ( b_all_away && !level.montecalo_bus_paused_spawns && level flag::get( "spawn_zombies" ) )
 		{
 			level.montecalo_bus_paused_spawns = true;
