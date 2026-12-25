@@ -2,7 +2,7 @@
 
 Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD / `RADIANT_CHECKLIST.md` si afecta a ellos), para que los dos sepamos qué hay en el `.map` sin tener que abrir Radiant.
 
-Última actualización: 2026-12-25 (rama `fix/zombis-por-barreras`, **sin compilar ni probar en partida**): dentro del circuito ningún zombi sale ya del suelo; entran por **11 ventanas de tablones** en la valla (3 que había + 4 en la Curva Sur + 4 en la Recta). Se quitan 24 risers interiores, cada ventana lleva su propio `script_string`, y la lona de Éter Cola pasa de la valla oeste a la valla sur. Total de clips de barreras: 3011. Detalle en «Spawners» (§5).
+Última actualización: 2026-12-25 (rama `feature/muro-neumaticos-apilados`, **sin compilar ni probar en partida**): dentro del circuito ningún zombi sale ya del suelo; entran por **11 ventanas de tablones** en la valla (3 que había + 4 en la Curva Sur + 4 en la Recta). Se quitan 24 risers interiores, cada ventana lleva su propio `script_string`, y la lona de Éter Cola pasa de la valla oeste a la valla sur. Total de clips de barreras: 3011. Detalle en «Spawners» (§5).
 
 Anterior: 2026-12-25 (rama `feature/muro-neumaticos-apilados`, **sin probar en partida**): tres barreras de 11-16 u. que parecían saltables y no lo eran (`1WALL20`, `1WALL28` y `1WALL16`) pasan a ser **pilas de neumáticos de 36-50 u.** (`mc_env_tyre_stacks_sur` y `mc_env_tyre_stacks_escapatoria`, `tools/entorno/gen_tyre_stacks.py`). Se quitan también los 2 montones de sacos que había sobre `1WALL16`. Total de clips de barreras: 3111. Zonas y puertas comprobadas: siguen igual.
 
