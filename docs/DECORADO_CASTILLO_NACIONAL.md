@@ -9,9 +9,9 @@
 | Castillo, foso, puente y patio | `tools/entorno/gen_castillo.py -- --out castillo.blend [--png vista.png --solo patio] [--simple]` | Unos 175 000 triángulos de cerca y 14 000 de lejos, sin el terreno |
 | Nacional AC-432 | `tools/entorno/gen_nacional.py -- --out nacional.blend` | Unos 11 000 triángulos |
 
-## Remodelado piedra a piedra (25-dic, rama `feature/castillo-detalle`)
+## Remodelado piedra a piedra (25-dic, rama `feature/castillo-completo`)
 
-> **Aún no está en el `.map`.** Falta el visto bueno de Álvaro y ejecutar los pasos de abajo. Sin probar en Radiant ni en partida.
+> **Ya está en el `.map`**, compilado y enlazado. Falta la pasada de luz y probarlo en partida.
 
 - **Qué cambia:** cada sillar es una pieza con bisel y junta; las puertas y ventanas tienen fondo, jambas y dovelas; tejas curvas, ménsulas, losas sueltas, escudo, hierbajos y palmera nuevos.
 - **Qué no cambia:** sitio, medidas y colisión. `castillo_colision.py` ya no lee el modelo, sino `castillo_colision_malla.npz` (el volumen liso aprobado): da las mismas 1461 cajas.

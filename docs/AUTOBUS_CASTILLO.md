@@ -46,7 +46,7 @@ Para rehacerlo tras cambiar la configuración: `gen_decorado.py`, `gen_vista.py`
 
 ## Juntar los zombis con otra versión del `.map`
 
-La rama `feature/zombis-castillo` sale de `feature/autobus-castillo`. Si el `.map` ha cambiado en otra parte (por ejemplo, las luces del autobús), **no se fusiona a mano**: quedarse con el otro y relanzar el script, que solo toca lo suyo.
+**Ya está todo junto en `feature/castillo-completo`** (base: el `.map` de Antigravity). Si el `.map` ha cambiado en otra parte (por ejemplo, las luces del autobús), **no se fusiona a mano**: quedarse con el otro y relanzar el script, que solo toca lo suyo.
 
 ```powershell
 git merge feature/zombis-castillo          # si el .map choca:
@@ -59,7 +59,7 @@ Después hay que copiar el `.map` a BO3, **compilar con NavMesh** y enlazar. Est
 
 ## NavMesh del castillo
 
-**Mirarlo siempre después de compilar.** El `.map` compilado el 25-dic a las 13:24 no tenía NavMesh en el castillo: `cod2map64` borra el de las zonas aisladas que no contienen ninguna «semilla». `place_castillo_zombis.py` pone tres parejas de semillas (un spawner que no se usa y un nodo), pero **falta confirmar que funcionan al compilar**. Desde la carpeta del repo:
+**Mirarlo siempre después de compilar.** El `.map` compilado el 25-dic a las 13:24 no tenía NavMesh en el castillo: `cod2map64` borra el de las zonas aisladas que no contienen ninguna «semilla». `place_castillo_zombis.py` pone tres parejas de semillas (un spawner que no se usa y un nodo), y **funcionan**: compilado el 25-dic a las 16:25, el patio, la entrada y el adarve tienen NavMesh. Desde la carpeta del repo:
 
 ```powershell
 uv run --offline --with numpy python tools/entorno/check_navmesh.py ..\..\share\raw\maps\zm\zm_montecalo_navmesh.hkt
@@ -72,7 +72,7 @@ uv run --offline --with numpy python tools/entorno/check_navmesh.py ..\..\share\
 
 - Recorrido: las ruedas no se salen del asfalto en el circuito y pisan como mucho 0,8 m de arcén en el castillo. Giro máximo de 28 grados por segundo.
 - Castillo: desde el puente se llega al patio, la escalera y el adarve, y no hay ningún punto por el que caer fuera de la colisión.
-- El `.map` compila (BSP y NavMesh) en una copia sin los modelos nativos que faltan en el PC de Álvaro.
+- El `.map` completo compila y enlaza en el PC de Jano (25-dic). Antes compiló en una copia sin los modelos nativos que faltan en el PC de Álvaro.
 
 ## Dudas que solo resuelve la partida
 
@@ -80,7 +80,8 @@ uv run --offline --with numpy python tools/entorno/check_navmesh.py ..\..\share\
 - **Visibilidad:** `umbra_volume` ahora llega hasta el castillo. Si la compilación tarda demasiado o bajan los FPS, `place_autobus.py --sin-umbra` lo deja como estaba.
 - **Zombis:** si suben por la escalera al adarve y si 12 salidas son demasiadas o pocas para 2 minutos.
 - **Thundergun:** si se ve de noche en la pared y queda recta sobre la silueta. No se ha puesto ninguna luz.
-- **Luz:** el castillo tiene `volume_sun` y `reflection_probe` propios, sin ver todavía.
+- **Niebla de la nacional:** `place_autobus.py` pone 2 `volume_worldfog` en la carretera (`mc_fog_nacional`) y uno base (`fsi` `default`) para que no haya en el circuito. El Linker avisa de que no encuentra el `fsi` `default`. Si la pista se ve gris, es esto: quitar los 3 volúmenes y repetir la luz.
+- **Luz:** la nacional lleva 3 `volume_sun` y 5 `reflection_probe` propios; el castillo tiene `volume_sun` y `reflection_probe` propios, sin ver todavía.
 
 ## En qué se diferencia de la propuesta del issue 65
 

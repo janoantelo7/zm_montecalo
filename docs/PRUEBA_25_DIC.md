@@ -1,6 +1,6 @@
 # Prueba del 25-dic: todo lo nuevo, de una sola vez
 
-Guía para Jano. La rama `feature/autobus-castillo` lleva **todo lo de hoy**: muros de neumáticos, 11 ventanas de zombis, carretera decorada, castillo, nacional y el **autobús al castillo**. El PR 64 (neumáticos, ventanas y carretera decorada) ya está fusionado en `main`; el castillo, la nacional y el autobús solo están en esta rama, **sin PR**. **No hace falta probar aparte** ninguna otra rama: ya va todo dentro.
+Guía para Jano. La rama `feature/castillo-completo` lleva **todo lo de hoy**: muros de neumáticos, 11 ventanas de zombis, carretera decorada, castillo, nacional y el **autobús al castillo**. El PR 64 (neumáticos, ventanas y carretera decorada) ya está fusionado en `main`; el castillo, la nacional y el autobús solo están en esta rama, **sin PR**. **No hace falta probar aparte** ninguna otra rama: ya va todo dentro.
 
 **Estado:** el mapa compila (BSP y NavMesh) en el PC de Álvaro, quitando en una copia los modelos nativos que allí faltan. Los scripts y los modelos nuevos del autobús enlazan por separado. Falta iluminarlo, enlazar el mapa entero y probarlo en partida.
 
@@ -20,7 +20,7 @@ Los pasos 1, 2 y 4 se lanzan desde la carpeta del repo (`usermaps\zm_montecalo`)
 **1. Bajar la rama**
 
 ```powershell
-git fetch; git switch feature/autobus-castillo; git pull
+git fetch; git switch feature/castillo-completo; git pull
 ```
 
 **2. Copiar el mapa y los modelos, y compilar**
@@ -67,17 +67,18 @@ El portón está en la valla sur, cerca de la salida, y cuesta 1500. Lo primero 
 - [ ] En el castillo se cruza el puente y se pisa el patio, la escalera y el adarve sin caerse por ningún sitio.
 - [ ] Avisa a los 60, 30 y 10 s, y a los 2 minutos vuelve con todos, también con quien se haya quedado en el adarve.
 - [ ] Al volver, todos bajan en la parada y se puede hacer otro viaje.
-- [ ] En solitario no aparecen zombis mientras se está fuera, y la ronda sigue al volver. (Con la rama de los zombis, solo durante el viaje.)
+- [ ] En solitario no aparecen zombis mientras se está fuera, y la ronda sigue al volver. (Solo durante el viaje: en el castillo sí salen.)
 - [ ] Con dos jugadores, si uno se queda en el circuito, los zombis van solo a por él.
 - [ ] Un jugador abatido en el autobús o en el castillo vuelve igual y se le puede revivir.
 - [ ] El castillo y la carretera no desaparecen ni parpadean durante el viaje, y el castillo no se ve negro ni quemado.
+- [ ] **La pista del circuito NO se ve gris ni con niebla.** Solo hay niebla en la nacional, durante el viaje.
 - [ ] Si algún zombi sale por el portón, llega a la parada y no se atasca.
 
 Ya se sabe que las ruedas no giran y que el sonido es el del kart de El Piloto.
 
-### Zombis y Thundergun del castillo (rama `feature/zombis-castillo`)
+### Zombis y Thundergun del castillo
 
-Van en una rama aparte, sobre esta. Cómo juntarla y qué compilar: [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md). Antes de jugar, pasar `check_navmesh.py`: si dice «FALTA», en el castillo no saldrán zombis.
+Ya van en esta rama. Tras compilar, pasar `check_navmesh.py`: si dice «FALTA», en el castillo no saldrán zombis.
 
 - [ ] Al llegar al castillo, en unos segundos salen zombis del suelo y van a por los jugadores.
 - [ ] Llegan a todas partes: patio, escalera, adarve, paso bajo la torre y puente.
@@ -86,6 +87,10 @@ Van en una rama aparte, sobre esta. Cómo juntarla y qué compilar: [`AUTOBUS_CA
 - [ ] En una ronda de perros, los perros aparecen en el castillo.
 - [ ] La Thundergun está en la pared de la torre, en el patio, recta y visible. Cobra 5000, y 2500 o 4500 por la munición. Con la munición llena no cobra.
 - [ ] En los aseos del Bar ya no hay ni silueta ni Thundergun, tampoco al acabar el Easter Egg.
+
+### Armas de pared
+
+- [ ] MP40 en la Curva Sur (1300; munición 650), ICR-1 en la carpa este de Boxes y RK5 en el Bar: se ve la tiza y se pueden comprar.
 
 ### Ventanas de zombis (lo más importante)
 

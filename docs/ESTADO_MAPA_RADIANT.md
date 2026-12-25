@@ -2,7 +2,7 @@
 
 Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD / `RADIANT_CHECKLIST.md` si afecta a ellos), para que los dos sepamos qué hay en el `.map` sin tener que abrir Radiant.
 
-Última actualización: 2026-12-25 (rama `feature/zombis-castillo`, **sin compilar ni probar**): **zombis y Thundergun en el castillo**, bloque `CASTILLO_ZOMBIS` en la capa `16_Autobus`: 12 salidas de zombis, 8 de perros, 3 parejas de semillas de NavMesh y la compra de la Thundergun en la pared de la torre. Se quitan la silueta y los 2 structs de los aseos del Bar. El NavMesh compilado antes de este cambio **no llegaba al castillo**: comprobarlo con `check_navmesh.py` tras compilar.
+Última actualización: 2026-12-25 (rama `feature/castillo-completo`, **compilado, sin probar en partida**): castillo piedra a piedra en 4 modelos; en la nacional, 3 `volume_sun`, 5 `reflection_probe` y 3 `volume_worldfog`; armas de pared MP40 (Curva Sur), ICR-1 (carpa este de Boxes) y RK5 (Bar); y **zombis y Thundergun en el castillo**, bloque `CASTILLO_ZOMBIS` en la capa `16_Autobus`: 12 salidas de zombis, 8 de perros, 3 parejas de semillas de NavMesh y la compra de la Thundergun en la pared de la torre. Se quitan la silueta y los 2 structs de los aseos del Bar. El NavMesh ya llega al patio, la entrada y el adarve (`check_navmesh.py`).
 
 Antes, el mismo día (rama `feature/autobus-castillo`, **sin probar en partida**): **autobús jugable al castillo**, capa `16_Autobus`: portón en la valla sur, parada, colisión del castillo (836 suelos y 625 muros), `castillo_zone`, `umbra_volume` ampliado, un `volume_sun` y un `reflection_probe` para el castillo y 1 luz. Detalle en `docs/AUTOBUS_CASTILLO.md`.
 

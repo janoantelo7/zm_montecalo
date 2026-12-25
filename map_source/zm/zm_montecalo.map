@@ -169171,35 +169171,6 @@ layer "000_Global/15_Easter_Egg"
  ( -2033.24 -2098.19 147.7 ) ( -2033.24 -2138.19 169.7 ) ( -2033.24 -2138.19 147.7 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-{
-guid "{F3E4000A-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "misc_model"
-"model" "mc_prop_wallbuy_thundergun"
-"origin" "2396.27 -1009.23 274"
-"angles" "0 168.16 0"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"modelscale" "1"
-"static" "1"
-}
-{
-guid "{F3E4000B-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_struct"
-"targetname" "eegg_gp_thundergun"
-"origin" "2387.76 -1017.67 274"
-"angles" "0 78.16 0"
-}
-{
-guid "{F3E4000C-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_struct"
-"targetname" "eegg_gp_tube"
-"origin" "2331.47 -995.65 344"
-}
 // === END_AUTO_MONTECALO_EEGG_ENTS ===
 // === BEGIN_AUTO_MONTECALO_LIGHTS ===
 {
@@ -170391,6 +170362,7 @@ guid "{4DB2C297-94D4-5181-A78A-7AF384528F42}"
 layer "000_Global/16_Autobus"
 "classname" "info_volume"
 "script_noteworthy" "player_volume"
+"target" "castillo_zone_spawners"
 "targetname" "castillo_zone"
 // autobus castillo_zone_0
 {
@@ -170858,6 +170830,325 @@ layer "000_Global/16_Autobus"
 }
 }
 // === END_AUTO_MONTECALO_AUTOBUS_ENTS ===
+// === BEGIN_AUTO_MONTECALO_CASTILLO_ZOMBIS ===
+// castillo zombi_0 (patio, muro norte)
+{
+guid "{FC760981-E358-5E0A-8528-78982E38595C}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15568.55 -10581.96 532.5"
+"angles" "0 19.11 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_1 (patio, fondo)
+{
+guid "{BDCFF2C0-ED35-50FC-BD8C-0855AA990C4F}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15639.04 -10327.34 532.5"
+"angles" "0 333.47 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_2 (patio, muro este)
+{
+guid "{06CCF180-1DB4-590D-8D11-6A33EA2F8DD1}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15423.24 -10247.17 532.5"
+"angles" "0 294.99 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_3 (patio, centro)
+{
+guid "{3CE51F8B-FC0B-5F4C-B23A-F9FAA244A30A}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15406.12 -10467.87 532.5"
+"angles" "0 346 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_4 (patio, oeste)
+{
+guid "{15664FFA-ACE1-5041-8AC7-BF1794D6C095}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15381.67 -10783.15 532.5"
+"angles" "0 76 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_5 (patio, delante de la torre)
+{
+guid "{62B0C5CD-45CB-551E-B084-13EE9E7E02CA}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15090.71 -10649.57 532.5"
+"angles" "0 144.2 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_6 (adarve)
+{
+guid "{E556D386-DB71-53D2-8683-ECE5F39140D4}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15188.51 -10173.78 780.5"
+"angles" "0 249.25 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_7 (entrada, junto a la muralla)
+{
+guid "{A3EABDD3-CBBB-53DE-A413-1B429454BB10}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14933.25 -10348.72 504.5"
+"angles" "0 200.88 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_8 (entrada, al salir del puente)
+{
+guid "{6881B528-CD76-5B96-9DAD-5D5B68D7C16A}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14768.2 -10554.78 512.5"
+"angles" "0 173.39 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_9 (paso bajo la torre)
+{
+guid "{23AB9D2A-37B4-5EA7-A252-4D2F50B3E35A}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14707.39 -10827.59 512.5"
+"angles" "0 150.85 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_10 (esquina del paso al patio)
+{
+guid "{3AEF610A-9F35-5544-9B12-277325F533E0}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14804.28 -11030.17 508.5"
+"angles" "0 133.17 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo zombi_11 (explanada del autobus)
+{
+guid "{D6A945DF-8C64-5F23-BF98-6B5D4F635ED9}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14103.61 -10617.41 496.5"
+"angles" "0 174.06 0"
+"script_string" "find_flesh"
+"_color" "1 0 0"
+"script_noteworthy" "riser_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_0
+{
+guid "{BF362F16-E206-5749-9EF7-A08A641D9C65}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15503.05 -10608.6 532.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_1
+{
+guid "{65E8441C-2013-5AC7-BE02-50BCD85878CB}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15585.72 -10278.8 532.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_2
+{
+guid "{876CDCCE-2FEB-51FD-ACBC-704B6D8D3407}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15311.67 -10254.38 532.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_3
+{
+guid "{AA8D85F5-D9D4-5214-9BC1-80CDD543748A}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-15221.61 -10761.22 532.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_4
+{
+guid "{A6DF6B46-96F6-5858-A291-D7921397BE30}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14836.2 -10414.15 504.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_5
+{
+guid "{14357351-6CE1-54AA-B7DB-8F25BA8613C2}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14729.15 -10935.53 512.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_6
+{
+guid "{D36004FF-27F9-5E05-8C1F-ED1CC25CE3AB}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14440.87 -10399.35 496.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo perro_7
+{
+guid "{10BFF099-88F2-54A1-872F-FF4D46600549}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"origin" "-14108.48 -10595.59 496.5"
+"_color" "1 0.5 0"
+"script_noteworthy" "dog_location"
+"targetname" "castillo_zone_spawners"
+}
+// castillo semilla_spawner_0
+{
+guid "{CCF6C37A-240D-55D6-93C1-59949F944487}"
+layer "000_Global/16_Autobus"
+"classname" "actor_spawner_zm_factory_zombie"
+"origin" "-15309.09 -10492.06 532.5"
+"angles" "0 0 0"
+"ALERTONSPAWN" "0"
+"MAKEROOM" "1"
+"SPAWNER" "1"
+"count" "1"
+"export" "20"
+"model" "c_zom_test_body1"
+"script_noteworthy" "castillo_navmesh_seed"
+}
+// castillo semilla_nodo_0
+{
+guid "{A41002A7-41F1-5CEE-9F6D-32184AD2CE83}"
+layer "000_Global/16_Autobus"
+"classname" "node_pathnode"
+"origin" "-15303.29 -10468.77 532.5"
+"angles" "0 0 0"
+}
+// castillo semilla_spawner_1
+{
+guid "{184A7318-1D5C-51E5-BDAD-26D996A69055}"
+layer "000_Global/16_Autobus"
+"classname" "actor_spawner_zm_factory_zombie"
+"origin" "-14809.48 -10472.34 512.5"
+"angles" "0 0 0"
+"ALERTONSPAWN" "0"
+"MAKEROOM" "1"
+"SPAWNER" "1"
+"count" "1"
+"export" "21"
+"model" "c_zom_test_body1"
+"script_noteworthy" "castillo_navmesh_seed"
+}
+// castillo semilla_nodo_1
+{
+guid "{D57D7497-8FA9-5ED7-83B9-9DB908339A82}"
+layer "000_Global/16_Autobus"
+"classname" "node_pathnode"
+"origin" "-14803.68 -10449.05 512.5"
+"angles" "0 0 0"
+}
+// castillo semilla_spawner_2
+{
+guid "{FEC501FB-AD29-588F-9D09-9EE244995D8A}"
+layer "000_Global/16_Autobus"
+"classname" "actor_spawner_zm_factory_zombie"
+"origin" "-14142.55 -10401.58 496.5"
+"angles" "0 0 0"
+"ALERTONSPAWN" "0"
+"MAKEROOM" "1"
+"SPAWNER" "1"
+"count" "1"
+"export" "22"
+"model" "c_zom_test_body1"
+"script_noteworthy" "castillo_navmesh_seed"
+}
+// castillo semilla_nodo_2
+{
+guid "{EEC88BDF-F464-50EC-B1B5-99D98E77583F}"
+layer "000_Global/16_Autobus"
+"classname" "node_pathnode"
+"origin" "-14136.75 -10378.3 496.5"
+"angles" "0 0 0"
+}
+// castillo thundergun_silueta
+{
+guid "{E760E455-549D-5136-987F-D0448F95310E}"
+layer "000_Global/16_Autobus"
+"classname" "misc_model"
+"model" "mc_prop_wallbuy_thundergun"
+"origin" "-14983.9 -10738.08 583.5"
+"angles" "0 171.79 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+// castillo thundergun
+{
+guid "{612BC096-D856-501F-ADE1-A4D502237BE9}"
+layer "000_Global/16_Autobus"
+"classname" "script_struct"
+"targetname" "castillo_thundergun"
+"origin" "-14991.86 -10747.03 583.5"
+"angles" "0 81.79 0"
+}
+// === END_AUTO_MONTECALO_CASTILLO_ZOMBIS ===
 // === BEGIN_AUTO_MONTECALO_VISTA_ENTS ===
 // vista mc_env_vista_terrain_01
 {
@@ -171104,6 +171395,51 @@ layer "000_Global/14_Fondo_Real"
 "classname" "misc_model"
 "angles" "0 76.0 0"
 "model" "mc_env_castillo"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "-15330.7 -10826.8 531.495"
+"static" "1"
+}
+// vista castillo_torres
+{
+guid "{8EA03BA2-680F-5A9E-B5AD-DC56E3EF64F9}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 76.0 0"
+"model" "mc_env_castillo_torres"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "-15330.7 -10826.8 531.495"
+"static" "1"
+}
+// vista castillo_patio
+{
+guid "{E2E5DAA4-D3D7-5304-9D07-CEEAEC830E19}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 76.0 0"
+"model" "mc_env_castillo_patio"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"origin" "-15330.7 -10826.8 531.495"
+"static" "1"
+}
+// vista castillo_foso
+{
+guid "{D74E777A-882C-5112-86B8-005CD8EE7A5A}"
+layer "000_Global/14_Fondo_Real"
+"classname" "misc_model"
+"angles" "0 76.0 0"
+"model" "mc_env_castillo_foso"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
