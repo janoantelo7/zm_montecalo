@@ -502,10 +502,34 @@ t.done()
 
 t = Part('patio_escaleras')
 SE_ = smooth(walls['muralla_sureste'][0], 1)
-se = [q for q in run(offset_line(SE_, 2.1 + .42), .27, .2) if 9.3 < q[0].x < 14.0][::-1]   # volada, pegada a la muralla sureste
-for k, (c, a) in enumerate(se):
-    z = 6.4 * (k + 1) / len(se)
-    t.box(c, a, .33, .9, z - .24, z, 'sillar')
+# escalera jugable de la muralla sureste: 1,5 m de ancho, peldanos de 0,26 m (10 unidades), rellano arriba y hueco en la barandilla
+SW_, SR_, SN_ = 1.5, .31, 25                                               # ancho, huella y numero de peldanos
+SL_ = offset_line(SE_, 2.1)                                                # cara interior de la muralla
+S0_ = 12.6                                                                 # arranque, medido a lo largo de esa cara
+
+
+def along(s_, d=0.0):
+    """Punto a s_ metros por la cara interior de la muralla y a d metros de ella hacia el patio."""
+    p = [Vector(q) for q in SL_]
+    for a, b in zip(p, p[1:]):
+        l_ = (b - a).length
+        if s_ <= l_ or b == p[-1]:
+            u_ = (b - a) / l_
+            return a + u_ * s_ + Vector((-u_.y, u_.x)) * d
+        s_ -= l_
+
+
+def tread(s0, s1, z0, z1):
+    """Pieza entre dos cortes de la muralla: sigue la curva sin dejar rendijas."""
+    t.prism([tuple(along(s_, d)) for s_, d in ((s0, -.05), (s1, -.05), (s1, SW_), (s0, SW_))], z0, z1, 'sillar')
+
+
+for k in range(SN_ - 1):
+    z = 6.4 * (k + 1) / SN_
+    tread(S0_ - SR_ * (k + 1), S0_ - SR_ * k, max(z - .5, -.2), z)
+S1_ = S0_ - SR_ * (SN_ - 1)                                                # borde del rellano, a la altura del adarve
+S2_ = S1_ - 1.8
+tread(S2_, S1_, 6.4 - .5, 6.4)
 flight(t, (6.75, 10.75, 0), (9.0, 13.0, 2.9), 13, .85, th=.26)             # sin barandilla, hacia la ventana cuadrada
 c = Vector((-4.9, 1.75))                                                   # cuerpo con reja y escalinata del rincon
 ad = (Vector(A1[1]) - Vector(A1[0])).normalized()
@@ -546,7 +570,9 @@ rn = Vector((rd.y, -rd.x))
 v_ = [(*(p + rn * s_ * .6), z) for p, z in ((rp[0], .03), (rp[1], .5)) for s_ in (-1, 1)]
 t.solid([(x, y, -.1) for x, y, _ in v_] + v_, [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)], 'losas')
 rail(t, [(*(rp[0] + rn * .55), .03), (*(rp[1] + rn * .55), .5)], h=.95)
-rail(t, [(*q[0], 6.4) for q in run(offset_line(SE_, 2.0), 1.6, .3) if 7.6 < q[0].x < 15.6])          # barandilla del adarve
+for a, b in ((.9, S2_), (S1_, 14.0)):                                      # barandilla del adarve, abierta en el rellano
+    n_ = max(1, round((b - a) / 1.6))
+    rail(t, [(*along(a + (b - a) * i / n_, -.1), 6.4) for i in range(n_ + 1)])
 rail(t, [(11.8, 12.2, 5.9), (6.6, 13.3, 5.9), (.6, 14.2, 5.9)])
 t.done()
 
@@ -774,7 +800,8 @@ def camera(name, loc, look, lens):
 cams = [camera('cam_foto_este', (72, 16, 0), (6, 0, 2.5), 45), camera('cam_aerea', (44, -46, 36), (4, -1, 0), 40),
         camera('cam_patio', (8.2, 1.5, 1.7), (1.8, -6.5, 3.5), 17),
         camera('cam_patio_norte', (7.6, 1.6, 1.7), (.8, 9.5, 2.6), 17), camera('cam_patio_este', (4.5, 1.5, 1.7), (13.4, 5.6, 2.8), 17),
-        camera('cam_patio_sur', (5.5, 4.5, 1.7), (13, -3.5, 3), 17), camera('cam_patio_alto', (-1, 1, 24), (7, 1.6, 0), 22), camera('cam_puente', (*at(8.6, -.2), .85), (8.6, -9, 2.1), 19),
+        camera('cam_patio_sur', (5.5, 4.5, 1.7), (13, -3.5, 3), 17), camera('cam_escalera', (3.2, -3.4, 9.6), (11.2, -4.0, 3.2), 20), camera('cam_rellano', (*along(S1_ - 3.6, -1.0), 8.0), (*along(S1_ + 1.5, .6), 6.0), 17),
+        camera('cam_patio_alto', (-1, 1, 24), (7, 1.6, 0), 22), camera('cam_puente', (*at(8.6, -.2), .85), (8.6, -9, 2.1), 19),
         camera('cam_desde_puerta', (*at(2.6), .85), (*at(14), -.6), 19), camera('cam_foso', (29, -20, 2.5), (11, -14, .5), 28)]
 sc.camera = cams[1]
 sc.view_settings.view_transform = 'Standard'
