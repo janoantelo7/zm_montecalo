@@ -12,6 +12,7 @@
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_zonemgr;
 #using scripts\zm\_zm_montecalo_bus;
+#using scripts\zm\_zm_montecalo_cleanup;
 
 #insert scripts\shared\shared.gsh;
 #insert scripts\shared\version.gsh;
@@ -69,6 +70,7 @@
 // _zm_montecalo_rounds.gsc) y despues cada 5-7 rondas. Nunca en ronda de
 // perros (se aplaza a la siguiente). Sale a mitad de ronda, junto a los
 // zombis normales, y la ronda no termina hasta que muere (como el Panzer).
+// Sale donde haya jugadores, circuito o castillo, y si su lado se vacia los sigue.
 //
 // Vida propia: la vida real del actor no se usa; un callback de dano lleva un
 // contador aparte, asi el Insta-Kill y la Nuke solo le quitan un poco.
@@ -147,6 +149,7 @@
 // Structs opcionales de Radiant (los mismos que el gancho de rounds)
 #define KART_SPAWN_TARGETNAME      "montecalo_miniboss_spawn"
 #define KART_SPAWN_MIN_DIST        400    // No salir encima de un jugador
+#define KART_CASTLE_CLEARANCE      30     // Castillo: hueco libre alrededor en el NavMesh (que ya deja unas 15 u. a los muros)
 
 // Las animaciones se ven porque las reproduce el cliente: el servidor le manda
 // ritmo y numero de animacion (_zm_montecalo_kart_boss.csc, mismos bits y orden)
@@ -256,6 +259,12 @@ function private kart_round_spawn()
 
 	wait( RandomFloatRange( KART_SPAWN_DELAY_MIN, KART_SPAWN_DELAY_MAX ) );
 
+	// Con todos de viaje en el autobus espera a que baje alguno
+	while ( zm_montecalo_cleanup::get_spawn_players().size == 0 )
+	{
+		wait( 0.5 );
+	}
+
 	n_karts = 1;
 	if ( level.round_number >= KART_SECOND_KART_ROUND && GetPlayers().size >= 3 )
 	{
@@ -317,13 +326,24 @@ function spawn_kart_boss( b_reinforced )
 	return ai;
 }
 
+// Mismas reglas que los zombis normales (_zm_montecalo_cleanup.gsc): sale en el circuito o en
+// el castillo, en el lado de un jugador al azar. undefined si todos van de viaje en el autobus.
 // Prioridad: structs de Radiant en zona activa > dog_location > riser
 function private get_kart_spawn_origin()
 {
+	a_players = zm_montecalo_cleanup::get_spawn_players();
+	if ( a_players.size == 0 )
+	{
+		return undefined;
+	}
+	e_any = array::random( a_players );
+	b_castle = zm_montecalo_bus::is_castle_side( e_any.origin );
+	a_players = zm_montecalo_cleanup::keep_side( a_players, b_castle );
+
 	a_candidates = [];
 
 	a_structs = struct::get_array( KART_SPAWN_TARGETNAME, "targetname" );
-	foreach ( s in a_structs )
+	foreach ( s in zm_montecalo_cleanup::keep_side( a_structs, b_castle ) )
 	{
 		str_zone = zm_zonemgr::get_zone_from_position( s.origin + ( 0, 0, 32 ), false );
 		if ( isdefined( str_zone ) )
@@ -332,23 +352,24 @@ function private get_kart_spawn_origin()
 		}
 	}
 
-	if ( a_candidates.size == 0 && isdefined( level.zm_loc_types[ "dog_location" ] ) )
+	if ( a_candidates.size == 0 )
 	{
-		foreach ( s in level.zm_loc_types[ "dog_location" ] )
+		a_spots = zm_montecalo_cleanup::side_spots( level.zm_loc_types[ "dog_location" ], b_castle, "dog_location" );
+		foreach ( s in a_spots )
 		{
-			// El Piloto solo corre por el circuito, nunca por el castillo
-			if ( !zm_montecalo_bus::is_castle_side( s.origin ) )
+			// En el castillo hay rincones donde el kart no cabe
+			if ( !b_castle || isdefined( GetClosestPointOnNavMesh( s.origin, 24, KART_CASTLE_CLEARANCE ) ) )
 			{
 				a_candidates[ a_candidates.size ] = s.origin;
 			}
 		}
 	}
 
-	if ( a_candidates.size == 0 && isdefined( level.zm_loc_types[ "zombie_location" ] ) )
+	if ( a_candidates.size == 0 )
 	{
-		foreach ( s in level.zm_loc_types[ "zombie_location" ] )
+		foreach ( s in zm_montecalo_cleanup::side_spots( level.zm_loc_types[ "zombie_location" ], b_castle, "zombie_location" ) )
 		{
-			if ( isdefined( s.script_noteworthy ) && IsSubStr( s.script_noteworthy, "riser_location" ) && !zm_montecalo_bus::is_castle_side( s.origin ) )
+			if ( isdefined( s.script_noteworthy ) && IsSubStr( s.script_noteworthy, "riser_location" ) )
 			{
 				a_candidates[ a_candidates.size ] = s.origin;
 			}
@@ -363,7 +384,6 @@ function private get_kart_spawn_origin()
 	// Elegir el mas cercano a algun jugador pero no encima de el
 	v_best = undefined;
 	n_best = undefined;
-	a_players = GetPlayers();
 	foreach ( v in a_candidates )
 	{
 		n_closest = undefined;
@@ -394,6 +414,35 @@ function private get_kart_spawn_origin()
 	}
 
 	return v_best;
+}
+
+// self = cerebro. Si en su lado no queda nadie, pasa cerca de donde haya jugadores con la vida que le
+// quede. Mientras todos van en el autobus espera donde este.
+function private kart_follow_players()
+{
+	self endon( "death" );
+
+	while ( true )
+	{
+		wait( 1 );
+
+		if ( IS_TRUE( self.montecalo_kart_dying ) || zm_montecalo_bus::is_anyone_on_side( self.origin ) )
+		{
+			continue;
+		}
+
+		v_spot = get_kart_spawn_origin();
+		if ( !isdefined( v_spot ) || zm_montecalo_bus::is_castle_side( v_spot ) == zm_montecalo_bus::is_castle_side( self.origin ) )
+		{
+			continue;
+		}
+
+		self ForceTeleport( v_spot, self.angles );
+		if ( KART_SND_ENGINE_START != "" && isdefined( self.e_kart ) )
+		{
+			self.e_kart PlaySound( KART_SND_ENGINE_START );
+		}
+	}
 }
 
 //*****************************************************************************
@@ -462,6 +511,7 @@ function private kart_boss_setup( s_spot )
 
 	self thread kart_drive_think();
 	self thread kart_ram_think();
+	self thread kart_follow_players();
 	self thread kart_boss_death_think();
 
 	level notify( "montecalo_kart_boss_spawned", self );
@@ -822,6 +872,10 @@ function private kart_ram_think()
 			if ( e_player laststand::player_is_in_laststand() )
 			{
 				continue;
+			}
+			if ( isdefined( e_player.montecalo_bus_seat ) )
+			{
+				continue;	// sentado en el autobus
 			}
 			if ( isdefined( e_player.montecalo_kart_ram_time ) && GetTime() < e_player.montecalo_kart_ram_time )
 			{

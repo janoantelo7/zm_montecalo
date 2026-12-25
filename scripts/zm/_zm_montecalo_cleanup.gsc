@@ -230,7 +230,7 @@ function private near_spots( a_spots, a_players )
 }
 
 // Los puntos o jugadores de un solo lado: castillo o circuito
-function private keep_side( a_things, b_castle )
+function keep_side( a_things, b_castle )
 {
 	a_side = [];
 	foreach ( thing in a_things )
@@ -270,7 +270,7 @@ function private pick_castle_spot( a_spots, a_players )
 
 // Jugadores que deciden en que lado sale algo: a los que se puede perseguir o, si no hay
 // ninguno (estan todos abatidos), los que esten en alguno de los dos sitios
-function private get_spawn_players()
+function get_spawn_players()
 {
 	a_players = zm_montecalo_bus::get_huntable();
 	if ( a_players.size == 0 && level.montecalo_castle_open )
@@ -281,7 +281,7 @@ function private get_spawn_players()
 }
 
 // Los puntos de un solo lado. Si no hay ninguno activo, los de la zona fija de ese lado: nunca los del otro
-function private side_spots( a_spots, b_castle, str_type )
+function side_spots( a_spots, b_castle, str_type )
 {
 	a_side = [];
 	if ( isdefined( a_spots ) )
