@@ -1,6 +1,7 @@
 """castillo_colision.py - suelo y limites invisibles del castillo (el modelo no tiene colision). Lo usa place_autobus.py.
 
-Convierte el modelo en celdas de 8 u, recorre andando lo que se alcanza desde la parada (escalones de hasta 16 u) y
+Parte de castillo_colision_malla.npz, el volumen liso del 25-dic: remodelar piedras o tejas no mueve la colision.
+Lo convierte en celdas de 8 u, recorre andando lo que se alcanza desde la parada (escalones de hasta 16 u) y
 devuelve cajas en los ejes del castillo: suelos agrupados por cota y muros en el borde, para que nadie caiga ni se salga.
 """
 import json
@@ -26,8 +27,8 @@ ESCALERA = (6.6, 16.0, -7.6, 1.2)                                          # uni
 
 
 def voxels(S, models):
-    v, t = parse(os.path.join(models, 'mc_env_castillo.XMODEL_BIN'))
-    V, T = np.array([q[:3] for q in v], float), np.array([list(q[0]) for q in t])
+    m = np.load(os.path.join(HERE, 'castillo_colision_malla.npz'))         # volumen liso aprobado: no cambia con el aspecto
+    V, T = m['v'].astype(float), m['t'].astype(int)
     v, t = parse(os.path.join(models, 'mc_env_nacional.XMODEL_BIN'))
     W, T2 = np.array([q[:3] for q in v], float), np.array([list(q[0]) for q in t])
     W[:, :2] = (W[:, :2] - S.c * M) @ S.rot

@@ -5,7 +5,8 @@
 Metros reales, x = este, y = norte, z = 0 en el patio, origen en ETRS89/UTM 29N (497441, 4773159).
 Planta, alturas y relieve medidos en el PNOA-LiDAR 2024 (hoja 497-4774); huecos y detalles, de fotos.
 Del puente, el LiDAR da trazado y cota y las fotos la forma; el arco de abajo es supuesto.
-Solo modela: a BO3 lo lleva gen_decorado.py.
+Volumenes aqui; piedras, tejas y huecos en castillo_sillares.py; texturas propias en castillo_texturas.py (el resto, de las Mod Tools).
+--simple saca el volumen liso, que gen_decorado.py usa de modelo lejano. A BO3 lo lleva gen_decorado.py.
 """
 import argparse
 import math
@@ -20,200 +21,210 @@ from mathutils import Vector
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', required=True)
 ap.add_argument('--png')
+ap.add_argument('--simple', action='store_true')
 ap.add_argument('--solo', default='', help='texto que debe llevar el nombre de la camara')
 A = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+import castillo_sillares as K  # noqa: E402
+import castillo_texturas as CT  # noqa: E402
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
-rng = np.random.default_rng(1129)
+K.SIMPLE = A.simple
+BO3 = os.environ.get('BO3_ROOT') or os.path.abspath(os.path.join(HERE, *['..'] * 4))
 
 
-# ------------------------------------------------------------------ texturas propias (tileables)
-def noise(n, cells):
-    g = rng.random((cells, cells))
-    t = np.arange(n) * cells / n
-    i = t.astype(int)
-    f = t - i
-    f = f * f * (3 - 2 * f)
-    j = (i + 1) % cells
-    a = g[np.ix_(i, i)] * (1 - f)[None] + g[np.ix_(i, j)] * f[None]
-    b = g[np.ix_(j, i)] * (1 - f)[None] + g[np.ix_(j, j)] * f[None]
-    return a * (1 - f)[:, None] + b * f[:, None]
-
-
-def fbm(n, c0=4, octs=6):
-    s = sum(noise(n, c0 * 2 ** o) * .5 ** o for o in range(octs))
-    return (s - s.min()) / (s.max() - s.min())
-
-
-def tex_ashlar(n=1024, rows=10, base=(126, 118, 104)):
-    """Silleria de granito: 4 x 4 m, hiladas de 40 cm, con liquen claro."""
-    img = np.zeros((n, n, 3))
-    yy, xx = np.mgrid[0:n, 0:n]
-    r = yy * rows // n
-    d = np.full((n, n), 99.)
-    tone = np.zeros((n, n))
-    h = n / rows
-    for k in range(rows):
-        w = rng.uniform(.6, 1.4, 6)
-        e = np.r_[0, np.cumsum(w / w.sum())] * n
-        off = rng.uniform(0, n)
-        x = (np.arange(n) + off) % n
-        c = np.searchsorted(e, x, 'right') - 1
-        dx = np.minimum(x - e[c], e[c + 1] - x)
-        sel = r == k
-        dy = np.minimum(yy - k * h, (k + 1) * h - yy)
-        d[sel] = np.minimum(np.broadcast_to(dx, (n, n)), dy)[sel]
-        tone[sel] = np.broadcast_to(rng.uniform(-1, 1, 6)[c], (n, n))[sel]
-    f, g = fbm(n), fbm(n, 16, 4)
-    v = 1 + tone * .12 + (g - .5) * .35 + (f - .5) * .16
-    img[:] = np.array(base) * v[..., None]
-    lich = np.clip((fbm(n, 6) - .56) * 3.5, 0, 1)[..., None] * .4
-    img = img * (1 - lich) + np.array([172, 172, 160]) * lich
-    joint = np.clip(1 - (d - 1.5 + (g - .5) * 4) / 3, 0, 1)[..., None] * .62
-    return img * (1 - joint) + np.array([38, 36, 32]) * joint
-
-
-def tex_rubble(n=1024, base=(98, 94, 84), m=170, sq=1.6, soft=0.0):
-    p = rng.random((m, 2)) * n
-    p = np.concatenate([p + np.array([i, j]) * n for i in (-1, 0, 1) for j in (-1, 0, 1)])
-    ids = np.tile(np.arange(m), 9)
-    yy, xx = np.mgrid[0:n, 0:n]
-    d1 = np.full((n, n), 1e9)
-    d2 = d1.copy()
-    who = np.zeros((n, n), int)
-    for (x, y), i in zip(p, ids):
-        if not (-150 < x < n + 150 and -150 < y < n + 150):
-            continue
-        d = np.hypot(xx - x, (yy - y) * sq)
-        c = d < d1
-        d2 = np.where(c, d1, np.minimum(d2, d))
-        who = np.where(c, i, who)
-        d1 = np.where(c, d, d1)
-    t = rng.uniform(.78 - soft, 1.2 + soft, m)[who] + (fbm(n, 12, 4) - .5) * .4
-    j = np.clip(1 - (d2 - d1 - 3) / 7, 0, 1)[..., None] * .7
-    return np.array(base) * t[..., None] * (1 - j) + np.array([36, 38, 28]) * j
-
-
-def tex_tiles(n=1024):
-    """Teja curva: 2 x 2 m; v = pendiente."""
-    yy, xx = np.mgrid[0:n, 0:n]
-    cols, rows = 10, 6
-    u = xx * cols / n
-    v = yy * rows / n
-    s = np.abs(np.sin(u * math.pi))
-    tone = rng.uniform(.75, 1.15, (rows, cols))[v.astype(int) % rows, u.astype(int) % cols]
-    img = np.array([158, 78, 50]) * ((.38 + .62 * s) * tone * (1 - .45 * np.clip(1 - (v % 1) / .1, 0, 1)))[..., None]
-    m = np.clip((fbm(n, 5) - .55) * 5, 0, 1)[..., None] * .45
-    return img * (1 - m) + np.array([72, 66, 52]) * m
-
-
-def tex_flat(rgb, amp=.35, n=512):
-    return np.array(rgb) * (1 + (fbm(n, 6) - .5) * amp)[..., None]
-
-
-def material(name, arr):
+def imagen(name, arr, datos=False):
     n = arr.shape[0]
+    arr = np.repeat(arr[..., None], 3, 2) if arr.ndim == 2 else arr
     im = bpy.data.images.new(name, n, n)
+    if datos:
+        im.colorspace_settings.name = 'Non-Color'
     px = np.ones((n, n, 4), np.float32)
     px[..., :3] = np.clip(arr, 0, 255) / 255
     im.pixels.foreach_set(px.ravel())
     im.update()
     im.pack()
+    return im
+
+
+def nativa(name):
+    """Color y normal de un material de las Mod Tools, solo para verlo en Blender (normal DirectX: verde al reves)."""
+    d = os.path.join(BO3, 'texture_assets', 't7_materials')
+    gris = name.endswith('_01_grey')                                       # dos colores para la misma normal
+    f = [os.path.join(d, name.replace('_01_grey', '') + k) for k in ('_grey_c.tif' if gris else '_c.tif', '_n.tif')]
+    c, n = (bpy.data.images.load(q) if os.path.exists(q) else None for q in f)
+    if n is None:
+        return c, None
+    n.colorspace_settings.name = 'Non-Color'
+    a = np.empty(n.size[0] * n.size[1] * 4, np.float32)
+    n.pixels.foreach_get(a)
+    a[1::4] = 1 - a[1::4]
+    n.pixels.foreach_set(a)
+    return c, n
+
+
+def material(name, col, nor, bri=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Roughness'].default_value = .92
-    t = m.node_tree.nodes.new('ShaderNodeTexImage')
-    t.image = im
-    m.node_tree.links.new(t.outputs[0], b.inputs['Base Color'])
-    m.node_tree.nodes.active = t
+    t, b = m.node_tree, m.node_tree.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value = .85
+    for im, k in ((nor, 'Normal'), (bri, 'Roughness'), (col, 'Base Color')):
+        if im is None:
+            continue
+        x = t.nodes.new('ShaderNodeTexImage')
+        x.image, x.label = im, k
+        out = x.outputs[0]
+        if k == 'Normal':
+            y = t.nodes.new('ShaderNodeNormalMap')
+            t.links.new(out, y.inputs['Color'])
+            out = y.outputs[0]
+        elif k == 'Roughness':
+            y = t.nodes.new('ShaderNodeInvert')
+            t.links.new(out, y.inputs['Color'])
+            out = y.outputs[0]
+        t.links.new(out, b.inputs[k])
+        t.nodes.active = x
     return m
 
 
-MATS = {
-    'sillar': (material('mc_castillo_sillar', tex_ashlar()), 4),
-    'mampuesto': (material('mc_castillo_mampuesto', tex_rubble()), 5),
-    'teja': (material('mc_castillo_teja', tex_tiles()), 2),
-    'canto': (material('mc_castillo_empedrado', tex_rubble(base=(104, 98, 86))), 2.5),
-    'cantos': (material('mc_castillo_cantos', tex_rubble(512, (138, 124, 104), 420, 1.0, .15)), 2.2),
-    'hierro': (material('mc_castillo_hierro', tex_flat((58, 60, 62))), 2),
-    'hierba': (material('mc_castillo_hierba', tex_flat((70, 88, 42), .8)), 9),
-    'hueco': (material('mc_castillo_hueco', tex_flat((12, 11, 10))), 2),
-    'losas': (material('mc_castillo_losas', tex_rubble(base=(122, 118, 110))), 6),
-    'madera': (material('mc_castillo_madera', tex_flat((124, 108, 84), .6)), 1.5),
-    'palma': (material('mc_castillo_palma', tex_flat((72, 92, 40), .7)), 2),
-    'verde': (material('mc_castillo_carpinteria', tex_flat((52, 98, 78))), 2),
-}
+MATS, _im = {}, {}
+for k, (c_, n_, g_, tam) in CT.todas().items():
+    for q in (n_, g_):
+        if id(q) not in _im:
+            _im[id(q)] = imagen('mc_castillo_%s_%s' % (k, 'n' if q is n_ else 'g'), q, True)
+    MATS[k] = (material('mc_castillo_' + k, imagen('mc_castillo_%s_c' % k, c_), _im[id(n_)], _im[id(g_)]), tam)
+for k, tam in CT.NATIVOS.items():
+    MATS[k] = (material(k, *nativa(k)), tam)
+ALIAS = {'mampuesto': 't7_rock_wall_loose', 'teja': 't7_ceramic_roof_tiles', 'canto': 't7_rock_cobblestone_round',
+         'cantos': 't7_rock_cobblestone_round', 'hierba': 't7_grass_lawn_medium_wild_green',
+         'losas': 't7_stone_sandstone_block_med_01_grey', 'madera': 't7_wood_planks_weathered_teak', 'verde': 'carpinteria'}
 COL = bpy.data.collections.new('CASTILLO_VIMIANZO')
 bpy.context.scene.collection.children.link(COL)
 
 
+PARTES = []
+
+
 class Part:
-    """Acumula solidos cerrados y crea un objeto con UV en metros (proyeccion por cara)."""
+    """Acumula solidos cerrados; al final (viste) se convierten en piedras, tejas o caras planas."""
 
-    def __init__(self, name):
-        self.name, self.bm, self.mats = name, bmesh.new(), []
+    def __init__(self, name, sesgo=0.0):
+        self.name, self.sol, self.sesgo, self.extra = name, [], sesgo, []
+        PARTES.append(self)
 
-    def solid(self, verts, faces, mat):
-        if mat not in self.mats:
-            self.mats.append(mat)
-        vs = [self.bm.verts.new(v) for v in verts]
-        fs = []
-        for f in faces:
-            fc = self.bm.faces.new([vs[i] for i in f])
-            fc.material_index = self.mats.index(mat)
-            fs.append(fc)
-        bmesh.ops.recalc_face_normals(self.bm, faces=fs)
-        return fs
+    def solid(self, verts, faces, mat, modo='auto'):
+        self.sol.append(([Vector(v) for v in verts], faces, mat, modo))
 
-    def prism(self, poly, z0, z1, mat, top=None):
+    def prism(self, poly, z0, z1, mat, top=None, modo='auto', macizo=True):
         n = len(poly)
+        if macizo and top is None:
+            K.volumen(poly, z0, z1)
         top = top or poly
         v = [(*p, z0) for p in poly] + [(*p, z1) for p in top]
         f = [tuple(range(n))[::-1], tuple(range(n, 2 * n))]
         f += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
-        return self.solid(v, f, mat)
+        self.solid(v, f, mat, modo)
 
-    def box(self, c, ax, lx, ly, z0, z1, mat):
+    def box(self, c, ax, lx, ly, z0, z1, mat, modo='auto'):
         """Caja centrada en c, con el lado lx a lo largo de la direccion ax."""
         a = Vector(ax).normalized()
         b = Vector((-a.y, a.x))
         c = Vector(c)
-        p = [c + a * sx * lx / 2 + b * sy * ly / 2 for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        return self.prism([tuple(q) for q in p], z0, z1, mat)
+        esq = lambda x0, x1, y0, y1: [tuple(c + a * x + b * y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        if mat == 'sillar' and z1 - z0 <= 1.3 and max(lx, ly) > 1.5 and not K.SIMPLE:      # pieza larga: varias piedras
+            K.volumen(esq(-lx / 2, lx / 2, -ly / 2, ly / 2), z0, z1)
+            n, m = max(1, round(lx / 1.05)), max(1, round(ly / 1.05))
+            for j in range(m):
+                cx = [lx * ((k + (K.R.uniform(-.14, .14) if 0 < k < n else 0)) / n - .5) for k in range(n + 1)]
+                for x0, x1 in zip(cx, cx[1:]):
+                    self.prism(esq(x0 + .004, x1 - .004, -ly / 2 + ly * j / m + .004, -ly / 2 + ly * (j + 1) / m - .004), z0, z1, mat,
+                               modo='bloque', macizo=False)
+            return
+        self.prism(esq(-lx / 2, lx / 2, -ly / 2, ly / 2), z0, z1, mat, modo=modo, macizo=lx * ly > .4)
 
     def merlon(self, c, ax, z, w=.62, t=.42, h=1.05):
         """Almena puntiaguda, el rasgo mas reconocible del castillo."""
         a = Vector(ax).normalized()
         b = Vector((-a.y, a.x))
         c = Vector(c)
-        prof = [(-w / 2, 0), (w / 2, 0), (w / 2, h * .55), (0, h), (-w / 2, h * .55)]
+        h *= K.R.uniform(.93, 1.05)
+        q = K.R.uniform(-.05, .05)
+        prof = [(-w / 2, 0), (w / 2, 0), (w / 2 - .02, h * (.55 + q)), (q * .5, h), (-w / 2 + .02, h * (.55 - q))]
         v = [(*(c + a * u + b * s * t / 2), z + q) for s in (-1, 1) for u, q in prof]
         f = [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5)] + [(i, (i + 1) % 5, 5 + (i + 1) % 5, 5 + i) for i in range(5)]
-        self.solid(v, f, 'sillar')
+        self.solid(v, f, 'sillar', 'bloque')
 
     def done(self):
+        pass
+
+    def viste(self):
+        M = K.Malla()
+        plana = lambda p, mat, eje=None: M.plana(p, ALIAS.get(mat, mat), MATS[ALIAS.get(mat, mat)][1], eje)
+        for verts, faces, mat, modo in self.sol:
+            bm = bmesh.new()
+            vs = [bm.verts.new(v) for v in verts]
+            for f in faces:
+                bm.faces.new([vs[i] for i in f])
+            if modo != 'cara':
+                bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+            bm.normal_update()
+            lo, hi = (Vector([g(v[i] for v in verts) for i in range(3)]) for g in (min, max))
+            if modo == 'auto' and mat == 'sillar' and hi.z - lo.z <= 1.3 and max((e.calc_length() for e in bm.edges)) <= 1.75:
+                modo = 'bloque'
+            if modo == 'bloque' and not K.SIMPLE:
+                K.bloque(M, bm)
+                continue
+            if modo == 'perfil' and not K.SIMPLE:
+                K.bloque(M, bm, bisel=0, tiembla=.004)
+                continue
+            tejas = []
+            for f in bm.faces:
+                p, n = [v.co.copy() for v in f.verts], f.normal
+                cuatro = len(p) == 4
+                if cuatro and abs(n.z) < .1:                               # abajo-izq, abajo-der, arriba-der, arriba-izq
+                    i = min(range(4), key=lambda i: p[i].z + p[(i + 1) % 4].z)
+                    p = p[i:] + p[:i]
+                if mat == 'madera':
+                    e = max((b - a for a, b in zip(p, p[1:] + p[:1])), key=lambda e: e.length)
+                    plana(p, mat, n.cross(e))                              # la veta de la textura va en v
+                elif K.SIMPLE or mat not in ('sillar', 'mampuesto', 'teja'):
+                    plana(p, 'losas' if mat == 'sillar' and n.z > .9 else mat)
+                elif mat == 'teja':
+                    if abs(n.z) > .2 and n.z > 0:
+                        tejas.append(p)
+                    else:
+                        plana(p, 'tronco')
+                elif mat == 'mampuesto':
+                    K.mamposteria(M, p) if cuatro else plana(p, mat)
+                elif cuatro and abs(n.z) < .1:
+                    if modo == 'tira' and abs(Vector((*(verts[1] - verts[0]).xy, 0)).normalized().dot(n)) < .6:
+                        continue                                           # los lados largos los viste reviste_linea
+                    K.reviste(M, p, modo if modo in K.MODO else 'sillar', 11, self.sesgo)
+                elif cuatro and n.z > .9 and min((a - b).length for a, b in zip(p, p[1:])) < .6:
+                    e = max(range(2), key=lambda i: (p[i + 1] - p[i]).length)
+                    K.reviste(M, p[e:] + p[:e], 'remate', 11, self.sesgo, tope=0)
+                elif n.z > .9:
+                    plana(p, 'losas')
+                elif not all(K.dentro(q + n * .06) for q in p):
+                    plana(p, mat)
+            if tejas:
+                K.tejado(M, tejas)
+            bm.free()
+        for f in self.extra:
+            f(M)
         me = bpy.data.meshes.new(self.name)
-        bm = self.bm
-        bm.normal_update()
-        uv = bm.loops.layers.uv.new('UVMap')
-        for f in bm.faces:
-            n = f.normal
-            if abs(n.z) > .97:
-                u, v = Vector((1, 0, 0)), Vector((0, 1, 0))
-            else:
-                u = Vector((-n.y, n.x, 0)).normalized()
-                v = n.cross(u)
-            s = MATS[self.mats[f.material_index]][1]
-            for lp in f.loops:
-                lp[uv].uv = (lp.vert.co.dot(u) / s, lp.vert.co.dot(v) / s)
-        bm.to_mesh(me)
-        bm.free()
-        for m in self.mats:
+        me.from_pydata([tuple(v) for v in M.v], [], M.f)
+        me.uv_layers.new(name='UVMap').data.foreach_set('uv', np.array(M.uv, np.float32).ravel())
+        me.polygons.foreach_set('material_index', M.m)
+        me.polygons.foreach_set('use_smooth', [True] * len(M.f))
+        for m in M.mats:
             me.materials.append(MATS[m][0])
-        o = bpy.data.objects.new(self.name, me)
-        COL.objects.link(o)
-        return o
+        me.normals_split_custom_set(M.n)
+        me.update()
+        COL.objects.link(bpy.data.objects.new(self.name, me))
 
 
 def inset(poly, d):
@@ -266,15 +277,21 @@ def run(pts, step, margin=.45):
 
 def strip(part, outer, inner, z0, z1, mat):
     for i in range(len(outer) - 1):
-        part.prism([outer[i], outer[i + 1], inner[i + 1], inner[i]], z0, z1, mat)
+        part.prism([outer[i], outer[i + 1], inner[i + 1], inner[i]], z0, z1, mat, modo='tira')
+    if not K.SIMPLE:
+        for l in (outer, inner[::-1]):
+            part.extra.append(lambda M, l=l: K.reviste_linea(M, l, z0, z1, 'sillar', 11, part.sesgo))
 
 
 def crown(part, line, z, out=.42, h=1.0, step_c=.78, step_m=1.35, mh=1.05, mw=.62, point=True):
     """Matacan: canecillos escalonados, pretil volado y almenas, por la derecha (fuera) de `line`."""
     for c, a in run(line, step_c, .2):
         n = Vector((a.y, -a.x))
-        for k, l in enumerate((.18, .32, out)):
-            part.box(c + n * (l / 2 - .05), n, l + .1, .26, z - .72 + k * .24, z - .48 + k * .24, 'sillar')
+        w = Vector(a) * .135                                               # mensula de dos bocel, como las de las fotos
+        prof = [(-.05, -.74), (.12, -.74), (.19, -.66), (.20, -.50), (.30, -.45), (.355, -.36), (.36, -.22), (out - .01, -.16), (out, 0), (-.05, 0)]
+        m = len(prof)
+        part.solid([(*(c + n * p + w * s), z + q) for s in (-1, 1) for p, q in prof], [tuple(range(m)), tuple(range(m, 2 * m))]
+                   + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)], 'sillar', 'perfil')
     o, i = offset_line(line, -out), offset_line(line, -out + .45)
     strip(part, o, i, z, z + h, 'sillar')
     for c, a in run(offset_line(line, -out + .22), step_m):
@@ -284,23 +301,50 @@ def crown(part, line, z, out=.42, h=1.0, step_c=.78, step_m=1.35, mh=1.05, mw=.6
             part.box(c, a, mw, .42, z + h, z + h + mh, 'sillar')
 
 
-def panel(part, a, b, t, z, w, h, mat='hueco', arch=False, d=.06, frame=False):
-    """Hueco pintado sobre el muro a->b (fuera a la derecha): vale para verlo de lejos."""
+def frame3(a, b, t):
+    """Base local de una pared a->b (fuera a la derecha): punto, direccion y normal."""
+    a, b = Vector(a), Vector(b)
+    d = (b - a).normalized()
+    return a.lerp(b, t), d, Vector((d.y, -d.x))
+
+
+def leaf(part, c, d, z, w, h, mat='verde', cols=2, rows=3):
+    """Hoja de carpinteria acristalada, centrada en c a lo largo de d."""
+    for i in range(cols + 1):
+        part.box(c + d * w * (i / cols - .5), d, .07 if i in (0, cols) else .035, .05, z, z + h, mat)
+    for i in range(rows + 1):
+        q = z + (h - .07) * i / rows
+        part.box(c, d, w, .045, q, q + (.07 if i in (0, rows) else .035), mat)
+
+
+def panel(part, a, b, t, z, w, h, mat='hueco', arch=False, frame=False, fondo=None):
+    """Hueco en el muro a->b (fuera a la derecha), con jambas, dintel o arco y fondo."""
     a, b = Vector(a), Vector(b)
     u = (b - a).normalized()
     n = Vector((u.y, -u.x))
     c = a.lerp(b, t)
-    prof = [(-w / 2, 0), (w / 2, 0), (w / 2, h)]
-    if arch:
-        prof += [(w / 2 * math.cos(q), h + w / 2 * math.sin(q)) for q in np.linspace(0, math.pi, 9)[1:-1]]
-    prof.append((-w / 2, h))
-    m = len(prof)
-    v = [(*(c + u * p + n * s), z + q) for s in (-.05, d) for p, q in prof]
-    part.solid(v, [tuple(range(m)), tuple(range(m, 2 * m))]
-               + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)], mat)
-    if frame:
-        for p in (-w / 4, w / 4):
-            part.box(c + u * p + n * (d + .02), u, w * .36, .04, z + h * .08, z + h * .92, 'verde')
+    if K.SIMPLE:
+        prof = [(-w / 2, 0), (w / 2, 0), (w / 2, h)]
+        if arch:
+            prof += [(w / 2 * math.cos(q), h + w / 2 * math.sin(q)) for q in np.linspace(0, math.pi, 7)[1:-1]]
+        prof.append((-w / 2, h))
+        part.solid([(*(c + u * p + n * .03), z + q) for p, q in prof], [tuple(range(len(prof)))], mat, 'cara')
+        return
+    F = fondo or (.55 if w > .6 else .35)
+    d = K.hueco(c, u, n, z, w, h, w / 2 if arch else 0, F, mat)
+    part.extra.append(lambda M: K.remata(M, d))
+    if frame:                                                             # dos hojas dentro del hueco
+        for s_ in (-1, 1):
+            leaf(part, c + u * s_ * w * .25 - n * .16, u, z + .02, w * .48, h - .04, cols=1, rows=3)
+
+
+def paso(part, c, u, th, z, w, h, arco=0.0):
+    """Hueco que atraviesa un muro de grosor th; c = centro, u = direccion del muro."""
+    c, u = Vector(c), Vector(u).normalized()
+    n = Vector((u.y, -u.x))
+    for s_ in (-1, 1):
+        d = K.hueco(c + n * s_ * th / 2, u * s_, n * s_, z, w, h, arco, th / 2, pasa=True)
+        part.extra.append(lambda M, d=d: K.remata(M, d))
 
 
 def hip_roof(part, poly, z, h, over=.35):
@@ -356,12 +400,13 @@ def poly_roof(part, poly, ridge, z, over=.3):
 
 # torre del homenaje: adarve a 10,5 m, almenas a 12,2 m
 Z_KEEP = 10.5
-t = Part('torre_homenaje')
+t = Part('torre_homenaje', .22)
 s = inset(KEEP, .42)
 t.prism(s, BASE, Z_KEEP, 'sillar')
 for i in range(4):
     crown(t, [s[i], s[(i + 1) % 4]], Z_KEEP, h=.9, step_m=1.3, mh=.9)
 t.prism(inset(s, 1.1), Z_KEEP, 11.45, 'sillar')
+K.LISO.append((Vector((170 / 39.37, -315.4 / 39.37, 0)), 1.25, 2.5))              # aqui cuelga la Thundergun: pared lisa y despejada
 panel(t, s[2], s[3], .5, 4.4, 1.0, 1.3, arch=True)                        # cara al patio
 for k in (.42, .58):
     panel(t, s[2], s[3], k, 8.0, .36, .75, arch=True)
@@ -370,7 +415,7 @@ panel(t, s[1], s[2], .5, 7.6, .16, 1.1)
 t.done()
 
 # torre este, la grande que se ve de frente en casi todas las fotos
-t = Part('torre_este')
+t = Part('torre_este', .10)
 t.prism(NE, BASE, 7.6, 'sillar')
 for k in range(3):
     t.prism(inset(NE, -.36 + k * .12), BASE, -1.1 + .32 * (k + 1), 'sillar')
@@ -399,13 +444,19 @@ walls = {
     'muralla_suroeste': ([(-13.2, -3.6), (-4.2, -11.7), (.7, -12.5)], 5.4, .75, .9, .62, True, 1.9),
 }
 for name, (line, z, h, mh, mw, pt, th) in walls.items():
-    t = Part(name)
+    t = Part(name, .10)
     line = smooth(line, 1) if name in ('muralla_sureste', 'muralla_noreste') else line
     if name == 'muralla_suroeste':                                        # paso de verdad en la puerta exterior (autobus)
         q0, q1 = (Vector(line[1]).lerp(Vector(line[2]), k) for k in (.6 - .15, .6 + .15))
-        for pts, lo, hi in ((line[:2] + [tuple(q0)], BASE, z), ([tuple(q0), tuple(q1)], 1.75, z), ([tuple(q1), line[2]], BASE, z),
-                            ([tuple(q0), tuple(q1)], BASE, -.28)):          # abajo, umbral a media altura
-            strip(t, pts, offset_line(pts, th), lo, hi, 'sillar')
+        if K.SIMPLE:
+            for pts, lo, hi in ((line[:2] + [tuple(q0)], BASE, z), ([tuple(q0), tuple(q1)], 1.75, z), ([tuple(q1), line[2]], BASE, z),
+                                ([tuple(q0), tuple(q1)], BASE, -.28)):      # abajo, umbral a media altura
+                strip(t, pts, offset_line(pts, th), lo, hi, 'sillar')
+        else:
+            strip(t, line, offset_line(line, th), BASE, z, 'sillar')
+            d_ = (q1 - q0).normalized()
+            paso(t, (q0 + q1) / 2 + Vector((-d_.y, d_.x)) * th / 2, d_, th, -.28, (q1 - q0).length, 2.03)
+            t.box((q0 + q1) / 2 + Vector((-d_.y, d_.x)) * th / 2, d_, (q1 - q0).length, th, -.75, -.28, 'sillar')      # umbral
     else:
         strip(t, line, offset_line(line, th), BASE, z, 'sillar')
     crown(t, line, z, h=h, mh=mh, mw=mw, point=pt)
@@ -416,22 +467,6 @@ for name, (line, z, h, mh, mw, pt, th) in walls.items():
     t.done()
 
 # ------------------------------------------------------------------ patio de armas: cotas del LiDAR, aspecto de las fotos
-def frame3(a, b, t):
-    """Base local de una pared a->b (fuera a la derecha): punto, direccion y normal."""
-    a, b = Vector(a), Vector(b)
-    d = (b - a).normalized()
-    return a.lerp(b, t), d, Vector((d.y, -d.x))
-
-
-def leaf(part, c, d, z, w, h, mat='verde', cols=2, rows=3):
-    """Hoja de carpinteria acristalada, centrada en c a lo largo de d."""
-    for i in range(cols + 1):
-        part.box(c + d * w * (i / cols - .5), d, .07 if i in (0, cols) else .035, .05, z, z + h, mat)
-    for i in range(rows + 1):
-        q = z + (h - .07) * i / rows
-        part.box(c, d, w, .045, q, q + (.07 if i in (0, rows) else .035), mat)
-
-
 def shutters(part, a, b, t, z, w=.95, h=1.05):
     """Hueco con contraventanas verdes abiertas a los lados."""
     c, d, n = frame3(a, b, t)
@@ -539,7 +574,8 @@ for k in range(SN_ - 1):
     tread(S0_ - SR_ * (k + 1), S0_ - SR_ * k, max(z - .5, -.2), z)
 S1_ = S0_ - SR_ * (SN_ - 1)                                                # borde del rellano, a la altura del adarve
 S2_ = S1_ - 1.8
-tread(S2_, S1_, 6.4 - .5, 6.4)
+for k in range(2):
+    tread(S2_ + .9 * k, S2_ + .9 * (k + 1), 6.4 - .5, 6.4)
 flight(t, (6.75, 10.75, 0), (9.0, 13.0, 2.9), 13, .85, th=.26)             # sin barandilla, hacia la ventana cuadrada
 c = Vector((-4.9, 1.75))                                                   # cuerpo con reja y escalinata del rincon
 ad = (Vector(A1[1]) - Vector(A1[0])).normalized()
@@ -568,7 +604,10 @@ t.box(pc_, pa, 1.6, 1.5, -.1, .08, 'canto')
 for a, b, w_ in (((.2, -3.6), (4.4, -2.0), 1.2), ((4.2, -2.4), (8.6, 5.0), 1.7), ((14.4, 2.6), (11.4, 11.4), 1.6),
                  ((13.4, .6), (8.6, -4.2), 1.3), ((.8, 5.6), (6.0, 9.2), .9)):
     a, b = Vector(a), Vector(b)
-    t.box((a + b) / 2, b - a, (b - a).length, w_, -.1, .035, 'losas')
+    if K.SIMPLE:
+        t.box((a + b) / 2, b - a, (b - a).length, w_, -.1, .035, 'losas')
+    else:
+        t.extra.append(lambda M, a=a, b=b, w_=w_: K.losas_sueltas(M, a, b, w_, .03))
 t.box((4.9, 1.6), (4.4, 7.4), 5.5, .28, -.1, .16, 'sillar')                # bordillo
 for c, a in [q for q in run(offset_line(SE_, 2.1 + .4), 2.9, .2) if 6.9 < q[0].x < 12.0]:   # bancos corridos bajo la muralla
     t.box(c, a, 2.2, .5, .42, .5, 'madera')
@@ -600,11 +639,15 @@ g0, g1 = Vector((-2.3, -4.7)), Vector((1.5, -7.5))
 gd, gl = (g1 - g0).normalized(), (g1 - g0).length
 gn = Vector((-gd.y, gd.x))
 c_, r_, sp = gl * .55, .85, 1.75
-prof = [(0, -.2), (c_ - r_, -.2), (c_ - r_, sp)] + [(c_ - r_ * math.cos(q), sp + r_ * math.sin(q)) for q in np.linspace(0, math.pi, 11)[1:-1]]
-prof += [(c_ + r_, sp), (c_ + r_, -.2), (gl, -.2), (gl, 4.25), (0, 4.25)]
-m_ = len(prof)
-t.solid([(*(g0 + gd * a + gn * s_), z) for s_ in (-.45, .45) for a, z in prof], [tuple(range(m_)), tuple(range(m_, 2 * m_))[::-1]]
-        + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)], 'sillar')
+if K.SIMPLE:
+    prof = [(0, -.2), (c_ - r_, -.2), (c_ - r_, sp)] + [(c_ - r_ * math.cos(q), sp + r_ * math.sin(q)) for q in np.linspace(0, math.pi, 11)[1:-1]]
+    prof += [(c_ + r_, sp), (c_ + r_, -.2), (gl, -.2), (gl, 4.25), (0, 4.25)]
+    m_ = len(prof)
+    t.solid([(*(g0 + gd * a + gn * s_), z) for s_ in (-.45, .45) for a, z in prof], [tuple(range(m_)), tuple(range(m_, 2 * m_))[::-1]]
+            + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)], 'sillar')
+else:
+    t.prism([tuple(p) for p in (g0 - gn * .45, g1 - gn * .45, g1 + gn * .45, g0 + gn * .45)], -.2, 4.25, 'sillar', modo='sillar')
+    paso(t, g0 + gd * c_, gd, .9, -.2, 2 * r_, sp + .2, r_)
 t.box((g0 + g1) / 2, gd, gl, 1.15, 4.25, 4.4, 'sillar')
 t.done()
 
@@ -620,7 +663,15 @@ if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1])) < 0
     ring = ring[::-1]
 ring = smooth(ring + [ring[0]], 2)[:-1]
 inn = inset(ring, .5)
+K.volumen([(3 + (x - 3) * .97, 2 + (y - 2) * .97) for x, y in ring], -11, -1.0)      # lo enterrado bajo la berma no se viste
+K.SUELO = lambda x, y: min(berm((x, y)), -1.0) - .25
 n = len(ring)
+_s = 0.                                                                   # la mamposteria sigue la curva sin cortes de textura
+for i in range(n):
+    for q in (ring, inn):
+        K.ARCO[tuple(round(c, 3) for c in q[i])] = _s
+    _s += math.dist(ring[i], ring[(i + 1) % n])
+K.ARCO['total'] = _s
 GATE = Vector((13.9, -13.9))                                              # donde el puente llega a la berma
 t.solid([(*p, -11) for p in ring] + [(*p, berm(p)) for p in ring] + [(3.0, 2.0, -3.6)],
         [tuple(range(n))[::-1]] + [(n + i, n + (i + 1) % n, 2 * n) for i in range(n)]
@@ -634,7 +685,7 @@ for i in range(n):
     up = 1.0 if near_gate < 11 and m_.x < GATE.x else .28                  # pretil alto a la izquierda de la verja
     q = [ring[i], ring[j], inn[j], inn[i]]
     z = [berm(p) for p in q]
-    t.solid([(*p, k - .3) for p, k in zip(q, z)] + [(*p, k + up) for p, k in zip(q, z)],
+    t.solid([(*p, k) for p, k in zip(q, z)] + [(*p, k + up) for p, k in zip(q, z)],
             [(3, 2, 1, 0), (4, 5, 6, 7)] + [(a, (a + 1) % 4, 4 + (a + 1) % 4, 4 + a) for a in range(4)], 'mampuesto')
 cen = (3.0, 2.0)
 t.solid([(*p, berm(p) + .03) for p in inn] + [(*cen, -1.0), (*cen, -3.5)],
@@ -671,22 +722,36 @@ prof = [(0, -5.2), (sa, -5.2), (sa, spring)]
 mid, rad = (sa + sb) / 2, (sb - sa) / 2
 prof += [(mid - rad * math.cos(q), spring + (crownz - spring) * math.sin(q)) for q in np.linspace(0, math.pi, 13)[1:-1]]
 prof += [(sb, spring), (sb, -5.2), (L, -5.2), (L, ZB), (0, ZB)]
-m_ = len(prof)
-t.solid([(*at(a, s_ * WID / 2), z) for s_ in (-1, 1) for a, z in prof],
-        [tuple(range(m_)), tuple(range(m_, 2 * m_))[::-1]]
-        + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)], 'mampuesto')
-t.box(at((L + 4) / 2), u, L + 4, WID, ZB - .02, ZB + .05, 'losas')
+if K.SIMPLE:
+    m_ = len(prof)
+    t.solid([(*at(a, s_ * WID / 2), z) for s_ in (-1, 1) for a, z in prof],
+            [tuple(range(m_)), tuple(range(m_, 2 * m_))[::-1]]
+            + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)], 'mampuesto')
+else:
+    t.prism([tuple(at(a, s_ * WID / 2)) for a, s_ in ((0, -1), (L, -1), (L, 1), (0, 1))], -5.2, ZB, 'mampuesto')
+    paso(t, at(mid), u, WID, -5.2, sb - sa, spring + 5.2, crownz - spring)
+if K.SIMPLE:
+    t.box(at((L + 4) / 2), u, L + 4, WID, ZB - .02, ZB + .05, 'losas')
+else:                                                                     # losas grandes de granito con musgo en las juntas
+    q_ = [Vector((*at(a, s_ * WID / 2), ZB + .045)) for a, s_ in ((L + 4, -1), (L + 4, 1), (0, 1), (0, -1))]
+    t.extra.append(lambda M: K.reviste(M, q_, 'losa', 5, mats=('sillar', 'sillar', 'sillar_liquen', 'sillar_musgo')))
+    t.box(at((L + 4) / 2), u, L + 4, WID - .04, ZB - .06, ZB, 'mortero')
 # portada adintelada con reja abierta y escudo
 for s_ in (-1, 1):
-    t.box(at(G0, s_ * 1.5), nn, 1.1, .95, ZB - 2.4, ZB + 2.45, 'sillar')
-    t.box(at(G0 - .95, s_ * .93), u, 1.0, .05, ZB + .1, ZB + .16, 'hueco')
-    t.box(at(G0 - .95, s_ * .93), u, 1.0, .05, ZB + 1.1, ZB + 1.16, 'hueco')
-    t.box(at(G0 - .95, s_ * .93), u, 1.0, .05, ZB + 2.2, ZB + 2.26, 'hueco')
+    t.box(at(G0, s_ * 1.5), nn, 1.1, .95, ZB - 2.4, ZB + 2.45, 'sillar', modo='grande')
+    t.box(at(G0 - .95, s_ * .93), u, 1.0, .05, ZB + .1, ZB + .16, 'hierro')
+    t.box(at(G0 - .95, s_ * .93), u, 1.0, .05, ZB + 1.1, ZB + 1.16, 'hierro')
+    t.box(at(G0 - .95, s_ * .93), u, 1.0, .05, ZB + 2.2, ZB + 2.26, 'hierro')
     for k in range(9):
-        t.box(at(G0 - .47 - .12 * k, s_ * .93), u, .03, .03, ZB + .08, ZB + 2.35, 'hueco')
+        t.box(at(G0 - .47 - .12 * k, s_ * .93), u, .03, .03, ZB + .08, ZB + 2.35, 'hierro')
 t.box(at(G0), nn, 4.1, .95, ZB + 2.45, ZB + 3.25, 'sillar')
 t.box(at(G0 + .5), nn, .74, .12, ZB + 2.55, ZB + 3.15, 'sillar')
-t.box(at(G0 + .57), nn, .58, .08, ZB + 2.62, ZB + 3.08, 'mampuesto')
+es_ = [(-.25, .5), (-.25, .2), (-.15, .06), (0, 0), (.15, .06), (.25, .2), (.25, .5)]
+for prof_, d0, d1 in ((es_, .56, .60), ([(-.2, .45), (-.2, .29), (-.02, .29), (-.02, .45)], .59, .63), ([(.02, .24), (.02, .08), (.17, .14), (.2, .24)], .59, .63),
+                      ([(.03, .45), (.03, .32), (.2, .32), (.2, .45)], .59, .62)):
+    m_ = len(prof_)
+    t.solid([(*at(G0 + d, -x), ZB + 2.6 + z) for d in (d0, d1) for x, z in prof_], [tuple(range(m_)), tuple(range(m_, 2 * m_))]
+            + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)], 'sillar', 'perfil')
 # barandillas de la pasarela y escaleras de madera que bajan al foso por los dos lados
 E_ = WID / 2 - .12
 for s_ in (-1, 1):
@@ -705,9 +770,9 @@ for s_ in (-1, 1):
     t.box(at(10.15, s_ * (WID / 2 + 4.5)), nn, 9.0, .5, -5, ZB - .1, 'mampuesto')
     t.box(at(G1, s_ * 3.35), nn, 4.0, .55, -3, ZB + 1.75, 'mampuesto')
     for k in range(10):
-        t.box(at(G1 + .4 + .12 * k, s_ * 1.3), u, .03, .03, ZB + .08, ZB + 1.7, 'hueco')
+        t.box(at(G1 + .4 + .12 * k, s_ * 1.3), u, .03, .03, ZB + .08, ZB + 1.7, 'hierro')
     for z in (.12, .9, 1.62):
-        t.box(at(G1 + .94, s_ * 1.3), u, 1.15, .05, ZB + z, ZB + z + .05, 'hueco')
+        t.box(at(G1 + .94, s_ * 1.3), u, 1.15, .05, ZB + z, ZB + z + .05, 'hierro')
 t.prism([(-1.4, -13.2), (-.6, -15.8), (6.5, -16.2), (12.6, -13.9), (13.8, -11.4), (10.8, -8.2), (8.2, -10), (8, -14.2), (.2, -14.8)],
         BASE, -.5, 'canto')
 t.box((9.9, -8.2), (.69, .73), 1.5, .45, -.6, 0, 'sillar')                # banco de piedra tras la portada
@@ -716,27 +781,46 @@ t.done()
 # palmera junto a la entrada
 t = Part('palmera')
 pc = Vector((8.0, -27.0))
-t.prism([(pc.x + .5 * math.cos(q), pc.y + .5 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 11)[:-1]], -4.2, 1.6, 'madera')
-for k in range(44):
-    az, el = k * 2.39996, .15 + 1.15 * (k % 11) / 10
+anillo = lambda r, z: [(pc.x + r * math.cos(q), pc.y + r * math.sin(q), z) for q in np.linspace(0, 2 * math.pi, 11)[:-1]]
+zs_ = np.linspace(-4.2, 1.6, 9)
+t.solid([p for i, z in enumerate(zs_) for p in anillo((.52, .43)[i % 2] + (.08 if i > 6 else 0), z)],
+        [(10 * k + i, 10 * k + (i + 1) % 10, 10 * k + 10 + (i + 1) % 10, 10 * k + 10 + i) for k in range(8) for i in range(10)], 'tronco')
+if not K.SIMPLE:                                                          # restos de hojas cortadas en el tronco
+    for k in range(90):
+        az, z = k * 2.39996, -3.4 + 4.9 * k / 90
+        d_ = Vector((math.cos(az), math.sin(az)))
+        sd = Vector((-d_.y, d_.x))
+        b_ = pc + d_ * .42
+        t.solid([(*(b_ - sd * .10), z), (*(b_ + sd * .10), z), (*(b_ + d_ * .17), z + .22), (*b_, z + .20)],
+                [(0, 1, 2), (1, 3, 2), (3, 0, 2)], 'tronco')
+for k in range(52):
+    az, el = k * 2.39996, -.35 + 1.75 * (k % 13) / 12
     d_ = Vector((math.cos(az), math.sin(az)))
     sd = Vector((-d_.y, d_.x))
-    ln = 4.2
-    top, w0 = [], (.12, .5, .55, .42, .05)
-    for i in range(5):
-        f_ = i / 4
-        r_ = ln * f_ * (math.cos(el) * .6 + .4)
-        z = 1.5 + ln * f_ * math.sin(el) - 3.0 * f_ * f_
-        top += [(*(pc + d_ * r_ + sd * w0[i]), z - .18), (*(pc + d_ * r_), z), (*(pc + d_ * r_ - sd * w0[i]), z - .18)]
-    fs = []
-    for i in range(4):
-        for j in range(2):
-            fs.append((3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3))
-    t.solid(top, fs, 'palma')
+    ln = 4.3 * (.85 + .3 * ((k * 7) % 10) / 10)
+    eje_ = []
+    for f_ in np.linspace(0, 1, 6 if K.SIMPLE else 9):
+        eje_.append(Vector((*(pc + d_ * (.15 + ln * f_ * (math.cos(el) * .6 + .4))), 1.45 + ln * f_ * math.sin(el) - 2.9 * f_ * f_)))
+    hoja_ = []                                                            # nervio y foliolos en V
+    for a, b in zip(eje_, eje_[1:]):
+        hoja_.append([a - Vector((*sd * .03, 0)), a + Vector((*sd * .03, 0)), b])
+    m_ = 11 if K.SIMPLE else 30
+    for i in range(1, m_):
+        f_ = .06 + .94 * i / m_
+        q = f_ * (len(eje_) - 1)
+        j = min(int(q), len(eje_) - 2)
+        p, e = eje_[j].lerp(eje_[j + 1], q - j), (eje_[j + 1] - eje_[j]).normalized()
+        lf = (.75 if K.SIMPLE else .62) * math.sin(math.pi * min(1, .18 + f_ * .8)) ** .6
+        an_ = .11 if K.SIMPLE else .034
+        for s_ in (-1, 1):
+            punta = p + Vector((*sd * s_, 0)) * lf * .8 + e * lf * .5 + Vector((0, 0, .10 - .28 * lf))
+            hoja_.append([p - e * an_, p + e * an_, punta])
+    for h in hoja_:
+        t.extra.append(lambda M, h=h: M.plana(h, 'palma', 1))
 t.done()
 
 # relieve real de alrededor; bajo el castillo y el puente se rellena con la cota del foso
-H = np.loadtxt(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lidar', 'castillo_relieve_2m.csv'), delimiter=',')
+H = np.loadtxt(os.path.join(HERE, 'lidar', 'castillo_relieve_2m.csv'), delimiter=',')
 gx = np.arange(-110, 111, 2.0)
 rv = [Vector(p) for p in ring]
 
@@ -773,14 +857,28 @@ for i in range(len(gx) - 1):
         f = bmt.faces.new((grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]))
         f.smooth = True
         for lp in f.loops:
-            lp[uvt].uv = (lp.vert.co.x / 9, lp.vert.co.y / 9)
+            lp[uvt].uv = (lp.vert.co.x / 3.5, lp.vert.co.y / 3.5)
 me = bpy.data.meshes.new('relieve_real')
 bmt.to_mesh(me)
 bmt.free()
-me.materials.append(MATS['hierba'][0])
+me.materials.append(MATS[ALIAS['hierba']][0])
 COL.objects.link(bpy.data.objects.new('relieve_real', me))
 
+if not K.SIMPLE:                                                          # hierbajos al pie de los muros y entre los cantos
+    t = Part('hierbajos')
+    r_ = np.random.default_rng(5)
+    pie = [(*(along(s_, .06 + abs(r_.normal(0, .12)))), 0) for s_ in r_.uniform(1, 15, 70)]
+    pie += [(*(Vector(a).lerp(Vector(b), k) + Vector((b[1] - a[1], a[0] - b[0])).normalized() * (.05 + abs(r_.normal(0, .1)))), 0)
+            for a, b in ((A1[0], A1[1]), (B1[3], B1[0]), (C1[0], C1[1]), (EW[1], EW[0]), tuple(map(tuple, (g0, g1)))) for k in r_.uniform(.03, .97, 34)]
+    pie += [(x, y, 0) for x, y in zip(r_.uniform(0, 14, 260), r_.uniform(-5, 11, 260)) if K.noise.noise(Vector((x * .5, y * .5, 3))) > .12]
+    pie += [(*(Vector(a).lerp(Vector(b), k)), berm(Vector(a).lerp(Vector(b), k)) + .02) for a, b in zip(inn, inn[1:]) for k in r_.uniform(0, 1, 5)]
+    pie = [p for p in pie if not K.dentro((p[0], p[1], p[2] + .05))]
+    t.extra.append(lambda M: K.matas(M, pie))
+for t in PARTES:
+    t.viste()
+
 tris = sum(len(p.vertices) - 2 for ob in COL.objects for p in ob.data.polygons)
+print('VERTS', {ob.name: len(ob.data.vertices) for ob in COL.objects})
 print('TRIS', tris, {ob.name: sum(len(p.vertices) - 2 for p in ob.data.polygons) for ob in COL.objects})
 
 # ------------------------------------------------------------------ luz y camara para verlo
@@ -811,7 +909,8 @@ cams = [camera('cam_foto_este', (72, 16, 0), (6, 0, 2.5), 45), camera('cam_aerea
         camera('cam_patio_norte', (7.6, 1.6, 1.7), (.8, 9.5, 2.6), 17), camera('cam_patio_este', (4.5, 1.5, 1.7), (13.4, 5.6, 2.8), 17),
         camera('cam_patio_sur', (5.5, 4.5, 1.7), (13, -3.5, 3), 17), camera('cam_escalera', (3.2, -3.4, 9.6), (11.2, -4.0, 3.2), 20), camera('cam_rellano', (*along(S1_ - 3.6, -1.0), 8.0), (*along(S1_ + 1.5, .6), 6.0), 17),
         camera('cam_patio_alto', (-1, 1, 24), (7, 1.6, 0), 22), camera('cam_puente', (*at(8.6, -.2), .85), (8.6, -9, 2.1), 19),
-        camera('cam_desde_puerta', (*at(2.6), .85), (*at(14), -.6), 19), camera('cam_foso', (29, -20, 2.5), (11, -14, .5), 28)]
+        camera('cam_desde_puerta', (*at(2.6), .85), (*at(14), -.6), 19), camera('cam_arma', (4.0, -3.5, 1.7), (4.3, -8, 1.6), 24), camera('cam_arco', (1.2, -2.2, 1.7), (-.6, -6.4, 2.0), 18),
+        camera('cam_foso', (29, -20, 2.5), (11, -14, .5), 28)]
 sc.camera = cams[1]
 sc.view_settings.view_transform = 'Standard'
 sc.render.engine = 'BLENDER_EEVEE'

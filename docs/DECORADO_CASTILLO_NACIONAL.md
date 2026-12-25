@@ -6,8 +6,34 @@
 
 | Pieza | Script (se ejecuta dentro de Blender) | Tamaño |
 | :--- | :--- | :--- |
-| Castillo, foso, puente y patio | `tools/entorno/gen_castillo.py -- --out castillo.blend [--png vista.png --solo patio]` | Unos 14 000 triángulos sin el terreno |
+| Castillo, foso, puente y patio | `tools/entorno/gen_castillo.py -- --out castillo.blend [--png vista.png --solo patio] [--simple]` | Unos 175 000 triángulos de cerca y 14 000 de lejos, sin el terreno |
 | Nacional AC-432 | `tools/entorno/gen_nacional.py -- --out nacional.blend` | Unos 11 000 triángulos |
+
+## Remodelado piedra a piedra (25-dic, rama `feature/castillo-detalle`)
+
+> **Aún no está en el `.map`.** Falta el visto bueno de Álvaro y ejecutar los pasos de abajo. Sin probar en Radiant ni en partida.
+
+- **Qué cambia:** cada sillar es una pieza con bisel y junta; las puertas y ventanas tienen fondo, jambas y dovelas; tejas curvas, ménsulas, losas sueltas, escudo, hierbajos y palmera nuevos.
+- **Qué no cambia:** sitio, medidas y colisión. `castillo_colision.py` ya no lee el modelo, sino `castillo_colision_malla.npz` (el volumen liso aprobado): da las mismas 1461 cajas.
+- **Pared de la Thundergun:** la cara de la torre del homenaje que da al patio queda enrasada (sin relieve) 1,25 m a cada lado del arma y hasta 2,5 m de alto (`K.LISO` en `gen_castillo.py`).
+
+| Material | Dónde |
+| :--- | :--- |
+| `t7_rock_wall_loose` (Mod Tools) | Contramuralla, foso y puente |
+| `t7_rock_cobblestone_round` (Mod Tools) | Patio y acceso |
+| `t7_ceramic_roof_tiles` (Mod Tools) | Tejados |
+| `t7_stone_sandstone_block_med_01_grey` (Mod Tools) | Suelo del adarve y azoteas |
+| `t7_wood_planks_weathered_teak`, `t7_grass_lawn_medium_wild_green` (Mod Tools) | Pasarela y bancos; hierba |
+| `mc_mat_castillo_sillar`, `_liquen`, `_negro`, `_musgo` (propios) | Sillería de granito: las Mod Tools no traen una con liquen y chorretones |
+| `mc_mat_castillo_mortero`, `_hierro`, `_carpinteria`, `_tronco`, `_palma`, `_hueco` (propios) | Juntas y detalles |
+
+Las texturas propias salen de `castillo_texturas.py` con normal y brillo, y no van a Git. Son `mc_img_castillo_*`; `build_and_deploy.ps1` las crea si faltan.
+
+**Para meterlo en el mapa** (con Radiant cerrado y nadie más tocando el `.map`):
+
+1. `python tools/entorno/gen_decorado.py`: modelos, texturas y GDT.
+2. `uv run --offline --with numpy python tools/entorno/gen_vista.py`: coloca las 4 piezas. Hasta hacerlo, el `.map` solo pone las murallas (`mc_env_castillo`) y faltan torres, patio y foso.
+3. `build_and_deploy.ps1 -UpdateGdt -CompileMap`, iluminar con `-ledSilent` y `-Link -Deploy`.
 
 ## Cómo está en el mapa
 
@@ -23,13 +49,13 @@
 
 - **Ajustes:** `tools/entorno/vista_config.json` → `castillo`. La forma la calcula `castillo_sitio.py`, compartido por la carretera y el terreno.
 - **Para rehacerlo:** `gen_decorado.py` (modelos, texturas y GDT; abre Blender) y después `gen_vista.py` (terreno, árboles, entidades y luces).
-- **Modelos:** `mc_env_castillo`, `mc_env_nacional`, `mc_env_nacional_detalles` y `mc_env_vista_castillo`. Sustituyen a `mc_env_vista_road`.
+- **Modelos:** `mc_env_castillo` (murallas y torre del homenaje), `mc_env_castillo_torres`, `_patio` y `_foso`, cada uno con su versión lejana `*_lod1`; `mc_env_nacional`, `mc_env_nacional_detalles` y `mc_env_vista_castillo`. Sustituyen a `mc_env_vista_road`.
 - **Para hacerlo jugable (issue 65):** colisión, zona, `umbra_volume`, `volume_sun` y autobús ya están (`place_autobus.py`). Falta navmesh, porque aún no hay zombis allí.
 
 ## Qué es real y qué es supuesto
 
 - **Medido en el LiDAR PNOA 2024 (hoja 497-4774):** planta, alturas de torres y murallas, patio, foso, trazado del puente y terreno (`tools/entorno/lidar/castillo_relieve_2m.csv`). El `.LAZ` no va a Git.
-- **Sacado de fotos:** ventanas, puertas, almenas, escaleras, barandillas, portada con escudo y pila del patio. Las fotos son solo referencia; las texturas las genera el script.
+- **Sacado de fotos:** ventanas, puertas, almenas, escaleras, barandillas, portada con escudo y pila del patio. Las fotos son solo referencia; las texturas son de las Mod Tools o las genera el script.
 - **Supuesto:** el arco de debajo del puente, y el texto y sitio de las señales de la nacional.
 - **La nacional** usa el mismo eje y cotas que `mc_env_vista_road`. La mediana cebreada y la flecha salen de la ortofoto. **Sustituye** a ese modelo.
 

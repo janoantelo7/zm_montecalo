@@ -289,7 +289,7 @@ Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no
 
 ### Castillo de Vimianzo y nacional hasta su puente (25-dic, sin probar)
 
-Tampoco hay que colocar nada a mano: todo está en el `.map`, capa `14_Fondo_Real`. La colisión del castillo y el autobús están en `16_Autobus` (§14f).
+Tampoco hay que colocar nada a mano: todo está en el `.map`, capa `14_Fondo_Real`. La colisión del castillo y el autobús están en `16_Autobus` (§14f). **El castillo remodelado (`feature/castillo-detalle`) son 4 modelos en el mismo punto y giro** (`mc_env_castillo`, `_torres`, `_patio`, `_foso`): los coloca `gen_vista.py`, tras `gen_decorado.py`.
 
 1. `build_and_deploy.ps1 -SyncMap ToBO3` (copia el `.map` y los modelos del repo a la raíz de BO3).
 2. `build_and_deploy.ps1 -UpdateGdt -CompileMap`. Si faltan las texturas `mc_img_castillo_*` y `mc_img_nacional_*`, las genera solo (necesita Blender, segundos).
