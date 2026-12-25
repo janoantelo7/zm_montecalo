@@ -263,6 +263,36 @@ $TextureGenerators = @(
     },
     @{
         # Necesita Blender (segundos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
+        Name    = "Castillo de Vimianzo y nacional AC-432 (gen_decorado.py)"
+        Script  = "tools\entorno\gen_decorado.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_castillo_sillar_c.tif",
+            "mc_img_castillo_mampuesto_c.tif",
+            "mc_img_castillo_teja_c.tif",
+            "mc_img_castillo_empedrado_c.tif",
+            "mc_img_castillo_cantos_c.tif",
+            "mc_img_castillo_hierro_c.tif",
+            "mc_img_castillo_hierba_c.tif",
+            "mc_img_castillo_hueco_c.tif",
+            "mc_img_castillo_losas_c.tif",
+            "mc_img_castillo_madera_c.tif",
+            "mc_img_castillo_palma_c.tif",
+            "mc_img_castillo_carpinteria_c.tif",
+            "mc_img_nacional_asfalto_c.tif",
+            "mc_img_nacional_pintura_c.tif",
+            "mc_img_nacional_bionda_c.tif",
+            "mc_img_nacional_arcen_c.tif",
+            "mc_img_nacional_negro_c.tif",
+            "mc_img_nacional_blanco_c.tif",
+            "mc_img_nacional_amarillo_c.tif",
+            "mc_img_nacional_acera_c.tif",
+            "mc_img_nacional_naranja_c.tif",
+            "mc_img_nacional_ambar_c.tif"
+        )
+    },
+    @{
+        # Necesita Blender (segundos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
         Name    = "Copas Piston (gen_piston_cup.py)"
         Script  = "tools\blender\gen_piston_cup.py"
         Args    = @()

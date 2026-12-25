@@ -498,6 +498,12 @@ panel(t, NE[3], NE[0], .52, 4.45, 1.25, 1.75)                              # hue
 rail(t, [(13.75, 10.2, 4.4), (16.05, 2.5, 4.4)])
 flight(t, (13.9, 10.7, 4.4), (13.0, 12.6, 5.95), 7, .8, th=1.6)            # a la muralla noreste
 flight(t, (16.5, 2.3, 4.4), (16.9, .2, 6.4), 8, .8, th=2.0)                # a la muralla sureste
+# reja que cierra el paso a la muralla noreste: esa cara mira al borde del mapa
+c, d = Vector((14.05, 10.35)), Vector((.96, .28))
+for z in (4.4, 5.4, 6.55):
+    t.box(c, d, 2.5, .06, z, z + .07, 'hierro')
+for k in np.arange(-1.25, 1.26, .125):
+    t.box(c + d * k, d, .03, .03, 4.4, 6.75, 'hierro')
 t.done()
 
 t = Part('patio_escaleras')

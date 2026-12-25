@@ -45,6 +45,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 from xbin_write import write_xmodel_bin  # noqa: E402
 from place_kerbs import terrain_grid, ground_z  # noqa: E402
+from castillo_sitio import Sitio  # noqa: E402
 
 LIDAR = os.path.join(HERE, 'lidar')
 CFG = json.load(open(os.path.join(HERE, 'vista_config.json'), encoding='utf-8'))
@@ -286,7 +287,8 @@ class Vista:
         self.cx, self.cy = CFG['centro_m']
         self.r0, self.r1, self.rr = CFG['radio_exacto_m'], CFG['radio_total_m'], CFG['radio_real_m']
         self.k = (self.r1 - self.r0) / (self.rr - self.r0)
-        axis = np.array(CFG['nacional']['eje_m'], float)
+        self.sitio = Sitio(CFG) if CFG.get('castillo') else None
+        axis = self.sitio.axis if self.sitio else np.array(CFG['nacional']['eje_m'], float)
         s = np.r_[0, np.cumsum(np.hypot(*np.diff(axis, axis=0).T))]
         t = np.arange(0, s[-1], 2.0)
         self.road = np.stack([np.interp(t, s, axis[:, 0]), np.interp(t, s, axis[:, 1])], 1)
@@ -326,7 +328,8 @@ class Vista:
 
     def road_z(self):
         z = self.z(self.road[:, 0], self.road[:, 1])
-        return np.convolve(np.pad(z, 8, 'edge'), np.ones(17) / 17, 'valid')
+        z = np.convolve(np.pad(z, 8, 'edge'), np.ones(17) / 17, 'valid')
+        return self.sitio.road_profile(z) if self.sitio else z
 
     def visible(self, x, y, top):
         """True si la punta (x, y, top) se ve por encima del terreno desde algun punto del circuito."""
@@ -372,8 +375,9 @@ def build_terrain(v):
         cols.append(a)
         if a[2:] != b[2:]:                        # esquina: girar 90 grados en pasos de 7,5
             t0 = math.atan2(a[3], a[2])
-            cols += [(a[0], a[1], math.cos(t0 + math.radians(7.5 * i)), math.sin(t0 + math.radians(7.5 * i)))
-                     for i in range(1, 12)]
+            k = 6 if v.sitio and a[0] == x0 and a[1] == y0 else 1   # esquina del castillo: mas fina
+            cols += [(a[0], a[1], math.cos(t0 + math.radians(7.5 * i / k)), math.sin(t0 + math.radians(7.5 * i / k)))
+                     for i in range(1, 12 * k)]
     cols = np.array(cols)
     d = np.r_[-0.5, 0.0, 1.0, 2.5, 4.5, 7, 10, 13.5, 17, 21, 25, np.arange(29.5, 100, 5),
               np.geomspace(100, v.r1 - 62, 30)]
@@ -386,6 +390,10 @@ def build_terrain(v):
     k = np.argmin(np.hypot(x[..., None] - v.road[::2, 0], y[..., None] - v.road[::2, 1]), -1)
     cap = v.road_z()[::2][k] - 0.35 + np.maximum(rd - CFG['nacional']['ancho_m'] / 2 - 5, 0) * 0.5
     z = np.where(d[:, None] > 0.5, np.minimum(z, cap), z)
+    if v.sitio:                                   # el parche fino de castillo_sitio.py tapa esta zona: bajar lo que asome
+        g = v.sitio.ground(v, x, y)
+        near = (np.hypot(x - v.sitio.c[0], y - v.sitio.c[1]) < 75) | (rd < 60) & (x < -205)
+        z = np.where(near & (np.abs(g - v.z(x, y)) > .05), np.minimum(z, g - .8), z)
     nr, nc = x.shape
     P = np.stack([x, y, z], -1)
     du = np.roll(P, -1, 1) - np.roll(P, 1, 1)
@@ -427,6 +435,26 @@ def build_terrain(v):
                 o = (a, c_, b) if n[2] > 0 else (a, b, c_)
                 m.tris.append((mat, [(ix[p], tuple(N[p]), tuple(uv[p])) for p in o]))
     return out
+
+
+def build_patch(v):
+    """Terreno fino del castillo, la explanada y el tramo nuevo de la nacional."""
+    x, y, z, cells, _ = v.sitio.patch(v)
+    gz_y, gz_x = np.gradient(z, y[:, 0], x[0])
+    n = np.stack([-gz_x, -gz_y, np.ones_like(z)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    span = float(CFG['terreno_rgb']['ancho_m'])
+    uv = np.stack([(x - v.cx) / span + .5, (v.cy - y) / span + .5], -1)
+    m, ix = Mesh(), {}
+    for i, j in zip(*np.nonzero(cells)):
+        q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+        for p in q:
+            if p not in ix:
+                ix[p] = len(m.verts)
+                m.verts.append((x[p] * M, y[p] * M, z[p] * M))
+        for t in ((0, 2, 1), (0, 3, 2)):
+            m.tris.append((0, [(ix[q[k]], tuple(n[q[k]]), tuple(uv[q[k]])) for k in t]))
+    return m
 
 
 def build_road(v):
@@ -491,7 +519,11 @@ def collect_trees(v, map_text):
     fh = rng.choice(h[h > 8], m) / f * 1.15
     ok = v.real.is_forest(sx, sy)
     fx, fy, fh = fx[ok], fy[ok], fh[ok]
-    fz = v.z(fx, fy)
+    if v.sitio:                                   # sin arboles en el castillo, la explanada, la carretera ni la vista desde la pasarela
+        ok = ((v.sitio.ring_dist(fx, fy) > 24) & (v.sitio.plaza_dist(fx, fy) > 9)
+              & (v.road_dist(fx, fy) > CFG['nacional']['ancho_m'] / 2 + 4))
+        fx, fy, fh = fx[ok], fy[ok], fh[ok]
+    fz = v.sitio.ground(v, fx, fy) if v.sitio else v.z(fx, fy)
     vis = v.visible(fx, fy, fz + fh)
     native = np.stack([x[near], y[near], z[near], h[near]], 1)
     cards = np.r_[np.stack([x[~near], y[~near], z[~near], h[~near]], 1),
@@ -695,18 +727,13 @@ def names():
     return t, a
 
 
-def update_gdt(models):
+def put_gdt(new, drop=()):
+    """Escribe o reemplaza bloques del GDT ({nombre: bloque}) y quita los de `drop`."""
     raw = open(GDT, encoding='utf-8', newline='').read()
     nl = '\r\n' if '\r\n' in raw else '\n'
     text = raw.replace('\r\n', '\n')
-    new = {IMG_TREE: IMG_BLOCK.format(name=IMG_TREE, comp='compressed high color'),
-           MAT_TREE: MAT_ALPHA_BLOCK.format(name=MAT_TREE, img=IMG_TREE).replace('"plastic"', '"wood"'),
-           IMG_TERRAIN: IMG_BLOCK.format(name=IMG_TERRAIN, comp='compressed no alpha').replace(
-               '"clampU" "0"', '"clampU" "1"').replace('"clampV" "0"', '"clampV" "1"'),
-           MAT_TERRAIN: MAT_LIT_BLOCK.format(name=MAT_TERRAIN, img=IMG_TERRAIN)}
-    for name, mats in models:
-        new[name] = XM_BLOCK.format(name=name, folder=FOLDER, mats=''.join(x + '\\r\\n' for x in mats)).replace(
-            '"noCastShadow" "0"', '"noCastShadow" "1"')
+    for name in drop:
+        text = re.sub(r'\t"%s"\s*\(\s*"[^"]+"\s*\)\s*\{.*?\n\t\}\n' % re.escape(name), '', text, flags=re.S)
     for name, blk in new.items():
         pat = re.compile(r'\t"%s"\s*\(\s*"[^"]+"\s*\)\s*\{.*?\n\t\}' % re.escape(name), re.S)
         if pat.search(text):
@@ -718,6 +745,18 @@ def update_gdt(models):
             text = text[:end] + blk + '\n' + text[end:]
     with open(GDT, 'w', encoding='utf-8', newline=nl) as fh:
         fh.write(text)
+
+
+def update_gdt(models):
+    new = {IMG_TREE: IMG_BLOCK.format(name=IMG_TREE, comp='compressed high color'),
+           MAT_TREE: MAT_ALPHA_BLOCK.format(name=MAT_TREE, img=IMG_TREE).replace('"plastic"', '"wood"'),
+           IMG_TERRAIN: IMG_BLOCK.format(name=IMG_TERRAIN, comp='compressed no alpha').replace(
+               '"clampU" "0"', '"clampU" "1"').replace('"clampV" "0"', '"clampV" "1"'),
+           MAT_TERRAIN: MAT_LIT_BLOCK.format(name=MAT_TERRAIN, img=IMG_TERRAIN)}
+    for name, mats in models:
+        new[name] = XM_BLOCK.format(name=name, folder=FOLDER, mats=''.join(x + '\\r\\n' for x in mats)).replace(
+            '"noCastShadow" "0"', '"noCastShadow" "1"')
+    put_gdt(new, ('mc_env_vista_road',) if CFG.get('castillo') else ())
 
 
 def guid(key):
@@ -759,6 +798,53 @@ def sky_brushes(text):
     return pat.sub(repl, text)
 
 
+def decorado_ents():
+    """Castillo, nacional detallada (gen_decorado.py) y las luces calidas del castillo."""
+    k = CFG.get('castillo')
+    if not k:
+        return []
+    st = Sitio(CFG)
+    ents = [model_ent('castillo', 'mc_env_castillo', (*(st.c * M), st.z0 * M), k['giro_grados'])]
+    ents += [model_ent(n, n) for n in ('mc_env_nacional', 'mc_env_nacional_detalles')]
+    lz = k['luz']
+    for i, (x, y, z) in enumerate(lz['puntos_locales_m']):
+        o = np.r_[st.c + st.rot @ (x, y), st.z0 + z] * M
+        ents.append('\n'.join([f'// vista luz_castillo_{i}', '{', f'guid "{guid(f"luz_castillo_{i}")}"', f'layer "{LAYER}"',
+                               '"classname" "light"', f'"name" "mc_light_castillo_{i}"',
+                               '"origin" "%s"' % ' '.join(f'{c:.6g}' for c in o), f'"_color" "{lz["color"]}"',
+                               f'"stops" "{lz["stops"]}"', f'"radius" "{lz["radio_u"]}"', LIGHT_KEYS, '}']))
+    return ents
+
+
+LIGHT_KEYS = """"falloffdistance" "12"
+"bulbRadius" "0.01"
+"PRIMARY_TYPE" "PRIMARY_OMNI"
+"PRIMARY_NOSHADOWMAP" "1"
+"ENABLE_FALLOFF" "1"
+"spawnflags" "82"
+"def" "white_light"
+"animmode" "loop"
+"animscale" "1"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"shadowUpdate" "Never"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"far_edge" "0.95"
+"fov_outer" "115"
+"fov_inner" "50"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "1.5"
+"roundness" "0.5"
+"shadowmapScale" "1"
+"superellipse" "0.75 1 0.75 1"
+"volumetricSampleCount" "1\""""
+
+
 def update_map(text, models, native, shrubs):
     text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\n?', '', text, flags=re.S)
     text = sky_brushes(text)
@@ -768,6 +854,7 @@ def update_map(text, models, native, shrubs):
         assert anchor in text
         text = text.replace(anchor, anchor + layer, 1)
     ents = [model_ent(n, n) for n in models]
+    ents += decorado_ents()
     rng = np.random.default_rng(11)
     for i, (x, y, z, h) in enumerate(native):
         ents.append(model_ent(f'arbol_{i:03d}', CFG['arbol_nativo'], (x * M, y * M, z * M - 6),
@@ -818,7 +905,10 @@ def main():
     tn, an = names()
     models = [(n, m, TERRAIN_MATS) for n, m in zip(tn, build_terrain(v))]
     models += [(n, m, [MAT_TREE]) for n, m in zip(an, build_trees(v, cards))]
-    models.append(('mc_env_vista_road', build_road(v), ROAD_MATS))
+    if v.sitio:                                   # la nacional detallada y el castillo son de gen_decorado.py
+        models.append(('mc_env_vista_castillo', build_patch(v), TERRAIN_MATS))
+    else:
+        models.append(('mc_env_vista_road', build_road(v), ROAD_MATS))
     models = [t for t in models if t[1].tris]
     lo = np.min([np.min(m.verts, 0) for _, m, _ in models], 0)
     hi = np.max([np.max(m.verts, 0) for _, m, _ in models], 0)
@@ -835,6 +925,9 @@ def main():
     for root in [REPO] if args.no_bo3 else [REPO, BO3]:
         folder = os.path.join(root, 'model_export', 'zm_montecalo', FOLDER)
         os.makedirs(folder, exist_ok=True)
+        old = os.path.join(folder, 'mc_env_vista_road.XMODEL_BIN')
+        if v.sitio and os.path.exists(old):       # lo sustituye mc_env_nacional
+            os.remove(old)
         for n, m, mats in models:
             write_xmodel_bin(os.path.join(folder, n + '.XMODEL_BIN'), m.verts, m.tris, mats, n)
     update_gdt([(n, mats) for n, _, mats in models])

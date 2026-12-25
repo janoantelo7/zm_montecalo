@@ -102,6 +102,7 @@ def asphalt():
 M = {'asfalto': mat('mc_nacional_asfalto', None, tex=asphalt()), 'pintura': mat('mc_nacional_pintura', (205, 205, 198), .25),
      'galva': mat('mc_nacional_bionda', (150, 154, 158), .3, .45, .6), 'arcen': mat('mc_nacional_arcen', (104, 98, 84), .5),
      'negro': mat('mc_nacional_negro', (18, 18, 18)), 'blanco': mat('mc_nacional_blanco', (225, 225, 220), .1),
+     'amarillo': mat('mc_nacional_amarillo', (214, 168, 30), .25), 'losa': mat('mc_nacional_acera', (128, 124, 116), .35),
      'naranja': mat('mc_nacional_naranja', (222, 112, 22), .1), 'ambar': mat('mc_nacional_ambar', (240, 170, 30))}
 COL = bpy.data.collections.new('NACIONAL_AC432')
 bpy.context.scene.collection.children.link(COL)
@@ -170,10 +171,10 @@ t.done()
 t = Part('nacional_marcas')
 LIFT = .03
 for o in (-HALF + .75, HALF - .75):
-    t.ribbon(0, END, o - .075, o + .075, 'pintura', LIFT, LIFT)
+    t.ribbon(3 if V.sitio else 0, END, o - .075, o + .075, 'pintura', LIFT, LIFT)
 for k in (-1, 1):
     t.ribbon(H0 - 25, H1 + 25, lambda s, k=k: k * med(s) - .05, lambda s, k=k: k * med(s) + .05, 'pintura', LIFT, LIFT)
-s = 0.0
+s = 5.0 if V.sitio else 0.0
 while s < END - 6:                                                         # eje discontinuo fuera de la mediana
     if s + 5.5 < H0 - 25 or s > H1 + 25:
         t.ribbon(s, s + 5.5, -.05, .05, 'pintura', LIFT, LIFT)
@@ -233,6 +234,53 @@ t.box(s, HALF + 1.2, .05, .95, 1.0, 1.5, 'blanco')
 t.box(s, HALF + 1.2, .054, .88, 1.04, 1.46, 'naranja')
 text('AC-432', s, HALF + 1.2, 1.25, .25, 'negro', 1)
 t.done()
+
+# explanada del autobus delante del puente del castillo (castillo_sitio.py)
+Q = V.sitio
+if Q:
+    t = Part('nacional_explanada')
+    z0 = Q.pz + .13
+    g = 2.0                                                                # malla de 2 m recortada al borde
+    ring = Q.plaza
+    rows = [Q.pc + (ring - Q.pc) * f for f in np.linspace(0, 1, 8)]
+    for a, b in zip(rows, rows[1:]):
+        for i in range(len(ring)):
+            j = (i + 1) % len(ring)
+            q = [a[i], b[i], b[j], a[j]] if np.hypot(*(a[i] - a[j])) > 1e-6 else [a[i], b[i], b[j]]
+            t.face([(*p, z0) for p in q], 'asfalto', [(p[0] / (2 * HALF), p[1] / 12) for p in q])
+    out = Q.pc + (ring - Q.pc) * (1 + 1.6 / np.hypot(*(ring - Q.pc).T))[:, None]
+    for i in range(len(ring)):
+        j = (i + 1) % len(ring)
+        m = (ring[i] + ring[j]) / 2
+        if np.hypot(*(P - m).T).min() < HALF + .5:                         # boca de la carretera
+            continue
+        t.face([(*ring[i], z0), (*out[i], z0 - .7), (*out[j], z0 - .7), (*ring[j], z0)], 'arcen')
+
+    def q3(a, b, dz=0.0):
+        '''a metros a lo largo de la parada, b metros desde la verja hacia fuera.'''
+        return (*(Q.gate + Q.t * a + Q.u * b), z0 + dz)
+
+    def slab(a0, a1, b0, b1, z1, m, lo=-.6):
+        c = [(a0, b0), (a1, b0), (a1, b1), (a0, b1)]
+        v = [q3(a, b, lo) for a, b in c] + [q3(a, b, z1) for a, b in c]
+        for f in ((4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+            t.face([v[i] for i in f], m)
+
+    w = float(G.CFG['castillo']['parada_m']) / 2
+    slab(-w, w, .1, Q.acera, .07, 'losa')                                  # acera de la parada
+    slab(-w, w, Q.acera - .15, Q.acera, .09, 'blanco')
+    for a0, a1, b0, b1 in ((-6.5, 6.5, .35, .47), (-6.5, 6.5, 3.2, 3.32), (-6.5, -6.38, .35, 3.32), (6.38, 6.5, .35, 3.32)):
+        t.face([q3(a, Q.acera + b, .02) for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))], 'amarillo')
+    slab(4.0, 4.09, 3.2, 3.29, 2.7, 'galva', 0)                            # poste de parada
+    slab(3.8, 4.29, 3.22, 3.27, 2.65, 'amarillo', 2.05)
+    t.done()
+    cu = bpy.data.curves.new('BUS', 'FONT')
+    cu.body, cu.size, cu.align_x, cu.align_y = 'BUS', 2.0, 'CENTER', 'CENTER'
+    ob = bpy.data.objects.new('txt_BUS', cu)
+    ob.location = q3(0, Q.acera + 1.85, .02)
+    ob.rotation_euler = (0, 0, math.atan2(Q.t[1], Q.t[0]) + math.pi)
+    cu.materials.append(M['amarillo'])
+    COL.objects.link(ob)
 
 print('TRIS', {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in COL.objects if o.type == 'MESH'})
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A.out))
