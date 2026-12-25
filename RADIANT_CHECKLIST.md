@@ -35,7 +35,7 @@ Los triggers de compra de puertas (`trigger_use`) deben tener el `script_flag` e
 
 Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, `script_flag`, `zombie_cost`) + `script_brushmodel` de clip (`targetname debris_N`, `script_noteworthy clip`) + muro de sacos terreros `p7_sandbag_stack_44_middle` (`targetname debris_N`, `target` = struct al que salen volando). Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5. **No los muevas a mano en Radiant:** cambia `tools/fase2/fase2_config.json` y vuelve a ejecutar `tools/fase2/gen_fase2.py`, que comprueba que no queden huecos entre zonas.
 
-> **Spawners y barricadas (Fase 2 + 2.5):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` (`script_string find_flesh` para interiores; `script_string start_south_barricades` para los 3 risers exteriores tras las 3 barricadas reparables `barricade_reciever_wood.map` en la valla sur de `start_zone`) o `dog_location` para perros (siempre interiores). Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
+> **Spawners y barricadas (Fase 2 + 2.5):** `script_struct` con `targetname` = `<nombre_zona>_spawners` y `script_noteworthy` = `riser_location` o `dog_location` para perros (siempre interiores). **Desde el 25-dic, dentro del circuito solo hay risers por fuera de la valla**, uno por cada ventana `barricade_reciever_wood.map`, con el mismo `script_string` que ella. **Ese nombre es único por ventana** (`ventana_sur_1`, `ventana_curva_1`, `ventana_recta_1`…): si dos lo comparten, el juego solo usa la primera. `script_string find_flesh` (salir del suelo) queda solo en `carretera_heli_zone`. Hay un `actor_spawner_zm_factory_zombie_dog` (`script_noteworthy zombie_dog_spawner`) para todo el mapa.
 
 ---
 
@@ -255,7 +255,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Armas de pared nuevas** (24-dic) | Bar, Recta, Paddock, Carretera | `spawnable_weapon_frag_grenade`, `_smg_fastfire`, `_ar_longburst`, `_ar_marksman` | ✅ `place_giant_f5.py`, pendiente de prueba |
 | **Reaparición por zona** (24-dic) | Las 5 zonas | `player_respawn_point` con `script_noteworthy` = zona, y 4 structs `<zona>_respawns` | ✅ `place_giant_f5.py`. El de `start_zone` tenía `start_room`, que no es ninguna zona. |
 | **Pack-a-Punch** | `pap_cabin_zone` | Prefab de PaP | ✅ Encima del Bar (`2082.71, -983.36, 374`, `yaw 348.16`) dentro de la Cabina de Dirección de Carrera (`tools/pap_cabin/gen_pap_cabin.py`), accesible por teletransporte de doble enlace tras `power_on`. |
-| **Barricadas reparables** (x3) | `start_zone` (valla sur) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string start_south_barricades`) | ✅ Fase 2.5, enlazadas a 3 risers exteriores en la hierba sur. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
+| **Barricadas reparables** (x11) | `start_zone` (3), `curva_sur_zone` (4), `recta_meta_zone` (4) | `_prefabs/zm/zm_core/barricade_reciever_wood.map` (`script_string` único por ventana) | ✅ 25-dic: 8 nuevas y nombre propio para cada una (pruebas en §14e). Las 3 de la valla sur son de la Fase 2.5. Fase 2.7: paneles de tablones a los lados de cada ventana (`gen_window_fill.py`); desde el 13-dic los sustituye la **valla de madera** `mc_env_fence_wood_c`, que llega hasta el marco de cada ventana (`tools/entorno/gen_fence_wood.py`). **24-dic: integradas en la valla** (`tools/fase2/place_fence_windows.py`): prefab, clips y riser pasan al plano de la valla y el marco visible es el modelo `mc_env_fence_window`. |
 
 ---
 
@@ -446,7 +446,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] Subida a meta: se puede correr pegado a la valla sur, bajo el arco y junto al cartel del cordón sin chocar con nada invisible. Igual en la valla norte. No hay que colocar nada en Radiant; sí compilar el `.map` con NavMesh y enlazar.
 - [ ] Las vallas y las puertas de pago siguen cerrando: no se puede salir del mapa ni cambiar de zona sin pagar.
 
-**Aplazado:** más ventanas de zombis (hay que recortar la valla de madera y su barrera azul recién hechas), convertir el decorado en prefabs y optimizar por FPS (hace falta medir en partida).
+**Aplazado:** convertir el decorado en prefabs y optimizar por FPS (hace falta medir en partida).
 
 ---
 
@@ -468,6 +468,26 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 - [ ] Se quejan al recibir daño.
 - [ ] La voz se oye por encima de los disparos sin molestar (volumen: `VolMin`/`VolMax` en `extract_player_vox.py`).
 - [ ] En cooperativo, cada jugador tiene su voz y se oye a los compañeros cerca.
+
+---
+
+## 14e. Zombis por las ventanas de la valla (25-dic, sin compilar ni probar)
+
+Dentro del circuito ya no hay salidas del suelo: 11 ventanas de tablones (3 en la salida, 4 en la Curva Sur, 4 en la Recta). El Paddock no tiene valla propia y recibe a los zombis de las zonas vecinas. La carretera (Zona 5) sigue igual. Posiciones: `docs/ESTADO_MAPA_RADIANT.md` §5.
+
+**Para compilar:** cambian `.map`, cuatro modelos de valla y un script. Tras copiar `map_source/` y `model_export/` a la raíz de BO3:
+1. `tools\build_and_deploy.ps1 -CompileMap` (con NavMesh).
+2. Pasada de luz `-ledSilent +low +localprobes` desde `bin`, pulsando **No** al guardar.
+3. `tools\build_and_deploy.ps1 -Link -Deploy`.
+
+**En partida:**
+- [ ] Ronda 1: los zombis usan las **tres** ventanas de la salida y ninguno sale del suelo.
+- [ ] Al abrir la puerta 1 se usan las 4 de la Curva Sur, y al abrir la 2, las 4 de la Recta.
+- [ ] En cada ventana nueva rompen los tablones, saltan y no se quedan atascados. Si en una se quedan fuera parados, falla el NavMesh en ese punto: apuntar cuál es.
+- [ ] Los tablones se reparan desde dentro y el jugador no puede cruzar la ventana (importa sobre todo en la valla norte: se saltaría la puerta 6).
+- [ ] En el Paddock llegan zombis suficientes desde las zonas vecinas.
+- [ ] En las ventanas de la valla norte, el muro de hormigón puede asomar unos 5 u. por encima del alféizar: ver si molesta.
+- [ ] La lona de Éter Cola se ve bien en su sitio nuevo (valla sur, junto a la de El Piloto).
 
 ---
 

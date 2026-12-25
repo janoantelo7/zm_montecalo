@@ -297,7 +297,7 @@ def zgr(grid, x, y):
 
 def farthest_points(cands, n, avoid, min_avoid, start):
     """cands: array (k,2). Elige n puntos repartidos (farthest point sampling)."""
-    if len(cands) == 0:
+    if n <= 0 or len(cands) == 0:
         return []
     keep = np.ones(len(cands), bool)
     for (ax, ay, r) in avoid:
@@ -562,7 +562,7 @@ def main():
             continue
         mx, my, byaw = FW.pose(c)
         mz = zgr(grid, mx, my)
-        sstr = c.get('script_string', 'start_south_barricades')
+        sstr = c['script_string']        # unico por ventana: el juego usa la primera que coincide
         new += ent([
             ('classname', 'misc_prefab'),
             ('model', '_prefabs/zm/zm_core/barricade_reciever_wood.map'),
@@ -579,7 +579,7 @@ def main():
             ('angles', '0 %s 0' % fm((byaw - 90) % 360)),
             ('script_noteworthy', 'riser_location'),
             ('script_string', sstr),
-            ('targetname', 'start_zone_spawners'),
+            ('targetname', c['zone'] + '_spawners'),
             ('_color', '0 1 0'),
         ])
         barricade_count += 1
