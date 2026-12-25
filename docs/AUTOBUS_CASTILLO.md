@@ -22,6 +22,8 @@
 | Un viajero muere o se desconecta | Se libera su sitio y el autobús sigue. Reaparece en el circuito |
 | Nadie queda en el castillo | El autobús vuelve vacío y queda listo |
 
+**Regla de los zombis (Álvaro, 25-dic):** en el castillo solo salen zombis y perros si hay alguien allí. Quien va en el autobús no cuenta en ningún sitio hasta que baja. Si un sitio se queda sin jugadores, sus zombis vuelven a la cola y salen cerca de donde haya alguien, en los dos sentidos y sin perder bajas; los perros se trasladan. En el circuito siguen entrando por las ventanas. El Piloto solo sale en el circuito.
+
 ## Archivos
 
 | Archivo | Para qué |

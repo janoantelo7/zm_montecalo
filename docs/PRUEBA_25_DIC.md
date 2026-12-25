@@ -83,6 +83,8 @@ Ya van en esta rama. Tras compilar, pasar `check_navmesh.py`: si dice «FALTA»,
 - [ ] Al llegar al castillo, en unos segundos salen zombis del suelo y van a por los jugadores.
 - [ ] Llegan a todas partes: patio, escalera, adarve, paso bajo la torre y puente.
 - [ ] En solitario, los que quedaban en el circuito desaparecen de allí y salen en el castillo. Al volver, al revés, y la ronda se puede terminar en los dos sitios.
+- [ ] **Con el castillo vacío no sale nada allí** (tampoco perros), ni durante el viaje ni al volver: al llegar no debe haber zombis esperando.
+- [ ] Al irse el autobús, los zombis del sitio que queda vacío salen cerca de los jugadores y la ronda se puede terminar.
 - [ ] Con dos jugadores separados, a los dos les salen zombis y ninguno se queda parado.
 - [ ] En una ronda de perros, los perros aparecen en el castillo.
 - [ ] La Thundergun está en la pared de la torre, en el patio, recta y visible. Cobra 5000, y 2500 o 4500 por la munición. Con la munición llena no cobra.

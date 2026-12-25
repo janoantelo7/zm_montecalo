@@ -130,6 +130,12 @@ function private bus_main()
 // Desactiva las salidas del castillo que no tengan NavMesh al lado
 function private open_castle_spots()
 {
+	// Las semillas solo sirven al compilar el NavMesh: fuera, para que nunca salga nada de ellas
+	foreach ( e_seed in GetEntArray( "castillo_navmesh_seed", "script_noteworthy" ) )
+	{
+		e_seed Delete();
+	}
+
 	n_bad = 0;
 	foreach ( s_spot in struct::get_array( "castillo_zone_spawners", "targetname" ) )
 	{
@@ -478,11 +484,32 @@ function is_castle_side( v_pos )
 	return ( v_pos[0] < BUS_CASTLE_X );
 }
 
-// Hay algun jugador vivo o abatido en el mismo lado que v_pos
+// self = jugador. Va sentado en el autobus durante un viaje: no esta en ningun lado hasta que baja.
+// (Sentado en la parada antes de salir sigue contando como en el circuito)
+function is_travelling()
+{
+	return ( isdefined( self.montecalo_bus_seat ) && IS_TRUE( self.montecalo_bus_away ) );
+}
+
+// Jugadores vivos o abatidos que estan en el circuito o en el castillo, sin los que van de viaje
+function get_present()
+{
+	a_present = [];
+	foreach ( e_player in get_living() )
+	{
+		if ( !( e_player is_travelling() ) )
+		{
+			a_present[ a_present.size ] = e_player;
+		}
+	}
+	return a_present;
+}
+
+// Hay algun jugador vivo o abatido en el mismo lado que v_pos. Los que van de viaje no cuentan.
 function is_anyone_on_side( v_pos )
 {
 	b_castle = is_castle_side( v_pos );
-	foreach ( e_player in get_living() )
+	foreach ( e_player in get_present() )
 	{
 		if ( is_castle_side( e_player.origin ) == b_castle )
 		{

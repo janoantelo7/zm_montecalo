@@ -40,9 +40,10 @@
 // vecinas cuentan como activas, asi que tambien se limpian zonas activas, pero
 // con mucha mas distancia y edad minima.
 //
-// Circuito y castillo son dos sitios separados: cada zombi sale en el lado de algun
-// jugador y, si en su lado no queda nadie, vuelve a la cola para salir en el otro. Los
-// perros que se quedan solos pasan directamente al otro lado.
+// Circuito y castillo son dos sitios separados: en cada uno solo salen zombis y perros si
+// hay alguien alli. Quien va de viaje en el autobus no esta en ninguno hasta que baja. Si en
+// el lado de un zombi no queda nadie, vuelve a la cola y sale cerca de donde haya jugadores.
+// Los perros que se quedan solos pasan directamente al otro lado.
 //
 // Nunca recicla: perros, el mini-jefe del kart (b_ignore_cleanup) ni zombis que aun
 // salen del suelo.
@@ -149,7 +150,7 @@ function private should_recycle( b_round_end )
 			continue;
 		}
 		// Los que van de viaje en el autobus o estan en el otro lado no cuentan (_zm_montecalo_bus.gsc)
-		if ( IS_TRUE( e_player.montecalo_bus_away ) && isdefined( e_player.montecalo_bus_seat ) )
+		if ( e_player zm_montecalo_bus::is_travelling() )
 		{
 			continue;
 		}
@@ -267,12 +268,52 @@ function private pick_castle_spot( a_spots, a_players )
 	return array::random( a_spots );
 }
 
+// Jugadores que deciden en que lado sale algo: a los que se puede perseguir o, si no hay
+// ninguno (estan todos abatidos), los que esten en alguno de los dos sitios
+function private get_spawn_players()
+{
+	a_players = zm_montecalo_bus::get_huntable();
+	if ( a_players.size == 0 && level.montecalo_castle_open )
+	{
+		a_players = zm_montecalo_bus::get_present();
+	}
+	return a_players;
+}
+
+// Los puntos de un solo lado. Si no hay ninguno activo, los de la zona fija de ese lado: nunca los del otro
+function private side_spots( a_spots, b_castle, str_type )
+{
+	a_side = [];
+	if ( isdefined( a_spots ) )
+	{
+		a_side = keep_side( a_spots, b_castle );
+	}
+	if ( a_side.size > 0 )
+	{
+		return a_side;
+	}
+
+	str_zone = "start_zone";
+	if ( b_castle )
+	{
+		str_zone = "castillo_zone";
+	}
+	foreach ( s_spot in level.zones[ str_zone ].a_loc_types[ str_type ] )
+	{
+		if ( !isdefined( s_spot.is_enabled ) || s_spot.is_enabled )
+		{
+			a_side[ a_side.size ] = s_spot;
+		}
+	}
+	return a_side;
+}
+
 // Primero se elige el lado: el de un jugador al azar, asi se reparten segun cuantos haya en
 // cada uno. Los zombis normales salen al azar entre las ventanas cercanas. Los reciclados, cerca de
 // un jugador (por turnos) y a ser posible por delante de el.
 function private pick_spawn_location( a_spots )
 {
-	a_players = zm_montecalo_bus::get_huntable();
+	a_players = get_spawn_players();
 	b_castle = false;
 	if ( a_players.size > 0 )
 	{
@@ -281,12 +322,7 @@ function private pick_spawn_location( a_spots )
 		a_players = keep_side( a_players, b_castle );
 	}
 
-	// Recien llegados puede no haber aun puntos de ese lado (el gestor de zonas tarda 1 s)
-	a_side = keep_side( a_spots, b_castle );
-	if ( a_side.size == 0 )
-	{
-		return array::random( a_spots );
-	}
+	a_side = side_spots( a_spots, b_castle, "zombie_location" );
 	if ( b_castle )
 	{
 		return pick_castle_spot( a_side, a_players );
@@ -339,17 +375,18 @@ function private pick_spawn_location( a_spots )
 // Como dog_spawn_factory_logic() de _zm_ai_dogs, pero solo en el lado de su objetivo
 function private pick_dog_location( a_spawners, e_target )
 {
-	a_locs = level.zm_loc_types[ "dog_location" ];
-	if ( !isdefined( e_target ) )
+	// _zm_ai_dogs puede elegir a uno que va de viaje: se cambia por alguien que este en un sitio
+	if ( !isdefined( e_target ) || isdefined( e_target.montecalo_bus_seat ) )
 	{
-		return array::random( a_locs );
+		a_players = get_spawn_players();
+		if ( a_players.size == 0 )
+		{
+			return array::random( side_spots( level.zm_loc_types[ "dog_location" ], false, "dog_location" ) );
+		}
+		e_target = array::random( a_players );
 	}
 
-	a_side = keep_side( a_locs, zm_montecalo_bus::is_castle_side( e_target.origin ) );
-	if ( a_side.size == 0 )
-	{
-		return array::random( a_locs );
-	}
+	a_side = side_spots( level.zm_loc_types[ "dog_location" ], zm_montecalo_bus::is_castle_side( e_target.origin ), "dog_location" );
 
 	foreach ( s_loc in array::randomize( a_side ) )
 	{

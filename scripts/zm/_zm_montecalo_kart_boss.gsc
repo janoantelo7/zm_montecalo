@@ -11,6 +11,7 @@
 #using scripts\zm\_zm_powerups;
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_zonemgr;
+#using scripts\zm\_zm_montecalo_bus;
 
 #insert scripts\shared\shared.gsh;
 #insert scripts\shared\version.gsh;
@@ -335,7 +336,11 @@ function private get_kart_spawn_origin()
 	{
 		foreach ( s in level.zm_loc_types[ "dog_location" ] )
 		{
-			a_candidates[ a_candidates.size ] = s.origin;
+			// El Piloto solo corre por el circuito, nunca por el castillo
+			if ( !zm_montecalo_bus::is_castle_side( s.origin ) )
+			{
+				a_candidates[ a_candidates.size ] = s.origin;
+			}
 		}
 	}
 
@@ -343,7 +348,7 @@ function private get_kart_spawn_origin()
 	{
 		foreach ( s in level.zm_loc_types[ "zombie_location" ] )
 		{
-			if ( isdefined( s.script_noteworthy ) && IsSubStr( s.script_noteworthy, "riser_location" ) )
+			if ( isdefined( s.script_noteworthy ) && IsSubStr( s.script_noteworthy, "riser_location" ) && !zm_montecalo_bus::is_castle_side( s.origin ) )
 			{
 				a_candidates[ a_candidates.size ] = s.origin;
 			}
