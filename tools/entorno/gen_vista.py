@@ -804,7 +804,8 @@ def decorado_ents():
     if not k:
         return []
     st = Sitio(CFG)
-    ents = [model_ent('castillo', 'mc_env_castillo', (*(st.c * M), st.z0 * M), k['giro_grados'])]
+    ents = [model_ent('castillo' + p, 'mc_env_castillo' + p, (*(st.c * M), st.z0 * M), k['giro_grados'])
+            for p in ('', '_torres', '_patio', '_foso')]                   # las piezas de gen_decorado.py
     ents += [model_ent(n, n) for n in ('mc_env_nacional', 'mc_env_nacional_detalles')]
     lz = k['luz']
     for i, (x, y, z) in enumerate(lz['puntos_locales_m']):
