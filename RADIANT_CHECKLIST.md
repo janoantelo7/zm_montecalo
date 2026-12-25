@@ -1,5 +1,7 @@
 # Radiant Checklist — `zm_montecalo`
 
+> **Para probar todo lo del 25-dic de una vez (neumáticos, ventanas, carretera, castillo y nacional):** seguir [`docs/PRUEBA_25_DIC.md`](docs/PRUEBA_25_DIC.md). Tiene los pasos seguidos y qué mirar.
+
 Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_montecalo` funcionen sin errores.
 
 > **Qué hay ya colocado en el `.map`** (capas, generadores, posiciones provisionales, cielo, probe y clips): ver [`docs/ESTADO_MAPA_RADIANT.md`](docs/ESTADO_MAPA_RADIANT.md). Actualízalo cada vez que cambies el diseño del mapa.
