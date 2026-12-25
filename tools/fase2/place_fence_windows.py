@@ -9,7 +9,12 @@ El marco que se ve es el modelo `mc_env_fence_window` (lo genera y coloca tools/
 Este script solo pone lo demas, y SOLO toca esas lineas del .map (gen_fase2.py reordena el archivo entero):
   - los 4 brushes de cada marco (postes, alfeizar y dintel), ahora `clip`, detras del modelo;
   - el prefab `barricade_reciever_wood.map` de cada ventana (tablones que se rompen y se reparan);
-  - el riser exterior de cada ventana, que se mueve lo mismo que ella.
+  - el riser exterior de cada ventana, que se mueve lo mismo que ella;
+  - las ventanas de `cuts` que aun no esten en el .map (25-dic-2026: 8 nuevas en la recta y la curva);
+  - quita los risers del suelo de las zonas con 0 en `spawners`.
+Cada ventana lleva su propio `script_string`, igual en el prefab y en su riser: el juego manda al zombi a la
+PRIMERA ventana con ese nombre, asi que con un nombre compartido solo se usa una.
+Orden al anadir ventanas: gen_fence_wood.py, gen_fence_low.py (barrera azul y clips) y este script.
 gen_fase2.py usa estas mismas funciones, asi que si se vuelve a lanzar sale igual. Se puede repetir.
 
 Sistema local de la ventana = el del prefab: +X a lo largo de la valla, +Y hacia fuera, z=0 en el suelo.
@@ -18,7 +23,7 @@ El prefab espera la pared en y 4..12 (los tablones se clavan en y 13..19).
 Uso (con el .map cerrado en Radiant y Python de Blender):
   & $py tools\\fase2\\place_fence_windows.py [--dry-run] [--map RUTA]
 """
-import os, sys, re, math, argparse
+import os, sys, re, math, uuid, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -63,6 +68,10 @@ def frame_boxes(c, mz):
             for n, x0, x1, z0, z1 in frame_parts()]
 
 
+def new_guid(key):
+    return '{%s}' % str(uuid.uuid5(uuid.NAMESPACE_DNS, 'zm_montecalo.' + key)).upper()
+
+
 def riser(c):
     p = pose(c)
     return to_world(p, 0.0, RISER_DIST)
@@ -87,22 +96,57 @@ def main():
         if n != 1:
             sys.exit('[VENTANAS] esperaba 1 "%s" en el .map y hay %d; no escribo nada' % (what, n))
 
-    # prefabs y risers: van por parejas, en el orden de `cuts`
-    pair = re.compile(r'("classname" "misc_prefab"\n"model" "%s"\n"origin" ")[^"]*("\n"angles" ")[^"]*("\n.*?"classname" "script_struct"\n"origin" ")[^"]*("\n"angles" ")[^"]*(")'
+    # ventanas nuevas: se crean al lado de las que ya hay, para no mover nada mas del archivo
+    fm = F2.fm
+    pair = re.compile(r'("classname" "misc_prefab"\n"model" "%s"\n"origin" ")[^"]*("\n"angles" ")[^"]*("\n"script_string" ")[^"]*("\n.*?"classname" "script_struct"\n"origin" ")[^"]*("\n"angles" ")[^"]*("\n"script_noteworthy" "riser_location"\n"script_string" ")[^"]*("\n"targetname" ")[^"]*("\n"_color" "0 1 0"\n\})'
                       % re.escape(PREFAB), re.S)
+    for i, c in enumerate(wins):
+        if '// fase2_barricade_%s_poste_izq\n' % c['label'] in text:
+            continue
+        if i == 0:
+            sys.exit('[VENTANAS] el .map no tiene ninguna ventana: lanza gen_fase2.py')
+        x, y, _ = pose(c)
+        lines = []
+        for name, qa, qb, z0, z1 in frame_boxes(c, F2.zgr(grid, x, y)):
+            tag = 'fase2_barricade_%s_%s' % (c['label'], name)
+            br = F2.brush(F2.oriented_box(qa, qb, 5, z0, z1), 'clip', comment=tag)
+            br = [re.sub(r'guid "[^"]*"', 'guid "%s"' % new_guid(tag), l) for l in br]
+            br.insert(4, '  contents detail;')
+            lines += br
+        last = re.search(r'// fase2_barricade_%s_dintel\n\{.*?\n\}\n' % re.escape(wins[i - 1]['label']), text, re.S)
+        text = text[:last.end()] + '\n'.join(lines) + '\n' + text[last.end():]
+        prev = list(pair.finditer(text))[i - 1]
+        ents = ['{', 'guid "%s"' % new_guid(c['label'] + '_prefab'), '"classname" "misc_prefab"', '"model" "%s"' % PREFAB,
+                '"origin" "0 0 0"', '"angles" "0 0 0"', '"script_string" ""', '}',
+                '{', 'guid "%s"' % new_guid(c['label'] + '_riser'), '"classname" "script_struct"', '"origin" "0 0 0"',
+                '"angles" "0 0 0"', '"script_noteworthy" "riser_location"', '"script_string" ""', '"targetname" ""',
+                '"_color" "0 1 0"', '}']
+        text = text[:prev.end()] + '\n' + '\n'.join(ents) + text[prev.end():]
+
+    # prefabs y risers: van por parejas, en el orden de `cuts`
     found = list(pair.finditer(text))
     if len(found) != len(wins):
         sys.exit('[VENTANAS] hay %d prefabs de ventana y %d barricadas en el config' % (len(found), len(wins)))
-    fm = F2.fm
+    if len(set(c['script_string'] for c in wins)) != len(wins):
+        sys.exit('[VENTANAS] hay dos ventanas con el mismo script_string: el juego solo usaria la primera')
     for m, c in reversed(list(zip(found, wins))):
         x, y, yaw = pose(c)
         z = F2.zgr(grid, x, y)
         rx, ry = riser(c)
-        new = ''.join([m.group(1), '%s %s %s' % (fm(x), fm(y), fm(z)), m.group(2), '0 %s 0' % fm(yaw), m.group(3),
-                       '%s %s %s' % (fm(rx), fm(ry), fm(F2.zgr(grid, rx, ry))), m.group(4),
-                       '0 %s 0' % fm((yaw - 90) % 360), m.group(5)])
+        vals = ['%s %s %s' % (fm(x), fm(y), fm(z)), '0 %s 0' % fm(yaw), c['script_string'],
+                '%s %s %s' % (fm(rx), fm(ry), fm(F2.zgr(grid, rx, ry))), '0 %s 0' % fm((yaw - 90) % 360),
+                c['script_string'], c['zone'] + '_spawners']
+        new = ''.join(g + v for g, v in zip(m.groups(), vals + ['']))
         text = text[:m.start()] + new + text[m.end():]
         print('[VENTANAS] %s: ventana %s %s %s, riser %s %s' % (c['label'], fm(x), fm(y), fm(z), fm(rx), fm(ry)))
+
+    # zonas sin zombis del suelo (`spawners` = [0, perros]): fuera sus risers find_flesh
+    for zone, (n, _) in sorted(F2.CFG['spawners'].items()):
+        if n == 0:
+            text, k = re.subn(r'\{\nguid "[^"]*"\n"classname" "script_struct"\n"origin" "[^"]*"\n"angles" "[^"]*"\n'
+                              r'"script_noteworthy" "riser_location"\n"script_string" "find_flesh"\n'
+                              r'"targetname" "%s_spawners"\n"_color" "1 0 0"\n\}\n' % re.escape(zone), '', text)
+            print('[VENTANAS] %s: quito %d salidas del suelo' % (zone, k))
 
     for c in wins:
         x, y, _ = pose(c)

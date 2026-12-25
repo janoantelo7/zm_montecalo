@@ -114,7 +114,8 @@ def main():
     for lf in cfg.get('mesh_lifts', []):
         lifts_by_model.setdefault(lf['model'], []).append(lf)
     rects = []
-    for c in [c for c in cfg['cuts'] if c.get('breach')]:
+    # keep_walls: ventanas que no necesitan recortar el muro (queda por debajo del alfeizar)
+    for c in [c for c in cfg['cuts'] if c.get('breach') and not c.get('keep_walls')]:
         (ax, ay), (bx, by) = c['a'], c['b']
         L = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / L, (by - ay) / L
         rects.append((c['label'], ax, ay, ux, uy, L, c['breach'], set(c['models']) if c.get('models') else None))

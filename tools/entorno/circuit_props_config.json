@@ -11,6 +11,6 @@
     {"model": "mc_sign_ad_banner_03", "xyz": [-839.3, -176.4, 164.9], "yaw": 265.67, "roll": 2.26, "note": "Grupo 935: valla norte, final de la Recta"},
     {"model": "mc_sign_ad_banner_04", "xyz": [295.5, -2014.8, 168.1], "yaw": 105.4, "roll": -5.26, "note": "Karting Montecalo: valla sur, entre la salida y la Curva Sur"},
     {"model": "mc_sign_ad_banner_05", "xyz": [-959.4, -2315.5, 52.9], "yaw": 102.37, "roll": -1.26, "note": "Taller El Piloto: valla sur, Curva Sur"},
-    {"model": "mc_sign_ad_banner_06", "xyz": [-2035.1, -1428.1, 71.5], "yaw": 353.76, "roll": -1.44, "note": "Eter Cola: valla oeste, Curva Sur"}
+    {"model": "mc_sign_ad_banner_06", "xyz": [-1123.5, -2351.5, 46.8], "yaw": 102.37, "roll": -1.0, "note": "Eter Cola: valla sur, Curva Sur (25-dic: antes en la valla oeste, donde ahora hay una entrada de zombis)"}
   ]
 }

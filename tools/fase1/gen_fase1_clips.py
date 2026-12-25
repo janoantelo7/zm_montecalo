@@ -22,7 +22,7 @@ Con --dry-run solo informa y genera una vista previa PNG.
 Uso (PowerShell, Python de Blender porque el de la Store no funciona):
   & "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe" tools\\fase1\\gen_fase1_clips.py [--dry-run] [--bridge blocked|walkable]
 """
-import os, sys, re, math, zlib, struct, argparse, collections
+import os, sys, re, json, math, zlib, struct, argparse, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -387,6 +387,28 @@ def jump_top(name, pts, cx, cy, tgrid):
     return None
 
 
+def window_openings():
+    """Huecos de las ventanas con `keep_walls` (fase2_config.json): el muro de hormigon sigue visible bajo el
+    alfeizar, pero su clip (que sube TOP_EXTRA) taparia la entrada. El marco ya tiene sus propios clips."""
+    with open(os.path.join(REPO, 'tools', 'fase2', 'fase2_config.json'), encoding='utf-8-sig') as fh:
+        cuts = json.load(fh)['cuts']
+    out = []
+    for c in cuts:
+        if c.get('keep_walls'):
+            (ax, ay), (bx, by) = c['a'], c['b']
+            L = math.hypot(bx - ax, by - ay)
+            out.append((ax, ay, (bx - ax) / L, (by - ay) / L, L, float(c['breach'])))
+    return out
+
+
+def in_window(x, y, wins):
+    for ax, ay, ux, uy, L, d in wins:
+        s = (x - ax) * ux + (y - ay) * uy
+        if 0.0 <= s <= L and abs((y - ay) * ux - (x - ax) * uy) <= d:
+            return True
+    return False
+
+
 def bridge_local(x, y):
     cx, cy, a = BRIDGE_AXIS
     c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
@@ -414,6 +436,7 @@ def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR, jumps=None):
     t_xs, t_ys, t_g = terrain_grid(map_text)
 
     specs = list(MODELS) if bridge_mode == 'walkable' else list(MODELS) + [BRIDGE[bridge_mode]]
+    wins = window_openings()
     brushes = []; stats = []
     for name, folder, zcut in specs:
         path = os.path.join(model_dir, folder, name + '.XMODEL_BIN')
@@ -427,7 +450,7 @@ def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR, jumps=None):
                 cx_c = (q[0] + 0.5) * CELL
                 cy_c = (q[1] + 0.5) * CELL
                 gz = float(ground_z(t_xs, t_ys, t_g, cx_c, cy_c))
-                if zv[1] > gz + BURIED_CLEARANCE:
+                if zv[1] > gz + BURIED_CLEARANCE and not in_window(cx_c, cy_c, wins):
                     kept[q] = zv
             cells = kept
         if bridge_mode == 'walkable' and name != 'mc_bldg_bridge':

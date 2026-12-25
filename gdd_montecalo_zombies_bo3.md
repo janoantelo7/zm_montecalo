@@ -54,6 +54,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
   * Detalle técnico (capas, coordenadas, scripts): `docs/ESTADO_MAPA_RADIANT.md` §1 (Bar y pianos) y §8 (cartel); qué comprobar en Radiant: `RADIANT_CHECKLIST.md` §10b.
 
 * **Lonas del kartódromo (22-dic-2026, modelos de Álvaro; retocado el 23-dic tras la prueba de Jano):** modelos propios de aspecto oxidado y abandonado.
+  * **Entradas de zombis:** dentro del circuito los zombis no salen del suelo; rompen los tablones de las 11 ventanas de la valla (3 en la salida, 4 en la Curva Sur, 4 en la Recta) y saltan. Al Paddock llegan desde las zonas vecinas. En la carretera sí salen del suelo.
   * **Lonas de publicidad** en las vallas: Bar Montecalo, Neumáticos Costa da Morte, Grupo 935, Karting Montecalo, Taller El Piloto y Éter Cola.
   * Las torres de focos, los carteles de zona, las flechas de curva y la torre de vigilancia se quitaron el 23-dic tras las pruebas de Jano (PR 52); sus modelos siguen en el repo, sin colocar.
   * La línea de meta ya estaba en el mapa (va con los pianos).
