@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-25 (castillo de Vimianzo y nacional hasta su puente como decorado; carretera de fuera del circuito decorada y muros de neumáticos apilados, sin probar en partida; antes, mejoras de *The Giant* en scripts, sonido y mapa, y clips diagonales sin muros invisibles; sin probar en partida).
+> **Actualizado:** 2026-12-25 (**autobús jugable al castillo**, primera versión, rama `feature/autobus-castillo`; castillo de Vimianzo y nacional hasta su puente como decorado; carretera de fuera del circuito decorada y muros de neumáticos apilados, sin probar en partida; antes, mejoras de *The Giant* en scripts, sonido y mapa, y clips diagonales sin muros invisibles; sin probar en partida).
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15).
@@ -9,7 +9,8 @@
 - **Puente peatonal oxidado (`02_Edificios`, `gen_bridge.py`):** acero oxidado fiel a la foto real con compuertas eléctricas `bridge_power_gate` (`power_on`) y clips metálicos.
 - **Boxes viejos del Paddock (`gen_paddock_tents.py` + `place_box_crates.py`):** 4 carpas de lona vieja remendada + cajas viejas en el extremo oeste (`mc_env_box_crates`). **Texturas `mc_img_box_*` fuera de Git: generarlas en cada PC.**
 - **Fondo real con LiDAR PNOA 2024 (`14_Fondo_Real`, `extract_lidar_extras.py` + `gen_vista.py`):** relieve con **ortocolor RGB real a 1 m** (`mc_img_vista_terrain_c.tif`, regenerado por `build_and_deploy.ps1`, iluminado para noche `zm_factory`), 4.442 árboles en planos, 104 `albizia` y **260 arbustos nativos** en posiciones reales del LiDAR alrededor del perímetro.
-- **Castillo de Vimianzo y nacional AC-432 (`14_Fondo_Real`, `castillo_sitio.py` + `gen_decorado.py` + `gen_vista.py`, 25-dic, SIN PROBAR en partida):** solo decorado, sin colisión ni acceso a pie. La nacional sigue 151 m hasta el puente, con explanada y parada de autobús. **Texturas `mc_img_castillo_*` y `mc_img_nacional_*` fuera de Git: las genera cada PC con Blender.** Detalle en `docs/DECORADO_CASTILLO_NACIONAL.md`.
+- **Castillo de Vimianzo y nacional AC-432 (`14_Fondo_Real`, `castillo_sitio.py` + `gen_decorado.py` + `gen_vista.py`, 25-dic, SIN PROBAR en partida):** se llega solo en autobús. La nacional sigue 151 m hasta el puente, con explanada y parada de autobús. **Texturas `mc_img_castillo_*` y `mc_img_nacional_*` fuera de Git: las genera cada PC con Blender.** Detalle en `docs/DECORADO_CASTILLO_NACIONAL.md`.
+- **Autobús al castillo, primera versión (`16_Autobus`, `place_autobus.py` + `ruta_autobus.py` + `gen_bus.py`, `_zm_montecalo_bus.gsc`, 25-dic, SIN PROBAR en partida):** portón de 1500 en la valla sur, camino, parada con farola floja, viaje de 49 s de ida y 77 s de vuelta, castillo pisable y 2 minutos de visita. Provisionales: modelo y sonido. Detalle en `docs/AUTOBUS_CASTILLO.md`.
 - **Bar remodelado, deterioro y plaquetas rotas (`05_Interior_Bar`, `gen_bar_interior.py` + `gen_bar_textures.py` + `gen_start_zone_props.py`):** damero y mural envejecidos, falso techo 60×60 con 6 huecos rotos y tuberías en el plenum, **suciedad apocalíptica 5×5 *feathered*** (`water_stain_01/04`, manchas de suelo, tablones/basura sin colisión), **plaquetas rotas con mortero y cascotes 3D** en Bar (5 zonas) y Baño (3 recortes reales), 22 decals de sangre, barra en L, Quick Revive, Puerta 8 y neumáticos de `start_zone` pegados a barrera/esparcidos en parrilla.
 - **Ambientación completa estilo *The Giant* (`14_Ambientacion` + `07_Iluminacion`, probada in-game):**
   - Base (`place_ambientacion.py`): neumáticos tumbados, 3 bidones ardiendo, hoguera SO, garrafas y botellas rotas.
@@ -27,7 +28,7 @@
 - **Diálogos de los personajes (24-dic, sin probar en partida):** 1.259 frases de Der Eisendrache en castellano para Dempsey, Nikolai, Richtofen y Takeo. `-Link` las saca del juego instalado (`tools/sonido/extract_player_vox.py`, necesita `ffmpeg`); los audios no van a Git (`RADIANT_CHECKLIST.md` §14d).
 
 ## Qué falta / siguiente paso
-- **Probar todo lo del 25-dic de una vez:** `docs/PRUEBA_25_DIC.md` (rama `feature/decorado-castillo-nacional`).
+- **Probar todo lo del 25-dic de una vez:** `docs/PRUEBA_25_DIC.md` (rama `feature/autobus-castillo`, que lo lleva todo).
 - **Compilar, iluminar, enlazar y probar las mejoras de *The Giant*** (§14c). Aplazado: prefabs y FPS. **Y las ventanas nuevas** (§14e).
 - **Mini-jefe "El Piloto" (issue #61, PR #62, `feature/modelo-piloto-kart`):** modelos propios de kart y piloto con huesos y 11 animaciones, generados en cada PC (`tools/blender/gen_kart_boss.py`) y reproducidas en el cliente (`_zm_montecalo_kart_boss.csc`). **Probado in-game el 24-dic. El PR #62 lleva también todo lo demás del 24-dic; falta probarlo y fusionarlo** (`RADIANT_CHECKLIST.md` §9).
 - **Probar en partida completa** las mecánicas de Fase 3 y el Easter Egg, y opcionalmente sustituir `p7_clipboard_01_wpaper` (aviso no fatal de `physpreset`).

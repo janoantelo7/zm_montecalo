@@ -42,7 +42,8 @@ def launch():
 UP = ('mc_nacional_asfalto', 'mc_nacional_pintura', 'mc_nacional_arcen', 'mc_nacional_amarillo')     # se ven desde arriba
 THIN = ('mc_nacional_bionda', 'mc_castillo_palma')                                                    # laminas: dos caras
 MODELS = {'mc_env_castillo': ('castillo', lambda n: n != 'relieve_real'),
-          'mc_env_nacional': ('nacional', lambda n: n in ('nacional_calzada', 'nacional_marcas', 'nacional_explanada', 'txt_BUS')),
+          'mc_env_nacional': ('nacional', lambda n: n in ('nacional_calzada', 'nacional_marcas', 'nacional_explanada', 'nacional_raqueta',
+                                                              'txt_BUS')),
           'mc_env_nacional_detalles': ('nacional', lambda n: n in ('nacional_bionda', 'nacional_hitos_y_senales')
                                        or n.startswith('txt_') and n != 'txt_BUS')}
 

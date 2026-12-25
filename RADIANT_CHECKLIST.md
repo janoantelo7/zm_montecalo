@@ -1,6 +1,6 @@
 # Radiant Checklist — `zm_montecalo`
 
-> **Para probar todo lo del 25-dic de una vez (neumáticos, ventanas, carretera, castillo y nacional):** seguir [`docs/PRUEBA_25_DIC.md`](docs/PRUEBA_25_DIC.md). Tiene los pasos seguidos y qué mirar.
+> **Para probar todo lo del 25-dic de una vez (neumáticos, ventanas, carretera, castillo, nacional y autobús):** seguir [`docs/PRUEBA_25_DIC.md`](docs/PRUEBA_25_DIC.md). Tiene los pasos seguidos y qué mirar.
 
 Guía de referencia exacta de entidades, `targetname` y `script_flag` que deben colocarse en **Radiant Black** para que los scripts GSC de `zm_montecalo` funcionen sin errores.
 
@@ -19,6 +19,7 @@ Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectad
 | **Recta de Meta / Boxes** | `info_volume` | `recta_meta_zone` | `player_volume` | Ruta este paralela a la carretera (Speed Cola). |
 | **Paddock Central** | `info_volume` | `paddock_central_zone` | `player_volume` | Centro del circuito (Electricidad, Caja Misteriosa, Pack-a-Punch). |
 | **Carretera / Helicóptero (Zona 5)** | `info_volume` | `carretera_heli_zone` | `player_volume` | Fuera de la valla, junto al helicóptero estrellado. Contiene `heli_exfil_trigger`. |
+| **Castillo y nacional (25-dic)** | `info_volume` | `castillo_zone` | `player_volume` | Sin spawners, adyacente `always_on` a `start_zone`. La escribe `place_autobus.py`. |
 
 ### Puertas / Escombros Comprables (Debris / Doors)
 
@@ -288,7 +289,7 @@ Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no
 
 ### Castillo de Vimianzo y nacional hasta su puente (25-dic, sin probar)
 
-Tampoco hay que colocar nada a mano: todo está en el `.map`, capa `14_Fondo_Real`. Es decorado, sin colisión y sin acceso a pie.
+Tampoco hay que colocar nada a mano: todo está en el `.map`, capa `14_Fondo_Real`. La colisión del castillo y el autobús están en `16_Autobus` (§14f).
 
 1. `build_and_deploy.ps1 -SyncMap ToBO3` (copia el `.map` y los modelos del repo a la raíz de BO3).
 2. `build_and_deploy.ps1 -UpdateGdt -CompileMap`. Si faltan las texturas `mc_img_castillo_*` y `mc_img_nacional_*`, las genera solo (necesita Blender, segundos).
@@ -509,10 +510,27 @@ Dentro del circuito ya no hay salidas del suelo: 11 ventanas de tablones (3 en l
 
 ---
 
+## 14f. Autobús al castillo (25-dic, **sin probar en partida**)
+
+No hay que colocar nada a mano: `tools/entorno/place_autobus.py` lo deja en el `.map`, capa `000_Global/16_Autobus`. Hay que **compilar, iluminar y enlazar** (pasos en `docs/PRUEBA_25_DIC.md`). Reglas y ajustes en `docs/AUTOBUS_CASTILLO.md`.
+
+| Entidad | Datos |
+| :--- | :--- |
+| Portón de la valla sur | `trigger_use` `zombie_door`, `target porton_bus`, `zombie_cost 1500`, `script_flag enter_parada_bus` |
+| Hojas del portón | 2 `script_model` `mc_env_porton_hoja` con `script_angles` + `script_brushmodel` `clip` |
+| Zona | `castillo_zone`, sin spawners |
+| Autobús, asientos y puntos de subida | Los crea `_zm_montecalo_bus.gsc`. En Radiant no se ven |
+| Luz | `mc_light_parada_bus`, floja y cálida, en la farola vieja |
+
+El recorrido (`_zm_montecalo_bus_path.gsc`) es un archivo **generado**: no se edita a mano.
+
+---
+
 ## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
 - `enter_curva_sur`, `enter_recta_meta`, `enter_curva_recta_link`, `enter_paddock_from_curva`, `enter_paddock_from_recta`, `enter_carretera_heli`, `enter_paddock_from_bridge`, `enter_carretera_bar`: Desbloquean la adyacencia entre zonas.
+- `enter_parada_bus`: portón de la parada del autobús abierto. No une zonas.
 - `power_on`: Flag estándar de BO3 al activar la electricidad.
 - `exfil_started` / `exfil_success`: estado de la extracción (`_zm_montecalo_ending.gsc`).
 - `pap_unlocked`: Se activa automáticamente al destruir todos los `aether_crystal` (o directamente si el mapa no tiene ningún cristal colocado).

@@ -401,14 +401,18 @@ walls = {
 for name, (line, z, h, mh, mw, pt, th) in walls.items():
     t = Part(name)
     line = smooth(line, 1) if name in ('muralla_sureste', 'muralla_noreste') else line
-    strip(t, line, offset_line(line, th), BASE, z, 'sillar')
+    if name == 'muralla_suroeste':                                        # paso de verdad en la puerta exterior (autobus)
+        q0, q1 = (Vector(line[1]).lerp(Vector(line[2]), k) for k in (.6 - .15, .6 + .15))
+        for pts, lo, hi in ((line[:2] + [tuple(q0)], BASE, z), ([tuple(q0), tuple(q1)], 1.75, z), ([tuple(q1), line[2]], BASE, z),
+                            ([tuple(q0), tuple(q1)], BASE, -.28)):          # abajo, umbral a media altura
+            strip(t, pts, offset_line(pts, th), lo, hi, 'sillar')
+    else:
+        strip(t, line, offset_line(line, th), BASE, z, 'sillar')
     crown(t, line, z, h=h, mh=mh, mw=mw, point=pt)
     if name == 'muralla_noreste':                                         # ventana cuadrada, por dentro y por fuera
         k = offset_line(line, th)
         panel(t, k[3], k[2], .5, 2.95, 1.25, 1.05)
         panel(t, line[2], line[3], .5, 2.95, 1.0, .9)
-    if name == 'muralla_suroeste':
-        panel(t, line[1], line[2], .6, -.6, 1.3, 1.9, arch=True, d=.1)     # puerta exterior, junto a la torre
     t.done()
 
 # ------------------------------------------------------------------ patio de armas: cotas del LiDAR, aspecto de las fotos
@@ -602,7 +606,6 @@ m_ = len(prof)
 t.solid([(*(g0 + gd * a + gn * s_), z) for s_ in (-.45, .45) for a, z in prof], [tuple(range(m_)), tuple(range(m_, 2 * m_))[::-1]]
         + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)], 'sillar')
 t.box((g0 + g1) / 2, gd, gl, 1.15, 4.25, 4.4, 'sillar')
-t.box(g0 + gd * c_ - gn * .75, gd, 2.6, .1, -.1, 3.2, 'hueco')              # fondo oscuro del zaguan (quitar si se juega aqui)
 t.done()
 
 t = Part('patio')

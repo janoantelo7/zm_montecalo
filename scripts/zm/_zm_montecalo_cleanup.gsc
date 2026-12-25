@@ -132,7 +132,8 @@ function private should_recycle( b_round_end )
 	b_any_player = false;
 	foreach ( e_player in GetPlayers() )
 	{
-		if ( !isdefined( e_player ) || e_player.sessionstate == "spectator" )
+		// Los que viajan en el autobus o estan en el castillo no cuentan (_zm_montecalo_bus.gsc)
+		if ( !isdefined( e_player ) || e_player.sessionstate == "spectator" || IS_TRUE( e_player.montecalo_bus_away ) )
 		{
 			continue;
 		}
@@ -211,7 +212,14 @@ function private near_spots( a_spots, a_players )
 // un jugador (por turnos) y a ser posible por delante de el.
 function private pick_spawn_location( a_spots )
 {
-	a_players = GetPlayers();
+	a_players = [];
+	foreach ( e_player in GetPlayers() )
+	{
+		if ( !IS_TRUE( e_player.montecalo_bus_away ) )
+		{
+			a_players[ a_players.size ] = e_player;
+		}
+	}
 	a_spots = near_spots( a_spots, a_players );
 	if ( !isdefined( level.zombie_respawns ) || level.zombie_respawns <= 0 || a_players.size == 0 )
 	{

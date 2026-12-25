@@ -70,6 +70,7 @@
 #using scripts\zm\_zm_montecalo_hud;
 #using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
+#using scripts\zm\_zm_montecalo_bus;
 
 //*****************************************************************************
 // MAIN
@@ -123,6 +124,9 @@ function main()
 
 	// Easter Egg: despues de los modulos que usa (Desafios, trampa, rondas y El Piloto)
 	zm_montecalo_eegg::init();
+
+	// Autobus de la parada de la valla sur al Castillo de Vimianzo
+	zm_montecalo_bus::init();
 }
 
 // Tabla de frases. Los audios (alias vox_plr_*) los saca del juego tools/sonido/extract_player_vox.py

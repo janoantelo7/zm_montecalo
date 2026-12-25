@@ -43,4 +43,8 @@ function zone_init()
 	// Cabina de Direccion de Carrera (PaP encima del Bar): sin spawners propios;
 	// adyacente always_on a start_zone para que los zombis se mantengan activos abajo.
 	zm_zonemgr::add_adjacent_zone( "start_zone", "pap_cabin_zone", "always_on" );
+
+	// Carretera del autobus y Castillo de Vimianzo: igual que la cabina, sin spawners. Con alguien
+	// alli, start_zone sigue activa y la ronda no se queda sin puntos de aparicion.
+	zm_zonemgr::add_adjacent_zone( "start_zone", "castillo_zone", "always_on" );
 }

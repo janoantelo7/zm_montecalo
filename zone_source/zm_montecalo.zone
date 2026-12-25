@@ -99,7 +99,12 @@ xmodel,mc_prop_semaforo_off
 xmodel,mc_prop_semaforo_red
 xmodel,mc_prop_semaforo_green
 
+// Autobus al castillo (_zm_montecalo_bus.gsc lo crea por script)
+xmodel,mc_env_autobus
+
 scriptparsetree,scripts/zm/zm_montecalo.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_bus.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_bus_path.gsc
 scriptparsetree,scripts/zm/zm_montecalo.csc
 scriptparsetree,scripts/zm/_zm_montecalo_zones.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_tyre_pyre.csc

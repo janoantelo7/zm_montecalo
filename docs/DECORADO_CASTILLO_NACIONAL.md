@@ -1,4 +1,6 @@
-# Castillo de Vimianzo y nacional AC-432 como decorado
+# Castillo de Vimianzo y nacional AC-432
+
+> **25-dic, después:** el castillo ya tiene colisión y se visita en autobús. Todo eso está en [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md); este documento explica los modelos.
 
 > **Estado (25-dic-2026): aprobado por Álvaro y puesto en el `.map` como decorado, sin colisión. Compila; sin iluminar ni probar en partida.**
 
@@ -22,7 +24,7 @@
 - **Ajustes:** `tools/entorno/vista_config.json` → `castillo`. La forma la calcula `castillo_sitio.py`, compartido por la carretera y el terreno.
 - **Para rehacerlo:** `gen_decorado.py` (modelos, texturas y GDT; abre Blender) y después `gen_vista.py` (terreno, árboles, entidades y luces).
 - **Modelos:** `mc_env_castillo`, `mc_env_nacional`, `mc_env_nacional_detalles` y `mc_env_vista_castillo`. Sustituyen a `mc_env_vista_road`.
-- **Para hacerlo jugable (issue 65)** faltan colisión, navmesh, zonas, `umbra_volume`, `volume_sun` y el autobús con sus scripts.
+- **Para hacerlo jugable (issue 65):** colisión, zona, `umbra_volume`, `volume_sun` y autobús ya están (`place_autobus.py`). Falta navmesh, porque aún no hay zombis allí.
 
 ## Qué es real y qué es supuesto
 
@@ -64,4 +66,4 @@ Pedida por Álvaro para poder subir jugando. Va en `patio_escaleras`:
 - Rellano de 1,8 x 1,5 m a 6,4 m, a ras del adarve, con la barandilla abierta en esos 1,8 m.
 - Comprobado con rayos en Blender: suelo continuo desde el patio hasta el adarve y nada por encima a menos de 1,9 m. **Sin probar en el juego.**
 - El adarve queda abierto entre la torre este y la del homenaje, pero ninguna de las dos tiene puerta a esa altura.
-- Estas medidas valen a escala 1. A escala 1,5 los peldaños miden 15 unidades. Para jugarlo hará falta colisión (`clip` en rampa) y navmesh; como decorado no lleva nada de eso.
+- Estas medidas valen a escala 1. A escala 1,5 los peldaños miden 15 unidades. La colisión la pone `place_autobus.py` peldaño a peldaño.

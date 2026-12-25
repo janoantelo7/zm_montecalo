@@ -4099,6 +4099,45 @@
 		"scale" "1"
 		"type" "rigid"
 	}
+	"mc_env_porton_hoja" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_porton_hoja.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_fence_wood_dark\r\nmc_mat_fence_wood\r\nmc_mat_bar_chapa\r\nmc_mat_bridge_rust\r\nmc_mat_farola_steel\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_parada_bus" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_parada_bus.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_nacional_arcen\r\nmc_mat_fence_wood_dark\r\nmc_mat_nacional_acera\r\nmc_mat_nacional_blanco\r\nmc_mat_nacional_amarillo\r\nmc_mat_fence_wood\r\nmc_mat_farola_steel\r\nmc_mat_bar_chapa\r\nmc_mat_nacional_negro\r\nmc_mat_log_bark\r\nmc_mat_bridge_rust\r\nmc_mat_farola_led_on\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_autobus" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_autobus.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_bridge_deck\r\nmc_mat_nacional_negro\r\nmc_mat_bridge_rust\r\nmc_mat_nacional_pintura\r\nmc_mat_farola_steel\r\nmc_mat_kart_rubber\r\nmc_mat_farola_housing\r\nmc_mat_nacional_blanco\r\nmc_mat_nacional_naranja\r\nmc_mat_nacional_ambar\r\nmc_mat_kart_hood\r\nmc_mat_nacional_amarillo\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
 	"mc_env_vista_castillo" ( "xmodel.gdf" )
 	{
 		"BulletCollisionLOD" "None"

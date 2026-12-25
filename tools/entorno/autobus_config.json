@@ -1,0 +1,10 @@
+{
+  "_nota": "Autobus al castillo (primera version, 25-dic-2026). Marco local: origen en el centro del porton (valla sur); a = a lo largo de la valla hacia el este, b = hacia fuera (la nacional), en unidades de BO3.",
+  "porton": {"centro": [1943, -1517], "eje": [0.955, 0.297], "ancho": 112, "alto": 112, "coste": 1500, "giro": 96, "segundos": 1.6},
+  "camino": {"ancho": 140, "b0": 14, "alto_valla": 66},
+  "parada": {"a": [-150, 330], "b": [330, 456], "z": 199.0, "puerta_a": [-75, 40], "bus_a": 130},
+  "farola": {"a": 112, "b": 342, "alto": 168, "color": "1.0 0.72 0.42", "stops": 7.2, "radio_u": 260},
+  "bionda_libre_s": [483, 499],
+  "raqueta": {"s": 509, "radio_m": 16.5, "centro_o_m": 6.0, "centro_xy_m": [76.2, -54.9], "_nota": "explanada de tierra al sur de la nacional donde el autobus da la vuelta"},
+  "ruta": {"carril_m": 3.0, "giro_m": 10.0, "giro_raqueta_m": 9.0, "vel_max_ms": 14.0, "acel_ms2": 1.3, "lateral_ms2": 2.2, "paso_s": 0.25}
+}

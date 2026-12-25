@@ -74,6 +74,7 @@ function private register_zone_display_names()
 	level.montecalo_zone_names[ "paddock_central_zone" ] = "PADDOCK CENTRAL";
 	level.montecalo_zone_names[ "carretera_heli_zone" ]  = "CARRETERA";
 	level.montecalo_zone_names[ "pap_cabin_zone" ]       = "CABINA DE CONTROL";
+	level.montecalo_zone_names[ "castillo_zone" ]        = "CASTILLO DE VIMIANZO";
 }
 
 function get_zone_display_name( str_zone )

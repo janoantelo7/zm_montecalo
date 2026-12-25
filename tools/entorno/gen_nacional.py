@@ -8,6 +8,7 @@ arista y senales (textos y sitio de las senales, supuestos). Solo modela: a BO3 
 `mc_env_vista_road`.
 """
 import argparse
+import json
 import math
 import os
 import sys
@@ -32,6 +33,7 @@ N = np.stack([-T[:, 1], T[:, 0]], 1)                                       # hac
 Z = V.road_z()
 S = np.arange(len(P)) * 2.0
 HALF = G.CFG['nacional']['ancho_m'] / 2
+BUS = json.load(open(os.path.join(HERE, 'autobus_config.json'), encoding='utf-8'))   # parada junto al circuito
 rng = np.random.default_rng(432)
 
 
@@ -194,6 +196,8 @@ t = Part('nacional_bionda')
 B0, B1, OB = s_at(-150), s_at(75), HALF + .55
 prof = [(0, .44), (-.08, .48), (-.08, .54), (0, .58), (0, .62), (-.08, .66), (-.08, .72), (0, .76)]
 for s0 in np.arange(B0, B1, 4.0):
+    if BUS['bionda_libre_s'][0] - 4 < s0 < BUS['bionda_libre_s'][1]:          # sitio de la parada del autobus
+        continue
     for (o0, z0), (o1, z1) in zip(prof, prof[1:]):
         t.face([pt(s0, OB + o0, z0), pt(s0 + 4, OB + o0, z0), pt(s0 + 4, OB + o1, z1), pt(s0, OB + o1, z1)], 'galva')
     t.box(s0, OB + .12, .10, .12, -.8, .74, 'galva')
@@ -233,6 +237,24 @@ t.box(s - .07, HALF + 1.2, .07, .07, -1, 1.3, 'galva')
 t.box(s, HALF + 1.2, .05, .95, 1.0, 1.5, 'blanco')
 t.box(s, HALF + 1.2, .054, .88, 1.04, 1.46, 'naranja')
 text('AC-432', s, HALF + 1.2, 1.25, .25, 'negro', 1)
+t.done()
+
+# raqueta de tierra al sur de la nacional, donde el autobus da la vuelta para volver a la parada del circuito
+t = Part('nacional_raqueta')
+sr, rr = BUS['raqueta']['s'], BUS['raqueta']['radio_m']
+oc = -BUS['raqueta']['centro_o_m']
+rows = []
+for f in (0, .35, .7, .9, 1.0, 1.12):
+    row = []
+    for i in range(48):
+        a = 2 * math.pi * i / 48
+        w = f * rr * (1 + .025 * math.sin(3 * a + 1) + .02 * math.sin(7 * a)) if f >= .9 else f * rr
+        row.append(pt(sr + w * math.cos(a), min(oc + w * math.sin(a), HALF - 1), -.05 if f <= 1 else -1.6))
+    rows.append(row)
+for a, b in zip(rows, rows[1:]):
+    for i in range(48):
+        j = (i + 1) % 48
+        t.face([a[i], b[i], b[j], a[j]] if a is not rows[0] else [a[0], b[i], b[j]], 'arcen')
 t.done()
 
 # explanada del autobus delante del puente del castillo (castillo_sitio.py)

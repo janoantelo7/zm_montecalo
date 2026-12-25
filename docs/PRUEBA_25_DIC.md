@@ -1,6 +1,6 @@
 # Prueba del 25-dic: todo lo nuevo, de una sola vez
 
-Guía para Jano. La rama `feature/decorado-castillo-nacional` lleva **todo lo de hoy**: muros de neumáticos, 11 ventanas de zombis, carretera decorada, castillo y nacional. **No hace falta probar aparte la del PR 64**, ya va dentro.
+Guía para Jano. La rama `feature/autobus-castillo` lleva **todo lo de hoy**: muros de neumáticos, 11 ventanas de zombis, carretera decorada, castillo, nacional y el **autobús al castillo**. **No hace falta probar aparte** la del PR 64 ni `feature/decorado-castillo-nacional`: ya van dentro.
 
 **Estado:** el mapa compila (BSP y NavMesh) en el PC de Álvaro, quitando en una copia los modelos nativos que allí faltan. Falta iluminarlo, enlazar el mapa entero y probarlo en partida.
 
@@ -20,7 +20,7 @@ Los pasos 1, 2 y 4 se lanzan desde la carpeta del repo (`usermaps\zm_montecalo`)
 **1. Bajar la rama**
 
 ```powershell
-git fetch; git switch feature/decorado-castillo-nacional; git pull
+git fetch; git switch feature/autobus-castillo; git pull
 ```
 
 **2. Copiar el mapa y los modelos, y compilar**
@@ -45,15 +45,35 @@ Comprobar que ha cambiado la fecha de `<BO3>\share\raw\maps\zm\zm_montecalo.led`
 .\tools\build_and_deploy.ps1 -Link -Deploy
 ```
 
-## Aviso: hay 3 luces nuevas
+## Aviso: hay 4 luces nuevas
 
-Pediste no añadir más focos. Estas son 3 luces cálidas suaves, sin sombra, al pie del castillo (a unos 490 m de la pasarela) para que se intuya de noche. No iluminan el circuito. Si no las quieres:
+Pediste no añadir más focos. Una es la **farola vieja de la parada del autobús**: cálida, floja y de solo 260 unidades de radio (6,6 m). Para quitarla, borrar en Radiant la luz `mc_light_parada_bus`.
+
+Las otras son 3 luces cálidas suaves, sin sombra, al pie del castillo (a unos 490 m de la pasarela) para que se intuya de noche. No iluminan el circuito. Si no las quieres:
 
 1. En `tools/entorno/vista_config.json`, dejar `castillo` → `luz` → `puntos_locales_m` como `[]`.
 2. Ejecutar `uv run --offline --with numpy python tools/entorno/gen_vista.py --no-bo3`.
 3. Repetir los pasos 2, 3 y 4.
 
 ## Qué mirar en partida
+
+### Autobús al castillo (primera versión)
+
+El portón está en la valla sur, cerca de la salida, y cuesta 1500. Lo primero es saber **si el viaje va fino**; lo demás se puede retocar después.
+
+- [ ] El portón se abre hacia fuera, se llega andando a la parada y no hay huecos por los que salir de ella.
+- [ ] Junto a la puerta del autobús sale el aviso para subir. A los 15 s arranca (3 s si han subido todos). Antes de salir se puede bajar manteniendo el botón de usar.
+- [ ] **El viaje es suave**: sin tirones, sin que la cámara tiemble y sin que el jugador se salga del autobús. Es lo que más dudas da.
+- [ ] En el castillo se cruza el puente y se pisa el patio, la escalera y el adarve sin caerse por ningún sitio.
+- [ ] Avisa a los 60, 30 y 10 s, y a los 2 minutos vuelve con todos, también con quien se haya quedado en el adarve.
+- [ ] Al volver, todos bajan en la parada y se puede hacer otro viaje.
+- [ ] En solitario no aparecen zombis mientras se está fuera, y la ronda sigue al volver.
+- [ ] Con dos jugadores, si uno se queda en el circuito, los zombis van solo a por él.
+- [ ] Un jugador abatido en el autobús o en el castillo vuelve igual y se le puede revivir.
+- [ ] El castillo y la carretera no desaparecen ni parpadean durante el viaje, y el castillo no se ve negro ni quemado.
+- [ ] Si algún zombi sale por el portón, llega a la parada y no se atasca.
+
+Ya se sabe que las ruedas no giran, que el sonido es el del kart de El Piloto y que en el castillo no hay nada que hacer todavía.
 
 ### Ventanas de zombis (lo más importante)
 
@@ -79,7 +99,7 @@ Pediste no añadir más focos. Estas son 3 luces cálidas suaves, sin sombra, al
 - [ ] Se puede correr toda la carretera con una horda detrás sin que se atasque.
 - [ ] Arden 4 bidones.
 
-### Castillo y nacional (solo decorado, no se llega a pie)
+### Castillo y nacional vistos desde el circuito
 
 - [ ] Desde la pasarela, hacia el sur, el castillo se intuye al final de la carretera.
 - [ ] No parpadean las líneas de la carretera ni hay grietas en el terreno.
@@ -91,4 +111,4 @@ Pediste no añadir más focos. Estas son 3 luces cálidas suaves, sin sombra, al
 
 ## Si algo falla
 
-Apuntar el paso y copiar las últimas líneas de la consola en un comentario de GitHub. Más detalle: castillo en [`DECORADO_CASTILLO_NACIONAL.md`](DECORADO_CASTILLO_NACIONAL.md), ventanas en [`RADIANT_CHECKLIST.md`](../RADIANT_CHECKLIST.md) §14e y estado del `.map` en [`ESTADO_MAPA_RADIANT.md`](ESTADO_MAPA_RADIANT.md).
+Apuntar el paso y copiar las últimas líneas de la consola en un comentario de GitHub. Más detalle: autobús en [`AUTOBUS_CASTILLO.md`](AUTOBUS_CASTILLO.md), castillo en [`DECORADO_CASTILLO_NACIONAL.md`](DECORADO_CASTILLO_NACIONAL.md), ventanas en [`RADIANT_CHECKLIST.md`](../RADIANT_CHECKLIST.md) §14e y estado del `.map` en [`ESTADO_MAPA_RADIANT.md`](ESTADO_MAPA_RADIANT.md).

@@ -845,6 +845,17 @@ LIGHT_KEYS = """"falloffdistance" "12"
 "volumetricSampleCount" "1\""""
 
 
+def en_autobus(x, y):
+    """True en el camino, la parada y la explanada de giro del autobus (autobus_config.json); x, y en metros."""
+    c = json.load(open(os.path.join(HERE, 'autobus_config.json'), encoding='utf-8'))
+    p, q = c['porton'], c['parada']
+    dx, dy = x * M - p['centro'][0], y * M - p['centro'][1]
+    a, b = dx * p['eje'][0] + dy * p['eje'][1], dx * p['eje'][1] - dy * p['eje'][0]
+    cx, cy = c['raqueta']['centro_xy_m']
+    return (abs(a) < 95 and 0 < b < 470 or q['a'][0] - 25 < a < q['a'][1] + 25 and q['b'][0] - 25 < b < 470
+            or math.hypot(x - cx, y - cy) < c['raqueta']['radio_m'] + 1.5)
+
+
 def update_map(text, models, native, shrubs):
     text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\n?', '', text, flags=re.S)
     text = sky_brushes(text)
@@ -875,6 +886,8 @@ def update_map(text, models, native, shrubs):
             mdl = low_models[int(rng.integers(0, len(low_models)))]
             sc = min(max(h * 2.4, 1.50), 2.40)
             sink = 4.0
+        if en_autobus(x, y):                      # despues de gastar el azar: el resto no cambia
+            continue
         ents.append(model_ent(f'matorral_{i:03d}', mdl, (x * M, y * M, z * M - sink), yaw, sc))
     at = text.find(MAP_ANCHOR)
     at = len(text) if at < 0 else at
