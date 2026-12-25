@@ -5,7 +5,7 @@
 Metros reales, x = este, y = norte, z = 0 en el patio, origen en ETRS89/UTM 29N (497441, 4773159).
 Planta, alturas y relieve medidos en el PNOA-LiDAR 2024 (hoja 497-4774); huecos y detalles, de fotos.
 Del puente, el LiDAR da trazado y cota y las fotos la forma; el arco de abajo es supuesto.
-Version en bruto: no exporta a BO3 ni toca el .map.
+Solo modela: a BO3 lo lleva gen_decorado.py.
 """
 import argparse
 import math

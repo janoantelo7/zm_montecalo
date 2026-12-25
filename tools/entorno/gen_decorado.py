@@ -63,7 +63,8 @@ def collect(pick):
         uvs = me.uv_layers.active.data if me.uv_layers else None
         nrm = me.corner_normals
         for t in me.loop_triangles:
-            if t.area < 1e-7:
+            p = [me.vertices[i].co for i in t.vertices]                    # astillas: el conversor las rechaza
+            if t.area * 2 < .002 * max((p[0] - p[1]).length, (p[1] - p[2]).length, (p[2] - p[0]).length):
                 continue
             name = me.materials[t.material_index].name.split('.')[0]
             if name not in mats:

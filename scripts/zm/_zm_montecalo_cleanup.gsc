@@ -19,7 +19,9 @@
 #define CLEANUP_DIST_ACTIVE       2600    // zona activa: pista abierta, solo los muy rezagados
 #define CLEANUP_DIST_ROUND_END    3200    // con menos de 3 zombis vivos y ninguno por salir
 #define CLEANUP_FOV_COS           0.766   // cos(40): 80 grados de vision
-#define RESPAWN_CANDIDATES        10      // puntos cercanos entre los que se sortea
+#define RESPAWN_CANDIDATES        3       // puntos cercanos entre los que se sortea (cada zona tiene 3-4 ventanas)
+#define SPAWN_DIST_MAX            2200    // un zombi nuevo sale en una ventana a menos de esto de algun jugador
+#define SPAWN_MIN_SPOTS           3       // si hay menos ventanas cerca, se usan todas las activas
 
 //*****************************************************************************
 // CLEANUP - Recicla los zombis rezagados (equivalente a zm_giant_cleanup_mgr)
@@ -180,11 +182,37 @@ function private recycle()
 	}
 }
 
-// Los zombis normales salen al azar, como siempre. Los reciclados, cerca de un
-// jugador (por turnos) y a ser posible por delante de el.
+// Dentro del circuito los zombis solo entran por las ventanas de la valla, y las zonas
+// vecinas estan a mas de 3000 u.: se descartan las ventanas lejanas para que no se pasen
+// la ronda andando.
+function private near_spots( a_spots, a_players )
+{
+	a_near = [];
+	foreach ( s_spot in a_spots )
+	{
+		foreach ( e_player in a_players )
+		{
+			if ( e_player.sessionstate != "spectator" && Distance2DSquared( s_spot.origin, e_player.origin ) < SPAWN_DIST_MAX * SPAWN_DIST_MAX )
+			{
+				a_near[ a_near.size ] = s_spot;
+				break;
+			}
+		}
+	}
+
+	if ( a_near.size >= SPAWN_MIN_SPOTS )
+	{
+		return a_near;
+	}
+	return a_spots;
+}
+
+// Los zombis normales salen al azar entre las ventanas cercanas. Los reciclados, cerca de
+// un jugador (por turnos) y a ser posible por delante de el.
 function private pick_spawn_location( a_spots )
 {
 	a_players = GetPlayers();
+	a_spots = near_spots( a_spots, a_players );
 	if ( !isdefined( level.zombie_respawns ) || level.zombie_respawns <= 0 || a_players.size == 0 )
 	{
 		return array::random( a_spots );

@@ -236,6 +236,17 @@ $TextureGenerators = @(
         )
     },
     @{
+        # Modelos, no texturas: derivan de los coches de las Mod Tools y no estan en el repo.
+        Name    = "Coches quemados de la carretera (gen_car_wrecks.py)"
+        Script  = "tools\entorno\gen_car_wrecks.py"
+        Args    = @()
+        Outputs = @(
+            "..\..\model_export\$MapName\07_coches_quemados\mc_veh_wreck_sedan.XMODEL_BIN",
+            "..\..\model_export\$MapName\07_coches_quemados\mc_veh_wreck_compact.XMODEL_BIN",
+            "..\..\model_export\$MapName\07_coches_quemados\mc_veh_wreck_truck.XMODEL_BIN"
+        )
+    },
+    @{
         Name    = "Boxes viejos del Paddock (gen_paddock_tents.py)"
         Script  = "tools\entorno\gen_paddock_tents.py"
         Args    = @("--only-textures")

@@ -4,8 +4,8 @@
 
 Metros del mapa (x = norte, y = oeste). Usa el mismo eje y cotas que `mc_env_vista_road` (gen_vista.py) y, encima, lo que
 se ve en la ortofoto PNOA: mediana cebreada frente al circuito, flecha de giro, bionda del lado del circuito, hitos de
-arista y senales (textos y sitio de las senales, supuestos). No exporta a BO3 ni toca el .map: si se aprueba, sustituira
-a `mc_env_vista_road`.
+arista y senales (textos y sitio de las senales, supuestos). Solo modela: a BO3 la lleva gen_decorado.py, en lugar de
+`mc_env_vista_road`.
 """
 import argparse
 import math

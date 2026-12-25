@@ -83,6 +83,26 @@ def sample_polyline(line, step_u):
     return pts
 
 
+def split_at_windows(line):
+    """Parte el eje en los huecos de las ventanas de zombis (keep_walls en fase2_config.json)."""
+    wins = C.window_openings()
+    if not any(C.in_window(x, y, wins) for x, y in sample_polyline(line, 2.0)):
+        return [line]
+    out, cur = [], []
+    for x, y in sample_polyline(line, 2.0):
+        if C.in_window(x, y, wins):
+            if len(cur) > 1:
+                out.append(cur)
+            cur = []
+        else:
+            cur.append((x, y))
+    if len(cur) > 1:
+        out.append(cur)
+    # quitar los puntos intermedios: solo hacen falta los extremos y los vertices del eje
+    keep = set(tuple(float(c) for c in p) for p in line)
+    return [[p for i, p in enumerate(s) if i in (0, len(s) - 1) or p in keep] for s in out]
+
+
 def add_blue_barrier(mesh, fence, cfg, ground):
     """Barrera azul corrugada paralela a la valla de madera por el lado pista (`blue_side`)."""
     bb = cfg.get('blue_barrier')
@@ -184,7 +204,8 @@ def build(cfg, ground):
     bays = 0
     length = 0.0
     for fence in cfg.get('blue_only_barriers', []):
-        add_blue_barrier(mesh, fence, cfg, ground)
+        for axis in split_at_windows(fence['axis']):
+            add_blue_barrier(mesh, dict(fence, axis=axis), cfg, ground)
     for fence in cfg['fences']:
         add_blue_barrier(mesh, fence, cfg, ground)
         ps = posts_on(fence['axis'], cfg)
