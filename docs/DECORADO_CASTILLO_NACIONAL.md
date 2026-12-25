@@ -11,7 +11,7 @@
 
 ## Remodelado piedra a piedra (25-dic, rama `feature/castillo-completo`)
 
-> **Ya está en el `.map`**, compilado y enlazado. Falta la pasada de luz y probarlo en partida.
+> **Ya está en el `.map`**, iluminado, enlazado e instalado en el PC de Jano (25-dic, 16:34). Falta probarlo en partida.
 
 - **Qué cambia:** cada sillar es una pieza con bisel y junta; las puertas y ventanas tienen fondo, jambas y dovelas; tejas curvas, ménsulas, losas sueltas, escudo, hierbajos y palmera nuevos.
 - **Qué no cambia:** sitio, medidas y colisión. `castillo_colision.py` ya no lee el modelo, sino `castillo_colision_malla.npz` (el volumen liso aprobado): da las mismas 1461 cajas.

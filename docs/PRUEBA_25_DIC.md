@@ -2,7 +2,7 @@
 
 Guía para Jano. La rama `feature/castillo-completo` lleva **todo lo de hoy**: muros de neumáticos, 11 ventanas de zombis, carretera decorada, castillo, nacional y el **autobús al castillo**. El PR 64 (neumáticos, ventanas y carretera decorada) ya está fusionado en `main`; el castillo, la nacional y el autobús solo están en esta rama, **sin PR**. **No hace falta probar aparte** ninguna otra rama: ya va todo dentro.
 
-**Estado:** el mapa compila (BSP y NavMesh) en el PC de Álvaro, quitando en una copia los modelos nativos que allí faltan. Los scripts y los modelos nuevos del autobús enlazan por separado. Falta iluminarlo, enlazar el mapa entero y probarlo en partida.
+**Estado:** compilado, iluminado, enlazado e instalado en el PC de Jano (25-dic, 16:34). Allí se puede ir directo a «Qué mirar en partida». Falta probarlo en partida.
 
 ## Antes de empezar
 
