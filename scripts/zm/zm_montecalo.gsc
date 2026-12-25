@@ -139,6 +139,14 @@ function custom_add_weapons()
 {
 	zm_weapons::load_weapon_spec_from_table("gamedata/weapons/zm/zm_levelcommon_weapons.csv", 1);
 
+	// La MP40 (HG-40) viene a 5000 en la tabla base; ajustarla a precio de subfusil de pared
+	w_mp40 = GetWeapon( "smg_mp40" );
+	if ( IsDefined( level.zombie_weapons[ w_mp40 ] ) )
+	{
+		level.zombie_weapons[ w_mp40 ].cost = 1300;
+		level.zombie_weapons[ w_mp40 ].ammo_cost = 650;
+	}
+
 	// La Thundergun es la recompensa del Easter Egg: fuera de la caja misteriosa
 	zm_montecalo_eegg_reward::remove_gun_from_box();
 }

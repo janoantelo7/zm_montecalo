@@ -331,6 +331,15 @@ $TextureGenerators = @(
             "mc_img_semaforo_green_c.tif",
             "mc_img_wallbuy_thundergun_c.tif"
         )
+    },
+    @{
+        Name    = "Siluetas de tiza para armas de pared ICR-1 y MP40 (gen_wallbuy_chalks.py)"
+        Script  = "tools\entorno\gen_wallbuy_chalks.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_wallbuy_icr_c.tif",
+            "mc_img_wallbuy_mp40_c.tif"
+        )
     }
 )
 

@@ -67,7 +67,7 @@
     {"name": "chest_recta", "zone": "recta_meta_zone", "target": [-1500, -450]}
   ],
   "wallbuys": [
-    {"name": "smg_standard", "zone": "curva_sur_zone", "target": [127, -2060], "pos": [126.79, -2060.16, 102.43], "yaw": 14.32, "prefab": "_prefabs/zm/zm_core/spawnable_weapon_smg_standard.map"},
+    {"name": "smg_mp40", "zone": "curva_sur_zone", "target": [127, -2060], "pos": [126.79, -2060.16, 102.43], "yaw": 14.32, "chalk_model": "mc_prop_wallbuy_mp40", "world_model": "wpn_t7_loot_smg_mp400_world"},
     {"name": "ar_standard", "zone": "curva_sur_zone", "target": [-2031, -1364], "pos": [-2031.01, -1364.05, 25.74], "yaw": 262.92, "prefab": "_prefabs/zm/zm_core/spawnable_weapon_ar_standard.map"}
   ],
   "reach": {"start_zone": [[2100, -1000], [1910, -1170], [1556, -1335]], "paddock_central_zone": [[478, -1348]]},

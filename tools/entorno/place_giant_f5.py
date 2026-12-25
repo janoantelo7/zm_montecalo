@@ -51,10 +51,12 @@ RADIOS = [(1, 'start_zone', (2250, -900)), (2, 'recta_meta_zone', (300, -470)),
 
 CHEST = ('chest_carretera', 'carretera_heli_zone', (-1700, 60))
 # Armas de pared pegadas a ras (1.5 u.) de paredes fisicas altas reales (Bar, lona ciega de Boxes y valla de madera).
+# Nota: `spawnable_weapon_frag_grenade.map` trae tiza en y=-4 y trigger en y=-2.5, por eso su origen va +6 u. fuera del muro.
+# Tupla: (arma, zona, (x, y, z), yaw_deg) o (arma, zona, (x, y, z), yaw_deg, chalk_model, world_model) si no hay prefab nativo.
 WALLBUYS = [
-    ('frag_grenade', 'start_zone',           (2385.49, -1106.66, 218.03), 257.86),  # pared este exterior del Bar
+    ('frag_grenade', 'start_zone',           (2389.89, -1107.61, 218.03), 257.86),  # pared este exterior del Bar (+4.5 u. para sacar y=-4/-2.5 del muro)
     ('smg_fastfire', 'recta_meta_zone',      (1004.92,  -501.27, 189.79), 168.50),  # valla norte de madera (cara pista)
-    ('ar_longburst', 'paddock_central_zone', ( 657.01,  -968.29, 168.52), 168.56),  # lona norte interior carpa este Boxes
+    ('ar_accurate',  'paddock_central_zone', ( 793.86,  -997.88, 177.74), 168.56, 'mc_prop_wallbuy_icr', 'wpn_t7_ar_isr27_world'),  # ICR-1 en tramo libre de la lona norte (carpa este Boxes)
     ('ar_marksman',  'carretera_heli_zone',  (-221.57,  -247.47, 131.45), 348.46),  # valla norte de madera (cara Carretera)
 ]
 
@@ -220,11 +222,20 @@ def build(text):
     new += ent(G2.ZBARRIER_KV[:1] + [('origin', v3(p)), yaw, ('script_noteworthy', name + '_zbarrier')] + G2.ZBARRIER_KV[1:])
     new += ent([('classname', 'script_struct'), ('origin', v3(p)), yaw, ('script_noteworthy', name),
                 ('targetname', 'treasure_chest_use'), ('zombie_cost', '950')])
-    for wname, zone, (x, y, z), yaw_deg in WALLBUYS:
+    for wb in WALLBUYS:
+        wname, zone, (x, y, z), yaw_deg = wb[:4]
         s.marks.append((x, y, wname)); s.block(x, y, 60)
         print('[GIANT_F5] %-26s %-21s %5.0f %6.0f (yaw %.1f)' % ('arma ' + wname, zone, x, y, yaw_deg))
-        new += ent([('classname', 'misc_prefab'), ('model', '_prefabs/zm/zm_core/spawnable_weapon_%s.map' % wname),
-                    ('origin', v3((x, y, z))), ('angles', '0 %s 0' % fm(yaw_deg))])
+        if len(wb) == 6:
+            chalk_model, world_model = wb[4], wb[5]
+            tgt_name = 'mc_wb_' + wname
+            new += prop(chalk_model, (x, y, z + 55.0), yaw_deg)
+            new += struct('weapon_upgrade', (x, y, z + 56.0), yaw_deg,
+                          zombie_weapon_upgrade=wname, target=tgt_name, _color='1 0 0')
+            new += struct(tgt_name, (x, y, z + 54.0), yaw_deg, model=world_model, _color='1 0 0')
+        else:
+            new += ent([('classname', 'misc_prefab'), ('model', '_prefabs/zm/zm_core/spawnable_weapon_%s.map' % wname),
+                        ('origin', v3((x, y, z))), ('angles', '0 %s 0' % fm(yaw_deg))])
 
     # 5) trampa de fuego de la puerta 6
     (ax, ay), (bx, by) = DOOR6

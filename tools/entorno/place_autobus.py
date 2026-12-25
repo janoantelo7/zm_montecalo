@@ -112,15 +112,57 @@ def main():
     f = CFG['farola']
     ents.append(ent('luz_farola', [('classname', 'light'), ('name', 'mc_light_parada_bus'), org(*pt(f['a'], f['b'] + 34), top + f['alto'] - 14),
                                    ('_color', f['color']), ('stops', f['stops']), ('radius', f['radio_u'])], [G.LIGHT_KEYS]))
-    # sol y reflejos del castillo: caja aparte, que no toca la del circuito
+    # sol y reflejos del castillo y toda la carretera nacional (sin huecos en ida ni vuelta, ni raqueta este)
     m = re.search(r'\{\nguid "[^"]+"\n"classname" "volume_sun"\n(.*?)// brush 0', text, re.S)
+    sun_kv = m.group(1).rstrip('\n')
+    sun_kv_64 = re.sub(r'"grid_density" "\d+"', '"grid_density" "64"', sun_kv)
+    sun_kv_256 = re.sub(r'"grid_density" "\d+"', '"grid_density" "256"', sun_kv)
     lo, up = S.c * M - 1700, S.c * M + 1700
-    ents.append(ent('sol_castillo', [('classname', 'volume_sun')], [m.group(1).rstrip('\n'), prism(
-        'sol_castillo_b', box(*np.round(lo), *np.round(up)), round(cz - 500), round(cz + 1100), 'sun_volume', LAYER)]))
+    # Castillo: ampliado hacia el este/norte para cubrir entera la raqueta de giro del castillo
+    ents.append(ent('sol_castillo', [('classname', 'volume_sun')], [sun_kv_64, prism(
+        'sol_castillo_b', box(round(lo[0]), round(lo[1]), max(round(up[0]), -12800), max(round(up[1]), -8600)),
+        round(cz - 500), round(cz + 1100), 'sun_volume', LAYER)]))
+    # Carretera nacional + raqueta este: solapan con el circuito (Y=-2650, X=3150) y con el castillo
+    for ksun, qbox, z0s, z1s in (
+        ('sol_nacional_e', box(-14200, -6400, 4000, -2450), -350, 1100),
+        ('sol_nacional_raqueta', box(2950, -2650, 4000, -1400), -200, 1100),
+        ('sol_nacional_s', box(-14400, -9400, -11000, -4600), -200, 1200),
+    ):
+        ents.append(ent(ksun, [('classname', 'volume_sun')], [sun_kv_256, prism(ksun + '_b', qbox, z0s, z1s, 'sun_volume', LAYER)]))
+
     m = re.search(r'\{\nguid "[^"]+"\n"classname" "reflection_probe"\n(?:"[^\n]*\n)*?"size_min"[^\n]*\n', text).group(0)
     k = [q for q in re.findall(r'"([^"]+)" "([^"]*)"', m) if q[0] not in ('classname', 'origin', 'radius', 'size_max', 'size_min', 'name')]
-    ents.append(ent('sonda_castillo', [('classname', 'reflection_probe'), org(*w(60, 60), cz + 160), ('radius', 1400), ('size_max', '1200 1200 600'),
-                                       ('size_min', '1200 1200 400'), ('name', 'probe_castillo')] + k))
+    ents.append(ent('sonda_castillo', [('classname', 'reflection_probe'), org(*w(60, 60), cz + 160), ('radius', 1800), ('size_max', '1600 1600 600'),
+                                       ('size_min', '1600 1600 400'), ('name', 'probe_castillo')] + k))
+    # Sondas de reflejo repartidas a lo largo de la nacional y la raqueta este (evitan que el bus y las manos quemen a blanco)
+    for kpr, px, py, pz, rad in (
+        ('sonda_nac_raqueta', 3150.0, -2100.0, 380.0, 1800),
+        ('sonda_nac_1',        338.0, -2645.0, 294.0, 2600),
+        ('sonda_nac_2',      -4781.0, -3829.0, 150.0, 3200),
+        ('sonda_nac_3',     -10186.0, -4819.0, 209.0, 3200),
+        ('sonda_nac_4',     -13482.0, -8089.0, 587.0, 2600),
+    ):
+        sz = '%d %d 800' % (rad, rad)
+        ents.append(ent(kpr, [('classname', 'reflection_probe'), org(px, py, pz), ('radius', rad),
+                              ('size_max', sz), ('size_min', sz), ('name', 'probe_' + kpr[6:])] + k))
+
+    # Niebla nocturna SOLO en la carretera nacional (tapa las costuras del terreno durante el viaje).
+    # `niebla_base` (prioridad 0, fsi=default) garantiza 0 niebla al volver al circuito o llegar al castillo.
+    fog_common = [('BANK_1', 1), ('BANK_2', 1), ('DISABLE_FOG', 0), ('ENABLE_SUN_FOG', 0),
+                  ('LIGHTSTATE_1', 1), ('LIGHTSTATE_2', 1), ('LIGHTSTATE_3', 1), ('LIGHTSTATE_4', 1),
+                  ('AUTO_PRIORITY', 1), ('fogtime', '2.0'), ('spawnflags', 14851)]
+    ents.append(ent('niebla_base', [('classname', 'volume_worldfog'), ('name', 'mc_fog_base'), ('priority', 0),
+                                    ('fsi', 'default'), ('fsi_1', 'default'), ('fsi_2', 'default'),
+                                    ('fsi_3', 'default'), ('fsi_4', 'default')] + fog_common,
+                    [prism('niebla_base_b', box(-22000, -23000, 22000, 21000), -1200, 7000, 'fog', LAYER)]))
+    for kfg, qbox, z0f, z1f in (
+        ('niebla_nacional_e', box(-14200, -6400, -200, -2750), -350, 1100),
+        ('niebla_nacional_s', box(-14400, -9000, -11000, -4600), -200, 1200),
+    ):
+        ents.append(ent(kfg, [('classname', 'volume_worldfog'), ('name', 'mc_' + kfg), ('priority', 2),
+                              ('fsi', 'mc_fog_nacional'), ('fsi_1', 'mc_fog_nacional'), ('fsi_2', 'mc_fog_nacional'),
+                              ('fsi_3', 'mc_fog_nacional'), ('fsi_4', 'mc_fog_nacional')] + fog_common,
+                        [prism(kfg + '_b', qbox, z0f, z1f, 'fog', LAYER)]))
 
     # --- mapa
     layer = '"%s" flags \n' % LAYER
