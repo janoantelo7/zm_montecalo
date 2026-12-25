@@ -127,7 +127,7 @@ function main()
 	// Patio del castillo: jugadores a salvo de los zombis y Thundergun a la venta
 	zm_montecalo_castillo::init();
 
-	// Zona de compra de las armas de pared
+	// Armas de pared: ICR-1 y zona de compra del resto
 	zm_montecalo_wallbuys::init();
 }
 

@@ -30,7 +30,7 @@
 - **Probar todo lo del 25-dic de una vez:** `docs/PRUEBA_25_DIC.md` (rama `feature/pap-castillo`, que lo lleva todo; sin PR). La versión con autobús queda en `feature/castillo-completo`. **El mapa no tiene final:** la partida acaba solo al morir.
 - **Compilar, iluminar, enlazar y probar las mejoras de *The Giant*** (§14c). Aplazado: prefabs y FPS. **Y las ventanas nuevas** (§14e).
 - **Mini-jefe "El Piloto" (issue #61, PR #62, `feature/modelo-piloto-kart`):** modelos propios de kart y piloto con huesos y 11 animaciones, generados en cada PC (`tools/blender/gen_kart_boss.py`) y reproducidas en el cliente (`_zm_montecalo_kart_boss.csc`). **Probado in-game el 24-dic. El PR #62, ya fusionado en `main`, llevó también todo lo demás del 24-dic; falta probar ese resto** (`RADIANT_CHECKLIST.md` §9).
-- **Comprobar dos arreglos deducidos, no demostrados:** compra de armas de pared (`_zm_montecalo_wallbuys.gsc`, ICR-1 incluida) y giro de cámara al reparar ventanas (barrera propia `mc_basicwoodbarrier`, sin temblor).
+- **Comprobar dos arreglos deducidos, no demostrados:** compra de la ICR-1 (cambiada a la lona sur de la carpa este, con compra propia en `_zm_montecalo_wallbuys.gsc`; causa del fallo anterior sin encontrar) y giro de cámara al reparar ventanas (barrera propia `mc_basicwoodbarrier`, sin temblor).
 - **Probar en partida completa** las mecánicas de Fase 3 y el Easter Egg.
 
 ## Reglas de ahorro de contexto para este repo

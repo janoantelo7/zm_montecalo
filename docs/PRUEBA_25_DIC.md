@@ -78,8 +78,8 @@ Las otras son 3 luces cálidas suaves, sin sombra, al pie del castillo (a unos 4
 
 ### Armas de pared
 
-- [ ] **Sale el aviso de compra de la ICR-1 en la carpa este de Boxes.** Es un arreglo deducido leyendo el código: hay que confirmarlo aquí.
-- [ ] MP40 en la Curva Sur (1300; munición 650), ICR-1 en la carpa este de Boxes y RK5 en el Bar: se ve la tiza y se pueden comprar.
+- [ ] **La ICR-1 se puede comprar.** Sigue en la carpa este de Boxes, pero ahora en la pared de enfrente del interruptor de la luz, y con una compra propia (1500; munición 750; mejorada 4500). No se sabe por qué fallaba la anterior. Si tampoco sale el aviso, apuntar si se ve el arma en la pared.
+- [ ] MP40 en la Curva Sur (1300; munición 650) y RK5 en el Bar: se ve la tiza y se pueden comprar. Siguen con el sistema de fábrica: si alguna falla, decirlo.
 
 ### Ventanas de zombis (lo más importante)
 
