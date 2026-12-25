@@ -183,8 +183,8 @@ $TextureGenerators = @(
         )
     },
     @{
-        Name    = "Reloj Cabina PaP (gen_pap_clock.py)"
-        Script  = "tools\pap_cabin\gen_pap_clock.py"
+        Name    = "Reloj del Pack-a-Punch (gen_pap_clock.py)"
+        Script  = "tools\teletransportador\gen_pap_clock.py"
         Args    = @("--only-textures")
         Outputs = @(
             "mc_img_pap_clock_face_c.tif",
@@ -274,6 +274,44 @@ $TextureGenerators = @(
     },
     @{
         # Necesita Blender (segundos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
+        Name    = "Castillo de Vimianzo y nacional AC-432 (gen_decorado.py)"
+        Script  = "tools\entorno\gen_decorado.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_castillo_sillar_c.tif",
+            "mc_img_castillo_sillar_n.tif",
+            "mc_img_castillo_sillar_g.tif",
+            "mc_img_castillo_sillar_liquen_c.tif",
+            "mc_img_castillo_sillar_negro_c.tif",
+            "mc_img_castillo_sillar_musgo_c.tif",
+            "mc_img_castillo_mortero_c.tif",
+            "mc_img_castillo_mortero_n.tif",
+            "mc_img_castillo_mortero_g.tif",
+            "mc_img_castillo_tronco_c.tif",
+            "mc_img_castillo_tronco_n.tif",
+            "mc_img_castillo_tronco_g.tif",
+            "mc_img_castillo_hierro_c.tif",
+            "mc_img_castillo_hierro_n.tif",
+            "mc_img_castillo_hierro_g.tif",
+            "mc_img_castillo_carpinteria_c.tif",
+            "mc_img_castillo_carpinteria_n.tif",
+            "mc_img_castillo_carpinteria_g.tif",
+            "mc_img_castillo_palma_c.tif",
+            "mc_img_castillo_hueco_c.tif",
+            "mc_img_nacional_asfalto_c.tif",
+            "mc_img_nacional_pintura_c.tif",
+            "mc_img_nacional_bionda_c.tif",
+            "mc_img_nacional_arcen_c.tif",
+            "mc_img_nacional_negro_c.tif",
+            "mc_img_nacional_blanco_c.tif",
+            "mc_img_nacional_amarillo_c.tif",
+            "mc_img_nacional_acera_c.tif",
+            "mc_img_nacional_naranja_c.tif",
+            "mc_img_nacional_ambar_c.tif"
+        )
+    },
+    @{
+        # Necesita Blender (segundos). Los XMODEL_BIN si estan en el repo; aqui solo faltan las texturas.
         Name    = "Copas Piston (gen_piston_cup.py)"
         Script  = "tools\blender\gen_piston_cup.py"
         Args    = @()
@@ -300,6 +338,15 @@ $TextureGenerators = @(
             "mc_img_semaforo_red_c.tif",
             "mc_img_semaforo_green_c.tif",
             "mc_img_wallbuy_thundergun_c.tif"
+        )
+    },
+    @{
+        Name    = "Siluetas de tiza para armas de pared ICR-1 y MP40 (gen_wallbuy_chalks.py)"
+        Script  = "tools\entorno\gen_wallbuy_chalks.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_wallbuy_icr_c.tif",
+            "mc_img_wallbuy_mp40_c.tif"
         )
     }
 )
@@ -370,19 +417,16 @@ $SoundGenerators = @(
             "mc_pa_teleport.wav",
             "mc_pa_trap.wav",
             "mc_pa_kart.wav",
-            "mc_pa_blood_moon.wav",
-            "mc_pa_exfil.wav",
-            "mc_pa_heli.wav"
+            "mc_pa_blood_moon.wav"
         )
     },
     @{
-        Name    = "Semaforos y fluorescente del Easter Egg (gen_eegg_sounds.py)"
+        Name    = "Semaforos del Easter Egg (gen_eegg_sounds.py)"
         Script  = "tools\sonido\gen_eegg_sounds.py"
         Args    = @()
         Outputs = @(
             "mc_eegg_light_red.wav",
-            "mc_eegg_light_green.wav",
-            "mc_eegg_tube.wav"
+            "mc_eegg_light_green.wav"
         )
     }
 )
@@ -923,6 +967,14 @@ if ($SyncMap -eq "FromBO3") {
     }
     Copy-Item -Path $RepoMapPath -Destination $Bo3MapPath -Force
     Write-Ok "Copiado $RepoMapPath -> $Bo3MapPath"
+    # Prefabs propios (ventanas sin temblor de camara): el .map los busca en la raiz de BO3
+    $RepoPrefabs = Join-Path $RepoRoot "map_source\_prefabs\$MapName"
+    if (Test-PathSafe $RepoPrefabs) {
+        $Bo3Prefabs = Join-Path $ModToolsRoot "map_source\_prefabs\$MapName"
+        if (-not (Test-PathSafe $Bo3Prefabs)) { New-Item -ItemType Directory -Path $Bo3Prefabs -Force | Out-Null }
+        Copy-Item -Path (Join-Path $RepoPrefabs "*") -Destination $Bo3Prefabs -Recurse -Force
+        Write-Ok "Sincronizado map_source\_prefabs\$MapName -> $Bo3Prefabs"
+    }
     $RepoModels = Join-Path $RepoRoot "model_export\$MapName"
     $Bo3Models = Join-Path $ModToolsRoot "model_export\$MapName"
     if (Test-PathSafe $RepoModels) {

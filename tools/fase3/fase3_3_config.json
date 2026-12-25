@@ -1,39 +1,15 @@
 {
-  "_nota": "Fase 3.3 (Issue #17, SOLO la extraccion en helicoptero; el Easter Egg no se toca). La lee gen_fase3_3.py. Coordenadas en unidades de Radiant (x, y); el script busca el sitio libre mas cercano dentro de carretera_heli_zone.",
-  "_modelos_nota": "Las Mod Tools de Alvaro NO traen ningun xmodel de helicoptero (comprobado en gdtdb/gdt.db el 13-dic: ni heli, ni vtol, ni rotor). Por eso los dos helicopteros salen como graybox de brushes. Cuando Jano exporte mc_mech_heli_crashed desde Blender, pon su nombre en wreck.model y el script colocara el modelo en lugar de los brushes. El de rescate seguira siendo script_brushmodel hasta que se adapte el generador.",
+  "_nota": "Helicoptero estrellado de la Zona 5 (decorado). La lee gen_fase3_3.py. Coordenadas en unidades de Radiant.",
+  "_modelos_nota": "Las Mod Tools no traen ningun xmodel de helicoptero, por eso es un graybox de brushes. Cuando haya un modelo propio, poner su nombre en wreck.model.",
   "zone": "carretera_heli_zone",
   "wreck": {
-    "target": [2560, -560],
+    "pos": [1956, -428],
     "yaw": 170,
-    "clear": 150,
     "material": "metal_charred",
     "trim": "t7_metal_black_trim_01",
     "model": "",
     "light_color": "1 0.55 0.2",
     "light_radius": 320,
     "note": "Helicoptero estrellado (GDD Zona 5). Graybox de brushes: cabina, morro, cola partida y palas tiradas. Lleva una luz naranja de fuego encima."
-  },
-  "terminal": {
-    "side": 1,
-    "gap": 44,
-    "half": 36,
-    "height": 96,
-    "crate_model": "p7_crate_wood_01_short",
-    "note": "heli_exfil_trigger: la radio del helicoptero estrellado, en el lado de la puerta. Se marca con una caja de madera; la radio p7_zm_der_radio_receiver se puede poner encima a mano en Radiant."
-  },
-  "landing": {
-    "target": [1900, -440],
-    "half": 192,
-    "height": 220,
-    "min_dist_wreck": 500,
-    "corner_model": "p7_sandbag_stack_44_end",
-    "note": "Zona de aterrizaje: struct heli_exfil_land + trigger_multiple heli_exfil_zone (quien cuenta como 'a bordo', tambien para el paso 4 del Easter Egg)."
-  },
-  "rescue": {
-    "yaw": 180,
-    "park_offset": [0, 520, 700],
-    "material": "t7_metal_dark",
-    "trim": "t7_metal_black_trim_01",
-    "note": "Helicoptero de rescate: script_brushmodel heli_exfil_rescue (+ rotor heli_exfil_rescue_rotor) construido APARCADO en el cielo, encima y al norte del aterrizaje (fuera del NavMesh). El script lo esconde al empezar y lo baja hasta heli_exfil_land en los ultimos segundos del aguante."
   }
 }

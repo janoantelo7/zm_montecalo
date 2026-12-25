@@ -3,6 +3,7 @@
 #using scripts\shared\flag_shared;
 #using scripts\shared\util_shared;
 #using scripts\zm\_zm_zonemgr;
+#using scripts\zm\_zm_montecalo_castillo;
 
 #insert scripts\shared\shared.gsh;
 
@@ -22,6 +23,8 @@
 #define RESPAWN_CANDIDATES        3       // puntos cercanos entre los que se sortea (cada zona tiene 3-4 ventanas)
 #define SPAWN_DIST_MAX            2200    // un zombi nuevo sale en una ventana a menos de esto de algun jugador
 #define SPAWN_MIN_SPOTS           3       // si hay menos ventanas cerca, se usan todas las activas
+#define DOG_DIST_MIN              400     // perros: las distancias de _zm_ai_dogs
+#define DOG_DIST_MAX              1000
 
 //*****************************************************************************
 // CLEANUP - Recicla los zombis rezagados (equivalente a zm_giant_cleanup_mgr)
@@ -35,13 +38,19 @@
 // vecinas cuentan como activas, asi que tambien se limpian zonas activas, pero
 // con mucha mas distancia y edad minima.
 //
-// Nunca toca: perros, el mini-jefe del kart (b_ignore_cleanup) ni zombis que aun
+// En el castillo no hay zombis ni perros: siempre salen en el circuito. Los que perseguian a
+// alguien que se teletransporta se quedan donde estan y siguen contando para la ronda. Con
+// todos en el castillo no se recicla a nadie: esperan a que vuelvan.
+//
+// Nunca recicla: perros, el mini-jefe del kart (b_ignore_cleanup) ni zombis que aun
 // salen del suelo.
 //*****************************************************************************
 
 function init()
 {
 	level.zm_custom_spawn_location_selection = &pick_spawn_location;
+	level.dog_spawn_func = &pick_dog_location;
+	level.custom_dog_target_validity_check = &check_dog_target;
 	level thread cleanup_main();
 }
 
@@ -69,10 +78,7 @@ function private cleanup_main()
 		{
 			n_grace = CLEANUP_ROUND_GRACE_EARLY;
 		}
-		if ( GetTime() - level.round_start_time < n_grace * 1000 )
-		{
-			continue;
-		}
+		b_grace = ( GetTime() - level.round_start_time < n_grace * 1000 );
 
 		// Los ultimos zombis de la ronda: mas distancia, para que no aparezcan y
 		// desaparezcan sin parar mientras alguien los busca
@@ -80,27 +86,31 @@ function private cleanup_main()
 
 		foreach ( e_ai in GetAITeamArray( "axis" ) )
 		{
-			if ( isdefined( e_ai ) && e_ai should_recycle( b_round_end ) )
+			if ( isdefined( e_ai ) && e_ai can_be_recycled() )
 			{
-				e_ai thread recycle();
+				if ( !b_grace && e_ai should_recycle( b_round_end ) )
+				{
+					e_ai thread recycle();
+				}
 			}
 			util::wait_network_frame();
 		}
 	}
 }
 
-// self = zombi
-function private should_recycle( b_round_end )
+// self = IA cualquiera
+function private can_be_recycled()
 {
 	if ( !IsAlive( self ) || IS_TRUE( self.b_ignore_cleanup ) || IS_TRUE( self.in_the_ground ) )
 	{
 		return false;
 	}
-	if ( !isdefined( self.archetype ) || self.archetype != "zombie" || !isdefined( self.spawn_time ) )
-	{
-		return false;
-	}
+	return ( isdefined( self.archetype ) && self.archetype == "zombie" && isdefined( self.spawn_time ) );
+}
 
+// self = zombi
+function private should_recycle( b_round_end )
+{
 	n_age = GetTime() - self.spawn_time;
 	if ( n_age < CLEANUP_AGE_MIN )
 	{
@@ -133,6 +143,11 @@ function private should_recycle( b_round_end )
 	foreach ( e_player in GetPlayers() )
 	{
 		if ( !isdefined( e_player ) || e_player.sessionstate == "spectator" )
+		{
+			continue;
+		}
+		// Los que estan mejorando armas en el castillo no cuentan
+		if ( zm_montecalo_castillo::is_castle_side( e_player.origin ) )
 		{
 			continue;
 		}
@@ -207,11 +222,11 @@ function private near_spots( a_spots, a_players )
 	return a_spots;
 }
 
-// Los zombis normales salen al azar entre las ventanas cercanas. Los reciclados, cerca de
-// un jugador (por turnos) y a ser posible por delante de el.
+// Los zombis normales salen al azar entre las ventanas cercanas a los jugadores del circuito. Los
+// reciclados, cerca de uno (por turnos) y a ser posible por delante de el.
 function private pick_spawn_location( a_spots )
 {
-	a_players = GetPlayers();
+	a_players = zm_montecalo_castillo::get_circuit_players();
 	a_spots = near_spots( a_spots, a_players );
 	if ( !isdefined( level.zombie_respawns ) || level.zombie_respawns <= 0 || a_players.size == 0 )
 	{
@@ -250,4 +265,56 @@ function private pick_spawn_location( a_spots )
 		return array::random( a_candidates );
 	}
 	return array::random( a_spots );
+}
+
+//*****************************************************************************
+// PERROS
+//*****************************************************************************
+
+// Como dog_spawn_factory_logic() de _zm_ai_dogs, pero nunca hacia quien esta en el castillo
+function private pick_dog_location( a_spawners, e_target )
+{
+	a_locs = level.zm_loc_types[ "dog_location" ];
+
+	if ( !isdefined( e_target ) || zm_montecalo_castillo::is_castle_side( e_target.origin ) )
+	{
+		a_players = zm_montecalo_castillo::get_circuit_players();
+		if ( a_players.size == 0 )
+		{
+			return array::random( a_locs );
+		}
+		e_target = array::random( a_players );
+	}
+
+	foreach ( s_loc in array::randomize( a_locs ) )
+	{
+		if ( isdefined( level.old_dog_spawn ) && level.old_dog_spawn == s_loc )
+		{
+			continue;
+		}
+
+		n_dist = Distance( s_loc.origin, e_target.origin );
+		if ( n_dist > DOG_DIST_MIN && n_dist < DOG_DIST_MAX )
+		{
+			level.old_dog_spawn = s_loc;
+			return s_loc;
+		}
+	}
+	return array::random( a_locs );
+}
+
+// self = perro. Lo llama _zm_ai_dogs cada 0,2 s. Si su objetivo se va al castillo, busca a otro
+// del circuito; si no queda nadie, espera a que vuelvan.
+function private check_dog_target()
+{
+	if ( isdefined( self.favoriteenemy ) && !zm_montecalo_castillo::is_castle_side( self.favoriteenemy.origin ) )
+	{
+		return;
+	}
+
+	a_players = zm_montecalo_castillo::get_circuit_players();
+	if ( a_players.size > 0 )
+	{
+		self.favoriteenemy = ArrayGetClosest( self.origin, a_players );
+	}
 }

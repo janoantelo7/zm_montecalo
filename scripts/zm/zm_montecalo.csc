@@ -54,4 +54,11 @@ function main()
 function include_weapons()
 {
 	zm_weapons::load_weapon_spec_from_table("gamedata/weapons/zm/zm_levelcommon_weapons.csv", 1);
+
+	// Mantener el coste del HUD sincronizado con zm_montecalo.gsc para la MP40 de pared
+	if ( IsDefined( level.weapon_costs ) && IsDefined( level.weapon_costs[ "smg_mp40" ] ) )
+	{
+		level.weapon_costs[ "smg_mp40" ].cost = 1300;
+		level.weapon_costs[ "smg_mp40" ].ammo_cost = 650;
+	}
 }

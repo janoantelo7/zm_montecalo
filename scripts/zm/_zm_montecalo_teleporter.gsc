@@ -5,6 +5,7 @@
 #using scripts\shared\hud_util_shared;
 #using scripts\shared\util_shared;
 #using scripts\zm\_zm_utility;
+#using scripts\zm\_zm_montecalo_castillo;
 #using scripts\zm\_zm_montecalo_util;
 
 #insert scripts\shared\shared.gsh;
@@ -17,7 +18,7 @@
 #namespace zm_montecalo_teleporter;
 
 //*****************************************************************************
-// TELEPORTER - Sistema tipo Kino der Toten de doble enlace hacia la Cabina PaP
+// TELEPORTER - Sistema tipo Kino der Toten de doble enlace hacia el Castillo
 //
 // Flujo clasico (ligado a power_on):
 //   1. Antes de power_on: ambos pads muestran "Activa la electricidad primero".
@@ -26,15 +27,15 @@
 //   3. Activa el receptor dentro del Bar (mc_tp_link_trigger) -> queda
 //      enlazado ("ready").
 //   4. Pulsa E en el pad de la carpa oeste para teletransportar a todos los
-//      jugadores cercanos a la Cabina de Direccion de Carrera encima del Bar
-//      (mc_tp_cabin_dest), donde esta el Pack-a-Punch.
+//      jugadores cercanos al patio del Castillo de Vimianzo (mc_tp_castle_dest),
+//      donde esta el Pack-a-Punch. Alli no hay zombis.
 //   5. El reloj fisico de la pared encima del PaP (mc_tp_clock_hand) gira una
 //      vuelta completa (360 grados) durante 35 s con tictac en los ultimos 10 s
 //      (o salida rapida con mc_tp_exit_trigger). Al acabar todos regresan al pad
 //      del Bar (mc_tp_bar_dest) y el sistema entra en enfriamiento de 45 s.
 //*****************************************************************************
 
-#define TP_CABIN_STAY_SEC       35
+#define TP_CASTLE_STAY_SEC       35
 #define TP_COOLDOWN_SEC         45
 #define TP_GROUP_RADIUS         125
 #define TP_NUKE_RADIUS          300     // zombis que mueren al salir y al volver (como The Giant)
@@ -49,7 +50,7 @@ function init()
 	level._effect[ "mc_tp_glow_red" ]   = "dlc0/light/fx_light_red_teleporter_controller_factory";
 
 	level.montecalo_tp_state = "off";
-	level.montecalo_tp_cabin_remaining = 0;
+	level.montecalo_tp_castle_remaining = 0;
 	level.montecalo_tp_cooldown_remaining = 0;
 	level.montecalo_tp_exit_requested = false;
 	level.montecalo_tp_anchors = [];
@@ -88,11 +89,11 @@ function private teleporter_main()
 	level.montecalo_tp_link_trig = e_link;
 	level.montecalo_tp_exit_trig = e_exit;
 
-	level.montecalo_tp_cabin_dests = struct::get_array( "mc_tp_cabin_dest", "targetname" );
+	level.montecalo_tp_castle_dests = struct::get_array( "mc_tp_castle_dest", "targetname" );
 	level.montecalo_tp_bar_dests   = struct::get_array( "mc_tp_bar_dest", "targetname" );
 	level.montecalo_tp_main_fx     = struct::get( "mc_tp_main_fx", "targetname" );
 	level.montecalo_tp_link_fx     = struct::get( "mc_tp_link_fx", "targetname" );
-	level.montecalo_tp_cabin_fx    = struct::get( "mc_tp_cabin_fx", "targetname" );
+	level.montecalo_tp_castle_fx    = struct::get( "mc_tp_castle_fx", "targetname" );
 	level.montecalo_tp_clock_hand  = GetEnt( "mc_tp_clock_hand", "targetname" );
 	if ( isdefined( level.montecalo_tp_clock_hand ) )
 	{
@@ -135,14 +136,14 @@ function private set_tp_state( str_state )
 	}
 	else if ( str_state == "ready" )
 	{
-		if ( isdefined( e_main ) ) { e_main SetHintString( "Pulsa ^3&&1^7 para teletransportarte a la Cabina PaP" ); }
+		if ( isdefined( e_main ) ) { e_main SetHintString( "Pulsa ^3&&1^7 para teletransportarte al Castillo" ); }
 		if ( isdefined( e_link ) ) { e_link SetHintString( "Teletransportador listo en la carpa oeste del Paddock" ); }
 		level thread update_pad_fx( "green", "green" );
 	}
-	else if ( str_state == "in_cabin" )
+	else if ( str_state == "in_castle" )
 	{
-		if ( isdefined( e_main ) ) { e_main SetHintString( "Cabina PaP ocupada..." ); }
-		if ( isdefined( e_link ) ) { e_link SetHintString( "Cabina PaP ocupada..." ); }
+		if ( isdefined( e_main ) ) { e_main SetHintString( "Castillo ocupado..." ); }
+		if ( isdefined( e_link ) ) { e_link SetHintString( "Castillo ocupado..." ); }
 		level thread update_pad_fx( "red", "red" );
 	}
 	else if ( str_state == "cooldown" )
@@ -240,7 +241,7 @@ function private watch_main_trigger( e_main )
 		}
 		else if ( level.montecalo_tp_state == "ready" )
 		{
-			level thread execute_teleport_to_cabin( e_player );
+			level thread execute_teleport_to_castle( e_player );
 			wait( 1.0 );
 		}
 		else
@@ -301,7 +302,7 @@ function private watch_exit_trigger()
 			continue;
 		}
 
-		if ( level.montecalo_tp_state == "in_cabin" )
+		if ( level.montecalo_tp_state == "in_castle" )
 		{
 			level.montecalo_tp_exit_requested = true;
 			level notify( "montecalo_tp_exit_now" );
@@ -310,11 +311,11 @@ function private watch_exit_trigger()
 	}
 }
 
-function private execute_teleport_to_cabin( e_activator )
+function private execute_teleport_to_castle( e_activator )
 {
 	level endon( "end_game" );
 
-	set_tp_state( "in_cabin" );
+	set_tp_state( "in_castle" );
 	level.montecalo_tp_exit_requested = false;
 
 	v_pad = e_activator.origin;
@@ -358,7 +359,7 @@ function private execute_teleport_to_cabin( e_activator )
 		{
 			continue;
 		}
-		s_dest = pick_dest( level.montecalo_tp_cabin_dests, n_slot );
+		s_dest = pick_dest( level.montecalo_tp_castle_dests, n_slot );
 		n_slot++;
 		if ( isdefined( s_dest ) )
 		{
@@ -367,19 +368,19 @@ function private execute_teleport_to_cabin( e_activator )
 			{
 				e_p SetPlayerAngles( s_dest.angles );
 			}
-			e_p.montecalo_in_pap_cabin = true;
+			e_p zm_montecalo_castillo::enter_castle();
 		}
 	}
 
-	if ( isdefined( level.montecalo_tp_cabin_fx ) )
+	if ( isdefined( level.montecalo_tp_castle_fx ) )
 	{
-		PlaySoundAtPosition( "mc_tp_travel", level.montecalo_tp_cabin_fx.origin );
-		PlayFX( level._effect[ "mc_tp_beam" ], level.montecalo_tp_cabin_fx.origin );
+		PlaySoundAtPosition( "mc_tp_travel", level.montecalo_tp_castle_fx.origin );
+		PlayFX( level._effect[ "mc_tp_beam" ], level.montecalo_tp_castle_fx.origin );
 	}
 
-	IPrintLnBold( "Cabina de Direccion de Carrera" );
+	IPrintLnBold( "Castillo de Vimianzo" );
 
-	// Reloj analogico fisico en la pared encima del PaP (giro horario completo en TP_CABIN_STAY_SEC)
+	// Reloj analogico fisico en la pared encima del PaP (giro horario completo en TP_CASTLE_STAY_SEC)
 	e_hand = level.montecalo_tp_clock_hand;
 	if ( isdefined( e_hand ) )
 	{
@@ -387,21 +388,21 @@ function private execute_teleport_to_cabin( e_activator )
 		{
 			e_hand.angles = level.montecalo_tp_clock_base_angles;
 		}
-		e_hand RotateRoll( -360, TP_CABIN_STAY_SEC );
+		e_hand RotateRoll( -360, TP_CASTLE_STAY_SEC );
 	}
 
-	// Permanecer en la cabina hasta que termine la vuelta del reloj o se pulse salir antes
-	level.montecalo_tp_cabin_remaining = TP_CABIN_STAY_SEC;
+	// Permanecer en el castillo hasta que termine la vuelta del reloj o se pulse salir antes
+	level.montecalo_tp_castle_remaining = TP_CASTLE_STAY_SEC;
 	b_ticking = false;
-	while ( level.montecalo_tp_cabin_remaining > 0 && !level.montecalo_tp_exit_requested )
+	while ( level.montecalo_tp_castle_remaining > 0 && !level.montecalo_tp_exit_requested )
 	{
-		if ( level.montecalo_tp_cabin_remaining <= 10 && !b_ticking && isdefined( e_hand ) )
+		if ( level.montecalo_tp_castle_remaining <= 10 && !b_ticking && isdefined( e_hand ) )
 		{
 			b_ticking = true;
 			e_hand PlayLoopSound( "zmb_perks_packa_ticktock" );
 		}
 		wait( 1.0 );
-		level.montecalo_tp_cabin_remaining--;
+		level.montecalo_tp_castle_remaining--;
 	}
 
 	if ( isdefined( e_hand ) )
@@ -419,22 +420,22 @@ function private execute_teleport_to_cabin( e_activator )
 		level thread teleport_nuke( level.montecalo_tp_link_fx.origin );
 	}
 
-	// Regresar todos los jugadores de la cabina al pad del Bar
-	if ( isdefined( level.montecalo_tp_cabin_fx ) )
+	// Regresar todos los jugadores del castillo, esten donde esten, al pad del Bar
+	if ( isdefined( level.montecalo_tp_castle_fx ) )
 	{
-		PlaySoundAtPosition( "mc_tp_travel", level.montecalo_tp_cabin_fx.origin );
-		PlayFX( level._effect[ "mc_tp_strike" ], level.montecalo_tp_cabin_fx.origin );
+		PlaySoundAtPosition( "mc_tp_travel", level.montecalo_tp_castle_fx.origin );
+		PlayFX( level._effect[ "mc_tp_strike" ], level.montecalo_tp_castle_fx.origin );
 	}
 
 	n_ret = 0;
 	foreach ( e_p in GetPlayers() )
 	{
-		if ( !isdefined( e_p ) || !IS_TRUE( e_p.montecalo_in_pap_cabin ) )
+		if ( !isdefined( e_p ) )
 		{
 			continue;
 		}
-		e_p.montecalo_in_pap_cabin = false;
-		if ( !IsAlive( e_p ) )
+		e_p zm_montecalo_castillo::leave_castle();
+		if ( !IsAlive( e_p ) || !zm_montecalo_castillo::is_castle_side( e_p.origin ) )
 		{
 			continue;
 		}

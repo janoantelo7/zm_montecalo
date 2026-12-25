@@ -99,6 +99,12 @@ JUMPABLE = {
     # 1WALL al oeste de la carpa oeste: del extremo libre a la esquina de la carpa
     'mc_barr_plastic_curves': [[(-186, -859), (-108, -862), (-30, -865), (40, -868), (130, -873)]],
 }
+# Despeje frontal ante cada arma de pared (misc_prefab spawnable_weapon_*): el unitrigger nativo de BO3
+# (_zm_weapons.gsc) solo tiene ~24-27 u. de alcance y 6-8 u. de fondo. Los clips de vallas/casetas sobresalian
+# +8..+23 u. delante de la tiza (por la rejilla de 8 u. y la base de mc_barr_fence_*), bloqueando la compra.
+WALLBUY_HALF_U = 40.0   # ancho libre a cada lado del centro de la tiza (80 u. total)
+WALLBUY_T_MAX = -0.5    # plano frontal maximo del clip (a ras por detras de la tiza, como en el Bar)
+WALLBUY_T_FAR = 48.0    # profundidad maxima del bolsillo frontal (no toca barreras al otro lado)
 BRIDGE = {
     # bloqueado: rampas + pilar central con clip; se pasa solo por debajo
     'blocked': ('mc_bldg_bridge', '02_edificios', 235.0),
@@ -308,14 +314,15 @@ def clip_material_for(label):
 
 
 def poly_brush_text(idx, label, verts):
-    """Brush convexo a partir de sus 8 vertices (prisma con techo inclinado).
-    verts: 4 de abajo + 4 de arriba, mismo orden en planta. Cada cara se escribe
+    """Brush convexo a partir de sus 2*N vertices (prisma de N caras con techo opcionalmente inclinado).
+    verts: N de abajo + N de arriba, mismo orden CCW en planta. Cada cara se escribe
     con 3 puntos cuyo (p2-p1)x(p3-p1) apunta HACIA DENTRO (convencion del .map)."""
     guid = '{F1C1%04X-F5B1-11F1-9084-50BBB5EE4073}' % idx
     s = '%s 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0' % clip_material_for(label)
-    b = verts[:4]; tp = verts[4:]
-    cen = [sum(p[k] for p in verts) / 8.0 for k in range(3)]
-    quads = [b, tp] + [[b[k], b[(k+1) % 4], tp[(k+1) % 4], tp[k]] for k in range(4)]
+    n_v = len(verts) // 2
+    b = verts[:n_v]; tp = verts[n_v:]
+    cen = [sum(p[k] for p in verts) / float(2 * n_v) for k in range(3)]
+    quads = [b, tp] + [[b[k], b[(k+1) % n_v], tp[(k+1) % n_v], tp[k]] for k in range(n_v)]
     out = ['// fase1_clip %d (%s)' % (idx, label), '{', ' guid "%s"' % guid, ' layer "%s"' % LAYER]
     for q in quads:
         p1, p2, p3 = q[0], q[1], q[2]
@@ -409,6 +416,151 @@ def in_window(x, y, wins):
     return False
 
 
+def wallbuy_pockets(map_text):
+    """Extrae (nombre, ox, oy, oz, ux, uy, nx, ny) de cada arma de pared del .map
+    (tanto prefabs `spawnable_weapon_*` como `script_struct` directos `weapon_upgrade`).
+    +X local = (ux, uy) a lo largo de la pared; +Y local = (nx, ny) hacia el jugador."""
+    out = []
+    depth = 0
+    cur = []
+    for ln in map_text.split('\n'):
+        s = ln.strip()
+        if s == '{':
+            if depth == 0:
+                cur = []
+            depth += 1
+        elif s == '}':
+            depth -= 1
+            if depth == 0:
+                et = '\n'.join(cur)
+                if 'spawnable_weapon_' in et or '"weapon_upgrade"' in et:
+                    kv = dict(re.findall(r'"([^"]+)" "([^"]+)"', et))
+                    if kv.get('classname') == 'misc_prefab' and 'origin' in kv and 'spawnable_weapon_' in kv.get('model', ''):
+                        ox, oy, oz = [float(c) for c in kv['origin'].split()]
+                        yaw = float(kv.get('angles', '0 0 0').split()[1])
+                        r = math.radians(yaw)
+                        out.append((os.path.basename(kv['model']),
+                                    ox, oy, oz, math.cos(r), math.sin(r), -math.sin(r), math.cos(r)))
+                    elif kv.get('classname') == 'script_struct' and kv.get('targetname') == 'weapon_upgrade' and 'origin' in kv:
+                        ox, oy, oz = [float(c) for c in kv['origin'].split()]
+                        yaw = float(kv.get('angles', '0 0 0').split()[1])
+                        r = math.radians(yaw)
+                        out.append(('weapon_upgrade_' + kv.get('zombie_weapon_upgrade', 'custom'),
+                                    ox, oy, oz - 56.0, math.cos(r), math.sin(r), -math.sin(r), math.cos(r)))
+        elif depth == 1:
+            cur.append(ln)
+    return out
+
+
+def _poly_area(pts):
+    n = len(pts)
+    if n < 3:
+        return 0.0
+    return 0.5 * sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
+
+
+def _clip_halfplane(pts, fn):
+    """Recorta un poligono 2D convexo conservando los puntos con fn(x, y) <= 0."""
+    if not pts:
+        return []
+    out = []
+    n = len(pts)
+    for i in range(n):
+        a = pts[i]; b = pts[(i + 1) % n]
+        da = fn(a[0], a[1]); db = fn(b[0], b[1])
+        ia = da <= 1e-6; ib = db <= 1e-6
+        if ia:
+            out.append(a)
+        if ia != ib:
+            f = da / (da - db)
+            out.append((a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])))
+    return out
+
+
+def _clean_poly(pts):
+    """Elimina vertices duplicados o colineales, asegura CCW y descarta astillas degeneradas."""
+    if len(pts) < 3:
+        return None
+    pts = [(round(p[0], 1), round(p[1], 1)) for p in pts]
+    dedup = []
+    for p in pts:
+        if not dedup or math.hypot(p[0] - dedup[-1][0], p[1] - dedup[-1][1]) >= 0.4:
+            dedup.append(p)
+    if len(dedup) >= 2 and math.hypot(dedup[0][0] - dedup[-1][0], dedup[0][1] - dedup[-1][1]) < 0.4:
+        dedup.pop()
+    if len(dedup) < 3:
+        return None
+    if _poly_area(dedup) < 0:
+        dedup.reverse()
+    # Quitar vertices casi colineales para evitar planos degenerados en cod2map64
+    res = []
+    n = len(dedup)
+    for i in range(n):
+        a = dedup[(i - 1) % n]; b = dedup[i]; c = dedup[(i + 1) % n]
+        la = math.hypot(b[0] - a[0], b[1] - a[1])
+        lb = math.hypot(c[0] - b[0], c[1] - b[1])
+        cr = abs((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
+        if la > 0.4 and lb > 0.4 and cr > 0.05 * la * lb:
+            res.append(b)
+    if len(res) < 3:
+        return None
+    area = _poly_area(res)
+    perim = sum(math.hypot(res[(i + 1) % len(res)][0] - res[i][0],
+                           res[(i + 1) % len(res)][1] - res[i][1]) for i in range(len(res)))
+    # Descartar astillas finas (< 1.5 u. de grosor medio o < 8 u^2 de area)
+    if area < 8.0 or (2.0 * area / max(perim, 1e-6)) < 0.8:
+        return None
+    return res
+
+
+def trim_wallbuy_pockets(brushes, map_text):
+    """Recorta cualquier clip que invada el bolsillo frontal de un arma de pared
+    (|u| <= WALLBUY_HALF_U, WALLBUY_T_MAX < t < WALLBUY_T_FAR), manteniendo intacto
+    el clip solido por detras (t <= WALLBUY_T_MAX) y a ambos lados."""
+    pockets = wallbuy_pockets(map_text)
+    if not pockets:
+        return brushes, 0
+    trimmed = 0
+    cur = brushes
+    for wname, ox, oy, oz, ux, uy, nx, ny in pockets:
+        u_of = lambda x, y, ox=ox, oy=oy, ux=ux, uy=uy: (x - ox) * ux + (y - oy) * uy
+        t_of = lambda x, y, ox=ox, oy=oy, nx=nx, ny=ny: (x - ox) * nx + (y - oy) * ny
+        nxt = []
+        hits = 0
+        for name, verts in cur:
+            n_v = len(verts) // 2
+            z0 = verts[0][2]; z1 = verts[n_v][2]
+            if z1 < oz - 8.0 or z0 > oz + 76.0:
+                nxt.append((name, verts))
+                continue
+            poly = [(p[0], p[1]) for p in verts[:n_v]]
+            # Comprobar si el poligono entra realmente en el bolsillo frontal
+            p_in = _clip_halfplane(poly, lambda x, y: -WALLBUY_HALF_U - u_of(x, y))
+            p_in = _clip_halfplane(p_in, lambda x, y: u_of(x, y) - WALLBUY_HALF_U)
+            p_in = _clip_halfplane(p_in, lambda x, y: WALLBUY_T_MAX - t_of(x, y))
+            p_in = _clip_halfplane(p_in, lambda x, y: t_of(x, y) - WALLBUY_T_FAR)
+            if _poly_area(p_in) < 0.5:
+                nxt.append((name, verts))
+                continue
+            hits += 1
+            trimmed += 1
+            # Particion convexa exacta de poly \ pocket en hasta 4 trozos disjuntos
+            p_left = _clip_halfplane(poly, lambda x, y: u_of(x, y) + WALLBUY_HALF_U)
+            p_right = _clip_halfplane(poly, lambda x, y: WALLBUY_HALF_U - u_of(x, y))
+            p_mid = _clip_halfplane(poly, lambda x, y: -WALLBUY_HALF_U - u_of(x, y))
+            p_mid = _clip_halfplane(p_mid, lambda x, y: u_of(x, y) - WALLBUY_HALF_U)
+            p_back = _clip_halfplane(p_mid, lambda x, y: t_of(x, y) - WALLBUY_T_MAX)
+            p_far = _clip_halfplane(p_mid, lambda x, y: WALLBUY_T_FAR - t_of(x, y))
+            for piece in (p_left, p_right, p_back, p_far):
+                cp = _clean_poly(piece)
+                if cp is not None:
+                    nxt.append((name, [(p[0], p[1], z0) for p in cp] + [(p[0], p[1], z1) for p in cp]))
+        if hits:
+            print('[CLIP] despeje arma %-36s: %d brush(es) recortados' % (wname, hits))
+        cur = nxt
+    return cur, trimmed
+
+
 def bridge_local(x, y):
     cx, cy, a = BRIDGE_AXIS
     c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
@@ -491,6 +643,9 @@ def build(bridge_mode, map_path=MAP_PATH, model_dir=MODEL_DIR, jumps=None):
                 z1 = low
             brushes.append((name, [(p[0], p[1], z0) for p in pts] + [(p[0], p[1], z1) for p in pts]))
         stats.append((name, len(cells), len(brushes) - n0))
+    brushes, n_trim = trim_wallbuy_pockets(brushes, map_text)
+    if n_trim:
+        stats.append(('despeje armas de pared', 0, n_trim))
     if bridge_mode == 'walkable':
         extra = bridge_walkable_brushes()
         brushes += extra
@@ -512,14 +667,15 @@ def preview(brushes, out_png, res=6.0):
     pal = [(255, 90, 90), (90, 200, 255), (255, 210, 80), (120, 255, 120), (230, 120, 255), (255, 150, 60), (80, 255, 220), (200, 200, 200), (255, 120, 180), (160, 160, 255), (180, 255, 90), (255, 255, 255)]
     names = sorted(set(b[0] for b in brushes))
     for name, verts in brushes:
-        pts = [(p[0], p[1]) for p in verts[:4]]
+        n_v = len(verts) // 2
+        pts = [(p[0], p[1]) for p in verts[:n_v]]
         col = pal[names.index(name) % len(pal)]
         xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
         for yy in range(max(0, int((y1-max(ys))/res)), min(H, int((y1-min(ys))/res)+1)):
             wy = y1 - (yy+.5)*res
             for xx in range(max(0, int((min(xs)-x0)/res)), min(W, int((max(xs)-x0)/res)+1)):
                 wx = x0 + (xx+.5)*res
-                inside = all((pts[(k+1) % 4][0]-pts[k][0])*(wy-pts[k][1]) - (pts[(k+1) % 4][1]-pts[k][1])*(wx-pts[k][0]) >= -res for k in range(4))
+                inside = all((pts[(k+1) % n_v][0]-pts[k][0])*(wy-pts[k][1]) - (pts[(k+1) % n_v][1]-pts[k][1])*(wx-pts[k][0]) >= -res for k in range(n_v))
                 if inside: img[yy][xx] = col
     raw = b''.join(b'\x00' + bytes([c for px in row for c in px]) for row in img)
     def ch(tp, d):

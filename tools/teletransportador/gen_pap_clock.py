@@ -1,4 +1,4 @@
-"""Genera el reloj analogico fisico estilo Kino der Toten para la Cabina PaP.
+"""Genera el reloj analogico fisico estilo Kino der Toten para el Pack-a-Punch del castillo.
 
 Crea (sin Blender, usando xbin_write.py):
   - texture_assets/zm_montecalo/mc_img_pap_clock_face_c.tif (esfera envejecida con numeros 1..12)
@@ -10,11 +10,11 @@ Crea (sin Blender, usando xbin_write.py):
 Orientacion del modelo:
   - La esfera mira hacia +X local (plano YZ), +Z arriba (las 12), +Y derecha (las 3).
   - La aguja pivota exactamente en (0, 0, 0) apuntando a +Z (las 12) con roll = 0.
-  - Al colocar en el .map con yaw = WALL_YAW + 180 (-s), mira de frente al jugador
+  - Al colocar en el .map con el rumbo del frente (place_castillo.py), mira al jugador
     y RotateRoll(-360, 35) gira en sentido horario (12 -> 3 -> 6 -> 9 -> 12).
 
 Uso:
-  & "<blender_python>" tools/pap_cabin/gen_pap_clock.py [--only-textures] [--dry-run] [--no-bo3]
+  & "<blender_python>" tools/teletransportador/gen_pap_clock.py [--only-textures] [--dry-run] [--no-bo3]
 """
 import argparse
 import math

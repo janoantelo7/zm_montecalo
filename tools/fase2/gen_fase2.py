@@ -565,7 +565,7 @@ def main():
         sstr = c['script_string']        # unico por ventana: el juego usa la primera que coincide
         new += ent([
             ('classname', 'misc_prefab'),
-            ('model', '_prefabs/zm/zm_core/barricade_reciever_wood.map'),
+            ('model', '_prefabs/zm_montecalo/barricade_reciever_wood_sin_temblor.map'),
             ('origin', '%s %s %s' % (fm(mx), fm(my), fm(mz))),
             ('angles', '0 %s 0' % fm(byaw)),
             ('script_string', sstr),
@@ -723,14 +723,32 @@ def main():
             yaw_deg = (away_from_wall(grid, x, y) - 90) % 360
             z = zgr(grid, x, y)
         placed.append((x, y))
-        new += ent([('classname', 'misc_prefab'), ('model', w['prefab']), ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))),
-                    ('angles', '0 %s 0' % fm(yaw_deg))])
+        if 'world_model' in w:
+            tgt_name = 'mc_wb_' + w['name']
+            new += ent([('classname', 'misc_model'), ('model', w['chalk_model']),
+                        ('origin', '%s %s %s' % (fm(x), fm(y), fm(z + 55.0))),
+                        ('angles', '0 %s 0' % fm(yaw_deg)),
+                        ('lightingstate1', '1'), ('lightingstate2', '1'),
+                        ('lightingstate3', '1'), ('lightingstate4', '1'),
+                        ('modelscale', '1'), ('static', '1')])
+            new += ent([('classname', 'script_struct'), ('targetname', 'weapon_upgrade'),
+                        ('zombie_weapon_upgrade', w['name']), ('target', tgt_name),
+                        ('origin', '%s %s %s' % (fm(x), fm(y), fm(z + 56.0))),
+                        ('angles', '0 %s 0' % fm(yaw_deg)), ('_color', '1 0 0')])
+            new += ent([('classname', 'script_struct'), ('targetname', tgt_name),
+                        ('model', w['world_model']),
+                        ('origin', '%s %s %s' % (fm(x), fm(y), fm(z + 54.0))),
+                        ('angles', '0 %s 0' % fm(yaw_deg)), ('_color', '1 0 0')])
+        else:
+            new += ent([('classname', 'misc_prefab'), ('model', w['prefab']), ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))),
+                        ('angles', '0 %s 0' % fm(yaw_deg))])
         rep.append('wallbuy %s -> %s (%s,%s)' % (w['name'], w['zone'], fm(x), fm(y)))
-    # escopeta: pared sur del Bar, lejos de la puerta nueva
+    # RK5 (antes escopeta KRM): pared sur del Bar, lejos de la puerta nueva
     (ax, ay), (bx2, by2) = BAR_SOUTH_FACE
     dx, dy = bx2 - ax, by2 - ay; Lw = math.hypot(dx, dy); nx, ny = dy / Lw, -dx / Lw
     t = CFG['shotgun_wall_t']
     px, py = ax + dx * t + nx * 1.5, ay + dy * t + ny * 1.5
+    doc.set_kv(G_WALLBUY_SHOTGUN, 'model', '_prefabs/zm/zm_core/spawnable_weapon_pistol_burst.map')
     doc.set_kv(G_WALLBUY_SHOTGUN, 'origin', '%s %s %s' % (fm(px), fm(py), fm(zgr(grid, px + nx * 24, py + ny * 24))))
     doc.set_kv(G_WALLBUY_SHOTGUN, 'angles', '0 %s 0' % fm((yaw_of(nx, ny) - 90) % 360))
     placed.append((px, py))

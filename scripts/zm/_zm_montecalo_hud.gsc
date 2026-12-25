@@ -18,12 +18,10 @@
 //   2. Estado de Electricidad/PaP.
 //   3. Aviso pulsante de Luna de Sangre durante las rondas de perros.
 //   4. Estado de Desafios / Trials (en curso, recompensa lista, recargando).
-//   5. Cuenta atras de Extraccion con temporizador nativo SetTimer (MM:SS)
-//      para evitar consumo innecesario de configstrings.
 //
 // No requiere ninguna entidad extra en Radiant.
 // Uso: llamar a zm_montecalo_hud::init() en zm_montecalo.gsc DESPUES de
-// zm_montecalo_rounds/crystals/ending/trials.
+// zm_montecalo_rounds/crystals/trials.
 //*****************************************************************************
 
 // --- Posiciones en pantalla (coordinadas con radios en y=130) ----------------
@@ -34,8 +32,6 @@
 #define HUD_TRIAL_CORNER_Y        62
 
 #define HUD_ZONE_BANNER_Y         22
-#define HUD_EXFIL_LABEL_Y         64
-#define HUD_EXFIL_TIMER_Y         80
 #define HUD_TRIAL_ACTIVE_Y        102
 #define HUD_TRIAL_TIMER_Y         118
 
@@ -73,7 +69,7 @@ function private register_zone_display_names()
 	level.montecalo_zone_names[ "recta_meta_zone" ]      = "RECTA DE META";
 	level.montecalo_zone_names[ "paddock_central_zone" ] = "PADDOCK CENTRAL";
 	level.montecalo_zone_names[ "carretera_heli_zone" ]  = "CARRETERA";
-	level.montecalo_zone_names[ "pap_cabin_zone" ]       = "CABINA DE CONTROL";
+	level.montecalo_zone_names[ "castillo_zone" ]        = "CASTILLO DE VIMIANZO";
 }
 
 function get_zone_display_name( str_zone )
@@ -268,7 +264,7 @@ function private cleanup_player_hud_on_end()
 }
 
 //*****************************************************************************
-// HUD GLOBAL DEL SERVIDOR: ELECTRICIDAD/PAP, LUNA DE SANGRE, DESAFIOS, EXTRACCION
+// HUD GLOBAL DEL SERVIDOR: ELECTRICIDAD/PAP, LUNA DE SANGRE, DESAFIOS
 //*****************************************************************************
 
 function private create_left_server_hud( n_y, n_scale )
@@ -326,7 +322,6 @@ function private cleanup_server_hud_on_end()
 	}
 
 	clear_trial_hud();
-	stop_exfil_countdown();
 }
 
 // --- 1) Electricidad / Pack-a-Punch ------------------------------------------
@@ -365,9 +360,9 @@ function private objective_hud_think()
 				str_text = "PaP: Activa el receptor del Bar";
 				v_color = ( 0.98, 0.82, 0.22 );
 			}
-			else if ( str_tp == "in_cabin" )
+			else if ( str_tp == "in_castle" )
 			{
-				str_text = "PaP: En Cabina de Control";
+				str_text = "PaP: En el castillo";
 				v_color = ( 0.45, 0.88, 1.0 );
 			}
 			else if ( str_tp == "cooldown" )
@@ -516,8 +511,8 @@ function private trial_corner_hud_think()
 }
 
 //*****************************************************************************
-// API PUBLICA PARA DESAFIOS ACTIVOS Y CUENTA ATRAS DE EXTRACCION
-// (Evita duplicar elementos HUD con _zm_montecalo_trials y _zm_montecalo_ending)
+// API PUBLICA PARA DESAFIOS ACTIVOS
+// (Evita duplicar elementos HUD con _zm_montecalo_trials)
 //*****************************************************************************
 
 // Muestra o actualiza el marcador centrado del Desafio activo (y=102).
@@ -569,59 +564,4 @@ function clear_trial_hud()
 		level.montecalo_hud_trial_timer = undefined;
 	}
 	level.montecalo_hud_trial_active_last = undefined;
-}
-
-// Inicia o cambia de fase la cuenta atras de Extraccion con SetTimer nativo (MM:SS).
-// b_boarding = false -> fase aguante (dorado); true -> fase embarque (verde).
-function start_exfil_countdown( str_label, n_seconds, b_boarding )
-{
-	if ( !isdefined( level.montecalo_hud_exfil_label ) )
-	{
-		hud_lbl = zm_montecalo_util::create_server_hud( HUD_EXFIL_LABEL_Y, 1.45 );
-		hud_lbl.glowAlpha = 0.40;
-		level.montecalo_hud_exfil_label = hud_lbl;
-	}
-
-	if ( !isdefined( level.montecalo_hud_exfil_timer ) )
-	{
-		hud_tmr = zm_montecalo_util::create_server_hud( HUD_EXFIL_TIMER_Y, 1.85 );
-		hud_tmr.glowAlpha = 0.45;
-		level.montecalo_hud_exfil_timer = hud_tmr;
-	}
-
-	if ( IS_TRUE( b_boarding ) )
-	{
-		v_col = ( 0.28, 1.0, 0.45 );
-		v_glow = ( 0.06, 0.65, 0.20 );
-	}
-	else
-	{
-		v_col = ( 1.0, 0.80, 0.22 );
-		v_glow = ( 0.80, 0.35, 0.05 );
-	}
-
-	level.montecalo_hud_exfil_label.color = v_col;
-	level.montecalo_hud_exfil_label.glowColor = v_glow;
-	level.montecalo_hud_exfil_label SetText( str_label );
-	level.montecalo_hud_exfil_label.alpha = 1;
-
-	level.montecalo_hud_exfil_timer.color = v_col;
-	level.montecalo_hud_exfil_timer.glowColor = v_glow;
-	level.montecalo_hud_exfil_timer SetTimer( n_seconds );
-	level.montecalo_hud_exfil_timer.alpha = 1;
-}
-
-function stop_exfil_countdown()
-{
-	if ( isdefined( level.montecalo_hud_exfil_label ) )
-	{
-		level.montecalo_hud_exfil_label Destroy();
-		level.montecalo_hud_exfil_label = undefined;
-	}
-
-	if ( isdefined( level.montecalo_hud_exfil_timer ) )
-	{
-		level.montecalo_hud_exfil_timer Destroy();
-		level.montecalo_hud_exfil_timer = undefined;
-	}
 }

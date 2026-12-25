@@ -7,12 +7,11 @@ se puede ejecutar las veces que haga falta. Posiciones en `eegg_gran_premio_conf
 Modelos (`model_export/zm_montecalo/05_entorno/`):
   - `mc_prop_semaforo_off` / `_red` / `_green`: semaforo de salida de 3 focos. Mira a +X y
     el origen es el centro de la placa trasera (se apoya en un mastil o viga).
-  - `mc_prop_wallbuy_thundergun`: silueta de tiza (mira a +X) para la pared de los aseos.
+  - `mc_prop_wallbuy_thundergun`: silueta de tiza (mira a +X). La coloca en el castillo
+    `tools/entorno/place_castillo.py`.
 
 Entidades del .map (capa `000_Global/15_Easter_Egg`):
   - 3 `trigger_damage` "eegg_gp_light" + 3 `script_model` "eegg_gp_light_model" (script_int 1..3)
-  - silueta (`misc_model`) + `script_struct` "eegg_gp_thundergun" (sitio del arma)
-  - `script_struct` "eegg_gp_tube" (fluorescente que chispea)
 
 No necesita Blender. Requiere el .map CERRADO en Radiant.
 
@@ -42,7 +41,7 @@ FOLDER = '05_entorno'
 MAP_REL = os.path.join('map_source', 'zm', 'zm_montecalo.map')
 
 LAYER = '000_Global/15_Easter_Egg'
-LAYER_AFTER = '000_Global/11_Fase3_Extraccion'
+LAYER_AFTER = '000_Global/11_Helicoptero_Estrellado'
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ==='
 E_ENTS = '// === END_AUTO_MONTECALO_EEGG_ENTS ==='
 
@@ -193,7 +192,6 @@ class Ents:
 
 def build_entities(cfg):
     import gen_fase2 as G2
-    import gen_bar_interior as BAR
     fm = G2.fm
     ents = Ents(G2)
     rep = []
@@ -221,23 +219,6 @@ def build_entities(cfg):
                   ('script_int', li['id']), ('spawnflags', '0')],
                  [G2.brush(box, 'trigger', layer=LAYER)])
         rep.append('semaforo %d (%s): %s, mira a %s grados' % (li['id'], li['label'], vec((x, y, z)), fm(yaw)))
-
-    g = cfg['gun']
-    z = BAR.FLOOR_Z + g['height']
-    wx, wy = BAR.W2(g['s'] - 0.4, g['t'])
-    ents.add([('classname', 'misc_model'), ('model', 'mc_prop_wallbuy_thundergun'),
-              ('origin', vec((wx, wy, z))), ('angles', '0 %s 0' % fm(BAR.WALL_YAW + 180.0)),
-              ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'), ('lightingstate4', '1'),
-              ('modelscale', '1'), ('static', '1')])
-    gx, gy = BAR.W2(g['s'] - g['wall_gap'], g['t'] + g['barrel_shift'])
-    ents.add([('classname', 'script_struct'), ('targetname', 'eegg_gp_thundergun'),
-              ('origin', vec((gx, gy, z))), ('angles', '0 %s 0' % fm(BAR.WALL_YAW + 90.0))])
-    rep.append('Thundergun en la pared de los aseos: %s' % vec((gx, gy, z)))
-
-    tb = cfg['tube']
-    tx, ty = BAR.W2(tb['s'], tb['t'])
-    ents.add([('classname', 'script_struct'), ('targetname', 'eegg_gp_tube'), ('origin', vec((tx, ty, tb['z'])))])
-    rep.append('fluorescente: %s' % vec((tx, ty, tb['z'])))
 
     ents.out.append(E_ENTS)
     return ents.out, rep

@@ -57,7 +57,7 @@
     "{857BDCD7-4531-4F22-9810-7BAFA84FDF40}": {"name": "juggernog", "zone": "curva_sur_zone", "target": [-2028, -1630], "nook": {"anchor": [-2062.9, -1625.9], "face": -6.3, "wall": 4, "step": 13, "booth": true}, "note": "caseta contra la valla oeste, entre los neumaticos y la lona"},
     "{3EEF199B-E31C-4B4E-AEE5-4CA29115A060}": {"name": "speed_cola", "zone": "recta_meta_zone", "target": [132, -362], "nook": {"anchor": [140.9, -326.3], "face": -103.1, "wall": 10, "step": 13, "booth": true}, "note": "caseta contra la valla norte, al oeste de la puerta 6"},
     "{B312D909-A6A6-4351-8775-370135DD09A2}": {"name": "double_tap2", "zone": "paddock_central_zone", "target": [740, -1160], "nook": {"anchor": [733.41, -1195.32], "face": 78.557, "wall": 4, "step": 0, "booth": false}, "note": "dentro de la carpa este, de espaldas a la lona sur (modulo sin rotos)"},
-    "{1127C9B4-8853-4BC7-A81D-DD7CB0A50EBB}": {"name": "pack_a_punch", "zone": "pap_cabin_zone", "target": [2083, -983], "fixed_pos": [2082.71, -983.36, 374.0], "fixed_yaw": 348.16, "note": "Cabina de Direccion de Carrera encima del Bar (teletransporte doble enlace estilo Kino)"},
+    "{1127C9B4-8853-4BC7-A81D-DD7CB0A50EBB}": {"name": "pack_a_punch", "zone": "castillo_zone", "target": [-15463, -10227], "fixed_pos": [-15462.6, -10227.31, 531.5], "fixed_yaw": 92.19, "note": "Patio del castillo; estos valores los calcula tools/entorno/place_castillo.py"},
     "new_staminup": {"name": "stamin_up", "zone": "recta_meta_zone", "target": [-1174, -203], "nook": {"anchor": [-1180.5, -166.7], "face": -79.5, "wall": 6, "step": 13, "booth": true}, "note": "caseta contra la valla norte, lado oeste de la recta", "prefab": "_prefabs/zm/zm_core/vending_marathon_struct.map"}
   },
   "chests": [
@@ -66,7 +66,7 @@
     {"name": "chest_recta", "zone": "recta_meta_zone", "target": [-1500, -450]}
   ],
   "wallbuys": [
-    {"name": "smg_standard", "zone": "curva_sur_zone", "target": [127, -2060], "pos": [126.79, -2060.16, 102.43], "yaw": 14.32, "prefab": "_prefabs/zm/zm_core/spawnable_weapon_smg_standard.map"},
+    {"name": "smg_mp40", "zone": "curva_sur_zone", "target": [127, -2060], "pos": [126.79, -2060.16, 102.43], "yaw": 14.32, "chalk_model": "mc_prop_wallbuy_mp40", "world_model": "wpn_t7_loot_smg_mp400_world"},
     {"name": "ar_standard", "zone": "curva_sur_zone", "target": [-2031, -1364], "pos": [-2031.01, -1364.05, 25.74], "yaw": 262.92, "prefab": "_prefabs/zm/zm_core/spawnable_weapon_ar_standard.map"}
   ],
   "reach": {"start_zone": [[2100, -1000], [1910, -1170], [1556, -1335]], "paddock_central_zone": [[478, -1348]]},

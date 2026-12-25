@@ -6,10 +6,5 @@
     { "id": 3, "label": "Curva Sur, en una farola apagada", "origin": [-2020, -2120, 158.7], "yaw": 15 }
   ],
   "trigger_half": 20,
-  "trigger_half_z": 11,
-  "gun": {
-    "_ayuda": "s,t = sistema local del Bar (gen_bar_interior.W2). wall_gap = separacion del arma a la pared.",
-    "s": 526.6, "t": 225, "height": 52, "wall_gap": 7, "barrel_shift": -10
-  },
-  "tube": { "s": 460, "t": 225, "z": 344 }
+  "trigger_half_z": 11
 }

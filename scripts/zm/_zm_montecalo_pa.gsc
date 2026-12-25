@@ -37,7 +37,6 @@ function init()
 	level thread announce_on( "montecalo_trap_on",          "mc_pa_trap" );
 	level thread announce_on( "montecalo_kart_boss_spawned", "mc_pa_kart" );
 	level thread announce_on( "montecalo_blood_moon_start", "mc_pa_blood_moon" );
-	level thread watch_exfil();
 }
 
 function announce( str_alias )
@@ -87,21 +86,5 @@ function private announce_on( str_notify, str_alias )
 	{
 		level waittill( str_notify );
 		announce( str_alias );
-	}
-}
-
-function private watch_exfil()
-{
-	while ( true )
-	{
-		level waittill( "montecalo_exfil_state", n_state );
-		if ( n_state == 1 )
-		{
-			announce( "mc_pa_exfil" );
-		}
-		else if ( n_state == 3 )
-		{
-			announce( "mc_pa_heli" );
-		}
 	}
 }

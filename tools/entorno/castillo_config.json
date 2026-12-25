@@ -1,0 +1,10 @@
+{
+  "_nota": "Patio del castillo. x, y en unidades de BO3 y ejes del castillo (los de castillo_colision.py); la altura la saca place_castillo.py del suelo.",
+  "pap": {"_nota": "Muro este del patio: a y b son sus extremos, t la distancia desde a, separacion la del centro de la maquina al muro. La puerta verde esta en t=251.",
+    "a": [531.5, 429.1], "b": [637.8, 63.0], "t": 155, "separacion": 26, "reloj_alto": 101, "foco_alto": 156,
+    "luz": {"color": "0.78 0.94 1.0", "stops": 9.3, "radio_u": 360}},
+  "llegada": {"xy": [410, 110], "medio": 34, "panel_a": 64, "panel_giro": 125},
+  "zona": [-420, -470, 740, 600],
+  "thundergun": {"_nota": "Pared de la torre que da al patio: a y b son sus extremos y x el sitio del arma.",
+    "a": [-13, -334], "b": [273, -305], "x": 170, "altura": 52, "separacion": 7, "atras": 10}
+}

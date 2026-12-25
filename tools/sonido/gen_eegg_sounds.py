@@ -4,7 +4,6 @@
 Salida (WAV PCM 16 bits, 48 000 Hz, mono, como pide snd_convert.exe):
   mc_eegg_light_red.wav    pitido grave de semaforo + chispazo (alias mc_eegg_light_red)
   mc_eegg_light_green.wav  pitido agudo largo de salida + chispazo (alias mc_eegg_light_green)
-  mc_eegg_tube.wav         fluorescente que falla y zumba, 2,5 s (alias mc_eegg_tube)
 
 Por defecto escribe en <BO3_ROOT>\\sound_assets\\zm_montecalo\\. Solo usa la
 biblioteca estandar y los ayudantes de gen_kart_engine.py.
@@ -61,27 +60,9 @@ def make_green(rng):
     return normalize(buf, 0.85)
 
 
-def make_tube(rng):
-    duration = 2.5
-    buf = silence(duration)
-    t = 0.0
-    while t < duration - 0.3:
-        burst = rng.uniform(0.08, 0.35)
-        start = int(t * RATE)
-        for i in range(min(int(burst * RATE), len(buf) - start)):
-            x = i / RATE
-            env = min(1.0, x / 0.004, (burst - x) / 0.01)
-            hum = math.sin(2 * math.pi * 100 * x) + 0.6 * math.sin(2 * math.pi * 300 * x) + 0.4 * math.sin(2 * math.pi * 700 * x)
-            buf[start + i] += 0.35 * env * hum
-        add_sparks(buf, t, 0.15, 0.9, rng)
-        t += burst + rng.uniform(0.08, 0.3)
-    return normalize(buf, 0.8)
-
-
 MAKERS = (
     ("mc_eegg_light_red.wav", make_red),
     ("mc_eegg_light_green.wav", make_green),
-    ("mc_eegg_tube.wav", make_tube),
 )
 
 

@@ -51,10 +51,12 @@ RADIOS = [(1, 'start_zone', (2250, -900)), (2, 'recta_meta_zone', (300, -470)),
 
 CHEST = ('chest_carretera', 'carretera_heli_zone', (-1700, 60))
 # Armas de pared pegadas a ras (1.5 u.) de paredes fisicas altas reales (Bar, lona ciega de Boxes y valla de madera).
+# Nota: `spawnable_weapon_frag_grenade.map` trae tiza en y=-4 y trigger en y=-2.5, por eso su origen va +6 u. fuera del muro.
+# Tupla: (arma, zona, (x, y, z), yaw_deg) o (arma, zona, (x, y, z), yaw_deg, chalk_model, targetname) si la vende _zm_montecalo_wallbuys.gsc (sin weapon_upgrade).
 WALLBUYS = [
-    ('frag_grenade', 'start_zone',           (2385.49, -1106.66, 218.03), 257.86),  # pared este exterior del Bar
+    ('frag_grenade', 'start_zone',           (2389.89, -1107.61, 218.03), 257.86),  # pared este exterior del Bar (+4.5 u. para sacar y=-4/-2.5 del muro)
     ('smg_fastfire', 'recta_meta_zone',      (1004.92,  -501.27, 189.79), 168.50),  # valla norte de madera (cara pista)
-    ('ar_longburst', 'paddock_central_zone', ( 657.01,  -968.29, 168.52), 168.56),  # lona norte interior carpa este Boxes
+    ('ar_accurate',  'paddock_central_zone', ( 576.91, -1162.11, 161.87), 348.56, 'mc_prop_wallbuy_icr', 'mc_wallbuy_icr'),  # ICR-1 en la lona sur de la carpa este de Boxes, con compra propia
     ('ar_marksman',  'carretera_heli_zone',  (-221.57,  -247.47, 131.45), 348.46),  # valla norte de madera (cara Carretera)
 ]
 
@@ -156,14 +158,14 @@ class Spots:
             md, tn, sn = kv.get('model', ''), kv.get('targetname', ''), kv.get('script_noteworthy', '')
             g = self.grid.ground.z(x, y)
             if g is not None and z > g + 90:
-                continue                        # colgado o en la cabina
+                continue                        # colgado
             if 'barricade_reciever' in md:
                 r = 110
             elif 'vending_' in md or 'magic_box' in md or 'power_switch' in md or tn == 'treasure_chest_use' or tn.startswith('mc_tp'):
                 r = 75
             elif 'spawnable_weapon' in md or 'aether' in tn or 'electrical_box' in md or 'kiosk' in md:
                 r = 60
-            elif 'location' in sn or 'initial_spawn' in tn or tn.startswith('heli_exfil'):
+            elif 'location' in sn or 'initial_spawn' in tn:
                 r = 48
             elif 'fx' in tn or tn == 'kart_engine_fx':
                 r = 30
@@ -220,11 +222,17 @@ def build(text):
     new += ent(G2.ZBARRIER_KV[:1] + [('origin', v3(p)), yaw, ('script_noteworthy', name + '_zbarrier')] + G2.ZBARRIER_KV[1:])
     new += ent([('classname', 'script_struct'), ('origin', v3(p)), yaw, ('script_noteworthy', name),
                 ('targetname', 'treasure_chest_use'), ('zombie_cost', '950')])
-    for wname, zone, (x, y, z), yaw_deg in WALLBUYS:
+    for wb in WALLBUYS:
+        wname, zone, (x, y, z), yaw_deg = wb[:4]
         s.marks.append((x, y, wname)); s.block(x, y, 60)
         print('[GIANT_F5] %-26s %-21s %5.0f %6.0f (yaw %.1f)' % ('arma ' + wname, zone, x, y, yaw_deg))
-        new += ent([('classname', 'misc_prefab'), ('model', '_prefabs/zm/zm_core/spawnable_weapon_%s.map' % wname),
-                    ('origin', v3((x, y, z))), ('angles', '0 %s 0' % fm(yaw_deg))])
+        if len(wb) == 6:
+            chalk_model, tgt_name = wb[4], wb[5]
+            new += prop(chalk_model, (x, y, z + 55.0), yaw_deg)
+            new += struct(tgt_name, (x, y, z + 56.0), yaw_deg, _color='1 0 0')
+        else:
+            new += ent([('classname', 'misc_prefab'), ('model', '_prefabs/zm/zm_core/spawnable_weapon_%s.map' % wname),
+                        ('origin', v3((x, y, z))), ('angles', '0 %s 0' % fm(yaw_deg))])
 
     # 5) trampa de fuego de la puerta 6
     (ax, ay), (bx, by) = DOOR6
@@ -276,10 +284,7 @@ def build(text):
     s0, s1 = min(p[0] for p in sx), max(p[0] for p in sx); t0, t1 = min(p[1] for p in sx), max(p[1] for p in sx)
     bar = [BAR.W2(s0, t0), BAR.W2(s1, t0), BAR.W2(s1, t1), BAR.W2(s0, t1)]
     print('[GIANT_F5] Bar %s' % [tuple(round(c) for c in p) for p in bar])
-    a = math.radians(-11.838); ca, sa = math.cos(a), math.sin(a)     # cabina PaP sobre el Bar
-    cab = [(2020 + dx * ca - dy * sa, -970 + dx * sa + dy * ca) for dx, dy in ((-140, -156), (88, -156), (88, 156), (-140, 156))]
-    for poly, z0, z1, room in ((bar, 216, 362, 'mc_room_bar'), (cab, 374, 494, 'mc_room_cabin')):
-        new += room_trigger(room, [prism(poly, z0, z1, 'trigger')])
+    new += room_trigger('mc_room_bar', [prism(bar, 216, 362, 'trigger')])
     a = math.radians(-11.443); ca, sa = math.cos(a), math.sin(a)    # carpas de Boxes (gen_paddock_tents.py)
     tents = [prism([(105.20 + dx * ca - dy * sa, -972.25 + dx * sa + dy * ca) for dx, dy in ((0, -94), (765, -94), (765, 114), (0, 114))],
                    120, 300, 'trigger')]

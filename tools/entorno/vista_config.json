@@ -59,6 +59,23 @@
   "max": [22912, 21504, 7168],
   "grosor": 64
  },
+ "castillo": {
+  "nota": "Castillo de Vimianzo al final de la nacional (castillo_sitio.py). Tamano real, a 490 m de la pasarela.",
+  "centro_m": [-389.4, -275.0],
+  "giro_grados": 76,
+  "cota_patio_m": 13.5,
+  "acera_m": 4.0,
+  "radio_explanada_m": 14.5,
+  "parada_m": 17,
+  "rampa_extra_m": 60,
+  "luz": {
+   "nota": "Tres focos calidos sin sombra al pie de la muralla que mira a la pasarela. Metros del castillo.",
+   "puntos_locales_m": [[27.0, -5.4, 1.0], [20.4, -16.5, 1.0], [9.0, -22.8, 1.0]],
+   "color": "1.0 0.56 0.24",
+   "stops": "9.4",
+   "radio_u": 1500
+  }
+ },
  "nacional": {
   "ancho_m": 12,
   "eje_m": [

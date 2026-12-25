@@ -46,8 +46,6 @@
 #define montecalo_FOG_BANK_NORMAL     1
 #define montecalo_FOG_BANK_BLOOD_MOON 2
 
-#define montecalo_EXP_EXFIL           "fx_montecalo_exfil_flares"
-#define montecalo_EXP_EXFIL_LANDING   "fx_montecalo_exfil_landing"
 
 // Indices del cielo Ukko (worldspawn "vsky" "zm_factory_lightning_ukko"), como en zm_giant.csc
 #define montecalo_SKY_OFF     1
@@ -65,7 +63,6 @@ function __init__()
 	clientfield::register( "world", "montecalo_blood_moon",  VERSION_SHIP, 1, "int", &cb_blood_moon,  false, false );
 	clientfield::register( "world", "montecalo_crystal_hit", VERSION_SHIP, 6, "int", &cb_crystal_hit, false, false );
 	clientfield::register( "world", "montecalo_trap_active", VERSION_SHIP, 1, "int", &cb_trap_active, false, false );
-	clientfield::register( "world", "montecalo_exfil_state", VERSION_SHIP, 2, "int", &cb_exfil_state, false, false );
 	clientfield::register( "world", "montecalo_power", VERSION_SHIP, 1, "int", &cb_power, false, false );
 
 	register_ambient_fx();
@@ -281,35 +278,6 @@ function cb_trap_active( n_local_client, n_old, n_new, b_new_ent, b_initial_snap
 	{
 		// Arcos, chispas y fuego: _zm_montecalo_traps.gsc
 		shake_local( n_local_client, 0.15, 1.0 );
-	}
-}
-
-//*****************************************************************************
-// EXTRACCION EN HELICOPTERO
-//*****************************************************************************
-
-function cb_exfil_state( n_local_client, n_old, n_new, b_new_ent, b_initial_snap, str_field, b_was_timejump )
-{
-	// 0 reposo, 1 aguante, 2 exito, 3 helicoptero de rescate posado
-	if ( n_new == 1 )
-	{
-		exploder::exploder( montecalo_EXP_EXFIL );
-	}
-	else if ( n_new == 3 )
-	{
-		exploder::exploder( montecalo_EXP_EXFIL );
-		exploder::exploder( montecalo_EXP_EXFIL_LANDING );
-		shake_local( n_local_client, 0.2, 2.0 );
-	}
-	else if ( n_new == 2 )
-	{
-		exploder::stop_exploder( montecalo_EXP_EXFIL_LANDING );
-		shake_local( n_local_client, 0.4, 3.0 );
-	}
-	else
-	{
-		exploder::stop_exploder( montecalo_EXP_EXFIL );
-		exploder::stop_exploder( montecalo_EXP_EXFIL_LANDING );
 	}
 }
 

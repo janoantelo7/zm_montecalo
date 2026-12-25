@@ -86,7 +86,7 @@ def avoid_list(text):
             avoid.append((x, y, 110, 'ventana'))
         elif 'spawnable_weapon' in md or 'aether' in tn or 'electrical_box' in md or 'kiosk' in md:
             avoid.append((x, y, 60, md.split('/')[-1] or tn))
-        elif tn.startswith(('mc_tp', 'heli_exfil_land')):
+        elif tn.startswith('mc_tp'):
             avoid.append((x, y, 90, tn))
     return avoid
 

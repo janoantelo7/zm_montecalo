@@ -11,6 +11,7 @@
 #using scripts\zm\_zm_powerups;
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_zonemgr;
+#using scripts\zm\_zm_montecalo_castillo;
 
 #insert scripts\shared\shared.gsh;
 #insert scripts\shared\version.gsh;
@@ -68,6 +69,7 @@
 // _zm_montecalo_rounds.gsc) y despues cada 5-7 rondas. Nunca en ronda de
 // perros (se aplaza a la siguiente). Sale a mitad de ronda, junto a los
 // zombis normales, y la ronda no termina hasta que muere (como el Panzer).
+// Solo sale en el circuito; si estan todos en el castillo, espera a que vuelva alguno.
 //
 // Vida propia: la vida real del actor no se usa; un callback de dano lleva un
 // contador aparte, asi el Insta-Kill y la Nuke solo le quitan un poco.
@@ -255,6 +257,12 @@ function private kart_round_spawn()
 
 	wait( RandomFloatRange( KART_SPAWN_DELAY_MIN, KART_SPAWN_DELAY_MAX ) );
 
+	// Con todos en el castillo espera a que vuelva alguno
+	while ( zm_montecalo_castillo::get_circuit_players().size == 0 )
+	{
+		wait( 0.5 );
+	}
+
 	n_karts = 1;
 	if ( level.round_number >= KART_SECOND_KART_ROUND && GetPlayers().size >= 3 )
 	{
@@ -316,9 +324,16 @@ function spawn_kart_boss( b_reinforced )
 	return ai;
 }
 
+// undefined si no hay nadie en el circuito.
 // Prioridad: structs de Radiant en zona activa > dog_location > riser
 function private get_kart_spawn_origin()
 {
+	a_players = zm_montecalo_castillo::get_circuit_players();
+	if ( a_players.size == 0 )
+	{
+		return undefined;
+	}
+
 	a_candidates = [];
 
 	a_structs = struct::get_array( KART_SPAWN_TARGETNAME, "targetname" );
@@ -331,7 +346,7 @@ function private get_kart_spawn_origin()
 		}
 	}
 
-	if ( a_candidates.size == 0 && isdefined( level.zm_loc_types[ "dog_location" ] ) )
+	if ( a_candidates.size == 0 )
 	{
 		foreach ( s in level.zm_loc_types[ "dog_location" ] )
 		{
@@ -339,7 +354,7 @@ function private get_kart_spawn_origin()
 		}
 	}
 
-	if ( a_candidates.size == 0 && isdefined( level.zm_loc_types[ "zombie_location" ] ) )
+	if ( a_candidates.size == 0 )
 	{
 		foreach ( s in level.zm_loc_types[ "zombie_location" ] )
 		{
@@ -358,7 +373,6 @@ function private get_kart_spawn_origin()
 	// Elegir el mas cercano a algun jugador pero no encima de el
 	v_best = undefined;
 	n_best = undefined;
-	a_players = GetPlayers();
 	foreach ( v in a_candidates )
 	{
 		n_closest = undefined;

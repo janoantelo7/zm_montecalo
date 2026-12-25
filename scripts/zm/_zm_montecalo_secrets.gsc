@@ -177,8 +177,8 @@ function private build_lore_tapes()
 		"Aqui Halcon Dos, aproximandonos al circuito de Montecalo por la carretera nacional.",
 		"Veo bengalas en el paddock. Hay supervivientes haciendo senales desde la recta.",
 		"Algo golpea el rotor de cola... perdemos presion, repito, perdemos presion.",
-		"Nos vamos a estrellar junto a la valla norte. Si alguien recupera la radio, el helicoptero aun puede volar.",
-		"Solo necesitais energia en el circuito... y resistir hasta que arranquen los motores."
+		"Nos vamos a estrellar junto a la valla norte. Este helicoptero no vuelve a volar.",
+		"No espereis rescate. Dad corriente al circuito... y resistid."
 	) );
 }
 

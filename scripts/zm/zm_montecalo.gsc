@@ -60,7 +60,6 @@
 #using scripts\zm\_zm_montecalo_power;
 #using scripts\zm\_zm_montecalo_teleporter;
 #using scripts\zm\_zm_montecalo_traps;
-#using scripts\zm\_zm_montecalo_ending;
 #using scripts\zm\_zm_montecalo_carretera;
 #using scripts\zm\_zm_montecalo_rounds;
 #using scripts\zm\_zm_montecalo_kart_boss;
@@ -70,6 +69,8 @@
 #using scripts\zm\_zm_montecalo_hud;
 #using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
+#using scripts\zm\_zm_montecalo_castillo;
+#using scripts\zm\_zm_montecalo_wallbuys;
 
 //*****************************************************************************
 // MAIN
@@ -104,15 +105,14 @@ function main()
 	zm_montecalo_power::init();
 	zm_montecalo_teleporter::init();
 	zm_montecalo_traps::init();
-	zm_montecalo_ending::init();
-	zm_montecalo_carretera::init();   // Zona 5: FX del estrellado, fuego y aviso de la puerta 6
+	zm_montecalo_carretera::init();   // Zona 5: FX y fuego del helicoptero estrellado
 	zm_montecalo_perks::init();
 	zm_montecalo_trials::init();
 
 	// Secretos de exploracion (cancion secreta + radios de lore)
 	zm_montecalo_secrets::init();
 
-	// HUD del circuito (zona actual, electricidad/PaP, Luna de Sangre, desafios y extraccion)
+	// HUD del circuito (zona actual, electricidad/PaP, Luna de Sangre y desafios)
 	zm_montecalo_hud::init();
 
 	// Megafonia: despues de los modulos cuyos avisos anuncia
@@ -123,6 +123,12 @@ function main()
 
 	// Easter Egg: despues de los modulos que usa (Desafios, trampa, rondas y El Piloto)
 	zm_montecalo_eegg::init();
+
+	// Patio del castillo: jugadores a salvo de los zombis y Thundergun a la venta
+	zm_montecalo_castillo::init();
+
+	// Armas de pared: ICR-1 y zona de compra del resto
+	zm_montecalo_wallbuys::init();
 }
 
 // Tabla de frases. Los audios (alias vox_plr_*) los saca del juego tools/sonido/extract_player_vox.py
@@ -135,7 +141,15 @@ function custom_add_weapons()
 {
 	zm_weapons::load_weapon_spec_from_table("gamedata/weapons/zm/zm_levelcommon_weapons.csv", 1);
 
-	// La Thundergun es la recompensa del Easter Egg: fuera de la caja misteriosa
-	zm_montecalo_eegg_reward::remove_gun_from_box();
+	// La MP40 (HG-40) viene a 5000 en la tabla base; ajustarla a precio de subfusil de pared
+	w_mp40 = GetWeapon( "smg_mp40" );
+	if ( IsDefined( level.zombie_weapons[ w_mp40 ] ) )
+	{
+		level.zombie_weapons[ w_mp40 ].cost = 1300;
+		level.zombie_weapons[ w_mp40 ].ammo_cost = 650;
+	}
+
+	// La Thundergun solo se compra en el castillo: fuera de la caja misteriosa
+	zm_montecalo_castillo::remove_gun_from_box();
 }
 
