@@ -149024,23 +149024,24 @@ guid "{AEEA1C4F-3791-49C1-A92D-E270FB72CC94}"
 "grid_density" "32"
 "respectLightLods" "1"
 "shadowBiasScale" "1"
-"shadowSplitDistance" "2000"
+"shadowSplitDistance" "1500"
 "shadowVistaDetail" "1"
 "ssi1" "zm_factory"
 "streamLighting" "1"
 "ssi2" "zm_factory"
 "ssi3" "zm_factory"
 "ssi4" "zm_factory"
+"target" "mc_sun_probe_circuito"
 // brush 0
 {
  guid "{576B341E-3B10-4667-8DF7-1AF27BBC9778}"
  layer "000_Global/08_Volumenes_Tecnicos"
- ( 3150 750 -128 ) ( -2950 750 -128 ) ( -2950 -2650 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2950 -2650 1024 ) ( -2950 750 1024 ) ( 3150 750 1024 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2950 -2650 1024 ) ( 3150 -2650 1024 ) ( 3150 -2650 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3150 -2650 1024 ) ( 3150 750 1024 ) ( 3150 750 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 3150 750 1024 ) ( -2950 750 1024 ) ( -2950 750 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2950 750 1024 ) ( -2950 -2650 1024 ) ( -2950 -2650 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 4000 750 -350 ) ( -2950 750 -350 ) ( -2950 -6400 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2950 -6400 1100 ) ( -2950 750 1100 ) ( 4000 750 1100 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2950 -6400 1100 ) ( 4000 -6400 1100 ) ( 4000 -6400 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 4000 -6400 1100 ) ( 4000 750 1100 ) ( 4000 750 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 4000 750 1100 ) ( -2950 750 1100 ) ( -2950 750 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2950 750 1100 ) ( -2950 -6400 1100 ) ( -2950 -6400 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 // entity 24
@@ -163556,13 +163557,14 @@ layer "000_Global/16_Castillo"
 "grid_density" "64"
 "respectLightLods" "1"
 "shadowBiasScale" "1"
-"shadowSplitDistance" "2000"
+"shadowSplitDistance" "1500"
 "shadowVistaDetail" "1"
 "ssi1" "zm_factory"
 "streamLighting" "1"
 "ssi2" "zm_factory"
 "ssi3" "zm_factory"
 "ssi4" "zm_factory"
+"target" "mc_sun_probe_castillo"
 // castillo sol_castillo_b
 {
  guid "{AEC50CCB-C0E3-58F1-9D11-1FF7058B511B}"
@@ -163575,15 +163577,24 @@ layer "000_Global/16_Castillo"
  ( -17031 -8600 31 ) ( -17031 -8600 1631 ) ( -17031 -12527 31 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// castillo sol_nacional_e
+// castillo sol_castillo_probe
 {
-guid "{383C95DD-B9DC-5F7D-8DD1-5A5D983C3EB8}"
+guid "{4C1C4E6E-E376-575C-99CD-B78B2A0B8A78}"
+layer "000_Global/16_Castillo"
+"classname" "info_null"
+"origin" "-15374.41 -10754.04 731.5"
+"targetname" "mc_sun_probe_castillo"
+"_color" "0 0.5 0"
+}
+// castillo sol_nacional_o
+{
+guid "{E7A3DC1B-05DE-57A7-8BB4-23962DA0A339}"
 layer "000_Global/16_Castillo"
 "classname" "volume_sun"
 "ssi" "zm_factory"
 "global_fill_color" "0 0 0"
 "global_fill_intensity" "1"
-"grid_density" "256"
+"grid_density" "64"
 "respectLightLods" "1"
 "shadowBiasScale" "1"
 "shadowSplitDistance" "2000"
@@ -163593,47 +163604,27 @@ layer "000_Global/16_Castillo"
 "ssi2" "zm_factory"
 "ssi3" "zm_factory"
 "ssi4" "zm_factory"
-// castillo sol_nacional_e_b
+"target" "mc_sun_probe_nacional_o"
+// castillo sol_nacional_o_b
 {
- guid "{1E175EB1-30F3-5AAA-B55E-ACF27FD32FBE}"
+ guid "{3F30D159-65AF-55E8-93FB-883F47E3DD6B}"
  layer "000_Global/16_Castillo"
- ( -14200 -6400 -350 ) ( 4000 -6400 -350 ) ( 4000 -2450 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -14200 -6400 1100 ) ( 4000 -2450 1100 ) ( 4000 -6400 1100 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -14200 -6400 -350 ) ( -14200 -6400 1100 ) ( 4000 -6400 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 4000 -6400 -350 ) ( 4000 -6400 1100 ) ( 4000 -2450 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 4000 -2450 -350 ) ( 4000 -2450 1100 ) ( -14200 -2450 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -14200 -6400 -350 ) ( -2950 -6400 -350 ) ( -2950 -2450 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -14200 -6400 1100 ) ( -2950 -2450 1100 ) ( -2950 -6400 1100 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -14200 -6400 -350 ) ( -14200 -6400 1100 ) ( -2950 -6400 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2950 -6400 -350 ) ( -2950 -6400 1100 ) ( -2950 -2450 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2950 -2450 -350 ) ( -2950 -2450 1100 ) ( -14200 -2450 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( -14200 -2450 -350 ) ( -14200 -2450 1100 ) ( -14200 -6400 -350 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// castillo sol_nacional_se
+// castillo sol_nacional_o_probe
 {
-guid "{F70DB60A-DF16-5C93-B735-068B03361463}"
+guid "{84E9CD8D-237B-5C4E-A620-AC73BDC12EF7}"
 layer "000_Global/16_Castillo"
-"classname" "volume_sun"
-"ssi" "zm_factory"
-"global_fill_color" "0 0 0"
-"global_fill_intensity" "1"
-"grid_density" "256"
-"respectLightLods" "1"
-"shadowBiasScale" "1"
-"shadowSplitDistance" "2000"
-"shadowVistaDetail" "1"
-"ssi1" "zm_factory"
-"streamLighting" "1"
-"ssi2" "zm_factory"
-"ssi3" "zm_factory"
-"ssi4" "zm_factory"
-// castillo sol_nacional_se_b
-{
- guid "{FFAE63C2-1193-558E-A602-732CD617D1F8}"
- layer "000_Global/16_Castillo"
- ( 2950 -2650 -200 ) ( 4000 -2650 -200 ) ( 4000 -1400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2950 -2650 1100 ) ( 4000 -1400 1100 ) ( 4000 -2650 1100 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2950 -2650 -200 ) ( 2950 -2650 1100 ) ( 4000 -2650 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 4000 -2650 -200 ) ( 4000 -2650 1100 ) ( 4000 -1400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 4000 -1400 -200 ) ( 4000 -1400 1100 ) ( 2950 -1400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2950 -1400 -200 ) ( 2950 -1400 1100 ) ( 2950 -2650 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
+"classname" "info_null"
+"origin" "-7500 -4400 350"
+"targetname" "mc_sun_probe_nacional_o"
+"_color" "0 0.5 0"
 }
 // castillo sol_nacional_s
 {
@@ -163643,7 +163634,7 @@ layer "000_Global/16_Castillo"
 "ssi" "zm_factory"
 "global_fill_color" "0 0 0"
 "global_fill_intensity" "1"
-"grid_density" "256"
+"grid_density" "64"
 "respectLightLods" "1"
 "shadowBiasScale" "1"
 "shadowSplitDistance" "2000"
@@ -163653,17 +163644,27 @@ layer "000_Global/16_Castillo"
 "ssi2" "zm_factory"
 "ssi3" "zm_factory"
 "ssi4" "zm_factory"
+"target" "mc_sun_probe_nacional_s"
 // castillo sol_nacional_s_b
 {
  guid "{E82B75A7-DBFB-5672-AA5E-AE8ACA2ECA9C}"
  layer "000_Global/16_Castillo"
- ( -14400 -9400 -200 ) ( -11000 -9400 -200 ) ( -11000 -4600 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -14400 -9400 1200 ) ( -11000 -4600 1200 ) ( -11000 -9400 1200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -14400 -9400 -200 ) ( -14400 -9400 1200 ) ( -11000 -9400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -11000 -9400 -200 ) ( -11000 -9400 1200 ) ( -11000 -4600 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -11000 -4600 -200 ) ( -11000 -4600 1200 ) ( -14400 -4600 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -14400 -4600 -200 ) ( -14400 -4600 1200 ) ( -14400 -9400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -14400 -8600 -200 ) ( -11000 -8600 -200 ) ( -11000 -6400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -14400 -8600 1200 ) ( -11000 -6400 1200 ) ( -11000 -8600 1200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -14400 -8600 -200 ) ( -14400 -8600 1200 ) ( -11000 -8600 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -11000 -8600 -200 ) ( -11000 -8600 1200 ) ( -11000 -6400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -11000 -6400 -200 ) ( -11000 -6400 1200 ) ( -14400 -6400 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -14400 -6400 -200 ) ( -14400 -6400 1200 ) ( -14400 -8600 -200 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
+}
+// castillo sol_nacional_s_probe
+{
+guid "{1D7878EA-53E5-5063-AC7E-6F9D9D393451}"
+layer "000_Global/16_Castillo"
+"classname" "info_null"
+"origin" "-13100 -7600 620"
+"targetname" "mc_sun_probe_nacional_s"
+"_color" "0 0.5 0"
 }
 // castillo sonda_castillo
 {
@@ -176911,3 +176912,14 @@ layer "000_Global/11_Helicoptero_Estrellado"
 "origin" "1837.82 -407.16 258.55"
 }
 // === END_AUTO_MONTECALO_FASE3_3_ENTS ===
+// === BEGIN_AUTO_MONTECALO_SUN_BASE ===
+// info_null sonda global del volume_sun principal (circuito)
+{
+guid "{051D640C-33B4-5853-8386-9106C72A58B1}"
+layer "000_Global/08_Volumenes_Tecnicos"
+"classname" "info_null"
+"origin" "250 -1450 320"
+"targetname" "mc_sun_probe_circuito"
+"_color" "0 0.5 0"
+}
+// === END_AUTO_MONTECALO_SUN_BASE ===

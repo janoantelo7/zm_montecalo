@@ -947,6 +947,19 @@ function Invoke-ProjectValidation {
     # 1.5 Comprobacion informativa de texturas procedurales (.tif)
     Ensure-GeneratedTextures -CheckOnly
 
+    # 1.6 Validacion de volume_sun (sin solapes, grid_density <= 64, target info_null)
+    $SunCheckScript = Join-Path $RepoRoot "tools\fase2\sync_lighting_base.py"
+    if ((Test-PathSafe $SunCheckScript) -and (Test-PathSafe $RepoMapPath)) {
+        $sunOut = & python $SunCheckScript --check-only --map $RepoMapPath 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            Write-Err "Validacion de volume_sun fallida:"
+            foreach ($ln in $sunOut) { Write-Host "       $ln" }
+            $ErrorsFound++
+        } else {
+            Write-Ok "Volumenes de sol validados (0 solapes, grid_density <= 64, targets info_null OK)."
+        }
+    }
+
     return $ErrorsFound
 }
 
