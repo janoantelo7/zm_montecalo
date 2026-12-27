@@ -1,0 +1,29 @@
+{
+ "_nota": "Dos islas en la explanada de los kerbs 2, 3 y 5 (27-dic-2026, elegida por Alvaro) para que no se pueda dar vueltas anchas con la horda. La lee place_islas_kerbs.py. centro y giro en Radiant; karts y pilas en ejes de la isla (u a lo largo, v a lo ancho). pilas: [u, v, neumaticos]. karts: [modelo, u, v, giro, cabeceo, alabeo, margen], de abajo arriba; caen sobre lo anterior y pueden girar hasta `margen` grados para asentarse. fuegos: [u, v, alto, radio]; dentro, metal quemado; fuera, oxido y pintura (karts_quemados.py).",
+ "layer": "000_Global/14_Ambientacion",
+ "semilla": 27,
+ "clip_extra": 48,
+ "min_paso": 110,
+ "islas": [
+  {
+   "nombre": "karts", "model": "mc_env_isla_karts_neumaticos", "centro": [-1340, -745], "giro": 35,
+   "model_karts": "mc_prop_karts_quemados",
+   "karts": [
+    ["mc_prop_kart_destroyed", -42, -14, 8, 0, 0, 8],
+    ["mc_prop_kart_overturned", 38, 14, 200, 0, 0, 8],
+    ["mc_prop_kart_overturned", -14, 10, 82, 0, 180, 14],
+    ["mc_prop_kart_overturned", 52, -22, -40, 38, 20, 7]
+   ],
+   "fuegos": [[-30, 4, 26, 36], [60, 30, 10, 28]],
+   "pilas": [[-100, -32, 5], [-105, -6, 6], [-101, 20, 5], [-127, 8, 4], [-84, 42, 4], [-124, -20, 3],
+             [109, -30, 5], [111, -4, 6], [94, 20, 5], [96, 46, 4], [70, 62, 5], [44, 62, 3], [-18, -62, 4], [8, -64, 5], [98, -56, 3]]
+  },
+  {
+   "nombre": "neumaticos", "model": "mc_env_isla_neumaticos", "centro": [-1070, -930], "giro": -50,
+   "pilas": [[-63, -22, 5], [-38, -22, 7], [-12, -22, 8], [13, -22, 7], [39, -22, 6], [64, -22, 4],
+             [-76, 0, 4], [-50, 0, 7], [-25, 0, 9], [0, 0, 9], [26, 0, 8], [51, 0, 7], [76, 0, 5],
+             [-63, 22, 6], [-38, 22, 8], [-12, 22, 7], [13, 22, 8], [39, 22, 6], [64, 22, 6],
+             [-25, 43, 4], [1, 43, 5], [-1, -43, 5], [25, -43, 4]]
+  }
+ ]
+}

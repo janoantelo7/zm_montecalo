@@ -106,6 +106,13 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] La puerta 3 (hueco en el muro de neumáticos) se abre y se cruza bien, sin neumáticos en medio.
 - [ ] No bajan los FPS en la Recta ni en la Curva Sur, y los neumáticos no cambian de forma a la vista al alejarse.
 
+**Dos islas entre los kerbs 2, 3 y 5 (27-dic):** no hay que colocar nada a mano, ya están en el `.map` (capa `14_Ambientacion`). Ejecutar `build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (con NavMesh), luz (`-ledSilent`) y `-Link -Deploy`. En partida:
+- [ ] Hay cuatro karts apilados, uno boca abajo, medio quemados y oxidados, y al lado un montón de neumáticos. Nada flota ni sale con la textura de error.
+- [ ] No se puede saltar ni subir a ninguna de las dos, y no se notan paredes invisibles al rodearlas.
+- [ ] La horda pasa por el hueco entre las dos islas y por los lados sin atascarse, también con muchos zombis.
+- [ ] El Piloto (kart) persigue por esa zona sin quedarse enganchado.
+- [ ] Ya no se puede dar una vuelta ancha: hay que hacer el 8 o girar más cerrado. Si sigue siendo fácil o queda agobiante, mover las islas en `islas_kerbs_config.json`.
+
 **Barrera azul saltable y gran hoguera del Paddock (24-dic):** no hay que colocar nada a mano, ya está en el `.map`. Copiar `map_source` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -CompileMap -Link -Deploy`. No cambia ninguna luz de Radiant, pero conviene repetir la luz (`-ledSilent`) para que los neumáticos nuevos entren en el horneado. En partida:
 - [ ] La barrera azul al oeste de los boxes (de `x -186` a `x 130`, `y ≈ -865`) para al jugador andando y corriendo, y se pasa con un salto normal desde los dos lados.
 - [ ] Los zombis la rodean como antes y no se quedan parados cuando el jugador salta de un lado a otro.
