@@ -1,12 +1,12 @@
 {
- "_nota": "Dos islas en la explanada de los kerbs 2, 3 y 5 (27-dic-2026, elegida por Alvaro) para que no se pueda dar vueltas anchas con la horda. La lee place_islas_kerbs.py. centro y giro en Radiant; karts y pilas en ejes de la isla (u a lo largo, v a lo ancho). pilas: [u, v, neumaticos]. karts: [modelo, u, v, giro, cabeceo, alabeo, margen], de abajo arriba; caen sobre lo anterior y pueden girar hasta `margen` grados para asentarse. fuegos: [u, v, alto, radio]; dentro, metal quemado; fuera, oxido y pintura (karts_quemados.py).",
+ "_nota": "Dos islas en la explanada de los kerbs 2, 3 y 5 (27-dic-2026, elegida por Alvaro) para que no se pueda dar vueltas anchas con la horda. La lee place_islas_kerbs.py. centro y giro en Radiant; karts y pilas en ejes de la isla (u a lo largo, v a lo ancho). pilas: [u, v, neumaticos]. karts: [modelo, u, v, giro, cabeceo, alabeo, margen], de abajo arriba; caen sobre lo anterior y pueden girar hasta `margen` grados para asentarse. basura: igual que karts; son los modelos nativos, piezas de kart (asiento, capo) y chapas que rodean el monton. fuegos: [u, v, alto, radio]; dentro, metal quemado; fuera, oxido y pintura (karts_quemados.py).",
  "layer": "000_Global/14_Ambientacion",
  "semilla": 27,
  "clip_extra": 48,
  "min_paso": 110,
  "islas": [
   {
-   "nombre": "karts", "model": "mc_env_isla_karts_neumaticos", "centro": [-1340, -745], "giro": 35,
+   "nombre": "karts", "centro": [-1340, -745], "giro": 35,
    "model_karts": "mc_prop_karts_quemados",
    "karts": [
     ["mc_prop_kart_destroyed", -42, -14, 8, 0, 0, 8],
@@ -15,8 +15,28 @@
     ["mc_prop_kart_overturned", 52, -22, -40, 38, 20, 7]
    ],
    "fuegos": [[-30, 4, 26, 36], [60, 30, 10, 28]],
-   "pilas": [[-100, -32, 5], [-105, -6, 6], [-101, 20, 5], [-127, 8, 4], [-84, 42, 4], [-124, -20, 3],
-             [109, -30, 5], [111, -4, 6], [94, 20, 5], [96, 46, 4], [70, 62, 5], [44, 62, 3], [-18, -62, 4], [8, -64, 5], [98, -56, 3]]
+   "basura": [
+    ["p7_barrel_metal_55gal_blue", -100, -26, 40, 0, 0, 0],
+    ["p7_barrel_metal_55gal_green_drk", -112, 2, 200, 0, 0, 0],
+    ["p7_barrel_metal_55gal_blue_lt", -92, 26, 118, 90, 0, 6],
+    ["p7_barrel_metal_55gal_green_drk", 110, 16, 90, 0, 0, 0],
+    ["p7_barrel_metal_55gal_blue", 92, -58, 40, 90, 0, 6],
+    ["p7_pallet_wood_damaged", 46, 62, 14, 0, 0, 30],
+    ["p7_pallet_wood_damaged", -58, 56, -24, 0, 0, 30],
+    ["asiento", -66, -66, 130, 0, 0, 25],
+    ["asiento", 14, -70, 20, 70, 0, 25],
+    ["asiento", 84, 62, -100, 0, 90, 25],
+    ["capo", 118, -20, 60, 0, 0, 25],
+    ["chapa", -4, 62, 30, 0, 0, 40],
+    ["chapa", -34, -62, -15, 0, 0, 40],
+    ["p7_wood_plank_rustic01_2x12x96", 50, -62, 58, 0, 0, 40],
+    ["p7_wood_plank_rustic01_2x12x96", 22, 58, 100, 0, 0, 40],
+    ["p7_zm_der_plank_wood_2x12x96_dmg", 78, 36, -35, 0, 0, 40],
+    ["p7_plank_wood_broken_2x4x64", -20, -76, 75, 0, 0, 30],
+    ["p7_plank_wood_broken_2x4x64", -96, 52, 20, 0, 0, 30],
+    ["mc_prop_jerrycan", -86, -56, 35, 0, 90, 8],
+    ["mc_prop_jerrycan", 66, 82, 80, 0, 0, 0]
+   ]
   },
   {
    "nombre": "neumaticos", "model": "mc_env_isla_neumaticos", "centro": [-1070, -930], "giro": -50,

@@ -107,7 +107,7 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] No bajan los FPS en la Recta ni en la Curva Sur, y los neumáticos no cambian de forma a la vista al alejarse.
 
 **Dos islas entre los kerbs 2, 3 y 5 (27-dic):** no hay que colocar nada a mano, ya están en el `.map` (capa `14_Ambientacion`). Ejecutar `build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (con NavMesh), luz (`-ledSilent`) y `-Link -Deploy`. En partida:
-- [ ] Hay cuatro karts apilados, uno boca abajo, medio quemados y oxidados, y al lado un montón de neumáticos. Nada flota ni sale con la textura de error.
+- [ ] Hay cuatro karts apilados, uno boca abajo, medio quemados y oxidados, rodeados de bidones, palés, tablones, chapas onduladas, asientos y garrafas, y al lado un montón de neumáticos. Nada flota ni sale con la textura de error.
 - [ ] No se puede saltar ni subir a ninguna de las dos, y no se notan paredes invisibles al rodearlas.
 - [ ] La horda pasa por el hueco entre las dos islas y por los lados sin atascarse, también con muchos zombis.
 - [ ] El Piloto (kart) persigue por esa zona sin quedarse enganchado.

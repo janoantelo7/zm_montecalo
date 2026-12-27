@@ -1,9 +1,10 @@
 """place_islas_kerbs.py - dos islas en la explanada de los kerbs 2, 3 y 5 para estrechar las vueltas con la horda.
 
 Que hace (datos en islas_kerbs_config.json; se puede repetir):
-  1. Escribe un modelo por isla con sus pilas de neumaticos (los ligeros de gen_tyre_stacks.py), el monton de karts
-     quemados (karts_quemados.py) y sus entradas del GDT.
-  2. Escribe en el .map los bloques BEGIN/END_AUTO_MONTECALO_ISLAS_KERBS_*: modelos y un clip alto por isla
+  1. Escribe el modelo del monton de karts quemados (karts_quemados.py), el de la isla de neumaticos (los ligeros de
+     gen_tyre_stacks.py) y sus entradas del GDT.
+  2. Escribe en el .map los bloques BEGIN/END_AUTO_MONTECALO_ISLAS_KERBS_*: modelos, los bidones,
+     tablones, pales y garrafas de alrededor de los karts, y un clip alto por isla
      con la forma de lo que se ve, para que no se pueda saltar ni subirse.
 Antes de escribir comprueba que nada tapa spawns, puertas, cajas, armas o ventanas, que las zonas siguen igual, que no
 quedan rincones encerrados y que alrededor de cada isla hay un paso de `min_paso` u. Si algo falla, no escribe.
@@ -31,7 +32,7 @@ import gen_fence_low as L                                                   # no
 import karts_quemados as K                                                  # noqa: E402
 import gen_tyre_stacks as T                                                 # noqa: E402
 from gen_road_puddles_fx import fm                                          # noqa: E402
-from place_ambientacion import avoid_list, rz                               # noqa: E402
+from place_ambientacion import angles, avoid_list, rz                               # noqa: E402
 
 CFG = json.load(open(os.path.join(HERE, 'islas_kerbs_config.json'), encoding='utf-8'))
 TYRES = json.load(open(os.path.join(HERE, 'tyre_stacks_config.json'), encoding='utf-8-sig'))
@@ -62,7 +63,7 @@ def prism(H, z0, z1, comment):
 
 
 def build_karts(isla, ground, a, c):
-    """Monton de karts en coordenadas del mapa: (malla, vertices)."""
+    """Monton de karts en coordenadas del mapa: (malla, vertices, modelos aparte)."""
     z0 = ground(*c)
 
     def floor(gu, gv):
@@ -71,7 +72,7 @@ def build_karts(isla, ground, a, c):
             z = ground(*(a @ (gu[k], gv[k]) + c))
             out[k] = 0 if z is None else z - z0
         return out
-    V, F, N, uv, mat = K.build(isla['karts'], isla['fuegos'], floor, KARTS_HALF, CFG['semilla'])
+    (V, F, N, uv, mat), apart = K.build(isla['karts'] + isla['basura'], isla['fuegos'], floor, KARTS_HALF, CFG['semilla'])
     R = np.eye(3)
     R[:2, :2] = a
     V, N = V @ R.T + [c[0], c[1], z0], N @ R.T
@@ -79,28 +80,39 @@ def build_karts(isla, ground, a, c):
     mesh.verts = [tuple(v) for v in V.tolist()]
     mesh.tris = [(int(m), [(int(i), tuple(n), tuple(t)) for i, n, t in zip(f, ns, ts)])
                  for m, f, ns, ts in zip(mat, F, N.tolist(), uv.tolist())]
-    return mesh, V
+    o = np.array([c[0], c[1], z0])
+    return mesh, V, [(name, angles(R @ r), R @ p + o, P @ R.T + o) for name, r, p, P in apart]
 
 
 def build(isla, grid, rnd):
     """Devuelve ([(modelo, malla, materiales)], entidades, brush, planta del clip)."""
     ground = grid.ground.z
     a, c = rz(isla['giro'])[:2, :2], np.array(isla['centro'], float)
-    stacks = [[*(a @ (u, v) + c), n] for u, v, n in isla['pilas']]
-    pts = [(x + TYRE_R * math.cos(k * math.pi / 4), y + TYRE_R * math.sin(k * math.pi / 4)) for x, y, _ in stacks for k in range(8)]
-    top = max(ground(x, y) + n * TYRES['tyre']['height_u'] for x, y, n in stacks)
-    meshes = [(isla['model'], T.build_wall({'model': isla['model'], 'stacks': stacks}, TYRES['tyre']['segments'], TYRES, rnd, ground),
-               [TYRES['material']])]
+    meshes, pts, top, ents = [], [], -1e9, []
+
+    def misc(name, o=(0, 0, 0), ang=(0, 0, 0)):
+        ents.extend(['{', 'guid "%s"' % guid(), 'layer "%s"' % LAYER, '"classname" "misc_model"', '"model" "%s"' % name])
+        ents.extend('"lightingstate%d" "1"' % k for k in (1, 2, 3, 4))
+        ents.extend(['"origin" "%s"' % ' '.join(fm(v) for v in o), '"angles" "%s"' % ' '.join(fm(v % 360) for v in ang),
+                     '"modelscale" "1"', '"static" "1"', '}'])
+
+    if 'pilas' in isla:
+        stacks = [[*(a @ (u, v) + c), n] for u, v, n in isla['pilas']]
+        pts += [(x + TYRE_R * math.cos(k * math.pi / 4), y + TYRE_R * math.sin(k * math.pi / 4)) for x, y, _ in stacks for k in range(8)]
+        top = max(ground(x, y) + n * TYRES['tyre']['height_u'] for x, y, n in stacks)
+        meshes.append((isla['model'], T.build_wall({'model': isla['model'], 'stacks': stacks}, TYRES['tyre']['segments'], TYRES, rnd, ground),
+                       [TYRES['material']]))
+        misc(isla['model'])
     if 'karts' in isla:
-        mesh, V = build_karts(isla, ground, a, c)
+        mesh, V, apart = build_karts(isla, ground, a, c)
         meshes.append((isla['model_karts'], mesh, K.MATERIALS))
+        misc(isla['model_karts'])
+        for name, ang, o, P in apart:
+            misc(name, o, ang)
+            if 'plank' not in name:                         # los tablones asoman del clip: se pisan
+                V = np.concatenate([V, P])
         pts += [tuple(p) for p in V[:, :2]]
         top = max(top, V[:, 2].max())
-    ents = []
-    for name, _, _ in meshes:
-        ents += ['{', 'guid "%s"' % guid(), 'layer "%s"' % LAYER, '"classname" "misc_model"', '"model" "%s"' % name]
-        ents += ['"lightingstate%d" "1"' % k for k in (1, 2, 3, 4)]
-        ents += ['"origin" "0 0 0"', '"modelscale" "1"', '"static" "1"', '}']
     H = ZL.hull2(np.unique(np.round(np.array(pts) / 4) * 4, axis=0))
     if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(H, H[1:] + H[:1])) < 0:
         H = H[::-1]
