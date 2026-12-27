@@ -4,13 +4,18 @@ gen_tyre_stacks.py  (Entorno - hileras de neumaticos apilados)
 Sustituye tres barreras de 11-16 u. de alto (1WALL20, 1WALL28 y 1WALL16) que parecian saltables y no lo
 eran, por pilas de 6 a 8 neumaticos de unas 45 u. (25-dic-2026, elegido por Alvaro).
 
+Desde el 27-dic-2026 hace tambien los demas muros de neumaticos del circuito (`walls` de tyre_walls.json), en el
+mismo sitio y con la misma altura que los de Assetto, que no tenian interior, y la hilera que sustituye al plastico
+blanco de 1WALL29. Los modelos mc_barr_tyres_west y mc_barr_tyres_east dejan de usarse.
+
 Los neumaticos son una version ligera de p7_tire_rubber_worn (unos 110 triangulos en vez de 5.120) con su
 mismo material nativo y las mismas UV: hay mas de 500 y el modelo nativo pesaria demasiado.
 
 Que hace (idempotente):
-  1. Quita los tramos viejos de mc_barr_tyres_east, mc_barr_plastic_blocks y mc_barr_plastic_curves
+  1. Quita los tramos viejos de mc_barr_plastic_blocks y mc_barr_plastic_curves
      (`remove_axes` de fence_low_config.json, los mismos que aplica cut_barriers.py).
-  2. Escribe los modelos de `rows` de tyre_stacks_config.json (BO3 y repo), su entrada del GDT y sus misc_model
+     y retira mc_barr_tyres_west/east del .map, del GDT y de model_export.
+  2. Escribe los modelos de `rows` de tyre_stacks_config.json y de `walls` de tyre_walls.json (BO3 y repo), su entrada del GDT y sus misc_model
      (bloque TYRE_STACKS, capa 000_Global/03_Barreras).
   3. Cambia solo los clips afectados, como gen_fence_low.py.
 
@@ -34,7 +39,8 @@ from gen_fence_low import F, CB, terrain_grid, ground_z   # noqa: E402
 
 B_MARK = '// === BEGIN_AUTO_MONTECALO_TYRE_STACKS ==='
 E_MARK = '// === END_AUTO_MONTECALO_TYRE_STACKS ==='
-CUT = ('mc_barr_tyres_east', 'mc_barr_plastic_blocks', 'mc_barr_plastic_curves')
+CUT = ('mc_barr_plastic_blocks', 'mc_barr_plastic_curves')
+RETIRED = ('mc_barr_tyres_west', 'mc_barr_tyres_east')
 
 # Perfil (radio, altura desde el centro, u de la textura) medido en p7_tire_rubber_worn
 OUTER = [(7.3, -2.9, 0.245), (11.2, -3.1, 0.112), (12.4, -2.2, 0.085), (12.4, 2.2, -0.085), (11.2, 3.1, -0.112), (7.3, 2.9, -0.245)]
@@ -55,8 +61,9 @@ def along(axis, step):
     return out
 
 
-def add_tyre(mesh, centre, tilt, tilt_dir, spin, seg, top, floor):
-    """top: con hueco por dentro; floor: con el hueco tapado (se ve al mirar dentro de la de encima)."""
+def add_tyre(mesh, centre, tilt, tilt_dir, spin, seg, top, floor, light=False):
+    """top: con hueco por dentro; floor: con el hueco tapado (se ve al mirar dentro de la de encima);
+    light: sin la cara de arriba si queda tapada por otro neumatico."""
     ct, st = math.cos(tilt), math.sin(tilt)
     cd, sd = math.cos(tilt_dir), math.sin(tilt_dir)
 
@@ -90,7 +97,7 @@ def add_tyre(mesh, centre, tilt, tilt_dir, spin, seg, top, floor):
                               (prof[ii][2], w / seg + spin)))
                 for tri in ((0, 2, 1), (0, 3, 2)):  # horario visto desde fuera, como en gen_fence_wood.py
                     mesh.tris.append((0, [q[k] for k in tri]))
-    strip(OUTER[1:])
+    strip(OUTER[1:] if top or floor or not light else OUTER[1:-1])
     if top:
         strip(INNER)
     if floor:
@@ -126,6 +133,40 @@ def build_row(row, cfg, rnd, ground):
     print('[PILAS] %s: %d pilas, %d neumaticos, %.0f-%.0f u. de alto, %d verts, %d tris'
           % (row['model'], len(pts), total, lo, hi, len(mesh.verts), len(mesh.tris)))
     return mesh
+
+
+def build_wall(wall, seg, cfg, rnd, ground):
+    """Muro con las pilas ya colocadas: [x, y, numero de neumaticos]."""
+    mesh = F.Mesh(64)
+    h = cfg['tyre']['height_u']
+    for x, y, n in wall['stacks']:
+        z = min(ground(x + dx, y + dy) for dx in (-9, 0, 9) for dy in (-9, 0, 9)) - cfg['sink_u']
+        for j in range(n):
+            k, a = rnd.uniform(0, cfg['jitter_u']) if j else 0.0, rnd.uniform(0, 2 * math.pi)
+            add_tyre(mesh, (x + math.cos(a) * k, y + math.sin(a) * k, z + h * (j + 0.5)),
+                     math.radians(rnd.uniform(0, cfg['tilt_deg'])), rnd.uniform(0, 2 * math.pi), rnd.random(), seg,
+                     j == n - 1, j == n - 2, light=True)
+    print('[MURO] %s: %d pilas, %d neumaticos, %d verts, %d tris'
+          % (wall['model'], len(wall['stacks']), sum(s[2] for s in wall['stacks']), len(mesh.verts), len(mesh.tris)))
+    return mesh
+
+
+def retire(dry):
+    """Quita los muros de neumaticos de Assetto: entidad del .map, entrada del GDT y modelo."""
+    if dry:
+        return
+    for path, pat in ((F.MAP_BO3, r'// entity \d+\r?\n\{\r?\n(?:(?!\}\r?\n)[^\n]*\n)*?"model" "%s"\r?\n(?:(?!\})[^\n]*\n)*\}\r?\n'),
+                      (F.GDT, r'\t"%s" \( "xmodel\.gdf" \)\s*\{.*?\n\t\}\r?\n')):
+        text = open(path, encoding='utf-8', newline='').read()
+        for name in RETIRED:
+            text = re.sub(pat % name, '', text, flags=re.S if path == F.GDT else 0)
+        with open(path, 'w', encoding='utf-8', newline='') as fh:
+            fh.write(text)
+    for name in RETIRED:
+        for root in (F.BO3, F.REPO):
+            p = os.path.join(root, 'model_export', 'zm_montecalo', CB.FOLDER, name + '.XMODEL_BIN')
+            if os.path.exists(p):
+                os.remove(p)
 
 
 def cut_old(dry):
@@ -171,7 +212,11 @@ def main():
     rnd = random.Random(cfg['seed'])
     meshes = [(r['model'], build_row(r, cfg, rnd, lambda x, y: float(ground_z(tg[0], tg[1], tg[2], x, y))))
               for r in cfg['rows']]
+    walls = json.load(open(os.path.join(HERE, 'tyre_walls.json'), encoding='utf-8-sig'))
+    meshes += [(w['model'], build_wall(w, walls['segments'], cfg, rnd, lambda x, y: float(ground_z(tg[0], tg[1], tg[2], x, y))))
+               for w in walls['walls']]
     cut_old(a.dry_run)
+    retire(a.dry_run)
     if a.dry_run:
         print('dry-run: no escribo nada')
         return
@@ -180,9 +225,9 @@ def main():
             F.write_xmodel_bin(os.path.join(root, 'model_export', 'zm_montecalo', F.FOLDER, name + '.XMODEL_BIN'),
                                mesh.verts, mesh.tris, [cfg['material']], name,
                                'Generated by tools/entorno/gen_tyre_stacks.py (zm_montecalo)')
-        L.update_gdt(name, [cfg['material']])
+        L.update_gdt(name, [cfg['material']], autolod=name.startswith('mc_env_tyre_wall_'))
     update_entities([m for m, _ in meshes], cfg['map_layer'])
-    L.update_clips()
+    L.update_clips(only=[m for m, _ in meshes] + ['mc_barr_plastic_blocks'] + list(RETIRED))
     shutil.copy2(F.MAP_BO3, F.MAP_REPO)
     print('[MAP] %s (copiado al repo)' % F.MAP_BO3)
 

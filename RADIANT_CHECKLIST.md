@@ -99,6 +99,13 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] Los zombis las rodean sin quedarse atascados.
 - [ ] Las cajas de la escapatoria siguen en su sitio, sin los dos montones de sacos de detrás.
 
+**Todos los muros de neumáticos con el neumático de BO3 (27-dic):** no hay que colocar nada a mano; los 11 `mc_env_tyre_wall_*`, `mc_env_tyre_stacks_isleta_sur` y sus clips ya están en el `.map`. Ejecutar `build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap`, luz (`-ledSilent`) y `-Link -Deploy`. En partida:
+- [ ] Los neumáticos de todos los muros se ven marrones y gastados, como los sueltos del suelo, y por dentro tienen goma.
+- [ ] En la isleta de césped de la curva sur ya no está el plástico blanco arrugado: hay una hilera de pilas en forma de L.
+- [ ] No se puede saltar ni cruzar ningún muro, y no hay paredes invisibles donde estaba el plástico blanco.
+- [ ] La puerta 3 (hueco en el muro de neumáticos) se abre y se cruza bien, sin neumáticos en medio.
+- [ ] No bajan los FPS en la Recta ni en la Curva Sur, y los neumáticos no cambian de forma a la vista al alejarse.
+
 **Barrera azul saltable y gran hoguera del Paddock (24-dic):** no hay que colocar nada a mano, ya está en el `.map`. Copiar `map_source` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -CompileMap -Link -Deploy`. No cambia ninguna luz de Radiant, pero conviene repetir la luz (`-ledSilent`) para que los neumáticos nuevos entren en el horneado. En partida:
 - [ ] La barrera azul al oeste de los boxes (de `x -186` a `x 130`, `y ≈ -865`) para al jugador andando y corriendo, y se pasa con un salto normal desde los dos lados.
 - [ ] Los zombis la rodean como antes y no se quedan parados cuando el jugador salta de un lado a otro.
