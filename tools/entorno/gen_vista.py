@@ -8,8 +8,10 @@ Genera el paisaje que rodea el circuito con el relieve y los arboles reales
     Terrain Patches jugables (misma cota) y llega al horizonte. Hasta `radio_exacto_m` (300 m)
     va a escala y en su sitio; mas lejos se acerca y se reduce a la vez, de forma que desde el
     circuito se ve con el mismo angulo que en la realidad.
+    Su textura son losetas `mc_mat_vista_monte_NN` (color y normal) que pinta vista_terreno.py.
   - `mc_env_vista_trees_01..08`: arboles del LiDAR (posicion y altura reales) como planos
-    cruzados con textura. Se descartan los que el monte tapa desde el circuito.
+    cruzados con textura. Se descartan los que el monte tapa. Llevan tambien el relleno del bosque
+    (arboles con volumen y sotobosque) que planta vista_bosque.py.
   - `mc_env_vista_road`: la carretera nacional real (sur del mapa) con sus lineas.
   - Arboles nativos `p7_foliage_tree_albizia_tall_full` para los mas cercanos a la valla.
 
@@ -29,6 +31,7 @@ import argparse
 import csv
 import json
 import math
+import multiprocessing
 import os
 import re
 import struct
@@ -46,6 +49,8 @@ if HERE not in sys.path:
 from xbin_write import write_xmodel_bin  # noqa: E402
 from place_kerbs import terrain_grid, ground_z  # noqa: E402
 from castillo_sitio import Sitio  # noqa: E402
+import vista_bosque  # noqa: E402
+import vista_terreno  # noqa: E402
 
 LIDAR = os.path.join(HERE, 'lidar')
 CFG = json.load(open(os.path.join(HERE, 'vista_config.json'), encoding='utf-8'))
@@ -148,6 +153,18 @@ def write_tif_rgba(path, arr):
         fh.write(header + ifd + bps + raw)
 
 
+def write_tif_rgb(path, arr):
+    """TIFF RGB de 8 bits sin comprimir (las losetas del relieve no llevan alfa: ocupan un cuarto menos)."""
+    h, w, _ = arr.shape
+    raw = np.ascontiguousarray(arr, np.uint8).tobytes()
+    bps = 8 + 2 + 12 * 9 + 4
+    rows = [(256, 4, 1, w), (257, 4, 1, h), (258, 3, 3, bps), (259, 3, 1, 1), (262, 3, 1, 2), (273, 4, 1, bps + 6),
+            (277, 3, 1, 3), (278, 4, 1, h), (279, 4, 1, len(raw))]
+    with open(path, 'wb') as fh:
+        fh.write(struct.pack('<2sHIH', b'II', 42, 8, len(rows)) + b''.join(struct.pack('<HHII', *r) for r in rows)
+                 + struct.pack('<I3H', 0, 8, 8, 8) + raw)
+
+
 BEGIN = '// === BEGIN_AUTO_MONTECALO_VISTA_ENTS ==='
 END = '// === END_AUTO_MONTECALO_VISTA_ENTS ==='
 
@@ -158,11 +175,11 @@ M = 39.37                                         # 1 m en unidades de BO3
 SECTORS = 8
 IMG_TREE = 'mc_img_vista_trees_c'
 MAT_TREE = 'mc_mat_vista_trees'
-IMG_TERRAIN = 'mc_img_vista_terrain_c'
-MAT_TERRAIN = 'mc_mat_vista_terrain'
+IMG_WOOD = 'mc_img_vista_bosque_c'
+MAT_WOOD = 'mc_mat_vista_bosque'
+OLD_TERRAIN = ('mc_mat_vista_terrain', 'mc_img_vista_terrain_c')   # una sola textura para todo; sustituida por losetas
 MAT_ROAD = 't7_asphalt_damaged_dark_wet'          # el mismo de mc_env_north_road
 MAT_LINE = 'mc_mat_plastic_white'
-TERRAIN_MATS = [MAT_TERRAIN]
 ROAD_MATS = [MAT_ROAD, MAT_LINE]
 
 
@@ -253,30 +270,6 @@ class Real:
         e, n = self.to_real(x, y)
         return bilinear(self.forest, (e - 493500) / 5, (n - 4771800) / 5) > 0.5
 
-    def rgb(self, x, y):
-        """Color RGB real (0..255) del LiDAR en la hoja 496-4775, fundido suave hacia bosque_5m fuera."""
-        e, n = self.to_real(x, y)
-        fw = bilinear(self.forest, (e - 493500) / 5, (n - 4771800) / 5)[..., None]
-        far = np.array([64.0, 76.0, 68.0], np.float32) * fw + np.array([98.0, 102.0, 82.0], np.float32) * (1.0 - fw)
-        if self.rgb1 is None:
-            return far
-        fx, fy = e - 496000.0, n - 4774000.0
-        w = np.clip(np.minimum(np.minimum(fx, 1000.0 - fx), np.minimum(fy, 1000.0 - fy)) / 35.0, 0.0, 1.0)
-        w = (w * w * (3.0 - 2.0 * w))[..., None]
-        near = bilinear(self.rgb1, fx - 0.5, fy - 0.5)
-        return far * (1.0 - w) + near * w
-
-
-def source_coords(x, y):
-    """Mapea coordenadas de juego (m) a coordenadas reales (m) usando la compresion del horizonte."""
-    cx, cy = CFG['centro_m']
-    r0, r1, rr = CFG['radio_exacto_m'], CFG['radio_total_m'], CFG['radio_real_m']
-    k = (r1 - r0) / (rr - r0)
-    g = np.hypot(x - cx, y - cy)
-    r = np.where(g < r0, g, np.minimum(r0 + (g - r0) / k, rr))
-    f = np.where(g < r0, 1.0, r / np.maximum(g, 1.0))
-    return cx + (x - cx) * f, cy + (y - cy) * f, f
-
 
 # --------------------------------------------------------------------------- superficie del fondo
 class Vista:
@@ -286,6 +279,7 @@ class Vista:
         self.rect = (self.xs[0] / M, self.xs[-1] / M, self.ys[0] / M, self.ys[-1] / M)
         self.cx, self.cy = CFG['centro_m']
         self.r0, self.r1, self.rr = CFG['radio_exacto_m'], CFG['radio_total_m'], CFG['radio_real_m']
+        self.half_road = CFG['nacional']['ancho_m'] / 2
         self.k = (self.r1 - self.r0) / (self.rr - self.r0)
         self.sitio = Sitio(CFG) if CFG.get('castillo') else None
         axis = self.sitio.axis if self.sitio else np.array(CFG['nacional']['eje_m'], float)
@@ -332,9 +326,12 @@ class Vista:
         return self.sitio.road_profile(z) if self.sitio else z
 
     def visible(self, x, y, top):
-        """True si la punta (x, y, top) se ve por encima del terreno desde algun punto del circuito."""
+        """True si la punta (x, y, top) se ve por encima del terreno desde el circuito o la muralla."""
         eyes = [(53.3, -25.0, 14.5), (34.7, -29.5, 10.5), (0.0, -10.0, 6.0), (-55.0, -30.0, 4.0),
                 (-20.0, -48.0, 4.0), (60.0, 2.0, 10.0)]
+        if self.sitio:                            # y desde lo alto de la muralla del castillo, que se pisa
+            c, z = self.sitio.c, self.sitio.z0 + 8.0
+            eyes += [(c[0] + 16 * math.cos(q), c[1] + 16 * math.sin(q), z) for q in np.arange(0, 6.2, math.pi / 4)]
         out = np.zeros(len(x), bool)
         for ex, ey, ez in eyes:
             ok = np.ones(len(x), bool)
@@ -365,6 +362,7 @@ class Mesh:
 
 
 def build_terrain(v):
+    """Relieve en sectores. Material y UV los pone despues terrain_tiles()."""
     x0, x1, y0, y1 = v.rect
     # contorno: vertices del borde jugable cada ~2 m + abanicos en las 4 esquinas
     ex, ey = v.xs[::4] / M, v.ys[::4] / M
@@ -403,11 +401,6 @@ def build_terrain(v):
     bad = norm[..., 0] < 1e-9
     N = np.where(bad[..., None], np.array([0.0, 0.0, 1.0]), N / np.maximum(norm, 1e-9))
     N[N[..., 2] < 0] *= -1
-    span = float(CFG['terreno_rgb']['ancho_m'])
-    half = span / 2.0
-    u = np.clip((x - (v.cx - half)) / span, 0.001, 0.999)
-    vv = np.clip((v.cy + half - y) / span, 0.001, 0.999)
-    uv = np.stack([u, vv], -1)
     # descartar lo que el propio monte tapa
     vis = v.visible(x.ravel(), y.ravel(), z.ravel() + 2.0).reshape(x.shape) | (d[:, None] < 250)
     for ax in (0, 1):                             # una celda de margen alrededor de lo visible
@@ -433,7 +426,7 @@ def build_terrain(v):
                 if np.linalg.norm(n) < 1e-6:
                     continue
                 o = (a, c_, b) if n[2] > 0 else (a, b, c_)
-                m.tris.append((mat, [(ix[p], tuple(N[p]), tuple(uv[p])) for p in o]))
+                m.tris.append((mat, [(ix[p], tuple(N[p]), (0, 0)) for p in o]))
     return out
 
 
@@ -443,8 +436,6 @@ def build_patch(v):
     gz_y, gz_x = np.gradient(z, y[:, 0], x[0])
     n = np.stack([-gz_x, -gz_y, np.ones_like(z)], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    span = float(CFG['terreno_rgb']['ancho_m'])
-    uv = np.stack([(x - v.cx) / span + .5, (v.cy - y) / span + .5], -1)
     m, ix = Mesh(), {}
     for i, j in zip(*np.nonzero(cells)):
         q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
@@ -453,7 +444,7 @@ def build_patch(v):
                 ix[p] = len(m.verts)
                 m.verts.append((x[p] * M, y[p] * M, z[p] * M))
         for t in ((0, 2, 1), (0, 3, 2)):
-            m.tris.append((0, [(ix[q[k]], tuple(n[q[k]]), tuple(uv[q[k]])) for k in t]))
+            m.tris.append((0, [(ix[q[k]], tuple(n[q[k]]), (0, 0)) for k in t]))
     return m
 
 
@@ -531,6 +522,27 @@ def collect_trees(v, map_text):
     return native, cards
 
 
+def north_road_dist(x, y):
+    """Distancia (m) a la carretera norte-oeste de la Zona 5."""
+    path = os.path.join(REPO, 'model_export', 'zm_montecalo', FOLDER, 'mc_env_north_road.XMODEL_BIN')
+    d = np.full(len(x), 999.0)
+    if os.path.exists(path):
+        sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
+        from xbin_mesh import parse as parse_xbin  # noqa: E402
+        xy = np.array(parse_xbin(path)[0][::6], float)[:, :2] / M
+        for i in range(0, len(x), 4000):
+            q = slice(i, i + 4000)
+            d[q] = np.min(np.hypot(x[q, None] - xy[None, :, 0], y[q, None] - xy[None, :, 1]), axis=1)
+    return d
+
+
+def collect_wood(v, native, cards):
+    """Relleno del bosque (vista_bosque.py) entre los arboles del LiDAR."""
+    heli = CFG['helicoptero_libre']
+    return vista_bosque.plantar(v, CFG['bosque'], native, cards, north_road_dist,
+                                (heli['xy'][0] / M, heli['xy'][1] / M, heli['radio'] / M))
+
+
 def collect_shrubs(v, native):
     """Matorral y arbustos reales del LiDAR (clases 3, 4 y sotobosque 5) pegados a vallas y talud."""
     path = os.path.join(LIDAR, 'matorral.csv')
@@ -557,15 +569,7 @@ def collect_shrubs(v, native):
     wins = np.array(mc['ventanas_sur_u'], float) / M
     d_win = np.min(np.hypot(x[:, None] - wins[None, :, 0], y[:, None] - wins[None, :, 1]), axis=1)
 
-    # Distancia a la carretera norte-oeste (Zona 5) para poder poblar su talud exterior sin pisar la calzada
-    nroad_path = os.path.join(REPO, 'model_export', 'zm_montecalo', FOLDER, 'mc_env_north_road.XMODEL_BIN')
-    d_nroad_m = np.full(len(x), 999.0)
-    if os.path.exists(nroad_path):
-        sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
-        from xbin_mesh import parse as parse_xbin  # noqa: E402
-        vr, _ = parse_xbin(nroad_path)
-        vr_xy = np.array(vr[::6], float)[:, :2] / M
-        d_nroad_m = np.min(np.hypot(x[:, None] - vr_xy[None, :, 0], y[:, None] - vr_xy[None, :, 1]), axis=1)
+    d_nroad_m = north_road_dist(x, y)              # para poblar su talud exterior sin pisar la calzada
 
     # 4 franjas visibles y seguras (estrictamente fuera de lo jugable y de la calzada):
     #   1) Margen sur pegado por fuera de la valla sur (incluso dentro del rectangulo jugable)
@@ -670,54 +674,49 @@ def tree_texture():
                 tri([(px, py), (px + ln * math.cos(an), py + ln * math.sin(an)),
                      (px + ln * .8 * math.cos(an + .8), py + ln * .8 * math.sin(an + .8))],
                     tuple(min(255, c * k) for c in leaf))
-    return atlas
+    return vista_bosque.engordar(atlas)
 
 
-def terrain_texture(real=None):
-    """Textura 2048x2048 RGBA del terreno de fondo a partir del RGB real del LiDAR PNOA 2024."""
-    if real is None:
-        real = Real()
-    tcfg = CFG['terreno_rgb']
-    N = int(tcfg['tamano_px'])
-    span = float(tcfg['ancho_m'])
-    half = span / 2.0
-    cx, cy = CFG['centro_m']
-    px = span / N
-    gx = cx - half + (np.arange(N, dtype=np.float32) + 0.5) * px
-    gy = cy + half - (np.arange(N, dtype=np.float32) + 0.5) * px  # fila 0 = +Y (v = 0 en BO3)
-    X, Y = np.meshgrid(gx, gy)
-    sx, sy, _ = source_coords(X, Y)
-    col = real.rgb(sx, sy)
+def terrain_tiles(v, terrain):
+    """Reparte el relieve en losetas y le pone materiales y UV. Devuelve (losetas, materiales de cada malla).
 
-    # Hillshade direccional suave sobre el relieve real (luz lunar NO) para marcar lomas y vaguadas
-    z = real.z(sx, sy).astype(np.float32)
-    dz_y, dz_x = np.gradient(z, px)
-    nx, ny, nz = -dz_x, dz_y, np.ones_like(z)
-    nl = np.sqrt(nx * nx + ny * ny + nz * nz)
-    lx, ly, lz = -0.55, 0.45, 0.70
-    hill = (nx * lx + ny * ly + nz * lz) / np.maximum(nl, 1e-6)
-    shade = np.clip(0.76 + 0.42 * hill, 0.65, 1.20)
+    Loseta: (recuadro en metros, ancho px, alto px)."""
+    cfg = CFG['terreno_monte']
+    cajas, usados = vista_terreno.asignar(v, cfg, terrain)
+    cast = v.sitio.c if v.sitio else None
+    los = []
+    for x0, y0, w, h in cajas:
+        d = min(vista_terreno._dist_vista(cfg, v.rect, cast, x0 + i * w / 4, y0 + j * h / 4, min(w, h) / 4)
+                for i in range(4) for j in range(4))
+        los.append(((x0, y0, w, h), vista_terreno.medida_px(cfg, w, d), vista_terreno.medida_px(cfg, h, d)))
+    return los, [[vista_terreno.nombre(i)[0] for i in u] for u in usados]
 
-    rng = np.random.default_rng(20261224)
-    g_hi = rng.normal(0.0, 1.0, (N, N)).astype(np.float32)
-    g_lo = rng.normal(0.0, 1.0, (N // 4, N // 4)).astype(np.float32).repeat(4, axis=0).repeat(4, axis=1)
-    grain = 1.0 + float(tcfg['grano']) * (0.6 * g_hi + 0.4 * g_lo)
 
-    # Calibracion nocturna visible bajo zm_factory: levanta medios y estira contraste prado vs bosque
-    gamma = float(tcfg.get('gamma', 0.78))
-    mult = float(tcfg['albedo_mult'])
-    contr = float(tcfg.get('contraste', 1.35))
-    sat = float(tcfg.get('saturacion', 1.22))
-    col = np.power(np.clip(col / 255.0, 0.0, 1.0), gamma) * 255.0
-    col = (col - 92.0) * contr + 92.0
-    lum = (col[..., 0] * 0.299 + col[..., 1] * 0.587 + col[..., 2] * 0.114)[..., None]
-    col = lum + (col - lum) * sat
-    col = col * (shade * grain * mult)[..., None]
-    col = np.where(col > 180.0, 180.0 + (col - 180.0) * 0.35, col)
-    out = np.empty((N, N, 4), dtype=np.uint8)
-    out[..., :3] = np.clip(np.round(col), 24, 210).astype(np.uint8)
-    out[..., 3] = 255
-    return out
+_PINTOR = []
+
+
+def _pintor(map_text):
+    _PINTOR[:] = [vista_terreno.Pintor(Vista(map_text), CFG['terreno_monte'], read_png, read_png_rgb)]
+
+
+def _paint_tile(job):
+    i, (caja, w, h), folder = job
+    _, ic, inn = vista_terreno.nombre(i)
+    color, normal = _PINTOR[0].pinta(caja, w, h)
+    if max(w, h) > 1024:                          # la normal, a la mitad: no se nota y ocupa la cuarta parte
+        normal = normal[::2, ::2]
+    write_tif_rgb(os.path.join(folder, inn + '.tif'), normal)
+    write_tif_rgb(os.path.join(folder, ic + '.tif'), color)
+    return f'{ic}.tif {w}x{h}, {100 * caja[2] / w:.1f} cm por pixel'
+
+
+def write_tiles(map_text, tiles, folder):
+    """Pinta todas las losetas repartidas entre los nucleos del PC (unos minutos la primera vez)."""
+    jobs = sorted(((i, t, folder) for i, t in enumerate(tiles)), key=lambda j: -j[1][1] * j[1][2])
+    n = max(1, min((os.cpu_count() or 2) - 1, 6))
+    with multiprocessing.Pool(n, _pintor, (map_text,)) as pool:
+        for k, line in enumerate(pool.imap_unordered(_paint_tile, jobs)):
+            print(f'[TEXTURA]  {k + 1}/{len(jobs)} {line}', flush=True)
 
 
 # --------------------------------------------------------------------------- GDT y .map
@@ -747,16 +746,23 @@ def put_gdt(new, drop=()):
         fh.write(text)
 
 
-def update_gdt(models):
+def update_gdt(models, tiles):
     new = {IMG_TREE: IMG_BLOCK.format(name=IMG_TREE, comp='compressed high color'),
-           MAT_TREE: MAT_ALPHA_BLOCK.format(name=MAT_TREE, img=IMG_TREE).replace('"plastic"', '"wood"'),
-           IMG_TERRAIN: IMG_BLOCK.format(name=IMG_TERRAIN, comp='compressed no alpha').replace(
-               '"clampU" "0"', '"clampU" "1"').replace('"clampV" "0"', '"clampV" "1"'),
-           MAT_TERRAIN: MAT_LIT_BLOCK.format(name=MAT_TERRAIN, img=IMG_TERRAIN)}
+           MAT_TREE: MAT_ALPHA_BLOCK.format(name=MAT_TREE, img=IMG_TREE).replace('"plastic"', '"wood"')}
+    for i in range(len(tiles)):
+        mat, ic, inn = vista_terreno.nombre(i)
+        clamp = lambda b: b.replace('"clampU" "0"', '"clampU" "1"').replace('"clampV" "0"', '"clampV" "1"')  # noqa: E731
+        new[ic] = clamp(IMG_BLOCK.format(name=ic, comp='compressed no alpha'))
+        new[inn] = clamp(IMG_BLOCK.format(name=inn, comp='compressed')).replace('"sRGB3chAlpha"', '"Normal"').replace(
+            '"diffuseMap"', '"normalMap"')
+        new[mat] = MAT_LIT_BLOCK.format(name=mat, img=ic).replace(
+            '\t\t"surfaceType"', f'\t\t"normalMap" "{inn}"\n\t\t"surfaceType"')
+    new[IMG_WOOD] = IMG_BLOCK.format(name=IMG_WOOD, comp='compressed high color')
+    new[MAT_WOOD] = MAT_ALPHA_BLOCK.format(name=MAT_WOOD, img=IMG_WOOD).replace('"plastic"', '"wood"')
     for name, mats in models:
         new[name] = XM_BLOCK.format(name=name, folder=FOLDER, mats=''.join(x + '\\r\\n' for x in mats)).replace(
             '"noCastShadow" "0"', '"noCastShadow" "1"')
-    put_gdt(new, ('mc_env_vista_road',) if CFG.get('castillo') else ())
+    put_gdt(new, OLD_TERRAIN + (('mc_env_vista_road',) if CFG.get('castillo') else ()))
 
 
 def guid(key):
@@ -892,22 +898,31 @@ def main():
     if not args.no_bo3 and not args.dry_run:
         os.makedirs(TEX_DIR, exist_ok=True)
         write_tif_rgba(os.path.join(TEX_DIR, IMG_TREE + '.tif'), tree_texture())
-        write_tif_rgba(os.path.join(TEX_DIR, IMG_TERRAIN + '.tif'), terrain_texture())
-        print(f'[TEXTURAS] {IMG_TREE}.tif y {IMG_TERRAIN}.tif en {TEX_DIR}')
-    if args.only_textures:
-        return
-
+        write_tif_rgba(os.path.join(TEX_DIR, IMG_WOOD + '.tif'), vista_bosque.textura())
     raw = open(MAP_REPO, encoding='utf-8', newline='').read()
     nl = '\r\n' if '\r\n' in raw else '\n'
     text = raw.replace('\r\n', '\n')
     v = Vista(text)
+    terrain = build_terrain(v) + ([build_patch(v)] if v.sitio else [])
+    tiles, tmats = terrain_tiles(v, terrain)
+    if not args.no_bo3 and not args.dry_run:
+        write_tiles(text, tiles, TEX_DIR)
+        print(f'[TEXTURAS] {IMG_TREE}.tif y {len(tiles)} losetas del relieve en {TEX_DIR}')
+    if args.only_textures:
+        return
     native, cards = collect_trees(v, text)
     shrubs = collect_shrubs(v, native)
     tn, an = names()
-    models = [(n, m, TERRAIN_MATS) for n, m in zip(tn, build_terrain(v))]
-    models += [(n, m, [MAT_TREE]) for n, m in zip(an, build_trees(v, cards))]
+    models = [(n, m, mats) for n, m, mats in zip(tn, terrain, tmats)]
+    wood = collect_wood(v, native, cards)
+    cards = np.r_[cards, wood['lejos']]
+    for n, m, w in zip(an, build_trees(v, cards), vista_bosque.mallas(v, wood, Mesh, sector_of, SECTORS)):
+        b = len(m.verts)                          # el bosque va en los mismos modelos: el .map no cambia
+        m.verts += w.verts
+        m.tris += [(k, [(i + b, nr, uv) for i, nr, uv in t]) for k, t in w.tris]
+        models.append((n, m, [MAT_TREE] + [MAT_WOOD] * bool(w.tris)))
     if v.sitio:                                   # la nacional detallada y el castillo son de gen_decorado.py
-        models.append(('mc_env_vista_castillo', build_patch(v), TERRAIN_MATS))
+        models.append(('mc_env_vista_castillo', terrain[-1], tmats[-1]))
     else:
         models.append(('mc_env_vista_road', build_road(v), ROAD_MATS))
     models = [t for t in models if t[1].tris]
@@ -918,7 +933,7 @@ def main():
         raise RuntimeError(f'el fondo {lo.round()} {hi.round()} no cabe en la caja de cielo')
     for n, m, _ in models:
         print(f'[MODELO]   {n}: {len(m.verts)} verts, {len(m.tris)} tris')
-    print(f'[TOTAL]    {sum(len(m.tris) for _, m, _ in models)} tris, {len(cards)} arboles en planos, '
+    print(f'[TOTAL]    {sum(len(m.tris) for _, m, _ in models)} tris, {len(cards)} arboles en planos, {len(wood["cerca"])} con volumen, {len(wood["mata"])} matas, '
           f'{len(native)} nativos, {len(shrubs)} matorrales, limites {lo.round().tolist()} {hi.round().tolist()}')
     if args.dry_run:
         print('--dry-run: no se escriben archivos')
@@ -931,7 +946,7 @@ def main():
             os.remove(old)
         for n, m, mats in models:
             write_xmodel_bin(os.path.join(folder, n + '.XMODEL_BIN'), m.verts, m.tris, mats, n)
-    update_gdt([(n, mats) for n, _, mats in models])
+    update_gdt([(n, mats) for n, _, mats in models], tiles)
     with open(MAP_REPO, 'w', encoding='utf-8', newline=nl) as fh:
         fh.write(update_map(text, [n for n, _, _ in models], native, shrubs))
     print(f'[MAP]      {MAP_REPO} actualizado (copiarlo a map_source/zm de BO3_ROOT)')

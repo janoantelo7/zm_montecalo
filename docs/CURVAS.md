@@ -30,6 +30,7 @@ La meta queda entre la 10 y la 1, al final de la recta larga del sur del mapa (�
 | Sitio | Elemento |
 | :--- | :--- |
 | Curva 2, entrada | Copa Pistón de oro |
+| Entre la 2 y la 3 | Dos islas para estrechar las vueltas con la horda: karts quemados con chatarra y montón de neumáticos (27-dic) |
 | Curva 5 | Trampa eléctrica (el 24-dic se cambió por una torreta y se volvió a la trampa). En el resto de documentos y en los scripts se llama «la **chicane**» |
 | Entre la 9 y la 10 | Copa Pistón de plata |
 | Curva 10, entrada | Juggernog |

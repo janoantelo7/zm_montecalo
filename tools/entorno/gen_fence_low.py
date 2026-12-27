@@ -273,11 +273,16 @@ def cut_curves(dry):
         shutil.copy2(src, os.path.join(F.BO3, rel))
 
 
-def update_gdt(name, mats):
-    """Solo toca la entrada del modelo nuevo."""
+def update_gdt(name, mats, autolod=False):
+    """Solo toca la entrada del modelo nuevo. autolod: el Linker genera 3 niveles de detalle."""
     text = open(F.GDT, encoding='utf-8', newline='').read()
     nl = '\r\n' if '\r\n' in text else '\n'
-    blk = F.XM_BLOCK.format(name=name, folder=F.FOLDER, mats='\\r\\n'.join(mats) + '\\r\\n').replace('\n', nl)
+    blk = F.XM_BLOCK.format(name=name, folder=F.FOLDER, mats='\\r\\n'.join(mats) + '\\r\\n')
+    if autolod:
+        blk = blk.replace('\t\t"dropLOD"', ''.join('\t\t"autogen%sLod" "1"\n\t\t"autogen%sLodPercent" "%d"\n' % (k, k, p)
+                          for k, p in (('Low', 25), ('Lowest', 10), ('Medium', 50))) + '\t\t"dropLOD"')
+        blk = blk.replace('\t\t"scale"', '\t\t"numLods" "4"\n\t\t"scale"')
+    blk = blk.replace('\n', nl)
     pat = re.compile(r'\t"%s" \( "xmodel\.gdf" \)\s*\{.*?\n\t\}' % re.escape(name), re.S)
     if pat.search(text):
         text = pat.sub(lambda _: blk, text, count=1)
@@ -306,7 +311,8 @@ def update_model_entity(name, layer):
         fh.write(text)
 
 
-def update_clips():
+def update_clips(only=None):
+    """only: solo cambia los clips de esos modelos y deja los demas como esten en el .map."""
     def key(s):
         return re.sub(r'// fase1_clip \d+|guid "[^"]*"', '', s).strip()
     text = open(F.MAP_BO3, encoding='utf-8', newline='').read()
@@ -315,10 +321,14 @@ def update_clips():
     a, b = text.index(C.BEGIN) + len(C.BEGIN), text.index(C.END)
     cur = re.findall(r'// fase1_clip.*?\n\}', text[a:b], re.S)
     brushes, _ = C.build('walkable', map_path=F.MAP_BO3)
+    if only is not None:
+        brushes = [b for b in brushes if b[0] in only]
     want = collections.Counter(key(C.poly_brush_text(0, n, v)) for n, v in brushes)
     keep = []
     for blk in cur:
-        if want[key(blk)] > 0:
+        if only is not None and re.match(r'// fase1_clip \d+ \((\w+)\)', blk)[1] not in only:
+            keep.append(blk)
+        elif want[key(blk)] > 0:
             want[key(blk)] -= 1
             keep.append(blk)
     used = [int(re.match(r'// fase1_clip (\d+)', blk)[1]) for blk in cur]

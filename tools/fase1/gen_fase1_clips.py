@@ -70,8 +70,6 @@ BURIED_CLEARANCE = 2.5  # ignora celdas cuya geometria queda enterrada bajo 01_S
 MODELS = [
     ('mc_bldg_box_west', '02_edificios', 230.0),   # patas + lona lateral, no el tejado
     ('mc_bldg_box_east', '02_edificios', 250.0),
-    ('mc_barr_tyres_west', '03_barreras', None),
-    ('mc_barr_tyres_east', '03_barreras', None),
     ('mc_barr_plastic_curves', '03_barreras', None),
     ('mc_barr_plastic_blocks', '03_barreras', None),
     ('mc_barr_plastic_chicane', '03_barreras', None),
@@ -88,6 +86,19 @@ MODELS = [
     # Hileras de neumaticos apilados (25-dic-2026, tools/entorno/gen_tyre_stacks.py)
     ('mc_env_tyre_stacks_sur', '05_entorno', None),
     ('mc_env_tyre_stacks_escapatoria', '05_entorno', None),
+    ('mc_env_tyre_stacks_isleta_sur', '05_entorno', None),
+    # Muros de neumaticos del circuito con el neumatico de BO3 (27-dic-2026, tyre_walls.json)
+    ('mc_env_tyre_wall_curva_este', '05_entorno', None),
+    ('mc_env_tyre_wall_recta_este', '05_entorno', None),
+    ('mc_env_tyre_wall_oeste', '05_entorno', None),
+    ('mc_env_tyre_wall_paddock_norte', '05_entorno', None),
+    ('mc_env_tyre_wall_chicane', '05_entorno', None),
+    ('mc_env_tyre_wall_oeste_medio', '05_entorno', None),
+    ('mc_env_tyre_wall_paddock_sur', '05_entorno', None),
+    ('mc_env_tyre_wall_oeste_corto', '05_entorno', None),
+    ('mc_env_tyre_wall_curva_sur', '05_entorno', None),
+    ('mc_env_tyre_wall_chicane_sur', '05_entorno', None),
+    ('mc_env_tyre_wall_esquina_suroeste', '05_entorno', None),
 ]
 # Barreras que bloquean al andar pero se pueden saltar (24-dic-2026, pedido por Alvaro). El clip deja de subir
 # TOP_EXTRA y se queda a JUMP_TOP u. del suelo mas alto que pisa: por encima del escalon que se sube andando

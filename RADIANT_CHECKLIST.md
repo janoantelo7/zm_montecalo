@@ -99,6 +99,20 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 - [ ] Los zombis las rodean sin quedarse atascados.
 - [ ] Las cajas de la escapatoria siguen en su sitio, sin los dos montones de sacos de detrás.
 
+**Todos los muros de neumáticos con el neumático de BO3 (27-dic):** no hay que colocar nada a mano; los 11 `mc_env_tyre_wall_*`, `mc_env_tyre_stacks_isleta_sur` y sus clips ya están en el `.map`. Ejecutar `build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap`, luz (`-ledSilent`) y `-Link -Deploy`. En partida:
+- [ ] Los neumáticos de todos los muros se ven marrones y gastados, como los sueltos del suelo, y por dentro tienen goma.
+- [ ] En la isleta de césped de la curva sur ya no está el plástico blanco arrugado: hay una hilera de pilas en forma de L.
+- [ ] No se puede saltar ni cruzar ningún muro, y no hay paredes invisibles donde estaba el plástico blanco.
+- [ ] La puerta 3 (hueco en el muro de neumáticos) se abre y se cruza bien, sin neumáticos en medio.
+- [ ] No bajan los FPS en la Recta ni en la Curva Sur, y los neumáticos no cambian de forma a la vista al alejarse.
+
+**Dos islas entre los kerbs 2, 3 y 5 (27-dic):** no hay que colocar nada a mano, ya están en el `.map` (capa `14_Ambientacion`). Ejecutar `build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (con NavMesh), luz (`-ledSilent`) y `-Link -Deploy`. En partida:
+- [ ] Hay cuatro karts apilados, uno boca abajo, medio quemados y oxidados, rodeados de bidones, palés, tablones, chapas onduladas, asientos y garrafas, y al lado un montón de neumáticos. Nada flota ni sale con la textura de error.
+- [ ] No se puede saltar ni subir a ninguna de las dos, y no se notan paredes invisibles al rodearlas.
+- [ ] La horda pasa por el hueco entre las dos islas y por los lados sin atascarse, también con muchos zombis.
+- [ ] El Piloto (kart) persigue por esa zona sin quedarse enganchado.
+- [ ] Ya no se puede dar una vuelta ancha: hay que hacer el 8 o girar más cerrado. Si sigue siendo fácil o queda agobiante, mover las islas en `islas_kerbs_config.json`.
+
 **Barrera azul saltable y gran hoguera del Paddock (24-dic):** no hay que colocar nada a mano, ya está en el `.map`. Copiar `map_source` a la raíz de BO3 y ejecutar `build_and_deploy.ps1 -CompileMap -Link -Deploy`. No cambia ninguna luz de Radiant, pero conviene repetir la luz (`-ledSilent`) para que los neumáticos nuevos entren en el horneado. En partida:
 - [ ] La barrera azul al oeste de los boxes (de `x -186` a `x 130`, `y ≈ -865`) para al jugador andando y corriendo, y se pasa con un salto normal desde los dos lados.
 - [ ] Los zombis la rodean como antes y no se quedan parados cuando el jugador salta de un lado a otro.
@@ -257,13 +271,16 @@ No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve
 
 Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no hay que colocar nada a mano.
 
-**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif` y `mc_img_vista_terrain_c.tif` (ortocolor RGB real extraído con `extract_lidar_extras.py`; los regenera `build_and_deploy.ps1` si faltan), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo y las 17 `reflection_probe`) y **enlazar**. Incluye **260 arbustos nativos** en posiciones reales del matorral LiDAR (`tools/entorno/lidar/matorral.csv`) bordeando las vallas y el talud norte.
+**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif`, `mc_img_vista_bosque_c.tif` y las 33 losetas del monte `mc_img_vista_monte_NN_c/_n.tif` (los crea `build_and_deploy.ps1` si faltan; unos minutos y 0,7 GB en `texture_assets`), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo y las 17 `reflection_probe`) y **enlazar**. Incluye **260 arbustos nativos** en posiciones reales del matorral LiDAR (`tools/entorno/lidar/matorral.csv`) bordeando las vallas y el talud norte.
 
 | Qué comprobar | Dónde mirar |
 | :--- | :--- |
 | Monte con bosque detrás de la carretera de la Zona 5 | Desde el puente y la Recta, hacia el norte del mapa |
 | Carretera nacional, valle y colinas | Desde el puente y la terraza del Bar, hacia el sur del mapa |
 | Sin rendijas donde acaba el suelo jugable | Zona 5 y vallas sur y oeste |
+| *(27-dic)* Monte con hierba, tierra y rocas nítidas, sin juntas entre losetas ni huecos por los que se vea el cielo | Dando la vuelta a la muralla del castillo |
+| *(27-dic)* Bosque cerrado: no se ve el monte entre los troncos, sin filas de árboles, sin hojas dentro de la carretera y con FPS estables | Zona 5, puente y Recta, mirando al monte |
+| *(27-dic)* El monte no queda ni negro ni quemado de noche (si pasa: `terreno_monte` → `brillo` en `vista_config.json` y relanzar `gen_vista.py`) | Muralla, puente y Zona 5 |
 | FPS y tiempo de compilación | Comparar con `main` desde el puente |
 | La luz del circuito no cambia | Curva sur y paddock |
 
