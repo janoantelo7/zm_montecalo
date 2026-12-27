@@ -15,14 +15,33 @@
  "arboles_nativos_hasta_m": 25,
  "arbol_nativo": "p7_foliage_tree_albizia_tall_full",
  "altura_nativa_m": 19.3,
- "terreno_rgb": {
-  "tamano_px": 2048,
-  "ancho_m": 1040,
-  "gamma": 0.78,
-  "albedo_mult": 1.18,
-  "contraste": 1.35,
-  "saturacion": 1.22,
-  "grano": 0.09
+ "terreno_monte": {
+  "nota": "Losetas y pintura del relieve (vista_terreno.py). nitidez = metros por pixel por cada metro de distancia.",
+  "tamano_px": 4096,
+  "loseta_min_m": 120,
+  "nitidez": 0.0016,
+  "m_px_min": 0.035,
+  "radio_castillo_m": 24,
+  "fotos_m": {"prado": 15, "monte_bajo": 15, "tierra": 20, "roca": 26, "hierba": 5},
+  "tonos": {"prado": [76, 82, 42], "monte_bajo": [68, 70, 40], "tierra": [74, 62, 48], "roca": [96, 94, 86]},
+  "relieve_m": {"prado": 0.25, "monte_bajo": 0.5, "tierra": 0.2, "roca": 1.5},
+  "color_foto": {"prado": 0.22, "monte_bajo": 0.6, "tierra": 0.5, "roca": 0.3, "hierba": 0.4},
+  "fuerza_color": 1.0,
+  "fuerza_normal": 1.0,
+  "mezcla_altura": 4.0,
+  "orto_ajuste": {"tono": 0.6, "contraste": 1.0, "brillo": 0.95},
+  "brillo": 1.35
+ },
+ "bosque": {
+  "nota": "Relleno del bosque (vista_bosque.py). separacion_m: a 0 m, cerca_hasta_m, 120 y 300 m del borde jugable.",
+  "desde_m": 4,
+  "cerca_hasta_m": 45,
+  "mata_hasta_m": 90,
+  "separacion_m": [3.0, 3.2, 4.4, 6.5],
+  "separacion_mata_m": [2.3, 2.6, 4.5],
+  "separa_reales_m": 2.2,
+  "margen_carretera_m": 6,
+  "pasarela_m": [34.7, -29.5]
  },
  "matorral": {
   "hasta_m": 18,

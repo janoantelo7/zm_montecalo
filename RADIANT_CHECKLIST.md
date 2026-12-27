@@ -271,13 +271,16 @@ No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve
 
 Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no hay que colocar nada a mano.
 
-**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif` y `mc_img_vista_terrain_c.tif` (ortocolor RGB real extraído con `extract_lidar_extras.py`; los regenera `build_and_deploy.ps1` si faltan), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo y las 17 `reflection_probe`) y **enlazar**. Incluye **260 arbustos nativos** en posiciones reales del matorral LiDAR (`tools/entorno/lidar/matorral.csv`) bordeando las vallas y el talud norte.
+**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif`, `mc_img_vista_bosque_c.tif` y las 33 losetas del monte `mc_img_vista_monte_NN_c/_n.tif` (los crea `build_and_deploy.ps1` si faltan; unos minutos y 0,7 GB en `texture_assets`), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo y las 17 `reflection_probe`) y **enlazar**. Incluye **260 arbustos nativos** en posiciones reales del matorral LiDAR (`tools/entorno/lidar/matorral.csv`) bordeando las vallas y el talud norte.
 
 | Qué comprobar | Dónde mirar |
 | :--- | :--- |
 | Monte con bosque detrás de la carretera de la Zona 5 | Desde el puente y la Recta, hacia el norte del mapa |
 | Carretera nacional, valle y colinas | Desde el puente y la terraza del Bar, hacia el sur del mapa |
 | Sin rendijas donde acaba el suelo jugable | Zona 5 y vallas sur y oeste |
+| *(27-dic)* Monte con hierba, tierra y rocas nítidas, sin juntas entre losetas ni huecos por los que se vea el cielo | Dando la vuelta a la muralla del castillo |
+| *(27-dic)* Bosque cerrado: no se ve el monte entre los troncos, sin filas de árboles, sin hojas dentro de la carretera y con FPS estables | Zona 5, puente y Recta, mirando al monte |
+| *(27-dic)* El monte no queda ni negro ni quemado de noche (si pasa: `terreno_monte` → `brillo` en `vista_config.json` y relanzar `gen_vista.py`) | Muralla, puente y Zona 5 |
 | FPS y tiempo de compilación | Comparar con `main` desde el puente |
 | La luz del circuito no cambia | Curva sur y paddock |
 
