@@ -10,7 +10,8 @@ Genera el paisaje que rodea el circuito con el relieve y los arboles reales
     circuito se ve con el mismo angulo que en la realidad.
     Su textura son losetas `mc_mat_vista_monte_NN` (color y normal) que pinta vista_terreno.py.
   - `mc_env_vista_trees_01..08`: arboles del LiDAR (posicion y altura reales) como planos
-    cruzados con textura. Se descartan los que el monte tapa desde el circuito.
+    cruzados con textura. Se descartan los que el monte tapa. Llevan tambien el relleno del bosque
+    (arboles con volumen y sotobosque) que planta vista_bosque.py.
   - `mc_env_vista_road`: la carretera nacional real (sur del mapa) con sus lineas.
   - Arboles nativos `p7_foliage_tree_albizia_tall_full` para los mas cercanos a la valla.
 
@@ -48,6 +49,7 @@ if HERE not in sys.path:
 from xbin_write import write_xmodel_bin  # noqa: E402
 from place_kerbs import terrain_grid, ground_z  # noqa: E402
 from castillo_sitio import Sitio  # noqa: E402
+import vista_bosque  # noqa: E402
 import vista_terreno  # noqa: E402
 
 LIDAR = os.path.join(HERE, 'lidar')
@@ -173,6 +175,8 @@ M = 39.37                                         # 1 m en unidades de BO3
 SECTORS = 8
 IMG_TREE = 'mc_img_vista_trees_c'
 MAT_TREE = 'mc_mat_vista_trees'
+IMG_WOOD = 'mc_img_vista_bosque_c'
+MAT_WOOD = 'mc_mat_vista_bosque'
 OLD_TERRAIN = ('mc_mat_vista_terrain', 'mc_img_vista_terrain_c')   # una sola textura para todo; sustituida por losetas
 MAT_ROAD = 't7_asphalt_damaged_dark_wet'          # el mismo de mc_env_north_road
 MAT_LINE = 'mc_mat_plastic_white'
@@ -275,6 +279,7 @@ class Vista:
         self.rect = (self.xs[0] / M, self.xs[-1] / M, self.ys[0] / M, self.ys[-1] / M)
         self.cx, self.cy = CFG['centro_m']
         self.r0, self.r1, self.rr = CFG['radio_exacto_m'], CFG['radio_total_m'], CFG['radio_real_m']
+        self.half_road = CFG['nacional']['ancho_m'] / 2
         self.k = (self.r1 - self.r0) / (self.rr - self.r0)
         self.sitio = Sitio(CFG) if CFG.get('castillo') else None
         axis = self.sitio.axis if self.sitio else np.array(CFG['nacional']['eje_m'], float)
@@ -517,6 +522,27 @@ def collect_trees(v, map_text):
     return native, cards
 
 
+def north_road_dist(x, y):
+    """Distancia (m) a la carretera norte-oeste de la Zona 5."""
+    path = os.path.join(REPO, 'model_export', 'zm_montecalo', FOLDER, 'mc_env_north_road.XMODEL_BIN')
+    d = np.full(len(x), 999.0)
+    if os.path.exists(path):
+        sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
+        from xbin_mesh import parse as parse_xbin  # noqa: E402
+        xy = np.array(parse_xbin(path)[0][::6], float)[:, :2] / M
+        for i in range(0, len(x), 4000):
+            q = slice(i, i + 4000)
+            d[q] = np.min(np.hypot(x[q, None] - xy[None, :, 0], y[q, None] - xy[None, :, 1]), axis=1)
+    return d
+
+
+def collect_wood(v, native, cards):
+    """Relleno del bosque (vista_bosque.py) entre los arboles del LiDAR."""
+    heli = CFG['helicoptero_libre']
+    return vista_bosque.plantar(v, CFG['bosque'], native, cards, north_road_dist,
+                                (heli['xy'][0] / M, heli['xy'][1] / M, heli['radio'] / M))
+
+
 def collect_shrubs(v, native):
     """Matorral y arbustos reales del LiDAR (clases 3, 4 y sotobosque 5) pegados a vallas y talud."""
     path = os.path.join(LIDAR, 'matorral.csv')
@@ -543,15 +569,7 @@ def collect_shrubs(v, native):
     wins = np.array(mc['ventanas_sur_u'], float) / M
     d_win = np.min(np.hypot(x[:, None] - wins[None, :, 0], y[:, None] - wins[None, :, 1]), axis=1)
 
-    # Distancia a la carretera norte-oeste (Zona 5) para poder poblar su talud exterior sin pisar la calzada
-    nroad_path = os.path.join(REPO, 'model_export', 'zm_montecalo', FOLDER, 'mc_env_north_road.XMODEL_BIN')
-    d_nroad_m = np.full(len(x), 999.0)
-    if os.path.exists(nroad_path):
-        sys.path.insert(0, os.path.join(REPO, 'tools', 'bar_interior'))
-        from xbin_mesh import parse as parse_xbin  # noqa: E402
-        vr, _ = parse_xbin(nroad_path)
-        vr_xy = np.array(vr[::6], float)[:, :2] / M
-        d_nroad_m = np.min(np.hypot(x[:, None] - vr_xy[None, :, 0], y[:, None] - vr_xy[None, :, 1]), axis=1)
+    d_nroad_m = north_road_dist(x, y)              # para poblar su talud exterior sin pisar la calzada
 
     # 4 franjas visibles y seguras (estrictamente fuera de lo jugable y de la calzada):
     #   1) Margen sur pegado por fuera de la valla sur (incluso dentro del rectangulo jugable)
@@ -656,7 +674,7 @@ def tree_texture():
                 tri([(px, py), (px + ln * math.cos(an), py + ln * math.sin(an)),
                      (px + ln * .8 * math.cos(an + .8), py + ln * .8 * math.sin(an + .8))],
                     tuple(min(255, c * k) for c in leaf))
-    return atlas
+    return vista_bosque.engordar(atlas)
 
 
 def terrain_tiles(v, terrain):
@@ -739,6 +757,8 @@ def update_gdt(models, tiles):
             '"diffuseMap"', '"normalMap"')
         new[mat] = MAT_LIT_BLOCK.format(name=mat, img=ic).replace(
             '\t\t"surfaceType"', f'\t\t"normalMap" "{inn}"\n\t\t"surfaceType"')
+    new[IMG_WOOD] = IMG_BLOCK.format(name=IMG_WOOD, comp='compressed high color')
+    new[MAT_WOOD] = MAT_ALPHA_BLOCK.format(name=MAT_WOOD, img=IMG_WOOD).replace('"plastic"', '"wood"')
     for name, mats in models:
         new[name] = XM_BLOCK.format(name=name, folder=FOLDER, mats=''.join(x + '\\r\\n' for x in mats)).replace(
             '"noCastShadow" "0"', '"noCastShadow" "1"')
@@ -878,6 +898,7 @@ def main():
     if not args.no_bo3 and not args.dry_run:
         os.makedirs(TEX_DIR, exist_ok=True)
         write_tif_rgba(os.path.join(TEX_DIR, IMG_TREE + '.tif'), tree_texture())
+        write_tif_rgba(os.path.join(TEX_DIR, IMG_WOOD + '.tif'), vista_bosque.textura())
     raw = open(MAP_REPO, encoding='utf-8', newline='').read()
     nl = '\r\n' if '\r\n' in raw else '\n'
     text = raw.replace('\r\n', '\n')
@@ -893,7 +914,13 @@ def main():
     shrubs = collect_shrubs(v, native)
     tn, an = names()
     models = [(n, m, mats) for n, m, mats in zip(tn, terrain, tmats)]
-    models += [(n, m, [MAT_TREE]) for n, m in zip(an, build_trees(v, cards))]
+    wood = collect_wood(v, native, cards)
+    cards = np.r_[cards, wood['lejos']]
+    for n, m, w in zip(an, build_trees(v, cards), vista_bosque.mallas(v, wood, Mesh, sector_of, SECTORS)):
+        b = len(m.verts)                          # el bosque va en los mismos modelos: el .map no cambia
+        m.verts += w.verts
+        m.tris += [(k, [(i + b, nr, uv) for i, nr, uv in t]) for k, t in w.tris]
+        models.append((n, m, [MAT_TREE] + [MAT_WOOD] * bool(w.tris)))
     if v.sitio:                                   # la nacional detallada y el castillo son de gen_decorado.py
         models.append(('mc_env_vista_castillo', terrain[-1], tmats[-1]))
     else:
@@ -906,7 +933,7 @@ def main():
         raise RuntimeError(f'el fondo {lo.round()} {hi.round()} no cabe en la caja de cielo')
     for n, m, _ in models:
         print(f'[MODELO]   {n}: {len(m.verts)} verts, {len(m.tris)} tris')
-    print(f'[TOTAL]    {sum(len(m.tris) for _, m, _ in models)} tris, {len(cards)} arboles en planos, '
+    print(f'[TOTAL]    {sum(len(m.tris) for _, m, _ in models)} tris, {len(cards)} arboles en planos, {len(wood["cerca"])} con volumen, {len(wood["mata"])} matas, '
           f'{len(native)} nativos, {len(shrubs)} matorrales, limites {lo.round().tolist()} {hi.round().tolist()}')
     if args.dry_run:
         print('--dry-run: no se escriben archivos')

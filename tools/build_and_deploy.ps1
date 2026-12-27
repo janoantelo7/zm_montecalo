@@ -268,7 +268,8 @@ $TextureGenerators = @(
         Script  = "tools\entorno\gen_vista.py"
         Args    = @("--only-textures")
         Outputs = @(
-            "mc_img_vista_trees_c.tif"
+            "mc_img_vista_trees_c.tif",
+            "mc_img_vista_bosque_c.tif"
         ) + @(0..32 | ForEach-Object { "mc_img_vista_monte_{0:d2}_c.tif" -f $_; "mc_img_vista_monte_{0:d2}_n.tif" -f $_ })
     },
     @{

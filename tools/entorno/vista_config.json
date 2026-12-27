@@ -32,6 +32,17 @@
   "orto_ajuste": {"tono": 0.6, "contraste": 1.0, "brillo": 0.95},
   "brillo": 1.35
  },
+ "bosque": {
+  "nota": "Relleno del bosque (vista_bosque.py). separacion_m: a 0 m, cerca_hasta_m, 120 y 300 m del borde jugable.",
+  "desde_m": 4,
+  "cerca_hasta_m": 45,
+  "mata_hasta_m": 90,
+  "separacion_m": [3.0, 3.2, 4.4, 6.5],
+  "separacion_mata_m": [2.3, 2.6, 4.5],
+  "separa_reales_m": 2.2,
+  "margen_carretera_m": 6,
+  "pasarela_m": [34.7, -29.5]
+ },
  "matorral": {
   "hasta_m": 18,
   "max_entidades": 260,
