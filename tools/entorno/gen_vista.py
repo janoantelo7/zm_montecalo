@@ -817,6 +817,25 @@ def sky_brushes(text):
     return pat.sub(repl, text)
 
 
+def _castillo_light_ents(st, lz):
+    sombras = bool(lz.get('sombras', False))
+    noshadow = '0' if sombras else '1'
+    sflags = '66' if sombras else '82'
+    keys = (
+        LIGHT_KEYS
+        .replace('"PRIMARY_NOSHADOWMAP" "1"', f'"PRIMARY_NOSHADOWMAP" "{noshadow}"')
+        .replace('"spawnflags" "82"', f'"spawnflags" "{sflags}"')
+    )
+    ents = []
+    for i, (x, y, z) in enumerate(lz['puntos_locales_m']):
+        o = np.r_[st.c + st.rot @ (x, y), st.z0 + z] * M
+        ents.append('\n'.join([f'// vista luz_castillo_{i}', '{', f'guid "{guid(f"luz_castillo_{i}")}"', f'layer "{LAYER}"',
+                               '"classname" "light"', f'"name" "mc_light_castillo_{i}"',
+                               '"origin" "%s"' % ' '.join(f'{c:.6g}' for c in o), f'"_color" "{lz["color"]}"',
+                               f'"stops" "{lz["stops"]}"', f'"radius" "{lz["radio_u"]}"', keys, '}']))
+    return ents
+
+
 def decorado_ents():
     """Castillo, nacional detallada (gen_decorado.py) y las luces calidas del castillo."""
     k = CFG.get('castillo')
@@ -826,14 +845,28 @@ def decorado_ents():
     ents = [model_ent('castillo' + p, 'mc_env_castillo' + p, (*(st.c * M), st.z0 * M), k['giro_grados'])
             for p in ('', '_torres', '_patio', '_foso')]                   # las piezas de gen_decorado.py
     ents += [model_ent(n, n) for n in ('mc_env_nacional', 'mc_env_nacional_detalles')]
-    lz = k['luz']
-    for i, (x, y, z) in enumerate(lz['puntos_locales_m']):
-        o = np.r_[st.c + st.rot @ (x, y), st.z0 + z] * M
-        ents.append('\n'.join([f'// vista luz_castillo_{i}', '{', f'guid "{guid(f"luz_castillo_{i}")}"', f'layer "{LAYER}"',
-                               '"classname" "light"', f'"name" "mc_light_castillo_{i}"',
-                               '"origin" "%s"' % ' '.join(f'{c:.6g}' for c in o), f'"_color" "{lz["color"]}"',
-                               f'"stops" "{lz["stops"]}"', f'"radius" "{lz["radio_u"]}"', LIGHT_KEYS, '}']))
+    ents += _castillo_light_ents(st, k['luz'])
     return ents
+
+
+def sync_castillo_lights_in_map(map_path):
+    """Actualiza solo las entidades mc_light_castillo_* existentes en el .map sin regenerar XMODEL_BIN ni texturas."""
+    k = CFG.get('castillo')
+    if not k:
+        return
+    st = Sitio(CFG)
+    new_ents = _castillo_light_ents(st, k['luz'])
+    raw = open(map_path, encoding='utf-8', newline='').read()
+    nl = '\r\n' if '\r\n' in raw else '\n'
+    text = raw.replace('\r\n', '\n')
+    for i, blk in enumerate(new_ents):
+        pat = re.compile(r'// vista luz_castillo_%d\n\{\n.*?\n\}' % i, re.S)
+        text, n = pat.subn(blk, text, count=1)
+        if n != 1:
+            raise RuntimeError(f'No se encontro // vista luz_castillo_{i} en {map_path}')
+    with open(map_path, 'w', encoding='utf-8', newline='') as fh:
+        fh.write(text.replace('\n', nl))
+    print(f'[LUZ_CASTILLO] {len(new_ents)} luces actualizadas en {map_path} (sombras={bool(k["luz"].get("sombras", False))})')
 
 
 LIGHT_KEYS = """"falloffdistance" "12"
@@ -904,9 +937,15 @@ def update_map(text, models, native, shrubs):
 def main():
     ap = argparse.ArgumentParser(description='Fondo real de Montecalo a partir del LiDAR.')
     ap.add_argument('--only-textures', action='store_true')
+    ap.add_argument('--only-castillo-lights', action='store_true', help='actualiza solo mc_light_castillo_* en el .map')
+    ap.add_argument('--map', default=MAP_REPO, help='ruta al .map (usado con --only-castillo-lights)')
     ap.add_argument('--dry-run', action='store_true', help='calcula todo sin escribir nada')
     ap.add_argument('--no-bo3', action='store_true', help='no escribe en la raiz de BO3 (solo repo)')
     args = ap.parse_args()
+
+    if args.only_castillo_lights:
+        sync_castillo_lights_in_map(args.map)
+        return
 
     if not args.no_bo3 and not args.dry_run:
         os.makedirs(TEX_DIR, exist_ok=True)
