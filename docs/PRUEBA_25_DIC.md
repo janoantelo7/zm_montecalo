@@ -68,7 +68,7 @@ Las otras son 3 luces cálidas suaves, sin sombra, al pie del castillo (a unos 4
 - [ ] En solitario, la ronda sigue al volver al circuito y se puede terminar.
 - [ ] Con dos jugadores, si uno se queda en el circuito, los zombis van solo a por él.
 - [ ] El patio no se ve negro ni quemado.
-- [ ] La Thundergun está en la pared de la torre, recta y visible. Cobra 5000, y 2500 o 4500 por la munición. Con la munición llena no cobra.
+- [ ] En la pared de la torre se ve solo la silueta de la Thundergun; al comprarla aparece el arma, recta. Cobra 10.000, y 5000 o 9000 por la munición. Con la munición llena no cobra.
 
 ### Lo que se ha quitado
 
@@ -78,8 +78,10 @@ Las otras son 3 luces cálidas suaves, sin sombra, al pie del castillo (a unos 4
 
 ### Armas de pared
 
-- [ ] **La ICR-1 se puede comprar.** Sigue en la carpa este de Boxes, pero ahora en la pared de enfrente del interruptor de la luz, y con una compra propia (1500; munición 750; mejorada 4500). No se sabe por qué fallaba la anterior. Si tampoco sale el aviso, apuntar si se ve el arma en la pared.
+- [ ] **La ICR-1 se puede comprar.** Sigue en la carpa este de Boxes, pero ahora en la pared de enfrente del interruptor de la luz, y con una compra propia (1500; munición 750; mejorada 4500). No se sabe por qué fallaba la anterior. Si tampoco sale el aviso, apuntarlo.
 - [ ] MP40 en la Curva Sur (1300; munición 650) y RK5 en el Bar: se ve la tiza y se pueden comprar. Siguen con el sistema de fábrica: si alguna falla, decirlo.
+
+- [ ] **Todas (28-dic):** antes de comprar solo se ve la silueta y el aviso da solo el precio del arma. Al comprarla, el arma sale de la pared y se queda. A quien la lleva le sale solo el precio de la munición, y con Pack-a-Punch el de la mejorada. Con dos jugadores, el que no la tiene sigue viendo el precio del arma. Si en alguna no es así, apuntar cuál.
 
 ### Ventanas de zombis (lo más importante)
 
