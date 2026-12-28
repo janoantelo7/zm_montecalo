@@ -169,21 +169,41 @@ class Patio:
                  [self.prism('castillo_zone_b', box(*self.cfg['zona']), -80, 640, 'volume')])
         cz, c = self.cz, self.S.c * M
         sun = re.search(r'\{\nguid "[^"]+"\n"classname" "volume_sun"\n(.*?)// brush 0', text, re.S).group(1).rstrip('\n')
-        dens = lambda d: re.sub(r'"grid_density" "\d+"', '"grid_density" "%d"' % d, sun)
-        for k, d, b, z0, z1 in (
-            ('sol_castillo', 64, box(round(c[0] - 1700), round(c[1] - 1700), max(round(c[0] + 1700), -12800), max(round(c[1] + 1700), -8600)), round(cz - 500), round(cz + 1100)),
-            ('sol_nacional_e', 256, box(-14200, -6400, 4000, -2450), -350, 1100),
-            ('sol_nacional_se', 256, box(2950, -2650, 4000, -1400), -200, 1100),
-            ('sol_nacional_s', 256, box(-14400, -9400, -11000, -4600), -200, 1200),
+        sun = re.sub(r'\n?"target" "[^"]*"', '', sun).strip('\n')
+
+        def sun_kv(d, ssd, tgt):
+            s = re.sub(r'"grid_density" "\d+"', '"grid_density" "%d"' % d, sun)
+            s = re.sub(r'"shadowSplitDistance" "\d+"', '"shadowSplitDistance" "%d"' % ssd, s)
+            return s + '\n"target" "%s"' % tgt
+
+        for k, d, ssd, b, z0, z1, tgt, probe_org in (
+            ('sol_castillo', 64, 1500, box(round(c[0] - 1700), round(c[1] - 1700), max(round(c[0] + 1700), -12800), max(round(c[1] + 1700), -8600)), round(cz - 500), round(cz + 1100), 'mc_sun_probe_castillo', self.org(60, 60, 200)),
+            ('sol_nacional_o', 64, 2000, box(-14200, -6400, -2950, -2450), -350, 1100, 'mc_sun_probe_nacional_o', ('origin', fm(-7500, -4400, 350))),
+            ('sol_nacional_s', 64, 2000, box(-14400, -8600, -11000, -6400), -200, 1200, 'mc_sun_probe_nacional_s', ('origin', fm(-13100, -7600, 620))),
         ):
-            self.add(k, [('classname', 'volume_sun')], [dens(d), prism(k + '_b', b, z0, z1, 'sun_volume', LAYER)])
-        m = re.search(r'\{\nguid "[^"]+"\n"classname" "reflection_probe"\n(?:"[^\n]*\n)*?"size_min"[^\n]*\n', text).group(0)
-        kv = [q for q in re.findall(r'"([^"]+)" "([^"]*)"', m) if q[0] not in ('classname', 'origin', 'radius', 'size_max', 'size_min', 'name')]
-        probe = lambda k, o, r, hi, lo: self.add(k, [('classname', 'reflection_probe'), o, ('radius', r), ('size_max', hi), ('size_min', lo), ('name', 'probe_' + k[6:])] + kv)
+            self.add(k, [('classname', 'volume_sun')], [sun_kv(d, ssd, tgt), prism(k + '_b', b, z0, z1, 'sun_volume', LAYER)])
+            self.add(k + '_probe', [('classname', 'info_null'), probe_org, ('targetname', tgt), ('_color', '0 0.5 0')])
+        probe_kv = [
+            ('ao_power', '1'), ('ao_range', '16'), ('ao_strength', '1'),
+            ('ao_strength_double_sided', '0.2'), ('blend_maxs', '256 256 128'),
+            ('blend_mins', '256 256 128'), ('box', '1'), ('client_server', 'ClientSide'),
+            ('debugColor', '0.2 0.8 0.9'), ('exploderFade', '1'), ('grid_density', '0'),
+            ('high_detail', '1'), ('in_play_space', '1'), ('inpaint_occluded_rays', '1'),
+            ('placement_offset', '72'), ('resolution', '3x'), ('adaptive_quality_boost', 'Off'),
+        ]
+        probe = lambda k, o, r, hi, lo: self.add(
+            k, [('classname', 'reflection_probe'), o, ('radius', r),
+                ('size_max', hi), ('size_min', lo), ('name', 'probe_' + k[6:])] + probe_kv)
         probe('sonda_castillo', self.org(60, 60, 160), 1800, '1600 1600 600', '1600 1600 400')
-        for k, p, r in (('sonda_nac_se', (3150, -2100, 380), 1800), ('sonda_nac_1', (338, -2645, 294), 2600), ('sonda_nac_2', (-4781, -3829, 150), 3200),
-                        ('sonda_nac_3', (-10186, -4819, 209), 3200), ('sonda_nac_4', (-13482, -8089, 587), 2600)):
-            probe(k, ('origin', fm(*p)), r, '%d %d 800' % (r, r), '%d %d 800' % (r, r))
+        # Sondas de la nacional AC-432 estrictamente al sur/este de la valla del circuito (sin invadir pista)
+        for k, p, r, hi, lo in (
+            ('sonda_nac_se', (3750, -2800, 280),   1200, '950 1100 800',  '750 1200 800'),
+            ('sonda_nac_1',  (350, -3700, 160),    2650, '2650 1220 800', '2650 1400 800'),
+            ('sonda_nac_2',  (-5000, -4400, 120),  2700, '2700 1850 800', '2700 1900 800'),
+            ('sonda_nac_3',  (-10200, -4900, 80),  2800, '2600 1900 800', '2800 1900 800'),
+            ('sonda_nac_4',  (-13482, -7900, 320), 1600, '1400 1400 800', '1400 1500 800'),
+        ):
+            probe(k, ('origin', fm(*p)), r, hi, lo)
 
 
 def umbra(text):

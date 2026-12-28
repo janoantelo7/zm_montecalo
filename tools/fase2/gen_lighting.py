@@ -67,8 +67,8 @@ def kvs(pairs):
     return [('layer', LAYER)] + pairs
 
 
-def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, fov_outer=115, fov_inner=50, shadows=False,
-          volumetric=False, power=False):
+def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, fov_outer=104, fov_inner=45, shadows=False,
+          shadow_update='Never', cut_on=None, volumetric=False, power=False):
     # Bitmask oficial BO3 (verificado en zm_giant_light.map):
     #   bit 1 (2)  = PRIMARY_OMNI
     #   bit 2 (4)  = PRIMARY_SPOT
@@ -77,25 +77,24 @@ def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, 
     # Sin culling_cutoff/culling_falloff (como las luces exteriores grandes de zm_giant)
     # para evitar que las luces se apaguen a distancia y parezcan seguir al jugador.
     # En PRIMARY_SPOT, omitir "angles" apunta recto hacia abajo (-Z).
+    # Bordes suaves inspirados en The Giant (superellipse 0.1 1 0.1 1, roundness 1, far_edge 0.5).
     light_type = 'PRIMARY_SPOT' if spot else 'PRIMARY_OMNI'
     if shadows:
         spawnflags = '68' if spot else '66'
         noshadow = '0'
-        se = '0.2 1 0.2 1'
-        fe = '0.50'
-        rnd = '0.85'
     else:
         spawnflags = '84' if spot else '82'
         noshadow = '1'
-        se = '0.75 1 0.75 1'
-        fe = '0.95'
-        rnd = '0.5'
+    se = '0.1 1 0.1 1'
+    fe = '0.5'
+    rnd = '1'
     pairs = [
         ('classname', 'light'), ('PRIMARY_NOSHADOWMAP', noshadow), ('_color', color),
         ('animmode', 'loop'), ('animscale', '1'), ('bulbRadius', '0.01'),
         ('def', 'white_light'), ('dirSpan', '100 100 100'), ('exploderFade', '1'),
         ('name', name), ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))), ('radius', str(radius)),
-        ('shadowUpdate', 'Never'), ('stops', str(stops)), ('ENABLE_FALLOFF', '1'), ('PRIMARY_TYPE', light_type),
+        ('shadowUpdate', shadow_update if shadows else 'Never'), ('stops', str(stops)),
+        ('ENABLE_FALLOFF', '1'), ('PRIMARY_TYPE', light_type),
         ('client_server', 'ClientSide'), ('def_tile', '1 1'), ('excludeDedicated', 'Off'),
         ('falloffdistance', str(falloff_distance)), ('far_edge', fe),
         ('fov_outer', str(fov_outer)), ('fov_inner', str(fov_inner)),
@@ -103,6 +102,8 @@ def light(name, x, y, z, color, radius, stops, spot=False, falloff_distance=12, 
         ('penumbraRadius', '2.0' if shadows else '1.5'), ('roundness', rnd), ('shadowmapScale', '1'),
         ('superellipse', se), ('volumetricSampleCount', '1'), ('spawnflags', spawnflags),
     ]
+    if shadows and cut_on is not None:
+        pairs.insert(-1, ('cut_on', str(cut_on)))
     if volumetric:   # haz visible dentro del volume_litfog (place_giant_f5.py)
         pairs.insert(-1, ('volumetric', '1'))
     return kvs(pairs)
@@ -164,7 +165,7 @@ def _sync_global_lighting(text):
             'vsky': 'zm_factory_lightning_ukko',
             'lutmaterial': 'luts_t7_default',
             'evauto': '1',
-            'evmin': '2.5',
+            'evmin': '3',
             'evmax': '3.5',
             'evcmp': '2.5',
             'secondsLerpToDarker': '1',
@@ -267,13 +268,17 @@ def main():
             lx, ly, lz = local_to_world(x, y, gz, face, FAROLA_LIGHT_LOCAL)
             count['farolas_on'] += 1
             pname = p.get('name') or ('%02d' % count['farolas_on'])
+            p_shadows = bool(p.get('shadows', cfg.get('pole_shadows', True)))
+            p_supdate = p.get('shadow_update', 'Never')
+            p_cut_on = p.get('cut_on', cfg.get('pole_cut_on', 4))
             ents += F2.ent(light('farola_%s' % pname, lx, ly, lz,
                                  p.get('color', pole_color),
                                  p.get('radius', cfg.get('pole_radius', 680)),
                                  p.get('stops', cfg.get('pole_stops', 9.9)),
                                  spot=True, falloff_distance=fd,
-                                 fov_outer=p.get('fov_outer', cfg.get('pole_fov_outer', 114)),
+                                 fov_outer=p.get('fov_outer', cfg.get('pole_fov_outer', 104)),
                                  fov_inner=p.get('fov_inner', cfg.get('pole_fov_inner', 45)),
+                                 shadows=p_shadows, shadow_update=p_supdate, cut_on=p_cut_on,
                                  volumetric=bool(p.get('volumetric', False)), power=power))
         else:
             count['farolas_off'] += 1
@@ -281,16 +286,19 @@ def main():
     # ---- 2) focos fisicos montados en Bar, carpas y puente (cada luz sale de un modelo LED emisivo)
     base_rad = cfg.get('spot_radius', 380)
     base_stops = cfg.get('spot_stops', 8.6)
-    base_fov_o = cfg.get('spot_fov_outer', 112)
+    base_fov_o = cfg.get('spot_fov_outer', 102)
     base_fov_i = cfg.get('spot_fov_inner', 46)
+    spot_cut_on = cfg.get('spot_cut_on', 4)
 
-    def add_mounted_spot(name, mx, my, mz, yaw_deg, mname, light_local, col, rad, st, fovo, fovi, shadows=False):
+    def add_mounted_spot(name, mx, my, mz, yaw_deg, mname, light_local, col, rad, st, fovo, fovi,
+                         shadows=True, shadow_update='Never', cut_on=spot_cut_on):
         yaw = yaw_deg % 360.0
         ents.extend(F2.ent(model(mname, mx, my, mz, '0 %s 0' % F2.fm(yaw))))
         lx, ly, lz = local_to_world(mx, my, mz, yaw, light_local)
         count['focos'] += 1
         ents.extend(F2.ent(light('foco_' + name, lx, ly, lz, col, rad, st,
-                                 spot=True, falloff_distance=fd, fov_outer=fovo, fov_inner=fovi, shadows=shadows)))
+                                 spot=True, falloff_distance=fd, fov_outer=fovo, fov_inner=fovi,
+                                 shadows=shadows, shadow_update=shadow_update, cut_on=cut_on)))
 
     # 2a) Paddock / Carpas: anclados a ras del alero real de mc_bldg_box_west/east
     for sp in cfg.get('paddock_spots', []):
@@ -303,6 +311,8 @@ def main():
             sp.get('stops', base_stops),
             sp.get('fov_outer', base_fov_o),
             sp.get('fov_inner', base_fov_i),
+            shadows=bool(sp.get('shadows', True)),
+            shadow_update=sp.get('shadow_update', 'Never'),
         )
 
     # 2b) Fachada sur del Bar / Terraza: anclados a ras de BAR_SOUTH_FACE
@@ -327,7 +337,7 @@ def main():
     br_face = (ang - 90.0) % 360.0   # apunta hacia -v (hacia el centro de la pasarela)
     br_rad = cfg.get('bridge_spot_radius', 350)
     br_st = cfg.get('bridge_spot_stops', 8.5)
-    br_fov_o = cfg.get('bridge_spot_fov_outer', 108)
+    br_fov_o = cfg.get('bridge_spot_fov_outer', 102)
     br_fov_i = cfg.get('bridge_spot_fov_inner', 44)
     for bs in cfg.get('bridge_spots', []):
         u = float(bs['u']); v_off = float(bs.get('v', 34.5)); rz = float(bs.get('rail_z', 325.0))
@@ -336,6 +346,8 @@ def main():
         add_mounted_spot(
             bs['name'], mx, my, rz, br_face, bridge_spot_model, BRIDGE_LIGHT_LOCAL,
             spot_color, br_rad, br_st, br_fov_o, br_fov_i,
+            shadows=bool(bs.get('shadows', True)),
+            shadow_update=bs.get('shadow_update', 'Never'),
         )
 
     # ---- 3) relleno lunar ambiental (desactivado por defecto: toda la luz sale de focos fisicos)

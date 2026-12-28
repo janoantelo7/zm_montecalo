@@ -69,8 +69,28 @@ def box_xy(s, t):
     return BOX_ORIGIN[0] + s * c - t * sn, BOX_ORIGIN[1] + s * sn + t * c
 
 
+def make_target_plane(normal, point, origin):
+    """Construye un plano de proyeccion de reflejo `nx ny nz w` en coordenadas de mundo.
+
+    Formato verificado en zm_giant_light.map + Reflection_Probes.pdf:
+      - `normal` es la normal unitaria HACIA EL INTERIOR de la sala (apuntando al centro `origin`).
+      - `w = n . point` (con `point` desplazado 2 u. hacia dentro desde la pared/suelo/techo).
+      - Comprueba que `n . origin > w` para garantizar orientacion correcta.
+    """
+    nx, ny, nz = normal
+    ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+    nx, ny, nz = nx / ln, ny / ln, nz / ln
+    w = nx * point[0] + ny * point[1] + nz * point[2]
+    dist = nx * origin[0] + ny * origin[1] + nz * origin[2] - w
+    if dist < 0.0:
+        nx, ny, nz, w = -nx, -ny, -nz, -w
+        dist = -dist
+    assert dist > 1.0, f'targetPlane demasiado cerca/invertido respecto a origin ({dist:.2f} u.)'
+    return f'{fm(nx)} {fm(ny)} {fm(nz)} {fm(w)}'
+
+
 def emit_probe(ent_idx, name, origin, size_min, size_max, blend_mins, blend_maxs,
-               angles=(0.0, 0.0, 0.0), resolution='3x'):
+               angles=(0.0, 0.0, 0.0), resolution='3x', target_planes=None):
     """Emite una entidad `reflection_probe` rectangular (formato verificado en zm_giant_light.map)."""
     lines = [
         f'// entity {ent_idx} (probe_{name})',
@@ -88,7 +108,7 @@ def emit_probe(ent_idx, name, origin, size_min, size_max, blend_mins, blend_maxs
         f'"blend_maxs" "{fm(blend_maxs[0])} {fm(blend_maxs[1])} {fm(blend_maxs[2])}"',
         f'"resolution" "{resolution}"',
         '"adaptive_quality_boost" "Off"',
-        '"ao_power" "2"',
+        '"ao_power" "1"',
         '"ao_range" "16"',
         '"ao_strength" "1"',
         '"ao_strength_double_sided" "0.2"',
@@ -100,8 +120,11 @@ def emit_probe(ent_idx, name, origin, size_min, size_max, blend_mins, blend_maxs
         '"high_detail" "1"',
         '"in_play_space" "1"',
         '"inpaint_occluded_rays" "1"',
-        '}',
     ]
+    if target_planes:
+        for i, tp in enumerate(target_planes[:6]):
+            lines.append(f'"targetPlane{i}" "{tp}"')
+    lines.append('}')
     return '\n'.join(lines)
 
 
@@ -109,93 +132,176 @@ def build_probes(xs, ys, g, start_idx):
     probes = []
     idx = start_idx
 
-    def add(name, origin, smin, smax, bmin, bmax, yaw=0.0, res='3x'):
+    def add(name, origin, smin, smax, bmin, bmax, yaw=0.0, res='3x', target_planes=None):
         nonlocal idx
         probes.append(emit_probe(idx, name, origin, smin, smax, bmin, bmax,
-                                 angles=(0.0, yaw % 360.0, 0.0), resolution=res))
+                                 angles=(0.0, yaw % 360.0, 0.0), resolution=res,
+                                 target_planes=target_planes))
         idx += 1
 
-    # --- 1) INTERIORES CERRADOS (cajas ajustadas, blend corto para evitar fugas del cielo) ---
-    # 1. Salon del Bar (s=0..385, t=0..370, z=222..360; centro s=185, t=185, z=288)
+    # Vectores unitarios de los marcos locales del Bar y las Carpas de Boxes
+    bar_a = math.radians(BAR.WALL_YAW)
+    bar_u = (math.cos(bar_a), math.sin(bar_a), 0.0)
+    bar_n = (-math.sin(bar_a), math.cos(bar_a), 0.0)
+    box_a = math.radians(BOX_YAW)
+    box_u = (math.cos(box_a), math.sin(box_a), 0.0)
+    box_n = (-math.sin(box_a), math.cos(box_a), 0.0)
+
+    # --- 1) INTERIORES CERRADOS (1 sonda/sala ajustada, sin invadir sala contigua, 6 targetPlane) ---
+    # 1. Salon del Bar (s=-10..385, t=0..371, z=222..359.5; pared oeste oblicua OUTLINE[0]->OUTLINE[4])
     bx, by = BAR.W2(185.0, 185.0)
-    add('bar_salon', (bx, by, 288.0),
-        (215.0, 185.0, 68.0), (200.0, 185.0, 74.0),
-        (16.0, 16.0, 12.0), (16.0, 16.0, 12.0),
-        yaw=BAR.WALL_YAW, res='4x')
+    bar_orig = (bx, by, 290.0)
+    win_mid = (0.5 * (BAR.OUTLINE[0][0] + BAR.OUTLINE[4][0]),
+               0.5 * (BAR.OUTLINE[0][1] + BAR.OUTLINE[4][1]))
+    win_n = (BAR.WIN_N[0], BAR.WIN_N[1], 0.0)
+    bar_planes = [
+        make_target_plane((0.0, 0.0, 1.0), (bx, by, BAR.FLOOR_Z + 2.0), bar_orig),
+        make_target_plane((0.0, 0.0, -1.0), (bx, by, BAR.DROP_CEIL_Z - 2.0), bar_orig),
+        make_target_plane(bar_n, (*BAR.W2(185.0, 2.0), 290.0), bar_orig),
+        make_target_plane((-bar_n[0], -bar_n[1], 0.0), (*BAR.W2(185.0, 369.0), 290.0), bar_orig),
+        make_target_plane((-bar_u[0], -bar_u[1], 0.0), (*BAR.W2(BAR.BATH_WALL_S0 - 2.0, 185.0), 290.0), bar_orig),
+        make_target_plane(win_n, (win_mid[0] + 2.0 * win_n[0], win_mid[1] + 2.0 * win_n[1], 290.0), bar_orig),
+    ]
+    add('bar_salon', bar_orig,
+        (195.0, 185.0, 68.0), (200.0, 185.0, 70.0),
+        (14.0, 14.0, 10.0), (14.0, 14.0, 10.0),
+        yaw=BAR.WALL_YAW, res='4x', target_planes=bar_planes)
 
-    # 2. Bano / Aseos del Bar (s=393..525, t=0..370, z=222..360; centro s=460, t=190, z=286)
-    ax, ay = BAR.W2(460.0, 190.0)
-    add('bar_bano', (ax, ay, 286.0),
-        (68.0, 188.0, 66.0), (68.0, 182.0, 74.0),
-        (12.0, 12.0, 10.0), (12.0, 12.0, 10.0),
-        yaw=BAR.WALL_YAW, res='4x')
+    # 2. Bano / Aseos del Bar (estrictamente s=393..525.5, t=0..371, z=222..359.5)
+    ax, ay = BAR.W2(459.25, 185.5)
+    bano_orig = (ax, ay, 290.0)
+    bano_planes = [
+        make_target_plane((0.0, 0.0, 1.0), (ax, ay, BAR.FLOOR_Z + 2.0), bano_orig),
+        make_target_plane((0.0, 0.0, -1.0), (ax, ay, BAR.DROP_CEIL_Z - 2.0), bano_orig),
+        make_target_plane(bar_n, (*BAR.W2(459.25, 2.0), 290.0), bano_orig),
+        make_target_plane((-bar_n[0], -bar_n[1], 0.0), (*BAR.W2(459.25, 369.0), 290.0), bano_orig),
+        make_target_plane(bar_u, (*BAR.W2(BAR.BATH_WALL_S1 + 2.0, 185.5), 290.0), bano_orig),
+        make_target_plane((-bar_u[0], -bar_u[1], 0.0), (*BAR.W2(523.5, 185.5), 290.0), bano_orig),
+    ]
+    add('bar_bano', bano_orig,
+        (66.0, 185.0, 68.0), (66.0, 185.0, 70.0),
+        (10.0, 10.0, 8.0), (10.0, 10.0, 8.0),
+        yaw=BAR.WALL_YAW, res='4x', target_planes=bano_planes)
 
-    # 4. Carpa Oeste de Boxes (S=0..382, T=-94..+114; centro S=191, T=10)
-    bw_x, bw_y = box_xy(191.0, 10.0)
+    # 3. Carpa Oeste de Boxes (S=0..382.5, T=-94..+114; centro S=191.25, T=10)
+    bw_x, bw_y = box_xy(191.25, 10.0)
     bw_gz = float(ground_z(xs, ys, g, bw_x, bw_y))
-    add('box_west', (bw_x, bw_y, bw_gz + 78.0),
-        (195.0, 110.0, 82.0), (195.0, 110.0, 115.0),
-        (28.0, 24.0, 20.0), (28.0, 24.0, 20.0),
-        yaw=BOX_YAW, res='3x')
+    bw_orig = (bw_x, bw_y, bw_gz + 76.0)
+    bw_planes = [
+        make_target_plane((0.0, 0.0, 1.0), (bw_x, bw_y, bw_gz + 2.0), bw_orig),
+        make_target_plane((0.0, 0.0, -1.0), (bw_x, bw_y, bw_gz + 142.0), bw_orig),
+        make_target_plane(box_n, (*box_xy(191.25, -92.0), bw_orig[2]), bw_orig),
+        make_target_plane((-box_n[0], -box_n[1], 0.0), (*box_xy(191.25, 112.0), bw_orig[2]), bw_orig),
+        make_target_plane(box_u, (*box_xy(2.0, 10.0), bw_orig[2]), bw_orig),
+        make_target_plane((-box_u[0], -box_u[1], 0.0), (*box_xy(380.5, 10.0), bw_orig[2]), bw_orig),
+    ]
+    add('box_west', bw_orig,
+        (191.0, 104.0, 78.0), (191.0, 104.0, 78.0),
+        (24.0, 16.0, 16.0), (24.0, 16.0, 16.0),
+        yaw=BOX_YAW, res='3x', target_planes=bw_planes)
 
-    # 5. Carpa Este de Boxes (S=382..765, T=-94..+114; centro S=573, T=10)
-    be_x, be_y = box_xy(573.0, 10.0)
+    # 4. Carpa Este de Boxes (S=382.5..765, T=-94..+114; centro S=573.75, T=10)
+    be_x, be_y = box_xy(573.75, 10.0)
     be_gz = float(ground_z(xs, ys, g, be_x, be_y))
-    add('box_east', (be_x, be_y, be_gz + 78.0),
-        (195.0, 110.0, 82.0), (195.0, 110.0, 115.0),
-        (28.0, 24.0, 20.0), (28.0, 24.0, 20.0),
-        yaw=BOX_YAW, res='3x')
+    be_orig = (be_x, be_y, be_gz + 76.0)
+    be_planes = [
+        make_target_plane((0.0, 0.0, 1.0), (be_x, be_y, be_gz + 2.0), be_orig),
+        make_target_plane((0.0, 0.0, -1.0), (be_x, be_y, be_gz + 142.0), be_orig),
+        make_target_plane(box_n, (*box_xy(573.75, -92.0), be_orig[2]), be_orig),
+        make_target_plane((-box_n[0], -box_n[1], 0.0), (*box_xy(573.75, 112.0), be_orig[2]), be_orig),
+        make_target_plane(box_u, (*box_xy(384.5, 10.0), be_orig[2]), be_orig),
+        make_target_plane((-box_u[0], -box_u[1], 0.0), (*box_xy(763.0, 10.0), be_orig[2]), be_orig),
+    ]
+    add('box_east', be_orig,
+        (191.0, 104.0, 78.0), (191.0, 104.0, 78.0),
+        (24.0, 16.0, 16.0), (24.0, 16.0, 16.0),
+        yaw=BOX_YAW, res='3x', target_planes=be_planes)
 
-    # --- 2) EXTERIORES LOCALES (reflejos precisos de farolas, puente y fuego) ---
-    # 6. Terraza exterior del Bar (s=240, t=-85, sobre la plaqueta blanca)
-    tx, ty = BAR.W2(240.0, -85.0)
-    add('bar_terrace', (tx, ty, BAR.TERRACE_Z + 72.0),
-        (280.0, 95.0, 76.0), (295.0, 88.0, 140.0),
-        (48.0, 32.0, 32.0), (48.0, 32.0, 32.0),
+    # --- 2) EXTERIORES LOCALES (mosaico sin duplicados, fundido amplio 112..176 u.) ---
+    # 5. Terraza exterior del Bar (llega justo hasta la fachada sur t=0 sin entrar al Bar)
+    tx, ty = BAR.W2(250.0, -95.0)
+    add('bar_terrace', (tx, ty, BAR.TERRACE_Z + 76.0),
+        (320.0, 130.0, 82.0), (310.0, 95.0, 150.0),
+        (96.0, 64.0, 32.0), (96.0, 32.0, 32.0),
         yaw=BAR.WALL_YAW, res='3x')
 
-    # 7. Entorno del Puente peatonal (centro del tablero y pista inferior)
+    # 6. Entorno del Puente peatonal (origen a +68 u. sobre pista = 42 u. bajo el tablero)
     pr_x, pr_y, _ = BR.bridge_world(14.0, 0.0, 0.0)
     pr_gz = float(ground_z(xs, ys, g, pr_x, pr_y))
-    add('bridge_area', (pr_x, pr_y, pr_gz + 105.0),
-        (420.0, 220.0, 115.0), (420.0, 220.0, 165.0),
-        (72.0, 64.0, 48.0), (72.0, 64.0, 48.0),
+    add('bridge_area', (pr_x, pr_y, pr_gz + 68.0),
+        (420.0, 260.0, 80.0), (420.0, 260.0, 225.0),
+        (128.0, 96.0, 48.0), (128.0, 96.0, 48.0),
         yaw=BR.BRIDGE_AXIS[2], res='3x')
 
-    # 8. Recta de Meta / Parrilla (charcos junto a meta + farola sur_meta)
-    mz = float(ground_z(xs, ys, g, 1260.0, -1540.0))
-    add('recta_meta', (1260.0, -1540.0, mz + 95.0),
-        (440.0, 280.0, 105.0), (440.0, 280.0, 180.0),
-        (80.0, 64.0, 48.0), (80.0, 64.0, 48.0),
-        yaw=15.8, res='3x')
+    # 7. Recta de Meta / Parrilla y acceso sur del Bar
+    mz = float(ground_z(xs, ys, g, 1440.0, -1580.0))
+    add('recta_meta', (1440.0, -1580.0, mz + 95.0),
+        (560.0, 320.0, 110.0), (620.0, 320.0, 190.0),
+        (144.0, 112.0, 64.0), (144.0, 112.0, 64.0),
+        yaw=15.0, res='3x')
 
-    # 9. Recta Sur y Curva Sur / Hoguera SO (reflejo calido de bidon y fuego)
-    sz = float(ground_z(xs, ys, g, -320.0, -2060.0))
-    add('recta_sur', (-320.0, -2060.0, sz + 95.0),
-        (680.0, 360.0, 110.0), (680.0, 360.0, 190.0),
-        (96.0, 80.0, 64.0), (96.0, 80.0, 64.0),
-        yaw=14.0, res='3x')
+    # 8. Recta Sur y Hoguera SO
+    sz = float(ground_z(xs, ys, g, -160.0, -2060.0))
+    add('recta_sur', (-160.0, -2060.0, sz + 95.0),
+        (1080.0, 360.0, 115.0), (1080.0, 360.0, 195.0),
+        (176.0, 128.0, 64.0), (176.0, 128.0, 64.0),
+        yaw=13.0, res='3x')
 
-    # 10. Curva Oeste / Juggernog
-    wz = float(ground_z(xs, ys, g, -1820.0, -1120.0))
-    add('curva_oeste', (-1820.0, -1120.0, wz + 95.0),
-        (360.0, 620.0, 110.0), (360.0, 620.0, 190.0),
-        (80.0, 96.0, 64.0), (80.0, 96.0, 64.0),
+    # 9. Paddock Central / Chicane / Hoguera de neumaticos (entre carpas y recta sur)
+    pz = float(ground_z(xs, ys, g, -120.0, -1460.0))
+    add('paddock_center', (-120.0, -1460.0, pz + 95.0),
+        (1080.0, 360.0, 115.0), (1060.0, 360.0, 195.0),
+        (176.0, 128.0, 64.0), (176.0, 128.0, 64.0),
+        yaw=5.0, res='3x')
+
+    # 10. Curva Suroeste
+    swz = float(ground_z(xs, ys, g, -1720.0, -2040.0))
+    add('curva_sw', (-1720.0, -2040.0, swz + 95.0),
+        (660.0, 420.0, 115.0), (660.0, 420.0, 195.0),
+        (144.0, 128.0, 64.0), (144.0, 128.0, 64.0),
         yaw=0.0, res='3x')
 
-    # 11. Recta Norte (tramo largo con farolas norte_02 y norte_03)
-    nz = float(ground_z(xs, ys, g, 240.0, -390.0))
-    add('recta_norte', (240.0, -390.0, nz + 95.0),
-        (760.0, 240.0, 110.0), (760.0, 240.0, 190.0),
-        (96.0, 64.0, 64.0), (96.0, 64.0, 64.0),
-        yaw=-10.0, res='3x')
+    # 11. Curva Oeste / Juggernog
+    wz = float(ground_z(xs, ys, g, -1780.0, -1180.0))
+    add('curva_oeste', (-1780.0, -1180.0, wz + 95.0),
+        (600.0, 540.0, 115.0), (620.0, 540.0, 195.0),
+        (144.0, 144.0, 64.0), (144.0, 144.0, 64.0),
+        yaw=0.0, res='3x')
 
-    # 12. Carretera Norte Este (zona coches siniestrados y salida Puerta 8)
-    cz = float(ground_z(xs, ys, g, 1520.0, -470.0))
-    add('carretera_este', (1520.0, -470.0, cz + 100.0),
-        (680.0, 320.0, 115.0), (680.0, 320.0, 200.0),
-        (96.0, 72.0, 64.0), (96.0, 72.0, 64.0),
+    # 12. Curva Noroeste
+    nwz = float(ground_z(xs, ys, g, -1640.0, -460.0))
+    add('curva_nw', (-1640.0, -460.0, nwz + 95.0),
+        (640.0, 340.0, 115.0), (640.0, 360.0, 195.0),
+        (144.0, 112.0, 64.0), (144.0, 112.0, 64.0),
+        yaw=0.0, res='3x')
+
+    # 13. Recta Norte Oeste (Stamin-Up)
+    rnwz = float(ground_z(xs, ys, g, -480.0, -520.0))
+    add('recta_norte_w', (-480.0, -520.0, rnwz + 95.0),
+        (620.0, 300.0, 115.0), (620.0, 300.0, 195.0),
+        (160.0, 96.0, 64.0), (160.0, 96.0, 64.0),
+        yaw=-8.0, res='3x')
+
+    # 14. Recta Norte Este (Speed Cola / Puerta 6)
+    rnez = float(ground_z(xs, ys, g, 580.0, -660.0))
+    add('recta_norte_e', (580.0, -660.0, rnez + 95.0),
+        (560.0, 300.0, 115.0), (560.0, 300.0, 195.0),
+        (160.0, 96.0, 64.0), (160.0, 96.0, 64.0),
+        yaw=-12.0, res='3x')
+
+    # 15. Carretera Norte Este (salida Puerta 8 y coches siniestrados este)
+    cez = float(ground_z(xs, ys, g, 1560.0, -440.0))
+    add('carretera_este', (1560.0, -440.0, cez + 100.0),
+        (820.0, 340.0, 120.0), (820.0, 340.0, 200.0),
+        (160.0, 96.0, 64.0), (160.0, 96.0, 64.0),
         yaw=-14.0, res='3x')
+
+    # 16. Carretera Norte Oeste (tramo coches siniestrados oeste)
+    cwz = float(ground_z(xs, ys, g, -380.0, -60.0))
+    add('carretera_oeste', (-380.0, -60.0, cwz + 100.0),
+        (1180.0, 340.0, 120.0), (1180.0, 360.0, 200.0),
+        (160.0, 96.0, 64.0), (160.0, 96.0, 64.0),
+        yaw=-8.0, res='3x')
 
     return probes
 
@@ -226,7 +332,7 @@ def main():
     ]
     assert not bad_guids, f'GUIDs no hexadecimales detectados: {bad_guids[:5]}'
 
-    print(f'[GIANT_F4] Reflection probes locales generadas: {len(probes)} (5 interiores + 7 exteriores)')
+    print(f'[GIANT_F4] Reflection probes locales generadas: {len(probes)} (4 interiores + 12 exteriores)')
     if args.dry_run:
         print('[GIANT_F4] --dry-run completado sin escribir el .map.')
         return

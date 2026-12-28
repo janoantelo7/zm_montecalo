@@ -992,18 +992,12 @@ def collect_ambient_fx_specs(cfg, pts, tang, out_n, s_cum, xs, ys, g):
 
 
 def collect_local_probes(xs, ys, g):
-    """4 reflection probes locales para capturar reflejos calidos locales con paralaje correcto."""
-    defs = [
-        ('probe_terraza_bar',     1750.0, -1420.0, '750 480 320',  '750 480 260',  950),
-        ('probe_recta_paddock',    350.0,  -900.0, '950 650 320',  '950 650 260', 1150),
-        ('probe_curva_oeste',    -1550.0, -1350.0, '750 950 320',  '750 950 260', 1150),
-        ('probe_carretera_norte',  300.0,  -120.0, '1850 420 320', '1850 420 260',1900),
-    ]
-    out = []
-    for name, px, py, smax, smin, rad in defs:
-        pz = float(ground_z(xs, ys, g, px, py)) + 100.0
-        out.append((name, px, py, pz, smax, smin, rad))
-    return out
+    """Desactivado en Fase 2 de iluminacion: evita duplicar sondas con place_giant_f4.py.
+
+    Todas las reflection_probe locales del circuito (interiores con targetPlane* y
+    exteriores sin solapes duplicados) se gestionan ahora en tools/entorno/place_giant_f4.py.
+    """
+    return []
 
 
 def insert_world_block(text, world_block):

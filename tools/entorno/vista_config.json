@@ -86,11 +86,12 @@
   "parada_m": 17,
   "rampa_extra_m": 60,
   "luz": {
-   "nota": "Tres focos calidos sin sombra al pie de la muralla que mira a la pasarela. Metros del castillo.",
+   "nota": "Tres focos calidos con sombra estatica (spawnflags 66) al pie de la muralla que mira a la pasarela para no atravesar hacia el patio del PaP.",
    "puntos_locales_m": [[27.0, -5.4, 1.0], [20.4, -16.5, 1.0], [9.0, -22.8, 1.0]],
    "color": "1.0 0.56 0.24",
    "stops": "9.4",
-   "radio_u": 1500
+   "radio_u": 1500,
+   "sombras": true
   }
  },
  "nacional": {
