@@ -32,6 +32,7 @@ Que hace (idempotente):
   9. Guarda vista previa en `tools/entorno/infield_preview.png`.
 """
 import datetime
+import json
 import math
 import os
 import re
@@ -102,6 +103,13 @@ KARTS = [
 
 GUID_GRASS = '{C4800001-F5B2-11F1-9084-50BBB5EE4073}'
 GUID_CONC = '{C4800002-F5B2-11F1-9084-50BBB5EE4073}'
+
+
+def tyre_wall_xy():
+    """Contorno en planta de los muros de neumaticos (tyre_walls.json)."""
+    walls = json.load(open(os.path.join(REPO, 'tools', 'entorno', 'tyre_walls.json'), encoding='utf-8-sig'))['walls']
+    return np.array([(x + 12.4 * math.cos(k * math.pi / 4), y + 12.4 * math.sin(k * math.pi / 4))
+                     for w in walls for x, y, _ in w['stacks'] for k in range(8)])
 
 
 def clip_poly_halfplane(poly, inside_fn, intersect_fn):
@@ -428,8 +436,7 @@ def write_preview(xs, ys, grass_tris, conc_tris, karts_info):
     img[py, px] = (60, 190, 255)
 
     # Neumaticos SW en rojo para verificar cobertura de esquina
-    vt, _ = parse(os.path.join(REPO, 'model_export', 'zm_montecalo', '03_barreras', 'mc_barr_tyres_west.XMODEL_BIN'))
-    vt = np.array(vt)
+    vt = tyre_wall_xy()
     tx = ((vt[:, 0] - x0) * scale).astype(int).clip(0, w - 1)
     ty = (h - 1 - (vt[:, 1] - y0) * scale).astype(int).clip(0, h - 1)
     img[ty, tx] = (230, 50, 40)
@@ -510,11 +517,11 @@ def main():
 
     # 5. Calcular posicion y FX de motor de los 5 karts destruidos
     bar_pts = []
-    for br in ('mc_barr_tyres_east.XMODEL_BIN', 'mc_barr_tyres_west.XMODEL_BIN',
-               'mc_barr_plastic_blocks.XMODEL_BIN', 'mc_barr_plastic_chicane.XMODEL_BIN',
+    for br in ('mc_barr_plastic_blocks.XMODEL_BIN', 'mc_barr_plastic_chicane.XMODEL_BIN',
                'mc_barr_plastic_curves.XMODEL_BIN'):
         vb, _ = parse(os.path.join(REPO, 'model_export', 'zm_montecalo', '03_barreras', br))
         bar_pts.append(np.array(vb, dtype=np.float64)[:, :2])
+    bar_pts.append(tyre_wall_xy())
     bar_xy = np.vstack(bar_pts)
 
     karts_preview = []

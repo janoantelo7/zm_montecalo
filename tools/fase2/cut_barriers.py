@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'entorno'))
 from xbin_write import material_names  # noqa: E402
 
 FOLDER = '03_barreras'
-MODELS = ['mc_barr_tyres_west', 'mc_barr_tyres_east', 'mc_barr_plastic_curves', 'mc_barr_plastic_blocks',
+MODELS = ['mc_barr_plastic_curves', 'mc_barr_plastic_blocks',
           'mc_barr_plastic_chicane', 'mc_barr_fence_a', 'mc_barr_fence_b', 'mc_barr_fence_c', 'mc_barr_props_guardrails']
 ORIG_DIR = os.path.join(os.path.expanduser('~'), 'Documents', 'zm_montecalo_backups', 'model_originals')
 

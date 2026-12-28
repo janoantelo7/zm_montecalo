@@ -16,7 +16,7 @@ Referencia rápida de modelos (`misc_model`) y materiales nativos **verificados 
 
 | Uso en Montecalo | Modelo nativo BO3 (`Models` en Radiant) | Notas |
 | :--- | :--- | :--- |
-| Neumáticos apilables | `p7_tire_rubber_worn` | El origen está en el centro y el eje va en X: con ángulos `0 0 0` sale **de pie y medio enterrado**. Tumbado: pitch `90` y `+3.2` u. sobre el suelo; apilar cada `+6.4` u. |
+| Neumáticos apilables | `p7_tire_rubber_worn` | El origen está en el centro y el eje va en X: con ángulos `0 0 0` sale **de pie y medio enterrado**. Tumbado: pitch `90` y `+3.2` u. sobre el suelo; apilar cada `+6.4` u. Para muros enteros no colocarlos uno a uno (5.120 triángulos cada uno): `gen_tyre_stacks.py` hace pilas ligeras con su mismo material. |
 | Guardarraíl metálico | `p7_road_guard_metal` | Sustituye `1WALL15` en bordes de pista |
 | Barrera de hormigón | `p7_barricade_concrete_modular_01` | Muros de seguridad del paddock/chicanes y sellos permanentes (verificado con `cod2map64`) |
 

@@ -1,8 +1,8 @@
 # Prueba del 25-dic: todo lo nuevo, de una sola vez
 
-Guía para Álvaro y Jano. La rama `feature/pap-castillo` lleva **todo lo de hoy**: Pack-a-Punch en el castillo, muros de neumáticos, 11 ventanas de zombis y carretera decorada. **Sin PR.** No hace falta probar aparte ninguna otra rama. La versión con autobús se conserva en `feature/castillo-completo`.
+Guía para Álvaro y Jano. Se prueba desde **`main`**, que lleva **todo lo del 25-dic** (PR #66, ya fusionado): Pack-a-Punch en el castillo, muros de neumáticos, 11 ventanas de zombis y carretera decorada. También lleva lo del PR #69 (27-dic): islas entre los kerbs 2, 3 y 5, neumáticos de BO3 y textura de los montes, y lo del 28-dic: bosque corregido y armas de pared. **Lo del 27 y 28 está sin compilar.** No hace falta probar aparte ninguna otra rama. La versión con autobús se conserva en `feature/castillo-completo`.
 
-**Estado:** compilado, iluminado, enlazado e instalado en el PC de Jano (25-dic, 17:41). Allí se puede ir directo a «Qué mirar en partida».
+**Estado:** compilado, iluminado, enlazado e instalado en el PC de Jano (25-dic, 17:41). Lo instalado allí no incluye lo del 27 y 28-dic: para verlo hay que hacer los cuatro pasos. Para mirar solo lo del 25-dic se puede ir directo a «Qué mirar en partida».
 
 ## Antes de empezar
 
@@ -17,10 +17,10 @@ No hay que colocar nada en Radiant.
 
 Los pasos 1, 2 y 4 se lanzan desde la carpeta del repo (`usermaps\zm_montecalo`).
 
-**1. Bajar la rama**
+**1. Bajar `main`**
 
 ```powershell
-git fetch; git switch feature/pap-castillo; git pull
+git fetch; git switch main; git pull
 ```
 
 **2. Copiar el mapa y los modelos, y compilar**
@@ -68,7 +68,7 @@ Las otras son 3 luces cálidas suaves, sin sombra, al pie del castillo (a unos 4
 - [ ] En solitario, la ronda sigue al volver al circuito y se puede terminar.
 - [ ] Con dos jugadores, si uno se queda en el circuito, los zombis van solo a por él.
 - [ ] El patio no se ve negro ni quemado.
-- [ ] La Thundergun está en la pared de la torre, recta y visible. Cobra 5000, y 2500 o 4500 por la munición. Con la munición llena no cobra.
+- [ ] En la pared de la torre se ve solo la silueta de la Thundergun; al comprarla aparece el arma, recta. Cobra 10.000, y 5000 o 9000 por la munición. Con la munición llena no cobra.
 
 ### Lo que se ha quitado
 
@@ -78,8 +78,10 @@ Las otras son 3 luces cálidas suaves, sin sombra, al pie del castillo (a unos 4
 
 ### Armas de pared
 
-- [ ] **La ICR-1 se puede comprar.** Sigue en la carpa este de Boxes, pero ahora en la pared de enfrente del interruptor de la luz, y con una compra propia (1500; munición 750; mejorada 4500). No se sabe por qué fallaba la anterior. Si tampoco sale el aviso, apuntar si se ve el arma en la pared.
+- [ ] **La ICR-1 se puede comprar.** Sigue en la carpa este de Boxes, pero ahora en la pared de enfrente del interruptor de la luz, y con una compra propia (1500; munición 750; mejorada 4500). No se sabe por qué fallaba la anterior. Si tampoco sale el aviso, apuntarlo.
 - [ ] MP40 en la Curva Sur (1300; munición 650) y RK5 en el Bar: se ve la tiza y se pueden comprar. Siguen con el sistema de fábrica: si alguna falla, decirlo.
+
+- [ ] **Todas (28-dic):** antes de comprar solo se ve la silueta y el aviso da solo el precio del arma. Al comprarla, el arma sale de la pared y se queda. A quien la lleva le sale solo el precio de la munición, y con Pack-a-Punch el de la mejorada. Con dos jugadores, el que no la tiene sigue viendo el precio del arma. Si en alguna no es así, apuntar cuál.
 
 ### Ventanas de zombis (lo más importante)
 
