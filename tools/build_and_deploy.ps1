@@ -18,8 +18,9 @@
       5. Regenera automaticamente texturas .tif (y sonidos .wav en -Link) faltantes en texture_assets\zm_montecalo\
          (tools/entorno/gen_fence_wood.py --only-textures, tools/bar_interior/gen_bar_textures.py) antes de enlazar.
       6. Opcionalmente actualiza gdtdb (-UpdateGdt), compila BSP+NavMesh (-CompileMap),
-         enlaza en ingles y espanol (-Link), copia zone\ a la carpeta real del juego (-Deploy)
-         y lanza BlackOps3.exe (-Launch).
+         enlaza en ingles y espanol (-Link; con -CleanXpak o automatico si supera -MaxXpakMB
+         compacta zm_montecalo.xpak para evitar que crezca hasta 4 GiB), copia zone\ a la
+         carpeta real del juego (-Deploy) y lanza BlackOps3.exe (-Launch).
 
 .EXAMPLE
     .\tools\build_and_deploy.ps1 -ValidateOnly
@@ -52,6 +53,8 @@ param(
     [switch]$CompileMap,
     [switch]$UpdateGdt,
     [switch]$Link,
+    [switch]$CleanXpak,
+    [int]$MaxXpakMB = 2500,
     [string[]]$Languages = @("english", "spanish"),
     [switch]$Deploy,
     [switch]$Launch,
@@ -1084,6 +1087,15 @@ if ($Link) {
         Write-Ok "Animtrees copiados -> $Bo3Animtrees"
     }
     Invoke-SoundPrebuild
+    $MainXpak = Join-Path $SourceZoneDir "$MapName.xpak"
+    if (Test-PathSafe $MainXpak) {
+        $xpakMB = [math]::Round((Get-Item -LiteralPath $MainXpak).Length / 1MB, 1)
+        if ($CleanXpak -or ($MaxXpakMB -gt 0 -and $xpakMB -ge $MaxXpakMB)) {
+            $reason = if ($CleanXpak) { "-CleanXpak" } else { "$xpakMB MB >= limite $MaxXpakMB MB" }
+            Write-Warn "Eliminando $MapName.xpak ($xpakMB MB; motivo: $reason) para reconstruirlo compacto sin bloques obsoletos."
+            Remove-Item -LiteralPath $MainXpak -Force
+        }
+    }
     foreach ($lang in $Languages) {
         Write-Host "--- Linker ($lang) ---" -ForegroundColor Cyan
         $linkCode = Invoke-LinkerWithWatchdog -Lang $lang -TimeoutSec $SndConvertTimeoutSec
@@ -1102,6 +1114,16 @@ if ($Link) {
             throw "linker_modtools.exe ($lang) fallo con codigo $linkCode"
         }
         Write-Ok "Enlazado completado para idioma '$lang'."
+    }
+    if (Test-PathSafe $MainXpak) {
+        $xpakLen = (Get-Item -LiteralPath $MainXpak).Length
+        $xpakMB = [math]::Round($xpakLen / 1MB, 1)
+        $xpakGiB = [math]::Round($xpakLen / 1GB, 2)
+        if ($xpakMB -ge 3200) {
+            Write-Warn "$MapName.xpak pesa $xpakMB MB ($xpakGiB GiB), cerca del limite de 4 GiB. Revisa texturas o ejecuta -CleanXpak."
+        } else {
+            Write-Ok "$MapName.xpak final: $xpakMB MB ($xpakGiB GiB)."
+        }
     }
 }
 
