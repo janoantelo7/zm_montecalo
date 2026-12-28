@@ -24,7 +24,52 @@ DEFAULT_MAP = os.path.join(REPO, 'map_source', 'zm', 'zm_montecalo.map')
 
 MAIN_SUN_GUID = '{AEEA1C4F-3791-49C1-A92D-E270FB72CC94}'
 MAIN_SUN_BRUSH_GUID = '{576B341E-3B10-4667-8DF7-1AF27BBC9778}'
+GIANT_PROBE_GUID = '{DFF2674E-2853-4ED2-BECD-BEEEC244455E}'
+LEGACY_PUDDLE_PROBE_GUIDS = {
+    '{D33C0001-0001-11F1-9084-50BBB5EE4073}',
+    '{D33C0001-0002-11F1-9084-50BBB5EE4073}',
+    '{D33C0001-0003-11F1-9084-50BBB5EE4073}',
+    '{D33C0001-0004-11F1-9084-50BBB5EE4073}',
+}
 TECH_LAYER = '000_Global/08_Volumenes_Tecnicos'
+
+CIRCUIT_PLAYABLE_XY = (-2672.0, 2944.0, -2432.0, 448.0)
+REQUIRED_INTERIOR_PROBES = (
+    'mc_probe_bar_salon',
+    'mc_probe_bar_bano',
+    'mc_probe_box_west',
+    'mc_probe_box_east',
+)
+
+# Respaldo reversible de la sonda gigante original por si -ledSilent volviera a dar Invalid Setup
+GIANT_PROBE_BACKUP = """// entity backup (giant circuit probe)
+{
+guid "{DFF2674E-2853-4ED2-BECD-BEEEC244455E}"
+layer "000_Global/08_Volumenes_Tecnicos"
+"classname" "reflection_probe"
+"ao_power" "1"
+"ao_range" "16"
+"ao_strength_double_sided" "0.2"
+"exploderFade" "1"
+"origin" "150 -1000 300"
+"radius" "2950"
+"resolution" "3x"
+"adaptive_quality_boost" "Off"
+"ao_strength" "1"
+"blend_maxs" "64 64 64"
+"blend_mins" "64 64 64"
+"box" "1"
+"client_server" "ClientSide"
+"debugColor" "0.2 0.8 0.9"
+"grid_density" "0"
+"high_detail" "1"
+"in_play_space" "1"
+"inpaint_occluded_rays" "1"
+"name" "probe"
+"placement_offset" "72"
+"size_max" "2950 1550 600"
+"size_min" "2950 1550 450"
+}"""
 
 MAIN_SUN_BOX = (-2950, 4000, -6400, 750, -350, 1100)
 MAIN_SUN_TARGET = 'mc_sun_probe_circuito'
@@ -143,17 +188,35 @@ def _brush_bbox_and_axis_aligned(planes):
     return (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)), None
 
 
-def sync_main_sun(text):
-    """Actualiza el volume_sun principal y su bloque info_null de forma idempotente."""
+def sync_main_sun(text, restore_giant_probe=False):
+    """Actualiza el volume_sun principal, retira la sonda gigante legada y mantiene info_null."""
     # Quitar bloque anterior si existe
     text = re.sub(re.escape(BEGIN_MARK) + r'.*?' + re.escape(END_MARK) + r'\n?', '', text, flags=re.S)
 
     lines = text.split('\n')
     found = False
+    removed_giant = False
     new_lines = []
     idx = 0
     for start, end, ent_lines in _parse_entities(text):
         guid, kv, _ = _entity_kv_and_brushes(ent_lines)
+        if kv.get('classname') == 'reflection_probe' and guid in LEGACY_PUDDLE_PROBE_GUIDS:
+            # Retirar las 4 sondas duplicadas de gen_road_puddles_fx.py sin tocar neumaticos tumbados
+            cut = start
+            if cut > idx and lines[cut - 1].strip().startswith('// entity'):
+                cut -= 1
+            new_lines.extend(lines[idx:cut])
+            idx = end + 1
+            continue
+        if kv.get('classname') == 'reflection_probe' and guid == GIANT_PROBE_GUID and not restore_giant_probe:
+            # Retirar la sonda gigante (5900x3100) que tapaba a la sonda global del volume_sun
+            cut = start
+            if cut > idx and lines[cut - 1].strip().startswith('// entity'):
+                cut -= 1
+            new_lines.extend(lines[idx:cut])
+            idx = end + 1
+            removed_giant = True
+            continue
         if kv.get('classname') == 'volume_sun' and guid == MAIN_SUN_GUID:
             found = True
             new_lines.extend(lines[idx:start])
@@ -195,7 +258,7 @@ def sync_main_sun(text):
     new_lines.extend(lines[idx:])
 
     ox, oy, oz = MAIN_SUN_PROBE_ORIGIN
-    info_null_block = '\n'.join([
+    extra_lines = [
         BEGIN_MARK,
         '// info_null sonda global del volume_sun principal (circuito)',
         '{',
@@ -206,13 +269,16 @@ def sync_main_sun(text):
         f'"targetname" "{MAIN_SUN_TARGET}"',
         '"_color" "0 0.5 0"',
         '}',
-        END_MARK,
-        '',
-    ])
+    ]
+    if restore_giant_probe and GIANT_PROBE_GUID not in '\n'.join(new_lines):
+        extra_lines.append(GIANT_PROBE_BACKUP)
+    extra_lines.extend([END_MARK, ''])
     out = '\n'.join(new_lines)
     if not out.endswith('\n'):
         out += '\n'
-    return out + info_null_block
+    if removed_giant:
+        print(f'[SUN_BASE] Retirada sonda gigante {GIANT_PROBE_GUID} (reversible con --restore-giant-probe)')
+    return out + '\n'.join(extra_lines)
 
 
 def validate_sun_volumes(text):
@@ -284,23 +350,65 @@ def validate_sun_volumes(text):
     return errors, parsed
 
 
+def validate_probes(text):
+    """Valida todas las reflection_probe: ao_power=1, sin evcomp, nacional fuera del circuito y targetPlane* interiores."""
+    errors = []
+    probes = []
+    cx0, cx1, cy0, cy1 = CIRCUIT_PLAYABLE_XY
+    seen_interiors = set()
+    for idx, (_, _, ent_lines) in enumerate(_parse_entities(text)):
+        guid, kv, _ = _entity_kv_and_brushes(ent_lines)
+        if kv.get('classname') != 'reflection_probe':
+            continue
+        nm = kv.get('targetname') or kv.get('name') or guid
+        probes.append((idx, nm, kv))
+        if kv.get('ao_power') != '1':
+            errors.append(f'reflection_probe {nm} (ent={idx}): ao_power={kv.get("ao_power")!r} (esperado "1").')
+        if 'evcomp' in kv:
+            errors.append(f'reflection_probe {nm} (ent={idx}): tiene clave desaconsejada evcomp={kv["evcomp"]!r}.')
+        if nm.startswith('probe_nac_'):
+            ox, oy, _ = map(float, kv['origin'].split())
+            mnx, mny, _ = map(float, kv['size_min'].split())
+            mxx, mxy, _ = map(float, kv['size_max'].split())
+            if min(ox + mxx, cx1) - max(ox - mnx, cx0) > 1e-3 and min(oy + mxy, cy1) - max(oy - mny, cy0) > 1e-3:
+                errors.append(f'reflection_probe {nm} (ent={idx}) invade el circuito jugable.')
+        if nm in REQUIRED_INTERIOR_PROBES:
+            seen_interiors.add(nm)
+            ox, oy, oz = map(float, kv['origin'].split())
+            for ti in range(6):
+                tk = f'targetPlane{ti}'
+                if tk not in kv:
+                    errors.append(f'reflection_probe interior {nm}: falta {tk}.')
+                    continue
+                nx, ny, nz, w = map(float, kv[tk].split())
+                if nx * ox + ny * oy + nz * oz - w <= 0.5:
+                    errors.append(f'reflection_probe interior {nm}: {tk} invertido o en el origen.')
+    for req in REQUIRED_INTERIOR_PROBES:
+        if req not in seen_interiors:
+            errors.append(f'Falta reflection_probe interior requerida: {req}.')
+    return errors, probes
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--map', default=DEFAULT_MAP)
-    ap.add_argument('--check-only', action='store_true', help='Solo valida los volume_sun sin modificar el .map')
+    ap.add_argument('--check-only', action='store_true', help='Solo valida volume_sun y reflection_probe sin modificar el .map')
+    ap.add_argument('--restore-giant-probe', action='store_true', help='Conserva/restaura la sonda gigante legada (fallback si Invalid Setup)')
     args = ap.parse_args()
 
     raw = open(args.map, encoding='utf-8', newline='').read()
     text = raw.replace('\r\n', '\n')
 
     if not args.check_only:
-        text = sync_main_sun(text)
+        text = sync_main_sun(text, restore_giant_probe=args.restore_giant_probe)
         with open(args.map, 'w', encoding='utf-8', newline='') as fh:
             fh.write(text.replace('\n', '\r\n' if '\r\n' in raw else '\n'))
         print(f'[SUN_BASE] Actualizado {args.map}')
 
     errors, parsed = validate_sun_volumes(text)
-    print(f'[SUN_CHECK] {len(parsed)} volume_sun analizados en {args.map}:')
+    probe_errors, probes = validate_probes(text)
+    errors.extend(probe_errors)
+    print(f'[SUN_CHECK] {len(parsed)} volume_sun y {len(probes)} reflection_probe analizados en {args.map}:')
     for label, bbox, gd, ssd, tgt, pos in parsed:
         print(f'  - {label}: X[{bbox[0]:.0f}..{bbox[1]:.0f}] Y[{bbox[2]:.0f}..{bbox[3]:.0f}] Z[{bbox[4]:.0f}..{bbox[5]:.0f}] '
               f'grid_density={gd} shadowSplit={ssd} target={tgt}@{pos}')
@@ -309,7 +417,7 @@ def main():
         for e in errors:
             print('  !', e)
         sys.exit(1)
-    print('[SUN_CHECK] OK: 0 solapes, grid_density <= 64, todos con target info_null valido.')
+    print('[SUN_CHECK] OK: 0 solapes de sol, grid_density <= 64, targets validos, sondas ao_power=1 sin intrusiones ni evcomp.')
 
 
 if __name__ == '__main__':

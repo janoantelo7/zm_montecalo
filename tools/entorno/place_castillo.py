@@ -183,13 +183,27 @@ class Patio:
         ):
             self.add(k, [('classname', 'volume_sun')], [sun_kv(d, ssd, tgt), prism(k + '_b', b, z0, z1, 'sun_volume', LAYER)])
             self.add(k + '_probe', [('classname', 'info_null'), probe_org, ('targetname', tgt), ('_color', '0 0.5 0')])
-        m = re.search(r'\{\nguid "[^"]+"\n"classname" "reflection_probe"\n(?:"[^\n]*\n)*?"size_min"[^\n]*\n', text).group(0)
-        kv = [q for q in re.findall(r'"([^"]+)" "([^"]*)"', m) if q[0] not in ('classname', 'origin', 'radius', 'size_max', 'size_min', 'name')]
-        probe = lambda k, o, r, hi, lo: self.add(k, [('classname', 'reflection_probe'), o, ('radius', r), ('size_max', hi), ('size_min', lo), ('name', 'probe_' + k[6:])] + kv)
+        probe_kv = [
+            ('ao_power', '1'), ('ao_range', '16'), ('ao_strength', '1'),
+            ('ao_strength_double_sided', '0.2'), ('blend_maxs', '256 256 128'),
+            ('blend_mins', '256 256 128'), ('box', '1'), ('client_server', 'ClientSide'),
+            ('debugColor', '0.2 0.8 0.9'), ('exploderFade', '1'), ('grid_density', '0'),
+            ('high_detail', '1'), ('in_play_space', '1'), ('inpaint_occluded_rays', '1'),
+            ('placement_offset', '72'), ('resolution', '3x'), ('adaptive_quality_boost', 'Off'),
+        ]
+        probe = lambda k, o, r, hi, lo: self.add(
+            k, [('classname', 'reflection_probe'), o, ('radius', r),
+                ('size_max', hi), ('size_min', lo), ('name', 'probe_' + k[6:])] + probe_kv)
         probe('sonda_castillo', self.org(60, 60, 160), 1800, '1600 1600 600', '1600 1600 400')
-        for k, p, r in (('sonda_nac_se', (3150, -2100, 380), 1800), ('sonda_nac_1', (338, -2645, 294), 2600), ('sonda_nac_2', (-4781, -3829, 150), 3200),
-                        ('sonda_nac_3', (-10186, -4819, 209), 3200), ('sonda_nac_4', (-13482, -8089, 587), 2600)):
-            probe(k, ('origin', fm(*p)), r, '%d %d 800' % (r, r), '%d %d 800' % (r, r))
+        # Sondas de la nacional AC-432 estrictamente al sur/este de la valla del circuito (sin invadir pista)
+        for k, p, r, hi, lo in (
+            ('sonda_nac_se', (3750, -2800, 280),   1200, '950 1100 800',  '750 1200 800'),
+            ('sonda_nac_1',  (350, -3700, 160),    2650, '2650 1220 800', '2650 1400 800'),
+            ('sonda_nac_2',  (-5000, -4400, 120),  2700, '2700 1850 800', '2700 1900 800'),
+            ('sonda_nac_3',  (-10200, -4900, 80),  2800, '2600 1900 800', '2800 1900 800'),
+            ('sonda_nac_4',  (-13482, -7900, 320), 1600, '1400 1400 800', '1400 1500 800'),
+        ):
+            probe(k, ('origin', fm(*p)), r, hi, lo)
 
 
 def umbra(text):
