@@ -12,12 +12,20 @@
  "radio_total_m": 500,
  "radio_real_m": 2900,
  "ojo_m": 5,
- "arboles_nativos_hasta_m": 25,
+ "arboles_nativos_hasta_m": 15,
  "arbol_nativo": "p7_foliage_tree_albizia_tall_full",
  "altura_nativa_m": 19.3,
+ "arboles_planos": {
+  "nota": "Control de densidad y planos de los arboles en billboards (gen_vista.py).",
+  "lejanos_muestras": 4500,
+  "tres_planos_hasta_m": 100,
+  "desde_lejos_m": 60,
+  "separacion_lejos_m": 6.0
+ },
  "terreno_monte": {
   "nota": "Losetas y pintura del relieve (vista_terreno.py). nitidez = metros por pixel por cada metro de distancia.",
   "tamano_px": 4096,
+  "max_px": 2048,
   "loseta_min_m": 120,
   "nitidez": 0.0016,
   "m_px_min": 0.035,
@@ -34,24 +42,21 @@
  },
  "pantalla": {
   "nota": "Unos pocos arboles jovenes, iguales a los demas, que tapan el hueco entre troncos. Metros desde el borde jugable.",
-  "franja_m": [24, 55],
+  "franja_m": [15, 45],
   "altura_m": [4.5, 9],
   "recorte_tronco": 0.3,
-  "separacion_m": 5.5,
+  "separacion_m": 7.0,
   "separa_reales_m": 2.5,
   "pasarela_m": [34.7, -29.5]
  },
  "matorral": {
-  "hasta_m": 18,
-  "max_entidades": 260,
-  "modelo_alto": "p7_foliage_tree_olive_small",
+  "hasta_m": 10,
+  "max_entidades": 90,
+  "modelo_alto": "p7_foliage_tree_acacia_bush",
   "modelo_medio": "p7_foliage_tree_acacia_bush",
   "modelos_bajo": [
    "p7_foliage_grass_tussock_green_1_sway",
-   "p7_foliage_grass_tussock_green_2_sway",
-   "p7_foliage_grass_tussock_green_3_sway",
-   "p7_foliage_grass_tussock_green_1_dry_sway",
-   "p7_foliage_grass_tussock_green_2_dry_sway"
+   "p7_foliage_grass_tussock_green_3_sway"
   ],
   "margen_valla_sur_m": 1.8,
   "margen_valla_oeste_m": 2.0,

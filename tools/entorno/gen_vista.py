@@ -496,9 +496,10 @@ def collect_trees(v, map_text):
     vis = v.visible(x, y, z + h)
     x, y, z, h, d = x[vis], y[vis], z[vis], h[vis], d[vis]
     near = d < CFG['arboles_nativos_hasta_m']
+    ap = CFG.get('arboles_planos', {})
     # mas alla del radio exacto: bosque reducido a la misma escala que el monte
     rng = np.random.default_rng(20241224)
-    m = 9000
+    m = int(ap.get('lejanos_muestras', 9000))
     a = rng.random(m) * 2 * math.pi
     g = v.r0 + rng.random(m) * (v.r1 - v.r0 - 15)
     fx, fy = v.cx + g * np.cos(a), v.cy + g * np.sin(a)
@@ -513,7 +514,23 @@ def collect_trees(v, map_text):
     fz = v.sitio.ground(v, fx, fy) if v.sitio else v.z(fx, fy)
     vis = v.visible(fx, fy, fz + fh)
     native = np.stack([x[near], y[near], z[near], h[near]], 1)
-    cards = np.r_[np.stack([x[~near], y[~near], z[~near], h[~near]], 1),
+    cx, cy, cz, ch, cd = x[~near], y[~near], z[~near], h[~near], d[~near]
+    sep_far = float(ap.get('separacion_lejos_m', 0.0))
+    far_from = float(ap.get('desde_lejos_m', 60.0))
+    if sep_far > 0.0 and len(cx):
+        # Evita apilar varios billboards del LiDAR en la misma celda lejos del circuito (reduce overdraw)
+        keep_c = np.ones(len(cx), dtype=bool)
+        seen = set()
+        for idx in np.argsort(-ch):
+            if cd[idx] < far_from:
+                continue
+            cell = (int(math.floor(cx[idx] / sep_far)), int(math.floor(cy[idx] / sep_far)))
+            if cell in seen:
+                keep_c[idx] = False
+            else:
+                seen.add(cell)
+        cx, cy, cz, ch = cx[keep_c], cy[keep_c], cz[keep_c], ch[keep_c]
+    cards = np.r_[np.stack([cx, cy, cz, ch], 1),
                   np.stack([fx[vis], fy[vis], fz[vis], fh[vis]], 1)]
     return native, cards
 
@@ -584,21 +601,22 @@ def collect_shrubs(v, native):
         d_nroad_m = np.min(np.hypot(x[:, None] - vr_xy[None, :, 0], y[:, None] - vr_xy[None, :, 1]), axis=1)
 
     # 4 franjas visibles y seguras (estrictamente fuera de lo jugable y de la calzada):
+    max_d = float(mc['hasta_m'])
     #   1) Margen sur pegado por fuera de la valla sur (incluso dentro del rectangulo jugable)
     in_sf_x = (x >= sf[0, 0]) & (x <= sf[-1, 0])
     sf_y = np.interp(np.clip(x, sf[0, 0], sf[-1, 0]), sf[:, 0], sf[:, 1])
     d_south_fence = sf_y - y
-    south_margin = in_sf_x & (d_south_fence >= float(mc['margen_valla_sur_m'])) & (d_south_fence <= 18.0)
+    south_margin = in_sf_x & (d_south_fence >= float(mc['margen_valla_sur_m'])) & (d_south_fence <= max_d)
 
     #   2) Margen oeste por fuera de la valla oeste (al sur de la pila de troncos)
-    west_margin = (xu < -2040.0 - float(mc['margen_valla_oeste_m']) * M) & (yu < -1450.0) & (d_nroad_m > 5.0) & (d_edge <= 18.0)
+    west_margin = (xu < -2040.0 - float(mc['margen_valla_oeste_m']) * M) & (yu < -1450.0) & (d_nroad_m > 5.0) & (d_edge <= max_d)
 
     #   3) Talud exterior de la carretera norte-oeste (Zona 5): por fuera de la calzada hacia el monte
     nf_y = np.interp(np.clip(x, nf[0, 0], nf[-1, 0]), nf[:, 0], nf[:, 1])
-    talud_margin = (d_nroad_m >= 3.2) & (d_nroad_m <= 16.0) & (y > nf_y + 5.5) & (xu >= -2550.0) & (xu <= 2500.0)
+    talud_margin = (d_nroad_m >= 3.2) & (d_nroad_m <= max_d) & (y > nf_y + 5.5) & (xu >= -2550.0) & (xu <= 2500.0)
 
     #   4) Resto del perimetro inmediato fuera del rectangulo jugable (detras del Bar, talud alto, etc.)
-    out_rect = (d_edge >= 1.5) & (d_edge <= float(mc['hasta_m']))
+    out_rect = (d_edge >= 1.5) & (d_edge <= max_d)
 
     ok = ((south_margin | west_margin | talud_margin | out_rect)
           & (d_road > CFG['nacional']['ancho_m'] / 2 + 2.5)
@@ -628,10 +646,11 @@ def build_trees(v, cards, low=0):
     rng = np.random.default_rng(7)
     out = [Mesh() for _ in range(SECTORS)]
     sec = sector_of(v, cards[:, 0], cards[:, 1])
+    three_r = float(CFG.get('arboles_planos', {}).get('tres_planos_hasta_m', 150.0))
     for i, ((x, y, z, h), k) in enumerate(zip(cards, sec)):
         cut = CFG['pantalla']['recorte_tronco'] if i >= len(cards) - low else 0.0
         kind = rng.choice(4, p=[0.3, 0.3, 0.25, 0.15])
-        planes = 3 if np.hypot(x - v.cx, y - v.cy) < 150 else 2
+        planes = 3 if np.hypot(x - v.cx, y - v.cy) < three_r else 2
         a0 = rng.random() * math.pi
         w = h * 0.26 / (1 - cut)
         v1 = 0.998 - cut

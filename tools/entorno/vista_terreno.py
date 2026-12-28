@@ -100,7 +100,8 @@ def asignar(v, cfg, mallas):
 def medida_px(cfg, m, dist):
     """Potencia de 2 que da la nitidez pedida para `m` metros vistos a `dist`."""
     quiere = m / max(cfg['nitidez'] * dist, cfg['m_px_min'])
-    return int(min(max(2 ** math.ceil(math.log2(quiere) - .35), 256), cfg['tamano_px']))
+    tope = cfg.get('max_px', cfg['tamano_px'])
+    return int(min(max(2 ** math.ceil(math.log2(quiere) - .35), 256), tope))
 
 
 # --------------------------------------------------------------------------- pintura
