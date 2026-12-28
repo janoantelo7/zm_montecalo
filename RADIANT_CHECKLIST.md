@@ -246,7 +246,7 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Caseta contra la valla norte, junto a la puerta 6 (`131.6, -366.2`, 2026-12-24). |
 | **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Caseta contra la valla norte, lado oeste (`-1173.8, -203.1`, 2026-12-24). |
 | **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Dentro de la carpa este, contra la lona sur (`739.6, -1164.9`, 2026-12-24). |
-| **ICR-1 de pared** | `paddock_central_zone` | `script_struct` `mc_wallbuy_icr` + tiza `mc_prop_wallbuy_icr` | ✅ Lona sur de la carpa este, enfrente del interruptor (`576.91, -1162.11`, `yaw 348.56`, 2026-12-25). La compra la crea `_zm_montecalo_wallbuys.gsc`: no ponerle `weapon_upgrade`. Falta verla en partida. |
+| **ICR-1 de pared** | `paddock_central_zone` | `script_struct` `mc_wallbuy_icr` + tiza `mc_prop_wallbuy_icr` | ✅ Lona sur de la carpa este, enfrente del interruptor (`576.91, -1162.11`, `yaw 348.56`, 2026-12-25). La compra la crea `_zm_montecalo_wallbuys.gsc`: no ponerle `weapon_upgrade`. Desde el 28-dic el arma está oculta hasta la primera compra (solo se ve la tiza); no hay que tocar nada en Radiant, basta con `-Link`. Falta verla en partida. |
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. **24-dic:** la estantería de al lado (`place_giant_f2.py`) se ha movido 32 u. al oeste (`567.8 -970`) porque lo tapaba; falta verlo en partida. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`script_noteworthy start_chest_zbarrier`) + struct `treasure_chest_use` (`script_noteworthy start_chest`) | ✅ Caja real. El prefab de la caja de los Mod Tools solo trae los bloques de hormigón. |
 | **Cajas extra** (Fire Sale / caja que se mueve) | `curva_sur_zone`, `recta_meta_zone`, `carretera_heli_zone` | Igual que la inicial, `chest_curva`, `chest_recta` y `chest_carretera` | ✅ (`chest_carretera` desde el 24-dic) |
@@ -271,7 +271,7 @@ No los usa ningún script ni tienen `targetname`: son decorado. Esta tabla sirve
 
 Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no hay que colocar nada a mano.
 
-**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif`, `mc_img_vista_bosque_c.tif` y las 33 losetas del monte `mc_img_vista_monte_NN_c/_n.tif` (los crea `build_and_deploy.ps1` si faltan; unos minutos y 0,7 GB en `texture_assets`), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo y las 17 `reflection_probe`) y **enlazar**. Incluye **260 arbustos nativos** en posiciones reales del matorral LiDAR (`tools/entorno/lidar/matorral.csv`) bordeando las vallas y el talud norte.
+**Para probarlo:** copiar del repo a la raíz de BO3 el `.map` y `model_export/zm_montecalo/`, ejecutar `build_and_deploy.ps1 -UpdateGdt` (materiales y modelos nuevos), generar `mc_img_vista_trees_c.tif` y las 33 losetas del monte `mc_img_vista_monte_NN_c/_n.tif` (los crea `build_and_deploy.ps1` si faltan; unos minutos y 0,7 GB en `texture_assets`), **compilar** el mapa, **iluminar** (`-ledSilent +low +localprobes`, porque cambia la caja de cielo y las 17 `reflection_probe`) y **enlazar**. Incluye **260 arbustos nativos** en posiciones reales del matorral LiDAR (`tools/entorno/lidar/matorral.csv`) bordeando las vallas y el talud norte.
 
 | Qué comprobar | Dónde mirar |
 | :--- | :--- |
@@ -279,7 +279,7 @@ Decorado sin `targetname` ni scripts. Lo genera `tools/entorno/gen_vista.py`; no
 | Carretera nacional, valle y colinas | Desde el puente y la terraza del Bar, hacia el sur del mapa |
 | Sin rendijas donde acaba el suelo jugable | Zona 5 y vallas sur y oeste |
 | *(27-dic)* Monte con hierba, tierra y rocas nítidas, sin juntas entre losetas ni huecos por los que se vea el cielo | Dando la vuelta a la muralla del castillo |
-| *(27-dic)* Bosque cerrado: no se ve el monte entre los troncos, sin filas de árboles, sin hojas dentro de la carretera y con FPS estables | Zona 5, puente y Recta, mirando al monte |
+| *(28-dic)* El hueco entre los troncos queda algo tapado por árboles jóvenes iguales a los demás, sin exceso | Zona 5, puente y Recta, mirando al monte |
 | *(27-dic)* El monte no queda ni negro ni quemado de noche (si pasa: `terreno_monte` → `brillo` en `vista_config.json` y relanzar `gen_vista.py`) | Muralla, puente y Zona 5 |
 | FPS y tiempo de compilación | Comparar con `main` desde el puente |
 | La luz del circuito no cambia | Curva sur y paddock |
@@ -517,7 +517,7 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 | Reloj | `mc_prop_pap_clock_face` y aguja `script_model` `mc_tp_clock_hand` |
 | Llegada | 4 `script_struct` `mc_tp_castle_dest` y 1 `mc_tp_castle_fx` sobre el pad |
 | Panel de vuelta | `trigger_use` `mc_tp_exit_trigger` |
-| Thundergun | `misc_model` `mc_prop_wallbuy_thundergun` + `script_struct` `castillo_thundergun`. El arma y la compra las crea `_zm_montecalo_castillo.gsc` |
+| Thundergun | `misc_model` `mc_prop_wallbuy_thundergun` + `script_struct` `castillo_thundergun`. El arma (oculta hasta la primera compra) y la venta por 10.000 las crean `_zm_montecalo_castillo.gsc` y `_zm_montecalo_wallbuys.gsc` |
 | Luz | `mc_light_castillo_pap`, un foco de pared con sombra sobre el Pack-a-Punch |
 
 **Ventanas:** las 11 usan el prefab propio `_prefabs/zm_montecalo/barricade_reciever_wood_sin_temblor.map` (barrera `mc_basicwoodbarrier`, sin temblor de cámara al reparar). `-SyncMap ToBO3` lo copia a BO3. No volver a poner el prefab de fábrica.

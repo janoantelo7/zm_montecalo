@@ -9,9 +9,9 @@
 
 #define CASTLE_X                    -9000 // Al oeste de esta X es el castillo; al este, el circuito
 #define CASTLE_GUN_WEAPON           "thundergun"
-#define CASTLE_GUN_COST             5000
-#define CASTLE_GUN_AMMO_COST        2500
-#define CASTLE_GUN_AMMO_COST_PAP    4500
+#define CASTLE_GUN_COST             10000
+#define CASTLE_GUN_AMMO_COST        5000
+#define CASTLE_GUN_AMMO_COST_PAP    9000
 #define CASTLE_GUN_STRUCT           "castillo_thundergun"  // script_struct: sitio del arma
 
 //*****************************************************************************
@@ -21,7 +21,7 @@
 // enter_castle() y leave_castle(). Aqui no salen zombis, perros ni El Piloto: siguen
 // saliendo en el circuito y no persiguen a quien esta en el castillo.
 //
-// Cuelga de la pared de la torre, en el patio, desde el principio de la partida.
+// En la pared de la torre, en el patio: solo la silueta hasta que alguien la compra.
 // La compra es de _zm_montecalo_wallbuys.gsc.
 // Es el unico sitio donde se consigue: remove_gun_from_box() la quita de la caja.
 //
