@@ -2,7 +2,7 @@
 
 Documento vivo: **cada cambio de diseño del mapa se apunta aquí** (y en el GDD / `RADIANT_CHECKLIST.md` si afecta a ellos), para que los dos sepamos qué hay en el `.map` sin tener que abrir Radiant.
 
-Última actualización: 2026-12-28 (rama `fix/bosque-circuito`, **sin compilar ni probar en partida**): **bosque corregido**. Fuera el relleno del 27-dic (5.376 árboles, 2.729 matas y `mc_mat_vista_bosque`): Álvaro lo vio desproporcionado y con árboles que no pegaban. En su lugar, 337 árboles jóvenes con el mismo dibujo de los que ya había, a 24–55 m del borde, que tapan un poco el hueco entre los troncos. Ajustes en `vista_config.json` → `pantalla`. El `.map` no cambia.
+Última actualización: 2026-12-28 (rama `fix/bosque-armas-estado`, **sin compilar ni probar en partida**): **bosque corregido**. Fuera el relleno del 27-dic (5.376 árboles, 2.729 matas y `mc_mat_vista_bosque`): Álvaro lo vio desproporcionado y con árboles que no pegaban. En su lugar, 337 árboles jóvenes con el mismo dibujo de los que ya había, a 24–55 m del borde, que tapan un poco el hueco entre los troncos. Ajustes en `vista_config.json` → `pantalla`. El `.map` no cambia.
 
 Antes: 2026-12-27 (PR 69, rama `feature/islas-kerbs`, que reúne los tres trabajos del día; **sin compilar ni probar en partida**): **dos islas en la explanada de los kerbs 2, 3 y 5** (karts quemados con chatarra y montón de neumáticos, capa `14_Ambientacion`, `place_islas_kerbs.py`), más los muros de neumáticos y los montes de los dos párrafos siguientes.
 
