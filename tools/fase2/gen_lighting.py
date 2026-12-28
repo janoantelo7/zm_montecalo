@@ -164,7 +164,7 @@ def _sync_global_lighting(text):
             'vsky': 'zm_factory_lightning_ukko',
             'lutmaterial': 'luts_t7_default',
             'evauto': '1',
-            'evmin': '2.5',
+            'evmin': '3',
             'evmax': '3.5',
             'evcmp': '2.5',
             'secondsLerpToDarker': '1',
