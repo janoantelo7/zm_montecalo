@@ -32,15 +32,13 @@
   "orto_ajuste": {"tono": 0.6, "contraste": 1.0, "brillo": 0.95},
   "brillo": 1.35
  },
- "bosque": {
-  "nota": "Relleno del bosque (vista_bosque.py). separacion_m: a 0 m, cerca_hasta_m, 120 y 300 m del borde jugable.",
-  "desde_m": 4,
-  "cerca_hasta_m": 45,
-  "mata_hasta_m": 90,
-  "separacion_m": [3.0, 3.2, 4.4, 6.5],
-  "separacion_mata_m": [2.3, 2.6, 4.5],
-  "separa_reales_m": 2.2,
-  "margen_carretera_m": 6,
+ "pantalla": {
+  "nota": "Unos pocos arboles jovenes, iguales a los demas, que tapan el hueco entre troncos. Metros desde el borde jugable.",
+  "franja_m": [24, 55],
+  "altura_m": [4.5, 9],
+  "recorte_tronco": 0.3,
+  "separacion_m": 5.5,
+  "separa_reales_m": 2.5,
   "pasarela_m": [34.7, -29.5]
  },
  "matorral": {
