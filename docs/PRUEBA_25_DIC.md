@@ -1,8 +1,8 @@
 # Prueba del 25-dic: todo lo nuevo, de una sola vez
 
-Guía para Álvaro y Jano. La rama `feature/pap-castillo` lleva **todo lo de hoy**: Pack-a-Punch en el castillo, muros de neumáticos, 11 ventanas de zombis y carretera decorada. **Sin PR.** No hace falta probar aparte ninguna otra rama. La versión con autobús se conserva en `feature/castillo-completo`.
+Guía para Álvaro y Jano. Se prueba desde **`main`**, que lleva **todo lo del 25-dic** (PR #66, ya fusionado): Pack-a-Punch en el castillo, muros de neumáticos, 11 ventanas de zombis y carretera decorada. También lleva lo del PR #69 (27-dic): islas entre los kerbs 2, 3 y 5, neumáticos de BO3 y montes con bosque, **sin compilar todavía**. No hace falta probar aparte ninguna otra rama. La versión con autobús se conserva en `feature/castillo-completo`.
 
-**Estado:** compilado, iluminado, enlazado e instalado en el PC de Jano (25-dic, 17:41). Allí se puede ir directo a «Qué mirar en partida».
+**Estado:** compilado, iluminado, enlazado e instalado en el PC de Jano (25-dic, 17:41). Lo instalado allí no incluye el PR #69: para verlo hay que hacer los cuatro pasos. Para mirar solo lo del 25-dic se puede ir directo a «Qué mirar en partida».
 
 ## Antes de empezar
 
@@ -17,10 +17,10 @@ No hay que colocar nada en Radiant.
 
 Los pasos 1, 2 y 4 se lanzan desde la carpeta del repo (`usermaps\zm_montecalo`).
 
-**1. Bajar la rama**
+**1. Bajar `main`**
 
 ```powershell
-git fetch; git switch feature/pap-castillo; git pull
+git fetch; git switch main; git pull
 ```
 
 **2. Copiar el mapa y los modelos, y compilar**
