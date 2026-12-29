@@ -124,8 +124,9 @@ def main():
     for m, pos in parts['encendidas'].items():
         ents += dynamic(m, TARGETS[m], to_world(pos, z0))
     for d in parts['cifras']:
+        # BO3 no soporta script_count: fila y orden van juntos en script_int (fila * 10 + orden)
         ents += dynamic(d['modelo'] + '8', 'mc_meta_cifra', to_world(d['pos'], z0),
-                        [('script_noteworthy', d['campo']), ('script_int', d['fila']), ('script_count', d['orden'])])
+                        [('script_noteworthy', d['campo']), ('script_int', d['fila'] * 10 + d['orden'])])
     ents.append(MARK % ('END', 'ENTS'))
 
     doc = F2.MapDoc(text)

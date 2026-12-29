@@ -268,7 +268,7 @@ def digit(b, n, size):
 def digit_pos(field, i):
     """Centro de la cifra i (0 = unidades) de un campo de T.FIELDS, en ejes del modelo."""
     x, y, n, s, _ = T.FIELDS[field]
-    return V((SCR_X + .7, -SCR_W / 2 + (x + 6 * s * (n - 1 - i) + 3 * s) * LED, SCR_Z + SCR_H - (y + (7 * s + 1) / 2) * LED))
+    return V((SCR_X + 1.1, -SCR_W / 2 + (x + 6 * s * (n - 1 - i) + 3 * s) * LED, SCR_Z + SCR_H - (y + (7 * s + 1) / 2) * LED))
 
 
 def scr_uv(x, y):

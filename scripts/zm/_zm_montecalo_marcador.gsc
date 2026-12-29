@@ -40,8 +40,8 @@
 #define MARCADOR_LAMP              "mc_meta_foco"    // script_model: letrero alumbrado por el foco
 #define MARCADOR_DIGIT             "mc_meta_cifra"   // script_model por cifra:
 //   script_noteworthy = ronda | bajas | headshots | caidas
-//   script_int        = fila 0..3 (Tank, Niko, Richt, Takeo); 0 en la ronda
-//   script_count      = orden de la cifra (0 unidades, 1 decenas...)
+//   script_int        = fila * 10 + orden (fila 0..3: Tank, Niko, Richt, Takeo; orden 0 unidades, 1 decenas...)
+//                       (BO3 no carga script_count como clave de entidad)
 
 // WAV generado por tools/sonido/gen_cartel_chispa.py
 #define MARCADOR_SND_SPARK         "mc_cartel_chispa"
@@ -115,17 +115,25 @@ function private refresh( a_digits )
 
 	foreach ( e_digit in a_digits )
 	{
+		n_code = 0;
+		if ( isdefined( e_digit.script_int ) )
+		{
+			n_code = Int( e_digit.script_int );
+		}
+		n_row = Int( n_code / 10 );
+		n_place = n_code % 10;
+
 		n_value = undefined;
 		if ( e_digit.script_noteworthy == "ronda" )
 		{
 			n_value = get_round();
 		}
-		else if ( isdefined( a_rows[ e_digit.script_int ] ) )
+		else if ( isdefined( a_rows[ n_row ] ) )
 		{
-			n_value = get_stat( a_rows[ e_digit.script_int ], e_digit.script_noteworthy );
+			n_value = get_stat( a_rows[ n_row ], e_digit.script_noteworthy );
 		}
 
-		set_digit( e_digit, digit_of( n_value, e_digit.script_noteworthy, e_digit.script_count ) );
+		set_digit( e_digit, digit_of( n_value, e_digit.script_noteworthy, n_place ) );
 	}
 }
 

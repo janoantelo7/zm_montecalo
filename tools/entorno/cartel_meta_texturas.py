@@ -40,10 +40,12 @@ OFF = (392, 0, 32 * LP, 24 * LP)                        # modulo apagado (sin el
 
 
 def digit_rect(d, size):
-    """Sitio de la cifra d en el atlas: 6x8 puntos la pequena (ambar) y 12x15 la grande (roja)."""
+    """Sitio de la cifra d en el atlas (alineado a bloques DXT de 4 px y con margen negro para evitar sangrado):
+    6x8 puntos la pequena (ambar, 72x96) y 12x15 la grande (roja, 144x180)."""
     w, h = 6 * size * LP, (7 * size + 1) * LP
-    x0 = 784 if size == 2 else 1512
-    return x0 + d % 5 * w, (1 - d // 5) * (h + 8), w, h
+    if size == 2:
+        return 800 + d % 5 * (w + 16), 16 + (1 - d // 5) * (h + 24), w, h
+    return 1608 + d % 5 * (w + 16), 32 + (1 - d // 5) * (h + 48), w, h
 
 
 def rust(p, s):

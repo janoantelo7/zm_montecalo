@@ -30,6 +30,14 @@ def gdt(mats_of):
             base, colorMap=i + "_c", normalMap=i + "_n", cosinePowerMap=i + "_g", materialType="lit", surfaceType="metal"))
     for i in ("mc_img_meta_panel_e", "mc_img_meta_screen_c", "mc_img_meta_screen_e"):
         new[i] = X.image(i, "c")
+    for i in ("mc_img_meta_screen_c", "mc_img_meta_screen_e"):
+        # Pantalla LED sin bajar resolucion ni filtrar bordes entre celdas
+        new[i] = (new[i]
+                  .replace('"clampU" "0"', '"clampU" "1"')
+                  .replace('"clampV" "0"', '"clampV" "1"')
+                  .replace('"doNotResize" "0"', '"doNotResize" "1"')
+                  .replace('"noPicMip" "0"', '"noPicMip" "1"')
+                  .replace('"streamable" "1"', '"streamable" "0"'))
     for m, c, e, hdr, surf in (("mc_mat_meta_panel_on", "mc_img_meta_panel_c", "mc_img_meta_panel_e", LAMP_HDR, "metal"),
                                ("mc_mat_meta_screen", "mc_img_meta_screen_c", "mc_img_meta_screen_e", SCREEN_HDR, "glass")):
         new[m] = X.block(m, "material.gdf", dict(base, colorMap=c, colorMap00=e, materialType="lit_emissive",

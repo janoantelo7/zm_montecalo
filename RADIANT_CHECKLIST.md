@@ -554,7 +554,7 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 | :--- | :--- | :--- |
 | `mc_meta_leds` | `script_model` (pantalla encendida) | |
 | `mc_meta_foco` | `script_model` (letrero alumbrado) | |
-| `mc_meta_cifra` | 39 `script_model`, uno por cifra | `script_noteworthy` = `ronda`, `bajas`, `headshots` o `caidas`; `script_int` = fila 0–3 (Tank, Niko, Richt, Takeo); `script_count` = orden de la cifra (0 unidades, 1 decenas…) |
+| `mc_meta_cifra` | 39 `script_model`, uno por cifra | `script_noteworthy` = `ronda`, `bajas`, `headshots` o `caidas`; `script_int` = `fila * 10 + orden` (fila 0–3: Tank, Niko, Richt, Takeo; orden 0 unidades, 1 decenas…) |
 
 **Para probarlo**, con Radiant cerrado y desde la carpeta del mapa:
 1. Copiar los modelos: `Copy-Item model_export\zm_montecalo\05_entorno\mc_env_cartel_*.XMODEL_BIN ..\..\model_export\zm_montecalo\05_entorno\` y `Copy-Item model_export\zm_montecalo\03_barreras\mc_barr_props_guardrails.XMODEL_BIN ..\..\model_export\zm_montecalo\03_barreras\`
