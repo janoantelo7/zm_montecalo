@@ -148,6 +148,33 @@
           "p7_foliage_plant_lupine_3",
           "p7_foliage_distictis_flowers_ground_128x32_yellow"
         ]
+      },
+      {
+        "name": "fence_base_low_grass",
+        "kind": "model",
+        "walkable_low": true,
+        "clamp_fence": true,
+        "fence_margin": 6.0,
+        "fence_band_max": 38.0,
+        "circuit_margin": 38.0,
+        "s_step": 26,
+        "s_jitter": 7,
+        "d_range": [-254, -134],
+        "prob": 0.96,
+        "min_dist": 15,
+        "scale": [0.54, 0.76],
+        "z_sink": [-0.85, -0.25],
+        "tilt_r": 12,
+        "models": [
+          "p7_foliage_grass_02_small",
+          "p7_foliage_weed_cluster_sml_b",
+          "p7_foliage_grass_tussock_green_1_sway",
+          "p7_foliage_grass_tussock_green_2_sway",
+          "p7_foliage_grass_tussock_green_3_sway",
+          "p7_foliage_plant_clover_patch_01",
+          "p7_foliage_plant_clover_patch_02",
+          "p7_foliage_plant_heartleaf_03_low"
+        ]
       }
     ]
   },

@@ -63,6 +63,9 @@ MODEL_RADIUS = {
     'p7_foliage_weed_cluster_med_sway': 40.0,
     'p7_foliage_grass_tussock_green_1_sway': 28.0,
     'p7_foliage_grass_tussock_green_2_sway': 28.0,
+    'p7_foliage_grass_tussock_green_3_sway': 28.0,
+    'p7_foliage_grass_02_small': 18.0,
+    'p7_foliage_weed_cluster_sml_b': 18.0,
     'p7_foliage_grass_flowers': 24.0,
     'p7_foliage_plant_lupine_2': 22.0,
     'p7_foliage_plant_lupine_3': 22.0,
@@ -365,6 +368,7 @@ def render_preview(path, road, cfg, placed, existing_trees, vehicles):
         ('circuit_side', 'fallen_leaves_ivy'): (165, 115, 65),
         ('circuit_side', 'tall_grass_meadow'): (110, 210, 95),
         ('circuit_side', 'wildflowers_forest'): (235, 200, 245),
+        ('circuit_side', 'fence_base_low_grass'): (150, 215, 110),
         ('forest_right_side', 'leaves_damp_decals'): (135, 95, 55),
         ('forest_right_side', 'fallen_leaves_ivy'): (165, 115, 65),
         ('forest_right_side', 'tall_grass_meadow'): (90, 190, 90),
@@ -375,6 +379,7 @@ def render_preview(path, road, cfg, placed, existing_trees, vehicles):
     }
     radii = {
         'leaves_damp_decals': 6, 'fallen_leaves_ivy': 3, 'tall_grass_meadow': 3, 'wildflowers_forest': 3,
+        'fence_base_low_grass': 2,
         'ferns_bank': 4, 'shrubs_dense': 6, 'canopy_trees': 12,
     }
     for side, layer_name, x, y in placed:
@@ -548,13 +553,18 @@ def main():
                         scale = rng.uniform(lcfg['scale'][0], lcfg['scale'][1])
                         r_eff = MODEL_RADIUS.get(model, 36.0) * scale
                         mat, su, sv, yaw_off = None, 0.0, 0.0, 0.0
+                    f_margin = float(lcfg.get('fence_margin', 18.0))
+                    c_margin = float(lcfg.get('circuit_margin', 52.0))
+                    f_band_max = lcfg.get('fence_band_max')
                     if clamp_fence:
-                        d_min_fence = fence_d_at(s) + r_eff + 18.0
+                        d_min_fence = fence_d_at(s) + r_eff + f_margin
                         if (not is_decal) and d_min_fence > d_hi_cur - 2.0 and lcfg.get('compact_models'):
                             model = rng.choice(lcfg['compact_models'])
                             scale = min(scale, 0.92)
                             r_eff = MODEL_RADIUS.get(model, 36.0) * scale
-                            d_min_fence = fence_d_at(s) + r_eff + 18.0
+                            d_min_fence = fence_d_at(s) + r_eff + f_margin
+                        if f_band_max is not None:
+                            d_hi_cur = min(d_hi_cur, d_min_fence + float(f_band_max))
                         if d_min_fence > d_hi_cur:
                             s += max(20.0, lcfg['s_step'] + rng.uniform(-lcfg['s_jitter'], lcfg['s_jitter']))
                             continue
@@ -565,7 +575,7 @@ def main():
                     wy = float(c[1] + on[1] * d)
                     # Verificar separacion dentro de la misma capa y resguardo respecto al circuito jugable
                     too_close = any(math.hypot(wx - ox, wy - oy) < min_dist for ox, oy in layer_pts[key])
-                    circuit_ok = (not clamp_fence) or (dist_to_circuit(wx, wy) >= r_eff + 52.0)
+                    circuit_ok = (not clamp_fence) or (dist_to_circuit(wx, wy) >= r_eff + c_margin)
                     if not too_close and circuit_ok and not blocked(wx, wy, s, d, is_tree=is_tree, is_decal=is_decal, walkable_low=walkable_low):
                         yaw_road = math.degrees(math.atan2(tg[1], tg[0]))
                         if is_decal:
