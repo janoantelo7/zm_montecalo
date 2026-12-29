@@ -1,0 +1,446 @@
+{
+ "_nota": "Lo escribe create_cartel_meta.py --export. Posiciones en ejes del cartel (+X hacia los karts, z 0 en el asfalto).",
+ "encendidas": {
+  "mc_env_cartel_meta_foco": [
+   12.0,
+   0,
+   213.0
+  ],
+  "mc_env_cartel_meta_leds": [
+   17.0,
+   0,
+   149.0
+  ]
+ },
+ "cifras": [
+  {
+   "campo": "ronda",
+   "fila": 0,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_g",
+   "pos": [
+    18.1,
+    76.25,
+    158.375
+   ]
+  },
+  {
+   "campo": "ronda",
+   "fila": 0,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_g",
+   "pos": [
+    18.1,
+    61.25,
+    158.375
+   ]
+  },
+  {
+   "campo": "ronda",
+   "fila": 0,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_g",
+   "pos": [
+    18.1,
+    46.25,
+    158.375
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 0,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -33.75,
+    162.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 0,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -41.25,
+    162.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 0,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -48.75,
+    162.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 0,
+   "orden": 3,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -56.25,
+    162.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 0,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -6.25,
+    162.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 0,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -13.75,
+    162.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 0,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -21.25,
+    162.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 0,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    13.75,
+    162.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 0,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    6.25,
+    162.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 1,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -33.75,
+    152.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 1,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -41.25,
+    152.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 1,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -48.75,
+    152.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 1,
+   "orden": 3,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -56.25,
+    152.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 1,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -6.25,
+    152.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 1,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -13.75,
+    152.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 1,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -21.25,
+    152.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 1,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    13.75,
+    152.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 1,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    6.25,
+    152.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 2,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -33.75,
+    142.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 2,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -41.25,
+    142.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 2,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -48.75,
+    142.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 2,
+   "orden": 3,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -56.25,
+    142.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 2,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -6.25,
+    142.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 2,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -13.75,
+    142.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 2,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -21.25,
+    142.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 2,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    13.75,
+    142.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 2,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    6.25,
+    142.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 3,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -33.75,
+    132.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 3,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -41.25,
+    132.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 3,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -48.75,
+    132.75
+   ]
+  },
+  {
+   "campo": "bajas",
+   "fila": 3,
+   "orden": 3,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -56.25,
+    132.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 3,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -6.25,
+    132.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 3,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -13.75,
+    132.75
+   ]
+  },
+  {
+   "campo": "headshots",
+   "fila": 3,
+   "orden": 2,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    -21.25,
+    132.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 3,
+   "orden": 0,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    13.75,
+    132.75
+   ]
+  },
+  {
+   "campo": "caidas",
+   "fila": 3,
+   "orden": 1,
+   "modelo": "mc_env_cartel_cifra_s",
+   "pos": [
+    18.1,
+    6.25,
+    132.75
+   ]
+  }
+ ]
+}

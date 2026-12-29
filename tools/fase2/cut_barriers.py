@@ -14,6 +14,9 @@ Valla de madera (13-dic-2026): `strip_materials` en fase2_config.json quita adem
 los triangulos de esos materiales (la malla y los postes metalicos de mc_barr_fence_a/b/c),
 porque la valla la pone ahora tools/entorno/gen_fence_wood.py.
 
+Cartel de meta (29-dic-2026): `mesh_removes` quita el portico viejo de mc_barr_props_guardrails; el nuevo lo
+coloca tools/entorno/place_cartel_meta.py.
+
 Idempotente: siempre parte del modelo ORIGINAL, que se guarda la primera vez en
 Documentos\\zm_montecalo_backups\\model_originals\\. Escribe el resultado en la
 carpeta de BO3 (model_export) y en la copia del repo.
@@ -102,6 +105,18 @@ def axis_drop(name, v, t):
     return out
 
 
+def box_drop(name, v, t, cfg):
+    """Triangulos de las piezas que sustituye otro modelo (`mesh_removes`): los que tienen el centro en la caja."""
+    boxes = [b for b in cfg.get('mesh_removes', []) if b['model'] == name]
+    out = set()
+    for k, (idx, o, m) in enumerate(t):
+        x = sum(v[i][0] for i in idx) / 3.0
+        y = sum(v[i][1] for i in idx) / 3.0
+        if any(b['x0'] <= x <= b['x1'] and b['y0'] <= y <= b['y1'] for b in boxes):
+            out.add(k)
+    return out
+
+
 def breaches():
     return [c for c in load_cfg()['cuts'] if c.get('breach')]
 
@@ -126,7 +141,7 @@ def main():
             shutil.copy2(live, orig)
         v, t = parse(orig)
         drop = []
-        axis_idx = set(axis_drop(name, v, t))
+        axis_idx = set(axis_drop(name, v, t)) | box_drop(name, v, t, cfg)
         strip = set(cfg.get('strip_materials', {}).get(name, []))
         strip_idx = set(i for i, mn in enumerate(material_names(load(orig))) if mn in strip) if strip else set()
         for k, (idx, o, m) in enumerate(t):

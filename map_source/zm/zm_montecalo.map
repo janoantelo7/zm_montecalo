@@ -73144,28 +73144,6 @@ layer "000_Global/01_Suelo_Jugable"
  ( 1241 -559 171 ) ( 1215 -559 283 ) ( 1215 -559 171 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 1215 -559 171 ) ( 1215 -585 283 ) ( 1215 -585 171 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
-// fase1_clip 2059 (mc_barr_props_guardrails)
-{
- guid "{F1C1080B-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/01_Colisiones_Clip"
- ( 1319 -1409 176 ) ( 1337 -1409 176 ) ( 1337 -1391 176 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1319 -1409 355 ) ( 1337 -1391 355 ) ( 1337 -1409 355 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1319 -1409 176 ) ( 1337 -1409 355 ) ( 1337 -1409 176 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1337 -1409 176 ) ( 1337 -1391 355 ) ( 1337 -1391 176 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1337 -1391 176 ) ( 1319 -1391 355 ) ( 1319 -1391 176 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1319 -1391 176 ) ( 1319 -1409 355 ) ( 1319 -1409 176 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-// fase1_clip 2060 (mc_barr_props_guardrails)
-{
- guid "{F1C1080C-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/01_Colisiones_Clip"
- ( 1407 -1673 177 ) ( 1425 -1673 177 ) ( 1425 -1655 177 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1407 -1673 356 ) ( 1425 -1655 356 ) ( 1425 -1673 356 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1407 -1673 177 ) ( 1425 -1673 356 ) ( 1425 -1673 177 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1425 -1673 177 ) ( 1425 -1655 356 ) ( 1425 -1655 177 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1425 -1655 177 ) ( 1407 -1655 356 ) ( 1407 -1655 177 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1407 -1655 177 ) ( 1407 -1673 356 ) ( 1407 -1673 177 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
 // fase1_clip 2061 (mc_barr_props_guardrails)
 {
  guid "{F1C1080D-F5B1-11F1-9084-50BBB5EE4073}"
@@ -149083,6 +149061,30 @@ layer "000_Global/01_Suelo_Jugable"
  ( -1140 -896 176 ) ( -1140 -896 49 ) ( -1132 -872 49 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // === END_AUTO_MONTECALO_ISLAS_KERBS_WORLD ===
+// === BEGIN_AUTO_MONTECALO_CARTEL_META_WORLD ===
+// cartel de meta clip columna
+{
+ guid "{CA7E0001-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/13_Kartodromo"
+ ( 1339.51 -1405.81 178.05 ) ( 1316.74 -1394.41 178.05 ) ( 1322.43 -1411.49 178.05 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1339.51 -1405.81 374.69 ) ( 1322.43 -1411.49 374.69 ) ( 1316.74 -1394.41 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1339.51 -1405.81 178.05 ) ( 1322.43 -1411.49 178.05 ) ( 1322.43 -1411.49 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1322.43 -1411.49 178.05 ) ( 1316.74 -1394.41 178.05 ) ( 1316.74 -1394.41 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1316.74 -1394.41 178.05 ) ( 1333.82 -1388.73 178.05 ) ( 1333.82 -1388.73 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1333.82 -1388.73 178.05 ) ( 1339.51 -1405.81 178.05 ) ( 1339.51 -1405.81 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// cartel de meta clip columna
+{
+ guid "{CA7E0002-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/13_Kartodromo"
+ ( 1427.26 -1669.59 178.69 ) ( 1404.49 -1658.19 178.69 ) ( 1410.18 -1675.27 178.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1427.26 -1669.59 374.69 ) ( 1410.18 -1675.27 374.69 ) ( 1404.49 -1658.19 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1427.26 -1669.59 178.69 ) ( 1410.18 -1675.27 178.69 ) ( 1410.18 -1675.27 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1410.18 -1675.27 178.69 ) ( 1404.49 -1658.19 178.69 ) ( 1404.49 -1658.19 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1404.49 -1658.19 178.69 ) ( 1421.57 -1652.51 178.69 ) ( 1421.57 -1652.51 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1421.57 -1652.51 178.69 ) ( 1427.26 -1669.59 178.69 ) ( 1427.26 -1669.59 374.69 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// === END_AUTO_MONTECALO_CARTEL_META_WORLD ===
 }
 // entity 1
 {
@@ -175320,3 +175322,562 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 // === END_AUTO_MONTECALO_LIGHTS ===
+// === BEGIN_AUTO_MONTECALO_CARTEL_META_ENTS ===
+{
+guid "{CA7E0003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_env_cartel_meta"
+"origin" "1372 -1532 194.69"
+"angles" "0 198.4 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{CA7E0004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "misc_model"
+"model" "mc_env_cartel_meta_paneles"
+"origin" "1372 -1532 194.69"
+"angles" "0 198.4 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{CA7E0005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_meta_foco"
+"targetname" "mc_meta_foco"
+"origin" "1360.61 -1535.79 407.69"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_meta_leds"
+"targetname" "mc_meta_leds"
+"origin" "1355.87 -1537.37 343.69"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_g8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "ronda"
+"script_int" "0"
+"origin" "1378.89 -1610.07 353.07"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0008-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_g8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "ronda"
+"script_int" "1"
+"origin" "1374.16 -1595.83 353.07"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_g8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "ronda"
+"script_int" "2"
+"origin" "1369.42 -1581.6 353.07"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E000A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "0"
+"origin" "1344.17 -1505.69 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E000B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "1"
+"origin" "1341.8 -1498.57 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E000C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "2"
+"origin" "1339.44 -1491.46 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E000D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "3"
+"origin" "1337.07 -1484.34 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E000E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "0"
+"origin" "1352.85 -1531.78 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E000F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "1"
+"origin" "1350.49 -1524.67 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0010-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "2"
+"origin" "1348.12 -1517.55 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0011-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "0"
+"origin" "1359.17 -1550.76 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0012-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "1"
+"origin" "1356.8 -1543.64 357.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0013-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "10"
+"origin" "1344.17 -1505.69 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0014-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "11"
+"origin" "1341.8 -1498.57 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0015-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "12"
+"origin" "1339.44 -1491.46 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0016-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "13"
+"origin" "1337.07 -1484.34 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0017-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "10"
+"origin" "1352.85 -1531.78 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0018-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "11"
+"origin" "1350.49 -1524.67 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0019-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "12"
+"origin" "1348.12 -1517.55 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E001A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "10"
+"origin" "1359.17 -1550.76 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E001B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "11"
+"origin" "1356.8 -1543.64 347.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E001C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "20"
+"origin" "1344.17 -1505.69 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E001D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "21"
+"origin" "1341.8 -1498.57 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E001E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "22"
+"origin" "1339.44 -1491.46 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E001F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "23"
+"origin" "1337.07 -1484.34 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0020-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "20"
+"origin" "1352.85 -1531.78 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0021-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "21"
+"origin" "1350.49 -1524.67 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0022-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "22"
+"origin" "1348.12 -1517.55 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0023-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "20"
+"origin" "1359.17 -1550.76 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0024-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "21"
+"origin" "1356.8 -1543.64 337.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0025-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "30"
+"origin" "1344.17 -1505.69 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0026-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "31"
+"origin" "1341.8 -1498.57 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0027-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "32"
+"origin" "1339.44 -1491.46 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0028-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "bajas"
+"script_int" "33"
+"origin" "1337.07 -1484.34 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E0029-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "30"
+"origin" "1352.85 -1531.78 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E002A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "31"
+"origin" "1350.49 -1524.67 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E002B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "headshots"
+"script_int" "32"
+"origin" "1348.12 -1517.55 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E002C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "30"
+"origin" "1359.17 -1550.76 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{CA7E002D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/13_Kartodromo"
+"classname" "script_model"
+"model" "mc_env_cartel_cifra_s8"
+"targetname" "mc_meta_cifra"
+"script_noteworthy" "caidas"
+"script_int" "31"
+"origin" "1356.8 -1543.64 327.44"
+"angles" "0 198.4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+// === END_AUTO_MONTECALO_CARTEL_META_ENTS ===

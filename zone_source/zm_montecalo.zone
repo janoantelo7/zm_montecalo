@@ -106,6 +106,30 @@ xmodel,mc_prop_semaforo_off
 xmodel,mc_prop_semaforo_red
 xmodel,mc_prop_semaforo_green
 
+// Cartel de meta (_zm_montecalo_marcador.gsc ensena, esconde y cambia estas piezas)
+xmodel,mc_env_cartel_meta_leds
+xmodel,mc_env_cartel_meta_foco
+xmodel,mc_env_cartel_cifra_s0
+xmodel,mc_env_cartel_cifra_s1
+xmodel,mc_env_cartel_cifra_s2
+xmodel,mc_env_cartel_cifra_s3
+xmodel,mc_env_cartel_cifra_s4
+xmodel,mc_env_cartel_cifra_s5
+xmodel,mc_env_cartel_cifra_s6
+xmodel,mc_env_cartel_cifra_s7
+xmodel,mc_env_cartel_cifra_s8
+xmodel,mc_env_cartel_cifra_s9
+xmodel,mc_env_cartel_cifra_g0
+xmodel,mc_env_cartel_cifra_g1
+xmodel,mc_env_cartel_cifra_g2
+xmodel,mc_env_cartel_cifra_g3
+xmodel,mc_env_cartel_cifra_g4
+xmodel,mc_env_cartel_cifra_g5
+xmodel,mc_env_cartel_cifra_g6
+xmodel,mc_env_cartel_cifra_g7
+xmodel,mc_env_cartel_cifra_g8
+xmodel,mc_env_cartel_cifra_g9
+
 scriptparsetree,scripts/zm/zm_montecalo.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_castillo.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_wallbuys.gsc
@@ -128,6 +152,7 @@ scriptparsetree,scripts/zm/_zm_montecalo_sentry.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_overdrive.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_secrets.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_hud.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_marcador.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_eegg_reward.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_cleanup.gsc

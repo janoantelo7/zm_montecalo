@@ -181,13 +181,6 @@ def raster(v, t, zcut, model_name=None, tgrid=None):
             gz_tri = float(ground_z(tgrid[0], tgrid[1], tgrid[2], mx, my))
             if zmin > gz_tri + 45.0:
                 continue
-        # Fase 2.5: pantalla/arco de meta sobre la pista (mc_barr_props_guardrails, X 1310..1435, Y -1680..-1385):
-        # ignorar el travesano aereo (zmin >= 255) para que solo los dos postes laterales tengan clip
-        # y el jugador pueda pasar de pie sin agacharse por debajo de la pantalla.
-        if model_name == 'mc_barr_props_guardrails' and zmin >= 255.0:
-            mx = sum(xs) / 3.0; my = sum(ys) / 3.0
-            if 1310.0 <= mx <= 1435.0 and -1680.0 <= my <= -1385.0:
-                continue
         i0, i1 = int(math.floor(min(xs)/CELL)), int(math.floor(max(xs)/CELL))
         j0, j1 = int(math.floor(min(ys)/CELL)), int(math.floor(max(ys)/CELL))
         area = (xs[1]-xs[0])*(ys[2]-ys[0]) - (ys[1]-ys[0])*(xs[2]-xs[0])

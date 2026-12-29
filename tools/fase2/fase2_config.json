@@ -45,8 +45,9 @@
     {"barricade": "barricade_south_2", "left": 140, "right": 82},
     {"barricade": "barricade_south_3", "left": 150, "right": 72}
   ],
-  "mesh_lifts": [
-    {"model": "mc_barr_props_guardrails", "x0": 1315, "x1": 1430, "y0": -1675, "y1": -1390, "z_min": 260, "dz": 36.0, "note": "Fase 2.5: sube +36 u la pantalla/arco de meta para pasar de pie comodamente"}
+  "mesh_lifts": [],
+  "mesh_removes": [
+    {"model": "mc_barr_props_guardrails", "x0": 1310, "x1": 1435, "y0": -1685, "y1": -1385, "note": "Portico de meta viejo: lo sustituye tools/entorno/place_cartel_meta.py"}
   ],
   "native_curves": [],
   "bridge_power_gates": {"west_u": -495.0, "east_u": 488.0, "sink": 84.0, "height": 74.0, "model": "mc_env_bridge_gate", "flag": "enter_paddock_from_bridge", "note": "Sin puerta comprable: ambos accesos del puente quedan cerrados hasta activar power_on"},
