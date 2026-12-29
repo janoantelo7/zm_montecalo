@@ -46,11 +46,9 @@ fx,fire/fx_fire_embers_150x150
 fx,smoke/fx_smk_window_100x100_black
 fx,smoke/fx_smk_barrel_30x30
 
-// FX Zona 5 (helicoptero estrellado, _zm_montecalo_carretera.gsc)
+// FX de fuego (El Piloto en _zm_montecalo_kart_boss.gsc y trampa de fuego en _zm_montecalo_traps.gsc)
 fx,fire/fx_fire_vehicle_sector
-fx,smoke/fx_smk_plume_4000_slow_black
 fx,fire/fx_fire_ground_rubble_50x50
-fx,smoke/fx_smk_vehicle_sector
 
 // FX teletransporte al castillo (_zm_montecalo_teleporter.gsc)
 fx,dlc0/factory/fx_teleporter_beam_factory
@@ -140,7 +138,6 @@ scriptparsetree,scripts/zm/_zm_montecalo_crystals.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_power.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_teleporter.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_traps.gsc
-scriptparsetree,scripts/zm/_zm_montecalo_carretera.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_rounds.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.csc

@@ -18,7 +18,7 @@ Cada zona debe estar cubierta por uno o varios volúmenes `info_volume` conectad
 | **Curva Sur / Curvas Técnicas** | `info_volume` | `curva_sur_zone` | `player_volume` | Ruta oeste del circuito (muros de neumáticos / Juggernog). |
 | **Recta de Meta / Boxes** | `info_volume` | `recta_meta_zone` | `player_volume` | Ruta este paralela a la carretera (Speed Cola). |
 | **Paddock Central** | `info_volume` | `paddock_central_zone` | `player_volume` | Centro del circuito (Electricidad, Caja Misteriosa, Pack-a-Punch). |
-| **Carretera / Helicóptero (Zona 5)** | `info_volume` | `carretera_heli_zone` | `player_volume` | Fuera de la valla, junto al helicóptero estrellado. |
+| **Carretera Norte (Zona 5)** | `info_volume` | `carretera_heli_zone` | `player_volume` | Carretera exterior tras la valla norte (se conserva el nombre interno). |
 | **Castillo (25-dic)** | `info_volume` | `castillo_zone` | `player_volume` | Patio, escalera y muralla. Sin `target`: no salen zombis. Con alguien allí `start_zone` sigue activa. La escribe `place_castillo.py`. |
 
 ### Puertas / Escombros Comprables (Debris / Doors)
@@ -139,22 +139,9 @@ Cada escombro es: `trigger_use` (`targetname zombie_debris`, `target debris_N`, 
 
 ---
 
-## 5. Helicóptero estrellado (decorado)
+## 5. Helicóptero estrellado *(retirado)*
 
-El final comprable en helicóptero se quitó el 25-dic (Álvaro). Queda el helicóptero estrellado: brushes, luz `heli_wreck_fire_light` y 4 `montecalo_fx_marker`, en la capa `000_Global/11_Helicoptero_Estrellado`. Lo coloca `tools/fase3/gen_fase3_3.py` con `fase3_3_config.json`. Las Mod Tools no traen ningún modelo de helicóptero: cuando haya uno propio, poner su nombre en `wreck.model`.
-
-### 5b. Zona 5 viva: FX automáticos y fuego (`_zm_montecalo_carretera.gsc`, 16-dic)
-
-**No hay que colocar nada nuevo en Radiant.** El script reutiliza los `montecalo_fx_marker` que ya puso `gen_fase3_3.py`:
-
-| Marcador (`script_noteworthy`) | Qué hace el script |
-| :--- | :--- |
-| `fx (siempre): <fx>` (4 en el estrellado) | Enciende el FX al cargar el mapa y no lo apaga (fuego + columna de humo negro). |
-| Cualquier `fx (siempre): fire/...` a ras de suelo | Quema: 10 de daño cada 0,5 s a quien se meta a menos de 48 u. (no afecta a caídos). Hoy solo el fuego junto a la cola, en (2205, -513). |
-
-- **No crees exploders ni entidades FX a mano** para la Zona 5.
-- Si cambias el nombre de un FX en un marcador, añádelo también al `#precache` de `_zm_montecalo_carretera.gsc` y a `zone_source/zm_montecalo.zone`, o no se verá.
-- Para probar: solo hace falta **linkear** (`tools/build_and_deploy.ps1 -Link`), no recompilar el `.map` ni iluminar.
+El final comprable en helicóptero se quitó el 25-dic (Álvaro) y el helicóptero estrellado (`000_Global/11_Helicoptero_Estrellado`, luz `heli_wreck_fire_light`, 4 `montecalo_fx_marker`, `gen_fase3_3.py`, `fase3_3_config.json` y `_zm_montecalo_carretera.gsc`) se eliminó por completo el 29-dic-2026. Solo se conservan los nombres internos `carretera_heli_zone` y `enter_carretera_heli` para no romper triggers ni spawners.
 
 ---
 
@@ -375,11 +362,11 @@ Cada pieza aparece en **1 punto aleatorio por partida** entre sus `script_struct
 | **Radio de lore 1** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `1` | Diario de la Dra. Valcárcel (llegada al circuito). |
 | **Radio de lore 2** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `2` | Informe del Capitán Ruiz (perímetro). |
 | **Radio de lore 3** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `3` | Diario de Valcárcel (el brote en boxes). |
-| **Radio de lore 4** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `4` | Canal de evacuación (helicóptero estrellado). Sugerencia: junto al helicóptero. |
+| **Radio de lore 4** | `trigger_use` (+ modelo de radio) | `montecalo_lore_radio` | `4` | Canal de evacuación (convoy en la carretera norte). |
 
 Solo suena una radio a la vez; se pueden volver a escuchar. Cada cinta nueva muestra "Cinta de Lore X/N descubierta" (N = radios válidas colocadas). Con todas: flag `lore_all_heard`. Una radio sin `script_int`, duplicada o sin texto en `build_lore_tapes()` se ignora con log.
 
-> **Colocado (24-dic, `place_giant_f5.py`):** 3 ositos (Bar, Curva Sur y Recta) y las 4 radios (Bar, Recta, Paddock y junto al helicóptero).
+> **Colocado (24-dic, `place_giant_f5.py`):** 3 ositos (Bar, Curva Sur y Recta) y las 4 radios (Bar, Recta, Paddock y carretera norte).
 
 **Audio:** `mc_secret_song` es una caja de música **provisional** hecha por script, y `mc_radio_static` la estática. Para poner una canción de verdad (con derechos), basta con sustituir el WAV en `sound_assets\zm_montecalo\` y quitarlo de `gen_ambience.py`.
 
@@ -580,7 +567,7 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 
 | Antes de la corriente | Qué es |
 | :--- | :--- |
-| **Encendido** | Interior y fachada del Bar, hogueras, bidones, karts ardiendo, helicóptero, bengala, castillo y nacional (decorado lejano) y la luna |
+| **Encendido** | Interior y fachada del Bar, hogueras, bidones, karts ardiendo, bengala, castillo y nacional (decorado lejano) y la luna |
 | **Apagado** (41 luces) | 26 farolas del circuito, 10 de la carretera, 3 focos de las carpas y 2 del puente (`script_model` `mc_power_lamp` + `light` con `lightingstate2 0`), y sus motas y polillas (`script_struct` con `script_noteworthy` `power`) |
 
 Para dejar una luz siempre encendida (por ejemplo, la del interruptor, `carpa_este_norte`): `"power": false` en su línea de `fase2_config.json` y `python tools\fase2\gen_lighting.py --map map_source\zm\zm_montecalo.map`. Para volver a todo encendido: `"power": false` en `lighting`.

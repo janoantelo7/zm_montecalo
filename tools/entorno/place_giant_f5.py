@@ -273,7 +273,7 @@ def build(text):
         sys.exit('[GIANT_F5] No encuentro los fuegos de place_giant_f3.py')
     for o in fires:
         new += struct('mc_snd_emitter', [float(c) for c in o.split()], script_sound='mc_amb_fire_loop')
-    for o in ((1385, -1160, 330), (1956, -428, 260), (-1500, -1160, 90)):   # puente, helicoptero, puerta 3
+    for o in ((1385, -1160, 330), (-1500, -1160, 90)):   # puente, puerta 3
         new += struct('mc_snd_emitter', o, script_sound='mc_amb_metal', script_string='oneshot')
     new += struct('mc_snd_emitter', (0, -1000, 300), script_sound='mc_amb_wind_loop')
 

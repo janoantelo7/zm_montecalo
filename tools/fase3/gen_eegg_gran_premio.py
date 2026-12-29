@@ -41,7 +41,7 @@ FOLDER = '05_entorno'
 MAP_REL = os.path.join('map_source', 'zm', 'zm_montecalo.map')
 
 LAYER = '000_Global/15_Easter_Egg'
-LAYER_AFTER = '000_Global/11_Helicoptero_Estrellado'
+LAYER_AFTER = '000_Global/09_Fase3_Mecanicas'
 B_ENTS = '// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ==='
 E_ENTS = '// === END_AUTO_MONTECALO_EEGG_ENTS ==='
 

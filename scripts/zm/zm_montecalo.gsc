@@ -60,7 +60,6 @@
 #using scripts\zm\_zm_montecalo_power;
 #using scripts\zm\_zm_montecalo_teleporter;
 #using scripts\zm\_zm_montecalo_traps;
-#using scripts\zm\_zm_montecalo_carretera;
 #using scripts\zm\_zm_montecalo_rounds;
 #using scripts\zm\_zm_montecalo_kart_boss;
 #using scripts\zm\_zm_montecalo_perks;
@@ -106,7 +105,6 @@ function main()
 	zm_montecalo_power::init();
 	zm_montecalo_teleporter::init();
 	zm_montecalo_traps::init();
-	zm_montecalo_carretera::init();   // Zona 5: FX y fuego del helicoptero estrellado
 	zm_montecalo_perks::init();
 	zm_montecalo_trials::init();
 

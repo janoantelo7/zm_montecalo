@@ -31,7 +31,7 @@ function zone_init()
 	// Atajo por el puente peatonal: cerrado en ambos extremos hasta activar la electricidad (power_on).
 	zm_zonemgr::add_adjacent_zone( "start_zone", "paddock_central_zone", "enter_paddock_from_bridge" );
 
-	// Zona 5 (GDD): Carretera Nacional y Helicoptero Estrellado, fuera de la valla.
+	// Zona 5: Carretera Norte, fuera de la valla.
 	// Se accede desde la Recta de Meta por la valla perimetral rota.
 	zm_zonemgr::add_adjacent_zone( "recta_meta_zone", "carretera_heli_zone", "enter_carretera_heli" );
 
