@@ -119,7 +119,6 @@
           "p7_foliage_grass_tall_cluster_sml_sway",
           "p7_foliage_grass_tall_cluster_med_sway",
           "p7_foliage_grass_large_sway",
-          "p7_foliage_grass_02_sway",
           "p7_foliage_weed_cluster_med_sway",
           "p7_foliage_grass_tussock_green_1_sway",
           "p7_foliage_grass_tussock_green_2_sway"
@@ -127,8 +126,7 @@
         "compact_models": [
           "p7_foliage_grass_tussock_green_1_sway",
           "p7_foliage_grass_tussock_green_2_sway",
-          "p7_foliage_grass_tall_cluster_sml_sway",
-          "p7_foliage_grass_02_sway"
+          "p7_foliage_grass_tall_cluster_sml_sway"
         ]
       },
       {

@@ -56,13 +56,13 @@ MODEL_RADIUS = {
     'p7_foliage_plant_clover_patch_02': 26.0,
     'p7_foliage_plant_heartleaf_03_low': 26.0,
     'p7_foliage_grass_tall_cluster_lrg_sway': 58.0,
-    'p7_foliage_grass_tall_cluster_med_sway': 42.0,
-    'p7_foliage_grass_large_sway': 40.0,
-    'p7_foliage_grass_tall_cluster_sml_sway': 32.0,
-    'p7_foliage_grass_02_sway': 32.0,
-    'p7_foliage_weed_cluster_med_sway': 34.0,
-    'p7_foliage_grass_tussock_green_1_sway': 24.0,
-    'p7_foliage_grass_tussock_green_2_sway': 24.0,
+    'p7_foliage_grass_tall_cluster_med_sway': 48.0,
+    'p7_foliage_grass_large_sway': 46.0,
+    'p7_foliage_grass_tall_cluster_sml_sway': 38.0,
+    'p7_foliage_grass_02_sway': 64.0,
+    'p7_foliage_weed_cluster_med_sway': 40.0,
+    'p7_foliage_grass_tussock_green_1_sway': 28.0,
+    'p7_foliage_grass_tussock_green_2_sway': 28.0,
     'p7_foliage_grass_flowers': 24.0,
     'p7_foliage_plant_lupine_2': 22.0,
     'p7_foliage_plant_lupine_3': 22.0,
@@ -549,12 +549,12 @@ def main():
                         r_eff = MODEL_RADIUS.get(model, 36.0) * scale
                         mat, su, sv, yaw_off = None, 0.0, 0.0, 0.0
                     if clamp_fence:
-                        d_min_fence = fence_d_at(s) + r_eff + 8.0
+                        d_min_fence = fence_d_at(s) + r_eff + 18.0
                         if (not is_decal) and d_min_fence > d_hi_cur - 2.0 and lcfg.get('compact_models'):
                             model = rng.choice(lcfg['compact_models'])
                             scale = min(scale, 0.92)
                             r_eff = MODEL_RADIUS.get(model, 36.0) * scale
-                            d_min_fence = fence_d_at(s) + r_eff + 8.0
+                            d_min_fence = fence_d_at(s) + r_eff + 18.0
                         if d_min_fence > d_hi_cur:
                             s += max(20.0, lcfg['s_step'] + rng.uniform(-lcfg['s_jitter'], lcfg['s_jitter']))
                             continue
@@ -565,7 +565,7 @@ def main():
                     wy = float(c[1] + on[1] * d)
                     # Verificar separacion dentro de la misma capa y resguardo respecto al circuito jugable
                     too_close = any(math.hypot(wx - ox, wy - oy) < min_dist for ox, oy in layer_pts[key])
-                    circuit_ok = (not clamp_fence) or (dist_to_circuit(wx, wy) >= r_eff + 44.0)
+                    circuit_ok = (not clamp_fence) or (dist_to_circuit(wx, wy) >= r_eff + 52.0)
                     if not too_close and circuit_ok and not blocked(wx, wy, s, d, is_tree=is_tree, is_decal=is_decal, walkable_low=walkable_low):
                         yaw_road = math.degrees(math.atan2(tg[1], tg[0]))
                         if is_decal:

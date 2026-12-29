@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-29 (rama `feat/eliminar-helicoptero` sobre `main`): eliminado helicóptero estrellado (`a5843a1`, horneada con `-ledSilent` y probada in-game) y blindado margen de valla de Zona 5 para que 0 hojas/decals entren al circuito (`place_zona5_vegetacion.py`: **910 `misc_model` + 98 decals**, pendiente de probar). Ya en `main`: PR #73–#76.
+> **Actualizado:** 2026-12-29 (rama `feat/eliminar-helicoptero` sobre `main`): eliminado helicóptero estrellado (`a5843a1`, horneada con `-ledSilent` y probada in-game) y ampliado margen de valla de Zona 5 sin `grass_02_sway` (`place_zona5_vegetacion.py`: **897 `misc_model` + 98 decals**, `min_margin +21,6 u.`, pendiente de probar). Ya en `main`: PR #73–#76.
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15). **Cartel de meta (`place_cartel_meta.py`, `_zm_montecalo_marcador.gsc`, 29-dic, SIN PROBAR):** pórtico oxidado con FINISH; con la electricidad, su pantalla enseña ronda, bajas, headshots y caídas, y el foco central falla. Sin luces nuevas.
