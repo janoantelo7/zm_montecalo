@@ -22,9 +22,9 @@ Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der T
 
 | Elemento | Sitio |
 | :--- | :--- |
-| Semáforo 1 | Recta, en el mástil de una farola apagada (-960, -165) |
+| Semáforo 1 | Recta, en el mástil de la farola `blend_21` (-672, -170), desde el 29-dic |
 | Semáforo 2 | Puente oxidado, colgado bajo el tablero (1495, -1171) |
-| Semáforo 3 | Curva Sur, en el mástil de una farola apagada (-2020, -2120) |
+| Semáforo 3 | Curva Sur, en el mástil de la farola `blend_13` (-2048, -1745), junto a la curva 10, desde el 29-dic |
 
 Todo sale de `tools/fase3/eegg_gran_premio_config.json`. Para mover algo, cambia ahí el valor y ejecuta `tools/fase3/gen_eegg_gran_premio.py` (con el `.map` cerrado en Radiant).
 

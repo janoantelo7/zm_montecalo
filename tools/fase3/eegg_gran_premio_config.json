@@ -1,9 +1,9 @@
 {
   "_ayuda": "Posiciones del Easter Egg (issue #39). Cambia aqui y vuelve a ejecutar gen_eegg_gran_premio.py; no lo muevas a mano en Radiant. yaw = hacia donde mira el semaforo.",
   "lights": [
-    { "id": 1, "label": "Recta, en una farola apagada", "origin": [-960, -165, 277.8], "yaw": 265 },
+    { "id": 1, "label": "Recta, en la farola blend_21", "origin": [-672, -170, 286], "yaw": 257 },
     { "id": 2, "label": "Puente oxidado, bajo el tablero", "bridge_u": 130, "yaw": 265 },
-    { "id": 3, "label": "Curva Sur, en una farola apagada", "origin": [-2020, -2120, 158.7], "yaw": 15 }
+    { "id": 3, "label": "Curva Sur, en la farola blend_13", "origin": [-2048, -1745, 172], "yaw": 4 }
   ],
   "trigger_half": 20,
   "trigger_half_z": 11

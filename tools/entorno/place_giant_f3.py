@@ -7,7 +7,7 @@ en la capa `000_Global/14_Ambientacion`, sin colision y sin tocar luces estatica
   2. Motas de polvo flotando en haces de luz (`dust_motes_lamp`) bajo los plafones LED del Bar,
      Bano y focos de Boxes + polvo cayendo (`dust_fall_sm`) por los huecos rotos.
   3. Chispas electricas (`elec_sparks_sm`, `elec_sparks_wind`) junto al cuadro de electricidad
-     de boxes, consola de teletransporte, compuerta electrica del puente y 2 farolas apagadas.
+     de boxes, consola de teletransporte, compuerta electrica del puente.
   4. Atmosfera exterior viva: parpadeo calido de fuego (`barrel_fire_light`) en los 3 bidones
      ardiendo y la hoguera SO, pavesas rasantes (`embers_blowing`), ceniza lenta (`ash_float`)
      y humo sutil de escombros (`rubble_smoke`) junto a los coches siniestrados.
@@ -204,15 +204,6 @@ def build_phase3_entities(xs, ys, g, surf, amb_cfg, f2_cfg, start_idx):
     bw_x, bw_y, _ = BR.bridge_world(BR.BRIDGE_WEST_U + 4.0, 28.0, 0.0)
     add_fx('elec_sparks_wind', bw_x, bw_y, BR.BRIDGE_WEST_GROUND_Z + 56.0,
            angles=(0.0, BR.BRIDGE_AXIS[2] + 180.0, 0.0), cat='fx_ext', label='sparks_bridge_gate_w')
-    # 2 farolas apagadas/averiadas con chispas intermitentes en lo alto
-    for pole_name in ('sur_mid_w', 'norte_01'):
-        for pole in f2_cfg.get('lighting', {}).get('poles', []):
-            if pole.get('name') == pole_name:
-                fx_x, fx_y = pole['xy']
-                gz = float(ground_z(xs, ys, g, fx_x, fx_y))
-                add_fx('elec_sparks_wind', fx_x, fx_y, gz + 318.0,
-                       angles=(0.0, pole.get('face', 0.0), 0.0), cat='fx_ext', label=f'sparks_pole_{pole_name}')
-
     # -------------------------------------------------------------------------
     # 3) FUEGO VIVO, BRASAS, CENIZA FLOTANTE Y HUMO DE COCHES
     # -------------------------------------------------------------------------

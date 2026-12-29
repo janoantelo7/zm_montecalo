@@ -402,13 +402,13 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | :--- | :--- | :--- | :--- | :--- |
 | **Emisor motor de kart** (x5, generado por `place_infield_surfaces.py`) | `script_struct` | `kart_engine_fx` | `"smoke"` o `"fire"` | Reproduce `smoke/fx_smk_line_25_black` en todos los structs y, si `script_string == "fire"`, añade `fire/fx_fire_barrel_30x30` + `fire/fx_fire_barrel_embers_30x30` sobre el bloque motor. |
 | **Bruma baja rasante** (x16, generado por `gen_road_puddles_fx.py`, capa `04_Charcos_FX`) | `script_struct` | `montecalo_ambient_fx` | `"ground_fog_slow"`, `"ground_fog_wind"` o `"ground_fog_factory"` | Reproduce `fog/fx_fog_ground_flat_rolling_slow_sm`, `fog/fx_fog_ground_light_wind_150x150` o `dlc0/factory/fx_fog_ground_light_md_factory` en curvas, quitamiedos, Bar, carpas y carretera exterior. |
-| **Motas y polillas en farolas/Bar** (x13 + x3, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"light_motes"` o `"light_moths"` | Reproduce `dlc0/factory/fx_dust_motes_150x150_factory` bajo las 11 farolas activas y fachada sur del Bar, y `animals/fx_moth_light_source_white` en 3 farolas clave. |
+| **Motas y polillas en farolas/Bar** (x13 + x3, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"light_motes"` o `"light_moths"` | Reproduce `dlc0/factory/fx_dust_motes_150x150_factory` bajo 7 farolas del circuito (`"motes": true` en `fase2_config.json`), las 4 de la carretera y la fachada sur del Bar, y `animals/fx_moth_light_source_white` en 3 farolas clave. |
 | **Bengala roja en escapatoria Z1** (x2, generado por `gen_road_puddles_fx.py`) | `script_struct` | `montecalo_ambient_fx` | `"flare_embers"` y `"flare_smoke"` | Reproduce `fire/fx_fire_embers_rubble_10x10` y `smoke/fx_smk_line_25_black` en la punta de la bengala junto a las cajas de armas y su luz `runoff_flare_red_light`. |
 | **Hoguera de neumáticos** (x6, generado por `place_ambientacion.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"tyre_fire"`, `"kart_engine_fire"`, `"kart_engine_embers"` y `"kart_engine_smoke"` | Reproduce `fire/fx_fire_ground_rubble_50x50`, fuego, ascuas y humo de motor sobre los neumáticos de la escapatoria suroeste (`-1805 -2388`). Sin entidad `light`. |
 | **Gran hoguera del Paddock** (x21, generado por `place_tyre_pyre.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_pyre_fx` | `"pyre_flame_lg"`, `"pyre_flame_md"`, `"pyre_flame_base"`, `"pyre_embers_core"`, `"pyre_embers_air"`, `"pyre_smoke_col"`, `"pyre_smoke_puff"` y `"pyre_glow"` | Los enciende cada cliente (`_zm_montecalo_tyre_pyre.csc`). Mover o quitar en `tyre_pyre_config.json`, no a mano. |
 | **Bidones ardiendo** (x3, generado por `place_ambientacion.py`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_*"` | Fuego en la boca de los bidones de `-1862 -560`, `-568 -716` y `300 -1893`. Sin entidad `light`. No hay que colocar nada a mano en Radiant. |
 | **Bidones ardiendo de la carretera** (x4, generado por `place_carretera_props.py`, capa `14_Ambientacion`) | `script_struct` | `montecalo_ambient_fx` | `"kart_engine_fire"` y `"kart_engine_embers"` | En `1024 -102`, `-427 112`, `-1723 -171` y `-2399 -601`. Sin entidad `light`. |
-| **Atmósfera viva estilo *The Giant*** (x33 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente/farolas, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
+| **Atmósfera viva estilo *The Giant*** (x31 FX + x15 `FXAnim`, generado por `place_giant_f3.py`, capa `14_Ambientacion`) | `script_struct` / `misc_model` / `scriptbundle_scene` | `montecalo_ambient_fx` | `"water_drip_phys"`, `"water_drip_slow"`, `"dust_motes_lamp"`, `"dust_fall_sm"`, `"elec_sparks_sm"`, `"elec_sparks_wind"`, `"barrel_fire_light"`, `"embers_blowing"`, `"ash_float"`, `"rubble_smoke"` | Goteras con física en los huecos rotos del falso techo del Bar/Baño, motas de polvo bajo los plafones LED y focos de boxes, chispas en electricidad/puente, parpadeo cálido en bidones/hoguera, brasas, ceniza, humo de coches + 10 papeles al viento, 4 cadenas balanceándose y 1 cable chispeando (`p7_fxanim_gp_wire_sparking_ground_01_bundle`). Todo precacheado en `_zm_montecalo_fx.gsc` y `zm_montecalo.zone`. |
 
 ---
 
@@ -432,7 +432,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 | Elemento | Entidad / `targetname` | Qué hace |
 | :--- | :--- | :--- |
-| **Farolas con la electricidad** (5 de las 11 que ya había: `oeste_nw`, `norte_02`, `sur_sw`, `carretera_nw`, `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
+| **Farolas con la electricidad** (desde el 29-dic solo 2, las de la carretera: `carretera_nw` y `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
 | **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
 | **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, y Luna de Sangre (`_zm_montecalo_pa.gsc`). |
 | **Sonido ambiente** (12) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas y crujidos de metal. |
@@ -447,7 +447,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 **Qué mirar en partida:**
 - [ ] Al morir y volver, se reaparece en la zona de los compañeros y no siempre en el Bar.
-- [ ] Antes de dar la luz, las 5 farolas están apagadas; al darla se encienden y suena el arranque. Se ve lo suficiente para llegar al interruptor.
+- [ ] Antes de dar la luz, las 2 farolas de la carretera están apagadas; al darla se encienden y suena el arranque.
 - [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 5. Para este cambio basta con `-Link -Deploy`.
 - [ ] La pista se ve igual de bien que antes de estas mejoras (la niebla nueva se quitó el 24-dic).
 - [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
@@ -521,6 +521,27 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 | Luz | `mc_light_castillo_pap`, un foco de pared con sombra sobre el Pack-a-Punch |
 
 **Ventanas:** las 11 usan el prefab propio `_prefabs/zm_montecalo/barricade_reciever_wood_sin_temblor.map` (barrera `mc_basicwoodbarrier`, sin temblor de cámara al reparar). `-SyncMap ToBO3` lo copia a BO3. No volver a poner el prefab de fábrica.
+
+---
+
+## 14g. Farolas del blend original y luna (29-dic, **sin probar en partida**)
+
+**No hay que colocar nada a mano en Radiant.** Las 26 farolas del circuito salen de `fase2_config.json` → `poles` con `tools/fase2/gen_lighting.py`. Son las 26 del `MONTECALO.blend`: no añadir más.
+
+**Para probarlo**, con Radiant cerrado y desde la carpeta del mapa:
+1. Copiar el modelo nuevo: `Copy-Item model_export\zm_montecalo\05_entorno\mc_env_farola_calle_on.XMODEL_BIN ..\..\model_export\zm_montecalo\05_entorno\`
+2. *(Solo si se quiere la luna más fuerte. Mejor ver antes las farolas solas.)* `python tools\fase2\gen_luna.py`
+3. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap`
+4. Pasada de luz desde `BO3_ROOT\bin`: `.\radiant_modtools.exe -ledSilent +low +localprobes +forceclean +recompute "<BO3_ROOT>\map_source\zm\zm_montecalo.map"` (pulsar **No** al guardar). Sin esto no cambia ninguna luz.
+5. `tools\build_and_deploy.ps1 -Link -Deploy`
+
+**Qué mirar en partida:**
+- [ ] La recta larga del este, la curva 10 y el borde sur hasta la 9 ya no están a oscuras.
+- [ ] La luz es cálida y no quema el asfalto bajo los postes. Si quema o falta, cambiar `pole_types.calle.stops` (8.9) de 0,3 en 0,3, repetir `gen_lighting.py --map map_source\zm\zm_montecalo.map` y los pasos 3 a 5.
+- [ ] Ningún poste estorba al pasar ni tapa una ventana de zombis (las más justas: `blend_10`, `blend_21`, `blend_24` y `blend_26`).
+- [ ] Los semáforos 1 y 3 del Easter Egg se ven y se les puede disparar en sus farolas nuevas (`docs/EASTER_EGG.md`).
+- [ ] Los FPS no bajan: hay 26 farolas con sombra donde antes había 9 encendidas, 4 de ellas dinámicas como antes.
+- [ ] Con la luna subida se distinguen las zonas entre farolas, sigue pareciendo de noche y el interior del Bar no cambia.
 
 ---
 
