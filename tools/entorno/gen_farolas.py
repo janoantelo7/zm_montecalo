@@ -9,10 +9,12 @@ brazo inclinado y proyector LED rectangular arriba):
   2. `mc_env_farola_off`     -> farola completa con cristal oscuro apagado
   3. `mc_env_foco_led_on`    -> proyector LED compacto con soporte de pared/alero (Bar y carpas)
   4. `mc_env_foco_puente_on` -> baliza/farola compacta montada en barandilla del puente
+  3b/4b. `mc_env_foco_led_off` y `mc_env_foco_puente_off` -> los mismos focos con el cristal apagado
   5. `mc_env_farola_calle_on` -> la farola del MONTECALO.blend original (malla en `farola_blend.json`);
                                 es la de las 26 del circuito. Punto de luz local: `(73, 0, 247)`.
+                                `mc_env_farola_calle_off` es la misma con el cristal apagado.
 
-Sistema de coordenadas local de los 5 modelos:
+Sistema de coordenadas local de los modelos:
   - `+X` apunta hacia delante (hacia la pista / zona iluminada), de modo que en Radiant
     basta con `angles "0 <face_deg> 0"`.
   - Origen `(0, 0, 0)`:
@@ -224,7 +226,7 @@ def build_farola(lit=True):
     return mesh, mats
 
 
-def build_farola_calle():
+def build_farola_calle(lit=True):
     """Farola del MONTECALO.blend original (objetos `light*`): se lee la malla tal cual de farola_blend.json."""
     src = json.load(open(os.path.join(HERE, 'farola_blend.json'), encoding='utf-8'))
     # la base se alarga 24 u. bajo tierra, como en las otras farolas, para que no flote en los taludes
@@ -264,10 +266,10 @@ def build_farola_calle():
 
         for t in range(1, len(vi) - 1):       # orden horario desde fuera, como _add_quad
             mesh.tris.append((1 if glass else 0, [corner(vi[0]), corner(vi[t + 1]), corner(vi[t])]))
-    return mesh, [MAT_STEEL, MAT_LED_ON]
+    return mesh, [MAT_STEEL, MAT_LED_ON if lit else MAT_LED_OFF]
 
 
-def build_foco_wall():
+def build_foco_wall(lit=True):
     """Proyector LED compacto con soporte de pared/alero (fachada Bar y aleros de las carpas)."""
     mesh = Mesh(uv_tile=24.0)
     mi_steel, mi_housing, mi_led = 0, 1, 2
@@ -287,10 +289,10 @@ def build_foco_wall():
         mi_housing=mi_housing,
         mi_led=mi_led,
     )
-    return mesh, [MAT_STEEL, MAT_HOUSING, MAT_LED_ON]
+    return mesh, [MAT_STEEL, MAT_HOUSING, MAT_LED_ON if lit else MAT_LED_OFF]
 
 
-def build_foco_bridge():
+def build_foco_bridge(lit=True):
     """Poste compacto de barandilla para el puente peatonal (anclado a la barandilla, brazo hacia la pasarela)."""
     mesh = Mesh(uv_tile=24.0)
     mi_steel, mi_housing, mi_led = 0, 1, 2
@@ -313,7 +315,7 @@ def build_foco_bridge():
         mi_housing=mi_housing,
         mi_led=mi_led,
     )
-    return mesh, [MAT_STEEL, MAT_HOUSING, MAT_LED_ON]
+    return mesh, [MAT_STEEL, MAT_HOUSING, MAT_LED_ON if lit else MAT_LED_OFF]
 
 
 # --------------------------------------------------------------------------- texturas TIF
@@ -535,6 +537,9 @@ def main():
         ('mc_env_farola_calle_on', build_farola_calle()),
         ('mc_env_foco_led_on', build_foco_wall()),
         ('mc_env_foco_puente_on', build_foco_bridge()),
+        ('mc_env_farola_calle_off', build_farola_calle(lit=False)),
+        ('mc_env_foco_led_off', build_foco_wall(lit=False)),
+        ('mc_env_foco_puente_off', build_foco_bridge(lit=False)),
     ]
     roots = [REPO] if a.no_bo3 else [REPO, BO3]
     gdt_specs = []

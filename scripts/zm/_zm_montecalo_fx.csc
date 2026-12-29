@@ -37,7 +37,9 @@
 // FX y sonido de ambiente: se leen los script_struct del mapa y se lanzan aqui,
 // en el cliente, sin gastar entidades de servidor:
 //   kart_engine_fx        humo (y fuego con script_string "fire") de los karts
-//   montecalo_ambient_fx  script_string = clave de register_ambient_fx()
+//   montecalo_ambient_fx  script_string = clave de register_ambient_fx();
+//                         script_noteworthy "power" = solo con electricidad
+//                         (motas y polillas de las farolas y focos apagados)
 //   mc_snd_emitter        script_sound = alias en bucle; script_string "power" =
 //                         solo con electricidad; "oneshot" = suelto cada 12-35 s
 //*****************************************************************************
@@ -130,7 +132,14 @@ function private start_ambience()
 	{
 		if ( isdefined( s_fx.script_string ) && isdefined( level._effect[ s_fx.script_string ] ) )
 		{
-			play_ambient_fx( s_fx, s_fx.script_string );
+			if ( isdefined( s_fx.script_noteworthy ) && s_fx.script_noteworthy == "power" )
+			{
+				s_fx thread power_fx_think();
+			}
+			else
+			{
+				play_ambient_fx( s_fx, s_fx.script_string );
+			}
 		}
 	}
 
@@ -155,6 +164,16 @@ function private play_ambient_fx( s_fx, str_key )
 	{
 		PlayFX( i, level._effect[ str_key ], s_fx.origin, AnglesToForward( v_angles ), AnglesToUp( v_angles ) );
 	}
+}
+
+// self = script_struct
+function private power_fx_think()
+{
+	while ( !level.montecalo_power_cl )
+	{
+		wait( 0.25 );
+	}
+	play_ambient_fx( self, self.script_string );
 }
 
 // self = script_struct

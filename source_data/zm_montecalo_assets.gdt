@@ -10783,4 +10783,43 @@
 		"scale" "1"
 		"type" "rigid"
 	}
+	"mc_env_farola_calle_off" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_farola_calle_off.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_farola_steel\r\nmc_mat_farola_led_off\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_foco_led_off" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_foco_led_off.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_farola_steel\r\nmc_mat_farola_housing\r\nmc_mat_farola_led_off\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_foco_puente_off" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "Auto"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_foco_puente_off.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_farola_steel\r\nmc_mat_farola_housing\r\nmc_mat_farola_led_off\r\n"
+		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
 }

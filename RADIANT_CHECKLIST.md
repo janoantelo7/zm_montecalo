@@ -432,7 +432,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 | Elemento | Entidad / `targetname` | Qué hace |
 | :--- | :--- | :--- |
-| **Farolas con la electricidad** (desde el 29-dic solo 2, las de la carretera: `carretera_nw` y `carretera_oeste`) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power": true` en `fase2_config.json`. |
+| **Farolas y focos con la electricidad** (desde el 29-dic, todos menos el Bar: ver §14i) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power"` en `fase2_config.json`. |
 | **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
 | **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, y Luna de Sangre (`_zm_montecalo_pa.gsc`). |
 | **Sonido ambiente** (12) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas y crujidos de metal. |
@@ -447,7 +447,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 
 **Qué mirar en partida:**
 - [ ] Al morir y volver, se reaparece en la zona de los compañeros y no siempre en el Bar.
-- [ ] Antes de dar la luz, las 2 farolas de la carretera están apagadas; al darla se encienden y suena el arranque.
+- [ ] Al dar la luz se encienden las farolas y suena el arranque (detalle en §14i).
 - [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 5. Para este cambio basta con `-Link -Deploy`.
 - [ ] La pista se ve igual de bien que antes de estas mejoras (la niebla nueva se quitó el 24-dic).
 - [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
@@ -535,7 +535,7 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 4. Pasada de luz desde `BO3_ROOT\bin`: `.\radiant_modtools.exe -ledSilent +low +localprobes +forceclean +recompute "<BO3_ROOT>\map_source\zm\zm_montecalo.map"` (pulsar **No** al guardar). Sin esto no cambia ninguna luz.
 5. `tools\build_and_deploy.ps1 -Link -Deploy`
 
-**Qué mirar en partida:**
+**Qué mirar en partida** (con la electricidad dada: desde el mismo 29-dic las farolas esperan a la corriente, §14i):
 - [ ] La recta larga del este, la curva 10 y el borde sur hasta la 9 ya no están a oscuras.
 - [ ] Zona 5 (`carretera_heli_zone`): las 6 farolas nuevas (`carretera_heli`, `carretera_norte_e`, `carretera_puerta6`, `carretera_norte_o`, `carretera_caja`, `carretera_curva_o`) cubren el tramo exterior del helicóptero a la curva oeste sin pisar coches, karts ni ventanas.
 - [ ] La luz es cálida y no quema el asfalto bajo los postes. Si quema o falta, cambiar `pole_types.calle.stops` (8.9) de 0,3 en 0,3, repetir `gen_lighting.py --map map_source\zm\zm_montecalo.map` y los pasos 3 a 5.
@@ -543,6 +543,33 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 - [ ] Los semáforos 1 y 3 del Easter Egg se ven y se les puede disparar en sus farolas nuevas (`docs/EASTER_EGG.md`).
 - [ ] Los FPS no bajan: hay 26 farolas con sombra donde antes había 9 encendidas, 4 de ellas dinámicas como antes.
 - [ ] Con la luna subida se distinguen las zonas entre farolas, sigue pareciendo de noche y el interior del Bar no cambia.
+
+---
+
+## 14i. Todo apagado hasta dar la corriente, salvo el Bar (29-dic, **sin probar en partida**)
+
+**No hay que colocar nada a mano en Radiant.** `tools/fase2/gen_lighting.py` lo deja en el `.map` y `_zm_montecalo_power.gsc` lo enciende con `power_on`. No usa exploders, sino los estados de luz del mapa.
+
+| Antes de la corriente | Qué es |
+| :--- | :--- |
+| **Encendido** | Interior y fachada del Bar, hogueras, bidones, karts ardiendo, helicóptero, bengala, castillo y nacional (decorado lejano) y la luna |
+| **Apagado** (41 luces) | 26 farolas del circuito, 10 de la carretera, 3 focos de las carpas y 2 del puente (`script_model` `mc_power_lamp` + `light` con `lightingstate2 0`), y sus motas y polillas (`script_struct` con `script_noteworthy` `power`) |
+
+Para dejar una luz siempre encendida (por ejemplo, la del interruptor, `carpa_este_norte`): `"power": false` en su línea de `fase2_config.json` y `python tools\fase2\gen_lighting.py --map map_source\zm\zm_montecalo.map`. Para volver a todo encendido: `"power": false` en `lighting`.
+
+**Para probarlo**, con Radiant cerrado y desde la carpeta del mapa:
+1. Copiar los modelos: `Copy-Item model_export\zm_montecalo\05_entorno\mc_env_farola_*.XMODEL_BIN, model_export\zm_montecalo\05_entorno\mc_env_foco_*.XMODEL_BIN ..\..\model_export\zm_montecalo\05_entorno\`
+2. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap`
+3. Pasada de luz desde `BO3_ROOT\bin`: `.\radiant_modtools.exe -ledSilent +low +localprobes +forceclean +recompute "<BO3_ROOT>\map_source\zm\zm_montecalo.map"` (pulsar **No** al guardar). **Obligatoria:** sin ella las luces siguen encendidas aunque las farolas se vean apagadas. Vale también para §14g.
+4. `tools\build_and_deploy.ps1 -Link -Deploy`
+
+**Qué mirar en partida:**
+- [ ] Al empezar solo hay luz en el Bar y en los fuegos. Ninguna farola ni foco tiene el cristal encendido ni deja luz en el suelo.
+- [ ] Se puede llegar del Bar al interruptor (carpa este del Paddock) y se encuentra, aunque la carpa esté a oscuras.
+- [ ] Al dar la corriente se enciende todo de golpe, con cristal y luz a la vez, y suena el arranque.
+- [ ] Las farolas dan sombra después de encenderse y los charcos no reflejan farolas encendidas antes de la corriente.
+- [ ] El Bar se ve igual antes y después.
+- [ ] Las motas de polvo de las farolas no aparecen hasta que se encienden.
 
 ---
 

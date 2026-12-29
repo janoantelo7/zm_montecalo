@@ -74,7 +74,7 @@ def box_xy(s, t):
     return BOX_ORIGIN[0] + s * c - t * sn, BOX_ORIGIN[1] + s * sn + t * c
 
 
-def emit_fx_struct(ent_idx, fx_key, x, y, z, angles=(0.0, 0.0, 0.0), label=''):
+def emit_fx_struct(ent_idx, fx_key, x, y, z, angles=(0.0, 0.0, 0.0), label='', power=False):
     return '\n'.join([
         f'// entity {ent_idx}' + (f' ({label})' if label else ''),
         '{',
@@ -83,6 +83,7 @@ def emit_fx_struct(ent_idx, fx_key, x, y, z, angles=(0.0, 0.0, 0.0), label=''):
         '"classname" "script_struct"',
         '"targetname" "montecalo_ambient_fx"',
         f'"script_string" "{fx_key}"',
+        *(['"script_noteworthy" "power"'] if power else []),    # solo con electricidad
         f'"origin" "{fm(x)} {fm(y)} {fm(z)}"',
         f'"angles" "{fm(angles[0])} {fm(angles[1])} {fm(angles[2])}"',
         '}',
@@ -141,9 +142,9 @@ def build_phase3_entities(xs, ys, g, surf, amb_cfg, f2_cfg, start_idx):
     idx = start_idx
     counts = {'fx_bar': 0, 'fx_ext': 0, 'fxanim_paper': 0, 'fxanim_chain': 0, 'fxanim_scene': 0}
 
-    def add_fx(key, x, y, z, angles=(0.0, 0.0, 0.0), cat='fx_ext', label=''):
+    def add_fx(key, x, y, z, angles=(0.0, 0.0, 0.0), cat='fx_ext', label='', power=False):
         nonlocal idx
-        ents.append(emit_fx_struct(idx, key, x, y, z, angles=angles, label=label))
+        ents.append(emit_fx_struct(idx, key, x, y, z, angles=angles, label=label, power=power))
         idx += 1
         counts[cat] += 1
 
@@ -185,7 +186,8 @@ def build_phase3_entities(xs, ys, g, surf, amb_cfg, f2_cfg, start_idx):
     # Motas de polvo bajo focos de las carpas de Boxes + polvo cayendo del techo rasgado oeste
     for spot in f2_cfg.get('lighting', {}).get('paddock_spots', []):
         sx, sy, sz = spot['xyz']
-        add_fx('dust_motes_lamp', sx, sy, sz - 36.0, cat='fx_bar', label=f"motes_{spot['name']}")
+        add_fx('dust_motes_lamp', sx, sy, sz - 36.0, cat='fx_bar', label=f"motes_{spot['name']}",
+               power=bool(spot.get('power', f2_cfg['lighting'].get('power'))))
     bx_hole, by_hole = box_xy(210.0, 10.0)
     add_fx('dust_fall_sm', bx_hole, by_hole, float(ground_z(xs, ys, g, bx_hole, by_hole)) + 142.0,
            cat='fx_bar', label='dust_fall_box_west')
