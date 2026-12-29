@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-29 (rama `feature/circuito-a-oscuras` sobre `main` con PR #74): **todo apagado hasta dar la corriente, salvo el Bar y el fuego** (§14i). Ya en `main`: PR #74 (cartel de meta oxidado con pantalla funcional, §14h; cifras y atlas arreglados) y PR #73 (26 farolas del `MONTECALO.blend`, cálidas; `gen_luna.py` listo, §14g). Antes: PR #72 (vegetación y `-CleanXpak`), PR #71 (iluminación *The Giant*, probada in-game).
+> **Actualizado:** 2026-12-29 (rama `feat/vegetacion-zona5-asimetrica` sobre `main` con PR #73–#75, probada in-game): vegetación asimétrica densa europea en Zona 5 (`place_zona5_vegetacion.py`: `circuit_side` con pradera alta, enredaderas y flores 100% pisable `col=0`, despeje + charco de barro en Puerta 6; `forest_right_side` denso en capas con anclaje `root_radius` en talud; sin `distictis_192_violet` ni `gnarled`; 885 `misc_model` + 104 decals). Ya en `main`: PR #73–#75.
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15). **Cartel de meta (`place_cartel_meta.py`, `_zm_montecalo_marcador.gsc`, 29-dic, SIN PROBAR):** pórtico oxidado con FINISH; con la electricidad, su pantalla enseña ronda, bajas, headshots y caídas, y el foco central falla. Sin luces nuevas.

@@ -1,0 +1,305 @@
+{
+  "_nota": "Vegetacion asimetrica densa estilo bosque europeo humedo en los arcenes de la Zona 5 (carretera_heli_zone). La lee place_zona5_vegetacion.py. d < 0 = lado circuito (manto alto de pradera, enredaderas/trebol y flores silvestres 100% pisable col=0 igual al sotobosque de la derecha, sin arboles, helechos altos ni arbustos voluminosos); d > 0 = lado derecho/bosque (capas densas: decals humedos, enredaderas/trebol, prado alto con flores, helechos, muros de arbustos y olmos ingleses retorcidos detras del clip d=224). Nota: mc_env_north_shoulder esta a +0.72 u. y mc_env_north_road a +0.90 u. sobre 01_Suelo_Jugable.",
+  "layer": "000_Global/04_Entorno_Nativo",
+  "seed": 20261229,
+  "s_range": [100, 6020],
+  "preview_path": "tools/entorno/zona5_vegetacion_preview.png",
+  "exclusions": {
+    "heli_corridor": {
+      "_nota": "Mantiene despejado de copas bajas y muros de arbustos el encuadre del helicoptero estrellado (11_Helicoptero_Estrellado).",
+      "s_min": 500,
+      "s_max": 1500,
+      "d_clear_shrubs": 285,
+      "d_clear_trees": 320
+    },
+    "zombie_windows": {
+      "_nota": "Pasillos libres frente a las ventanas/risers de la valla (recta_1..4, curva_4).",
+      "width": 160,
+      "length": 180,
+      "salidas": [
+        [-1349, -207, -1366, -119],
+        [-621, -196, -614, -107],
+        [579, -425, 596, -337],
+        [1093, -529, 1113, -441],
+        [-2040, -1510, -2129, -1499]
+      ]
+    },
+    "points": [
+      {"name": "enter_carretera_bar", "x": 1730, "y": -690, "r": 105, "r_tree": 210},
+      {"name": "enter_carretera_heli", "x": 368, "y": -355, "r": 105, "r_tree": 210},
+      {"name": "chest_carretera", "x": -1692, "y": 116, "r": 100, "r_tree": 180},
+      {"name": "ar_marksman", "x": -222, "y": -247, "r": 70, "r_tree": 155},
+      {"name": "mc_probe_carretera_este", "x": 1560, "y": -440, "r": 40, "r_tree": 170},
+      {"name": "mc_probe_carretera_oeste", "x": -380, "y": -60, "r": 40, "r_tree": 170},
+      {"name": "radio_1828", "x": 1828, "y": -500, "r": 60, "r_tree": 140},
+      {"name": "radio_220", "x": 220, "y": -404, "r": 60, "r_tree": 140}
+    ],
+    "barrier_puddles": [
+      {
+        "_nota": "Despeja hierba/flores delante de la barrera comprable Puerta 6 (enter_carretera_heli) y coloca charco de barro humedo (decals nativos BO3 nonColliding).",
+        "name": "enter_carretera_heli",
+        "a": [291, -340],
+        "b": [445, -371],
+        "pad_side": 18,
+        "depth_in": 18,
+        "depth_out": 122,
+        "decals": [
+          {"mat": "t7_mud_footprints_blend", "off_u": 0, "off_n": 50, "size_u": 195, "size_v": 118, "yaw_off": 0, "alpha": 245, "z_delta": 1.08, "grid_n": 7, "tile_uv": true, "sort": "Grunge", "editor_sort": -1},
+          {"mat": "t7_decal_grunge_dirt_erosion", "off_u": -16, "off_n": 62, "size_u": 150, "size_v": 88, "yaw_off": 14, "alpha": 205, "z_delta": 1.10, "grid_n": 5, "tile_uv": false, "sort": "Grunge", "editor_sort": 0},
+          {"mat": "t7_decal_grunge_water_puddle_blend", "off_u": 4, "off_n": 54, "size_u": 148, "size_v": 86, "yaw_off": -6, "alpha": 235, "z_delta": 1.14, "grid_n": 7, "tile_uv": true, "sort": "Water", "editor_sort": 0},
+          {"mat": "t7_decal_grunge_water_puddle_02", "off_u": 2, "off_n": 56, "size_u": 110, "size_v": 66, "yaw_off": 8, "alpha": 245, "z_delta": 1.18, "grid_n": 5, "tile_uv": false, "sort": "Water", "editor_sort": 1},
+          {"mat": "t7_decal_grunge_water_stain_04", "off_u": -12, "off_n": 82, "size_u": 115, "size_v": 72, "yaw_off": 18, "alpha": 190, "z_delta": 1.12, "grid_n": 5, "tile_uv": false, "sort": "Grunge", "editor_sort": 0}
+        ]
+      }
+    ],
+    "spawner_clear_r": 48,
+    "prop_clear_r": 8,
+    "vehicle_clear_r": 36,
+    "existing_tree_min_dist": 60
+  },
+  "circuit_side": {
+    "_nota": "Lado pegado al circuito (d < 0): mismo manto con volumen de la derecha (decals humedos, enredaderas/trebol, hierba alta de pradera y flores silvestres) 100% PISABLE (col=0) entre la valla (in_lim) y el borde del asfalto (-136). Sin arboles, helechos ni arbustos voluminosos.",
+    "layers": [
+      {
+        "name": "leaves_damp_decals",
+        "kind": "decal",
+        "walkable_low": true,
+        "clamp_fence": true,
+        "s_step": 115,
+        "s_jitter": 25,
+        "d_range": [-250, -138],
+        "prob": 0.96,
+        "min_dist": 52,
+        "size_u": [125, 175],
+        "size_v": [64, 96],
+        "alpha": [185, 240],
+        "z_delta": 1.06,
+        "materials": [
+          "t7_decal_foliage_leaves_dead_blend",
+          "t7_decal_foliage_leaves_birch_dead_blend",
+          "t7_decal_foliage_moss_blend"
+        ]
+      },
+      {
+        "name": "fallen_leaves_ivy",
+        "kind": "model",
+        "walkable_low": true,
+        "clamp_fence": true,
+        "s_step": 46,
+        "s_jitter": 12,
+        "d_range": [-252, -136],
+        "prob": 0.98,
+        "min_dist": 24,
+        "scale": [0.95, 1.35],
+        "z_sink": [-1.20, -0.85],
+        "tilt_r": 16,
+        "align_road": true,
+        "align_jitter": 24,
+        "models": [
+          "p7_foliage_vines_floor_128_sway",
+          "p7_foliage_vines_floor_192_sway",
+          "p7_foliage_vines_floor_128x32_sway",
+          "p7_foliage_plant_clover_patch_01",
+          "p7_foliage_plant_clover_patch_02",
+          "p7_foliage_plant_heartleaf_03_low",
+          "p7_foliage_leaves_ivy_dead_128x64"
+        ]
+      },
+      {
+        "name": "tall_grass_meadow",
+        "kind": "model",
+        "walkable_low": true,
+        "clamp_fence": true,
+        "s_step": 22,
+        "s_jitter": 6,
+        "d_range": [-254, -136],
+        "prob": 0.98,
+        "min_dist": 14,
+        "scale": [0.9, 1.35],
+        "z_sink": [-0.95, 0.2],
+        "tilt_r": 14,
+        "models": [
+          "p7_foliage_grass_tall_cluster_sml_sway",
+          "p7_foliage_grass_tall_cluster_med_sway",
+          "p7_foliage_grass_tall_cluster_lrg_sway",
+          "p7_foliage_grass_large_sway",
+          "p7_foliage_grass_02_sway",
+          "p7_foliage_weed_cluster_med_sway",
+          "p7_foliage_grass_tussock_green_1_sway",
+          "p7_foliage_grass_tussock_green_2_sway"
+        ]
+      },
+      {
+        "name": "wildflowers_forest",
+        "kind": "model",
+        "walkable_low": true,
+        "clamp_fence": true,
+        "s_step": 58,
+        "s_jitter": 16,
+        "d_range": [-248, -140],
+        "prob": 0.90,
+        "min_dist": 28,
+        "scale": [0.85, 1.18],
+        "z_sink": [-0.75, 0.15],
+        "tilt_r": 12,
+        "models": [
+          "p7_foliage_grass_flowers",
+          "p7_foliage_plant_lupine_2",
+          "p7_foliage_plant_lupine_3",
+          "p7_foliage_distictis_flowers_ground_128x32_yellow"
+        ]
+      }
+    ]
+  },
+  "forest_right_side": {
+    "_nota": "Lado derecho hacia el bosque (d > 0): bosque europeo denso y humedo en capas continuas como en las referencias.",
+    "layers": [
+      {
+        "name": "leaves_damp_decals",
+        "kind": "decal",
+        "s_step": 115,
+        "s_jitter": 25,
+        "d_range": [134, 224],
+        "prob": 0.96,
+        "min_dist": 55,
+        "size_u": [135, 195],
+        "size_v": [78, 120],
+        "alpha": [185, 240],
+        "z_delta": 1.06,
+        "materials": [
+          "t7_decal_foliage_leaves_dead_blend",
+          "t7_decal_foliage_leaves_birch_dead_blend",
+          "t7_decal_foliage_moss_blend"
+        ]
+      },
+      {
+        "name": "fallen_leaves_ivy",
+        "kind": "model",
+        "s_step": 64,
+        "s_jitter": 16,
+        "d_range": [134, 232],
+        "prob": 0.98,
+        "min_dist": 32,
+        "scale": [0.95, 1.35],
+        "z_sink": [-1.20, -0.85],
+        "tilt_r": 16,
+        "align_road": true,
+        "align_jitter": 24,
+        "models": [
+          "p7_foliage_vines_floor_128_sway",
+          "p7_foliage_vines_floor_192_sway",
+          "p7_foliage_vines_floor_128x32_sway",
+          "p7_foliage_plant_clover_patch_01",
+          "p7_foliage_plant_clover_patch_02",
+          "p7_foliage_plant_heartleaf_03_low",
+          "p7_foliage_leaves_ivy_dead_128x64"
+        ]
+      },
+      {
+        "name": "tall_grass_meadow",
+        "kind": "model",
+        "s_step": 38,
+        "s_jitter": 10,
+        "d_range": [146, 255],
+        "prob": 0.96,
+        "min_dist": 20,
+        "scale": [0.9, 1.35],
+        "z_sink": [-0.3, 1.2],
+        "tilt_r": 14,
+        "models": [
+          "p7_foliage_grass_tall_cluster_sml_sway",
+          "p7_foliage_grass_tall_cluster_med_sway",
+          "p7_foliage_grass_tall_cluster_lrg_sway",
+          "p7_foliage_grass_large_sway",
+          "p7_foliage_grass_02_sway",
+          "p7_foliage_weed_cluster_med_sway",
+          "p7_foliage_grass_tussock_green_1_sway",
+          "p7_foliage_grass_tussock_green_2_sway"
+        ]
+      },
+      {
+        "name": "wildflowers_forest",
+        "kind": "model",
+        "s_step": 85,
+        "s_jitter": 22,
+        "d_range": [150, 238],
+        "prob": 0.85,
+        "min_dist": 36,
+        "scale": [0.8, 1.15],
+        "z_sink": [-0.4, 0.8],
+        "tilt_r": 12,
+        "models": [
+          "p7_foliage_grass_flowers",
+          "p7_foliage_plant_lupine_2",
+          "p7_foliage_plant_lupine_3",
+          "p7_foliage_distictis_flowers_ground_128x32_yellow"
+        ]
+      },
+      {
+        "name": "ferns_bank",
+        "kind": "model",
+        "s_step": 58,
+        "s_jitter": 16,
+        "d_range": [174, 285],
+        "prob": 0.96,
+        "min_dist": 28,
+        "scale": [0.9, 1.38],
+        "z_sink": [0.5, 3.0],
+        "tilt_r": 16,
+        "respect_heli_corridor": "shrubs",
+        "models": [
+          "p7_foliage_fern_sword_small",
+          "p7_foliage_fern_sword_medium",
+          "p7_foliage_fern_sword_large",
+          "p7_foliage_plant_fern_01_sway",
+          "p7_foliage_plant_fern_02_sway",
+          "p7_foliage_plant_fern_sword_sway"
+        ]
+      },
+      {
+        "name": "shrubs_dense",
+        "kind": "model",
+        "s_step": 68,
+        "s_jitter": 18,
+        "d_range": [206, 305],
+        "prob": 0.96,
+        "min_dist": 40,
+        "scale": [1.0, 1.45],
+        "z_sink": [5.0, 12.0],
+        "root_radius": 28,
+        "tilt_r": 0,
+        "align_road": true,
+        "align_jitter": 16,
+        "respect_heli_corridor": "shrubs",
+        "models": [
+          "p7_foliage_bush_sakaki_wall_01_sway",
+          "p7_foliage_bush_sakaki_wall_02",
+          "p7_foliage_bush_sakaki_thick_01_sway",
+          "p7_foliage_bush_sakaki_thick_02_sway",
+          "p7_foliage_bush_sakaki_small_01_sway",
+          "p7_foliage_bush_02_dead"
+        ]
+      },
+      {
+        "name": "canopy_trees",
+        "kind": "model",
+        "s_step": 115,
+        "s_jitter": 28,
+        "d_range": [248, 380],
+        "prob": 0.96,
+        "min_dist": 85,
+        "scale": [0.95, 1.25],
+        "z_sink": [10.0, 18.0],
+        "root_radius": 52,
+        "tilt_r": 0,
+        "is_tree": true,
+        "respect_heli_corridor": "trees",
+        "models": [
+          "p7_foliage_tree_elm_english_tall",
+          "p7_foliage_tree_elm_english_dead_tall",
+          "p7_foliage_tree_spruce_norway_medium"
+        ]
+      }
+    ]
+  }
+}
