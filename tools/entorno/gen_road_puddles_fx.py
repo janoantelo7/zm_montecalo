@@ -970,14 +970,17 @@ def collect_ambient_fx_specs(cfg, pts, tang, out_n, s_cum, xs, ys, g):
             fx_list.append((float(xy[0]), float(xy[1]), fz, kind, yaw))
 
     # 2) Motas sutiles en conos de luz de todas las farolas activas + polillas en 3 farolas clave
-    moth_poles = {'sur_meta', 'carretera_ne', 'carretera_nw'}
+    moth_poles = {'blend_10', 'carretera_ne', 'carretera_nw'}
     for pole in cfg.get('lighting', {}).get('poles', []):
-        if not pole.get('active', False):
+        kind = cfg['lighting'].get('pole_types', {}).get(pole.get('model'))
+        if not pole.get('active', bool(kind)):
+            continue
+        if kind and not pole.get('motes'):      # en el circuito solo algunas, para no llenar el mapa de FX
             continue
         px, py = pole['xy']
         face = float(pole.get('face', 0.0))
         pz = float(ground_z(xs, ys, g, px, py))
-        lx, ly, lz = local_to_world(px, py, pz, face, FAROLA_LIGHT_LOCAL)
+        lx, ly, lz = local_to_world(px, py, pz, face, kind['light_local'] if kind else FAROLA_LIGHT_LOCAL)
         # Motas en el cono de luz (~85 u. debajo del foco LED)
         fx_list.append((lx, ly, lz - 85.0, 'light_motes', face))
         if pole.get('name') in moth_poles:

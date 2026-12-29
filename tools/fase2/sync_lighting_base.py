@@ -13,6 +13,7 @@ Uso:
   python tools/fase2/sync_lighting_base.py [--map RUTA] [--check-only]
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -21,6 +22,10 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 DEFAULT_MAP = os.path.join(REPO, 'map_source', 'zm', 'zm_montecalo.map')
+
+# zm_factory, o la copia con mas luna que hace gen_luna.py
+with open(os.path.join(HERE, 'fase2_config.json'), encoding='utf-8-sig') as _fh:
+    SSI = json.load(_fh)['lighting'].get('ssi', 'zm_factory')
 
 MAIN_SUN_GUID = '{AEEA1C4F-3791-49C1-A92D-E270FB72CC94}'
 MAIN_SUN_BRUSH_GUID = '{576B341E-3B10-4667-8DF7-1AF27BBC9778}'
@@ -75,11 +80,11 @@ MAIN_SUN_BOX = (-2950, 4000, -6400, 750, -350, 1100)
 MAIN_SUN_TARGET = 'mc_sun_probe_circuito'
 MAIN_SUN_PROBE_ORIGIN = (250, -1450, 320)
 MAIN_SUN_KEYS = {
-    'ssi': 'zm_factory',
-    'ssi1': 'zm_factory',
-    'ssi2': 'zm_factory',
-    'ssi3': 'zm_factory',
-    'ssi4': 'zm_factory',
+    'ssi': SSI,
+    'ssi1': SSI,
+    'ssi2': SSI,
+    'ssi3': SSI,
+    'ssi4': SSI,
     'grid_density': '32',
     'shadowSplitDistance': '1500',
     'target': MAIN_SUN_TARGET,
@@ -320,8 +325,8 @@ def validate_sun_volumes(text):
             errors.append(f'{label}: grid_density={kv.get("grid_density")} fuera de rango [4..64].')
         # ssi & ssi1..4 == zm_factory
         for sk in ('ssi', 'ssi1', 'ssi2', 'ssi3', 'ssi4'):
-            if kv.get(sk) != 'zm_factory':
-                errors.append(f'{label}: {sk}={kv.get(sk)!r} (esperado "zm_factory").')
+            if kv.get(sk) != SSI:
+                errors.append(f'{label}: {sk}={kv.get(sk)!r} (esperado "{SSI}").')
         # target -> info_null dentro de su bbox
         tgt = kv.get('target')
         if not tgt:

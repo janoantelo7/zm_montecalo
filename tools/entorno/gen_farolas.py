@@ -9,8 +9,10 @@ brazo inclinado y proyector LED rectangular arriba):
   2. `mc_env_farola_off`     -> farola completa con cristal oscuro apagado
   3. `mc_env_foco_led_on`    -> proyector LED compacto con soporte de pared/alero (Bar y carpas)
   4. `mc_env_foco_puente_on` -> baliza/farola compacta montada en barandilla del puente
+  5. `mc_env_farola_calle_on` -> la farola del MONTECALO.blend original (malla en `farola_blend.json`);
+                                es la de las 26 del circuito. Punto de luz local: `(73, 0, 247)`.
 
-Sistema de coordenadas local de los 4 modelos:
+Sistema de coordenadas local de los 5 modelos:
   - `+X` apunta hacia delante (hacia la pista / zona iluminada), de modo que en Radiant
     basta con `angles "0 <face_deg> 0"`.
   - Origen `(0, 0, 0)`:
@@ -28,7 +30,7 @@ los assets en `source_data\\zm_montecalo_assets.gdt`.
 Uso:
   uv run --offline --with numpy python tools\\entorno\\gen_farolas.py [--only-textures] [--dry-run] [--no-bo3]
 """
-import os, sys, re, math, struct, argparse
+import os, sys, re, json, math, struct, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -220,6 +222,49 @@ def build_farola(lit=True):
     )
     mats = [MAT_STEEL, MAT_HOUSING, MAT_LED_ON if lit else MAT_LED_OFF]
     return mesh, mats
+
+
+def build_farola_calle():
+    """Farola del MONTECALO.blend original (objetos `light*`): se lee la malla tal cual de farola_blend.json."""
+    src = json.load(open(os.path.join(HERE, 'farola_blend.json'), encoding='utf-8'))
+    # la base se alarga 24 u. bajo tierra, como en las otras farolas, para que no flote en los taludes
+    V = [tuple(v) if v[2] > 1.0 else (v[0], v[1], -24.0) for v in src['verts']]
+    mesh = Mesh(uv_tile=32.0)
+    mesh.verts = V
+    faces = [(f[0], f[1:]) for f in src['faces']]
+    fn = []
+    for _, vi in faces:                       # normal de Newell: vale para caras de mas de 3 lados
+        n = (0.0, 0.0, 0.0)
+        for k in range(len(vi)):
+            n = add(n, cross(V[vi[k]], V[vi[(k + 1) % len(vi)]]))
+        fn.append(n)
+    around = {}
+    for k, (_, vi) in enumerate(faces):
+        for i in vi:
+            around.setdefault(i, []).append(k)
+    gx = [V[i][0] for m, vi in faces if m for i in vi]
+    gy = [V[i][1] for m, vi in faces if m for i in vi]
+    x0, x1, y0, y1 = min(gx), max(gx), min(gy), max(gy)
+    for k, (glass, vi) in enumerate(faces):
+        n0 = norm(fn[k])
+
+        def corner(i):
+            acc = (0.0, 0.0, 0.0)             # suavizado por debajo de 45 grados
+            for j in around[i]:
+                if dot(norm(fn[j]), n0) > 0.707:
+                    acc = add(acc, fn[j])
+            p = V[i]
+            if glass:                         # el panel LED de la textura, sin su marco oscuro
+                uv = (0.16 + 0.68 * (p[0] - x0) / (x1 - x0), 0.16 + 0.68 * (p[1] - y0) / (y1 - y0))
+            elif p[0] < 5.0 and abs(n0[2]) < 0.7:
+                uv = ((math.atan2(n0[1], n0[0]) / (2 * math.pi)) % 1.0, p[2] / mesh.uv_tile)
+            else:
+                uv = (p[0] / mesh.uv_tile, (p[1] + p[2]) / mesh.uv_tile)
+            return (i, norm(acc), uv)
+
+        for t in range(1, len(vi) - 1):       # orden horario desde fuera, como _add_quad
+            mesh.tris.append((1 if glass else 0, [corner(vi[0]), corner(vi[t + 1]), corner(vi[t])]))
+    return mesh, [MAT_STEEL, MAT_LED_ON]
 
 
 def build_foco_wall():
@@ -487,6 +532,7 @@ def main():
     specs = [
         ('mc_env_farola_on', build_farola(lit=True)),
         ('mc_env_farola_off', build_farola(lit=False)),
+        ('mc_env_farola_calle_on', build_farola_calle()),
         ('mc_env_foco_led_on', build_foco_wall()),
         ('mc_env_foco_puente_on', build_foco_bridge()),
     ]

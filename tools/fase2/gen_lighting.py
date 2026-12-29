@@ -5,9 +5,9 @@ Coloca las farolas reales del circuito (generadas por `tools/entorno/gen_farolas
 y luminarias LED fisicas montadas sobre edificios/estructuras para que CADA punto de luz
 salga de un foco real con panel LED emisivo (`lit_emissive`), sin luces flotantes:
 
-  1. Postes perimetrales (`cfg['poles']`): `mc_env_farola_on` (con panel LED emisivo +
-     `PRIMARY_SPOT` justo debajo del foco) y `mc_env_farola_off` (cristal oscuro apagado,
-     sin luz) para crear zonas de penumbra y contraste entre curvas.
+  1. Farolas (`cfg['poles']`): las 26 del circuito son las del MONTECALO.blend original
+     (`"model": "calle"`, ver `cfg['pole_types']`); las 4 de la carretera usan `mc_env_farola_on/off`.
+     Cada una lleva su `PRIMARY_SPOT` justo debajo del foco.
   2. Focos fisicos montados (`PRIMARY_SPOT` justo delante del panel LED):
      - Fachada sur del Bar y aleros de las carpas: `mc_env_foco_led_on` anclado a ras.
      - Barandilla norte del puente peatonal: `mc_env_foco_puente_on`.
@@ -115,6 +115,7 @@ def _sync_global_lighting(text):
     - worldspawn: quita wsi=default_day y fija ventana de autoexposicion estable (evauto/evmin/evmax/evcmp).
     - volume_sun: fija ssi1..ssi4 a zm_factory (zm_usermap.gsc llama set_lighting_state(1) -> ssi2).
     """
+    ssi = ZL.CFG['lighting'].get('ssi', 'zm_factory')     # lo cambia gen_luna.py
     lines = text.split('\n')
 
     def patch_entity(target_class, updates, removals=()):
@@ -161,7 +162,7 @@ def _sync_global_lighting(text):
         'worldspawn',
         {
             'skyboxmodel': 'skybox_zm_factory',
-            'ssi': 'zm_factory',
+            'ssi': ssi,
             'vsky': 'zm_factory_lightning_ukko',
             'lutmaterial': 'luts_t7_default',
             'evauto': '1',
@@ -176,11 +177,11 @@ def _sync_global_lighting(text):
     lines = patch_entity(
         'volume_sun',
         {
-            'ssi': 'zm_factory',
-            'ssi1': 'zm_factory',
-            'ssi2': 'zm_factory',
-            'ssi3': 'zm_factory',
-            'ssi4': 'zm_factory',
+            'ssi': ssi,
+            'ssi1': ssi,
+            'ssi2': ssi,
+            'ssi3': ssi,
+            'ssi4': ssi,
         },
     )
     return '\n'.join(lines)
@@ -250,14 +251,15 @@ def main():
     for p in cfg.get('poles', []):
         x, y = float(p['xy'][0]), float(p['xy'][1])
         face = float(p.get('face', F2.away_from_wall(grid, x, y) or 0.0)) % 360.0
-        gz_raw = grid.ground.z(x, y)
+        gz_raw = p['z'] if 'z' in p else grid.ground.z(x, y)     # 'z' a mano fuera de los Terrain Patches
+        kind = cfg.get('pole_types', {}).get(p.get('model'), {})
         if gz_raw is None:
             print('[WARN] poste %s (%.0f, %.0f) fuera de los Terrain Patches; usando z=0' % (p.get('name', '?'), x, y))
             gz = 0.0
         else:
             gz = float(gz_raw)
         active = bool(p.get('active', True))
-        mname = pole_model_on if active else pole_model_off
+        mname = kind.get('model_on', pole_model_on) if active else pole_model_off
         power = active and bool(p.get('power', False))   # solo con electricidad (lightingstate1)
         if power:
             ents += F2.ent(power_lamp(pole_model_off, x, y, gz, '0 %s 0' % F2.fm(face)))
@@ -265,7 +267,7 @@ def main():
         else:
             ents += F2.ent(model(mname, x, y, gz, '0 %s 0' % F2.fm(face)))
         if active:
-            lx, ly, lz = local_to_world(x, y, gz, face, FAROLA_LIGHT_LOCAL)
+            lx, ly, lz = local_to_world(x, y, gz, face, kind.get('light_local', FAROLA_LIGHT_LOCAL))
             count['farolas_on'] += 1
             pname = p.get('name') or ('%02d' % count['farolas_on'])
             p_shadows = bool(p.get('shadows', cfg.get('pole_shadows', True)))
@@ -273,10 +275,10 @@ def main():
             p_cut_on = p.get('cut_on', cfg.get('pole_cut_on', 4))
             ents += F2.ent(light('farola_%s' % pname, lx, ly, lz,
                                  p.get('color', pole_color),
-                                 p.get('radius', cfg.get('pole_radius', 680)),
-                                 p.get('stops', cfg.get('pole_stops', 9.9)),
+                                 p.get('radius', kind.get('radius', cfg.get('pole_radius', 680))),
+                                 p.get('stops', kind.get('stops', cfg.get('pole_stops', 9.9))),
                                  spot=True, falloff_distance=fd,
-                                 fov_outer=p.get('fov_outer', cfg.get('pole_fov_outer', 104)),
+                                 fov_outer=p.get('fov_outer', kind.get('fov_outer', cfg.get('pole_fov_outer', 104))),
                                  fov_inner=p.get('fov_inner', cfg.get('pole_fov_inner', 45)),
                                  shadows=p_shadows, shadow_update=p_supdate, cut_on=p_cut_on,
                                  volumetric=bool(p.get('volumetric', False)), power=power))

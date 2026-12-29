@@ -11,10 +11,10 @@ probes locales de menor volumen para interiores cerrados y sectores iluminados):
   Exteriores locales (reflejos reales de farolas, puente y fuego en charcos y asfalto):
     6. Terraza exterior del Bar (plaqueta blanca + focos calidos de fachada)
     7. Puente peatonal y paso inferior (acero oxidado + pianos + focos del puente)
-    8. Recta de Meta / Parrilla (charco bajo el arco de meta + farola sur_meta)
+    8. Recta de Meta / Parrilla (charco bajo el arco de meta + farola blend_10)
     9. Recta Sur / Escapatoria y Hoguera SO (reflejo calido de bidon y hoguera)
-   10. Curva Oeste / Juggernog (farola oeste_mid + oeste_nw)
-   11. Recta Norte (farolas norte_02 y norte_03 + Speed Cola / Stamin-Up)
+   10. Curva Oeste / Juggernog (farolas blend_17 y blend_3)
+   11. Recta Norte (farolas blend_2 y blend_20 + Speed Cola / Stamin-Up)
    12. Carretera Norte Este y Oeste (2 tramos independientes con coches siniestrados)
 
 IMPORTANTE: tras ejecutar este script y compilar BSP (`-CompileMap`), es obligatorio
