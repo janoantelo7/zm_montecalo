@@ -46,6 +46,56 @@ MARK_W_E = '// === END_AUTO_MONTECALO_ZONA5_VEG_WORLD ==='
 MARK_E_B = '// === BEGIN_AUTO_MONTECALO_ZONA5_VEG_ENTS ==='
 MARK_E_E = '// === END_AUTO_MONTECALO_ZONA5_VEG_ENTS ==='
 
+# Radios horizontales conservadores (u., a escala 1.0) para que ninguna hoja cruce la valla.
+MODEL_RADIUS = {
+    'p7_foliage_vines_floor_192_sway': 98.0,
+    'p7_foliage_vines_floor_128_sway': 66.0,
+    'p7_foliage_leaves_ivy_dead_128x64': 34.0,
+    'p7_foliage_vines_floor_128x32_sway': 20.0,
+    'p7_foliage_plant_clover_patch_01': 26.0,
+    'p7_foliage_plant_clover_patch_02': 26.0,
+    'p7_foliage_plant_heartleaf_03_low': 26.0,
+    'p7_foliage_grass_tall_cluster_lrg_sway': 58.0,
+    'p7_foliage_grass_tall_cluster_med_sway': 42.0,
+    'p7_foliage_grass_large_sway': 40.0,
+    'p7_foliage_grass_tall_cluster_sml_sway': 32.0,
+    'p7_foliage_grass_02_sway': 32.0,
+    'p7_foliage_weed_cluster_med_sway': 34.0,
+    'p7_foliage_grass_tussock_green_1_sway': 24.0,
+    'p7_foliage_grass_tussock_green_2_sway': 24.0,
+    'p7_foliage_grass_flowers': 24.0,
+    'p7_foliage_plant_lupine_2': 22.0,
+    'p7_foliage_plant_lupine_3': 22.0,
+    'p7_foliage_distictis_flowers_ground_128x32_yellow': 24.0,
+}
+CIRCUIT_ZONES = ('start_zone', 'recta_meta_zone', 'curva_sur_zone', 'paddock_central_zone')
+
+
+def circuit_clearance_fn(text):
+    """Devuelve funcion dist_to_circuit(x, y): <0 dentro del circuito jugable, >0 fuera."""
+    grid = ZL.Grid(text)
+    _, masks, _, _ = ZL.analyse(grid)
+    circ_mask = np.zeros_like(masks['start_zone'], dtype=bool)
+    for z in CIRCUIT_ZONES:
+        if masks.get(z) is not None:
+            circ_mask |= masks[z]
+    cell_step = abs(ZL.X0 - ZL.X1) / ZL.NX
+    bnd = np.zeros_like(circ_mask)
+    bnd[1:-1, 1:-1] = circ_mask[1:-1, 1:-1] & (
+        ~circ_mask[:-2, 1:-1] | ~circ_mask[2:, 1:-1] | ~circ_mask[1:-1, :-2] | ~circ_mask[1:-1, 2:]
+    )
+    by, bx = np.where(bnd)
+    bx_w = ZL.X0 + (bx + 0.5) * cell_step
+    by_w = ZL.Y0 + (by + 0.5) * cell_step
+
+    def dist_to_circuit(x, y):
+        j, i = ZL.cell(x, y)
+        inside = 0 <= j < ZL.NY and 0 <= i < ZL.NX and bool(circ_mask[j, i])
+        d = float(np.min(np.hypot(bx_w - x, by_w - y)))
+        return -d if inside else d
+
+    return dist_to_circuit
+
 
 def fm(v):
     s = f'{v:.3f}'.rstrip('0').rstrip('.')
@@ -383,6 +433,7 @@ def main():
         idx = max(0, min(len(in_lim) - 1, idx))
         return float(in_lim[idx])
 
+    dist_to_circuit = circuit_clearance_fn(text)
     avoid = avoid_list(text)
     props, vehicles, existing_trees, spawners = collect_existing(text, cfg)
     exc = cfg['exclusions']
@@ -484,25 +535,42 @@ def main():
             while s <= s_hi:
                 if rng.random() <= lcfg['prob']:
                     d_lo_cur, d_hi_cur = float(lcfg['d_range'][0]), float(lcfg['d_range'][1])
+                    if is_decal:
+                        mat = rng.choice(lcfg['materials'])
+                        su = rng.uniform(lcfg['size_u'][0], lcfg['size_u'][1])
+                        sv = rng.uniform(lcfg['size_v'][0], lcfg['size_v'][1])
+                        yaw_off = rng.uniform(-6.0, 6.0) if clamp_fence else rng.uniform(-18.0, 18.0)
+                        ang_off = math.radians(abs(yaw_off))
+                        r_eff = (sv * 0.5) * math.cos(ang_off) + (su * 0.5) * math.sin(ang_off)
+                        model, scale = None, 1.0
+                    else:
+                        model = rng.choice(lcfg['models'])
+                        scale = rng.uniform(lcfg['scale'][0], lcfg['scale'][1])
+                        r_eff = MODEL_RADIUS.get(model, 36.0) * scale
+                        mat, su, sv, yaw_off = None, 0.0, 0.0, 0.0
                     if clamp_fence:
-                        d_lo_cur = max(d_lo_cur, fence_d_at(s) + 10.0)
-                        if d_lo_cur > d_hi_cur - 6.0:
+                        d_min_fence = fence_d_at(s) + r_eff + 8.0
+                        if (not is_decal) and d_min_fence > d_hi_cur - 2.0 and lcfg.get('compact_models'):
+                            model = rng.choice(lcfg['compact_models'])
+                            scale = min(scale, 0.92)
+                            r_eff = MODEL_RADIUS.get(model, 36.0) * scale
+                            d_min_fence = fence_d_at(s) + r_eff + 8.0
+                        if d_min_fence > d_hi_cur:
                             s += max(20.0, lcfg['s_step'] + rng.uniform(-lcfg['s_jitter'], lcfg['s_jitter']))
                             continue
+                        d_lo_cur = max(d_lo_cur, d_min_fence)
                     d = rng.uniform(d_lo_cur, d_hi_cur)
                     c, tg, on = NRG.eval_at_s(pts, tang, out_n, s_cum, s)
                     wx = float(c[0] + on[0] * d)
                     wy = float(c[1] + on[1] * d)
-                    # Verificar separacion dentro de la misma capa
+                    # Verificar separacion dentro de la misma capa y resguardo respecto al circuito jugable
                     too_close = any(math.hypot(wx - ox, wy - oy) < min_dist for ox, oy in layer_pts[key])
-                    if not too_close and not blocked(wx, wy, s, d, is_tree=is_tree, is_decal=is_decal, walkable_low=walkable_low):
+                    circuit_ok = (not clamp_fence) or (dist_to_circuit(wx, wy) >= r_eff + 44.0)
+                    if not too_close and circuit_ok and not blocked(wx, wy, s, d, is_tree=is_tree, is_decal=is_decal, walkable_low=walkable_low):
                         yaw_road = math.degrees(math.atan2(tg[1], tg[0]))
                         if is_decal:
-                            mat = rng.choice(lcfg['materials'])
-                            su = rng.uniform(lcfg['size_u'][0], lcfg['size_u'][1])
-                            sv = rng.uniform(lcfg['size_v'][0], lcfg['size_v'][1])
                             alpha = rng.randint(lcfg['alpha'][0], lcfg['alpha'][1])
-                            yaw = yaw_road + rng.uniform(-18.0, 18.0)
+                            yaw = yaw_road + yaw_off
                             blk = emit_ground_decal(
                                 w_guid(), layer, ground, mat, wx, wy, su, sv, yaw,
                                 z_delta=lcfg['z_delta'], peak_alpha=alpha, rng=rng,
@@ -514,8 +582,6 @@ def main():
                                 placed.append((side, lname, wx, wy))
                                 counts[key] += 1
                         else:
-                            model = rng.choice(lcfg['models'])
-                            scale = rng.uniform(lcfg['scale'][0], lcfg['scale'][1])
                             root_r = float(lcfg.get('root_radius', 0.0)) * scale
                             z_base = ground_z_min(ground, wx, wy, root_r) if root_r > 0.0 else ground.z(wx, wy)
                             wz = z_base - rng.uniform(lcfg['z_sink'][0], lcfg['z_sink'][1])

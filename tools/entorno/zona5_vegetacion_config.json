@@ -51,7 +51,7 @@
     "existing_tree_min_dist": 60
   },
   "circuit_side": {
-    "_nota": "Lado pegado al circuito (d < 0): mismo manto con volumen de la derecha (decals humedos, enredaderas/trebol, hierba alta de pradera y flores silvestres) 100% PISABLE (col=0) entre la valla (in_lim) y el borde del asfalto (-136). Sin arboles, helechos ni arbustos voluminosos.",
+    "_nota": "Lado pegado al circuito (d < 0): mismo manto con volumen de la derecha (decals humedos, enredaderas/trebol, hierba alta de pradera y flores silvestres) 100% PISABLE (col=0) entre la valla (in_lim + radio del modelo + margen) y el borde del asfalto (-130). Sin arboles, helechos ni arbustos voluminosos.",
     "layers": [
       {
         "name": "leaves_damp_decals",
@@ -60,11 +60,11 @@
         "clamp_fence": true,
         "s_step": 115,
         "s_jitter": 25,
-        "d_range": [-250, -138],
+        "d_range": [-250, -132],
         "prob": 0.96,
         "min_dist": 52,
         "size_u": [125, 175],
-        "size_v": [64, 96],
+        "size_v": [44, 64],
         "alpha": [185, 240],
         "z_delta": 1.06,
         "materials": [
@@ -80,22 +80,26 @@
         "clamp_fence": true,
         "s_step": 46,
         "s_jitter": 12,
-        "d_range": [-252, -136],
+        "d_range": [-252, -130],
         "prob": 0.98,
         "min_dist": 24,
-        "scale": [0.95, 1.35],
+        "scale": [0.85, 1.15],
         "z_sink": [-1.20, -0.85],
         "tilt_r": 16,
         "align_road": true,
         "align_jitter": 24,
         "models": [
-          "p7_foliage_vines_floor_128_sway",
-          "p7_foliage_vines_floor_192_sway",
           "p7_foliage_vines_floor_128x32_sway",
           "p7_foliage_plant_clover_patch_01",
           "p7_foliage_plant_clover_patch_02",
           "p7_foliage_plant_heartleaf_03_low",
           "p7_foliage_leaves_ivy_dead_128x64"
+        ],
+        "compact_models": [
+          "p7_foliage_vines_floor_128x32_sway",
+          "p7_foliage_plant_clover_patch_01",
+          "p7_foliage_plant_clover_patch_02",
+          "p7_foliage_plant_heartleaf_03_low"
         ]
       },
       {
@@ -105,21 +109,26 @@
         "clamp_fence": true,
         "s_step": 22,
         "s_jitter": 6,
-        "d_range": [-254, -136],
+        "d_range": [-254, -130],
         "prob": 0.98,
         "min_dist": 14,
-        "scale": [0.9, 1.35],
+        "scale": [0.85, 1.15],
         "z_sink": [-0.95, 0.2],
         "tilt_r": 14,
         "models": [
           "p7_foliage_grass_tall_cluster_sml_sway",
           "p7_foliage_grass_tall_cluster_med_sway",
-          "p7_foliage_grass_tall_cluster_lrg_sway",
           "p7_foliage_grass_large_sway",
           "p7_foliage_grass_02_sway",
           "p7_foliage_weed_cluster_med_sway",
           "p7_foliage_grass_tussock_green_1_sway",
           "p7_foliage_grass_tussock_green_2_sway"
+        ],
+        "compact_models": [
+          "p7_foliage_grass_tussock_green_1_sway",
+          "p7_foliage_grass_tussock_green_2_sway",
+          "p7_foliage_grass_tall_cluster_sml_sway",
+          "p7_foliage_grass_02_sway"
         ]
       },
       {
@@ -129,10 +138,10 @@
         "clamp_fence": true,
         "s_step": 58,
         "s_jitter": 16,
-        "d_range": [-248, -140],
+        "d_range": [-248, -134],
         "prob": 0.90,
         "min_dist": 28,
-        "scale": [0.85, 1.18],
+        "scale": [0.82, 1.08],
         "z_sink": [-0.75, 0.15],
         "tilt_r": 12,
         "models": [
