@@ -174,10 +174,10 @@ function private build_lore_tapes()
 	) );
 
 	add_tape( 4, "Cinta 4 - Canal de evacuacion", array(
-		"Aqui Halcon Dos, aproximandonos al circuito de Montecalo por la carretera nacional.",
-		"Veo bengalas en el paddock. Hay supervivientes haciendo senales desde la recta.",
-		"Algo golpea el rotor de cola... perdemos presion, repito, perdemos presion.",
-		"Nos vamos a estrellar junto a la valla norte. Este helicoptero no vuelve a volar.",
+		"Aqui convoy de apoyo, intentando acceder al circuito de Montecalo por la carretera norte.",
+		"La via esta cortada por coches quemados y troncos. No podemos pasar con los vehiculos.",
+		"Se ven bengalas sobre el paddock y gritos detras de la valla de madera.",
+		"Hemos perdido al equipo de vanguardia junto a los boxes. Retrocedemos al cruce de la nacional.",
 		"No espereis rescate. Dad corriente al circuito... y resistid."
 	) );
 }

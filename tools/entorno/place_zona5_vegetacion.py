@@ -12,8 +12,7 @@ Escribe en el .map (capa 000_Global/04_Entorno_Nativo, bloques idempotentes):
   - BEGIN/END_AUTO_MONTECALO_ZONA5_VEG_ENTS  (misc_model sin colision)
 
 No anade clips ni toca spawns, puertas (enter_carretera_heli / enter_carretera_bar), ventanas
-de zombis, caja (chest_carretera), armas, radios, reflection_probe ni el encuadre del
-helicoptero estrellado. Apoya todo con Ground.z (tools/fase1/mapground.py).
+de zombis, caja (chest_carretera), armas, radios ni reflection_probe. Apoya todo con Ground.z (tools/fase1/mapground.py).
 
 Uso (con el .map cerrado en Radiant):
   uv run --offline --with numpy python tools\\entorno\\place_zona5_vegetacion.py [--dry-run] [--map RUTA] [--preview RUTA]
@@ -343,12 +342,6 @@ def render_preview(path, road, cfg, placed, existing_trees, vehicles):
     for wx, wy, _ex, _ey in cfg['exclusions']['zombie_windows']['salidas']:
         disc(wx, wy, 7, (255, 190, 60), ring=True)
 
-    # Corredor helicoptero (s=500..1500)
-    for s in range(500, 1501, 40):
-        c, _tg, n = NRG.eval_at_s(*road, s)
-        q = c + n * cfg['exclusions']['heli_corridor']['d_clear_shrubs']
-        disc(q[0], q[1], 2, (255, 120, 80))
-
     # Leyenda compacta (esquina inferior derecha: cajas de color)
     ly = H - 30
     lx = 24
@@ -393,7 +386,6 @@ def main():
     avoid = avoid_list(text)
     props, vehicles, existing_trees, spawners = collect_existing(text, cfg)
     exc = cfg['exclusions']
-    heli_c = exc['heli_corridor']
     rng = random.Random(cfg['seed'])
 
     w_guid = make_guid_fn('D5A1')
@@ -425,15 +417,11 @@ def main():
                 return True
         return False
 
-    def blocked(x, y, s, d, is_tree=False, is_decal=False, heli_rule=None, walkable_low=False):
+    def blocked(x, y, s, d, is_tree=False, is_decal=False, walkable_low=False):
         if ground.z(x, y) is None:
             return True
         if in_barrier_puddle(x, y):
             return True
-        if heli_rule and heli_c['s_min'] <= s <= heli_c['s_max']:
-            d_lim = heli_c['d_clear_trees'] if heli_rule == 'trees' else heli_c['d_clear_shrubs']
-            if 0.0 < d < d_lim:
-                return True
         if walkable_low:
             # Vegetacion baja 100% pisable (col=0): solo deja libres umbrales de puertas, ventanas y centro de coches
             for pt in exc['points']:
@@ -490,7 +478,6 @@ def main():
             is_tree = bool(lcfg.get('is_tree', False))
             walkable_low = bool(lcfg.get('walkable_low', False))
             clamp_fence = bool(lcfg.get('clamp_fence', False))
-            heli_rule = lcfg.get('respect_heli_corridor')
             min_dist = float(lcfg['min_dist'])
 
             s = s_lo + rng.uniform(0.0, lcfg['s_step'] * 0.6)
@@ -508,7 +495,7 @@ def main():
                     wy = float(c[1] + on[1] * d)
                     # Verificar separacion dentro de la misma capa
                     too_close = any(math.hypot(wx - ox, wy - oy) < min_dist for ox, oy in layer_pts[key])
-                    if not too_close and not blocked(wx, wy, s, d, is_tree=is_tree, is_decal=is_decal, heli_rule=heli_rule, walkable_low=walkable_low):
+                    if not too_close and not blocked(wx, wy, s, d, is_tree=is_tree, is_decal=is_decal, walkable_low=walkable_low):
                         yaw_road = math.degrees(math.atan2(tg[1], tg[0]))
                         if is_decal:
                             mat = rng.choice(lcfg['materials'])

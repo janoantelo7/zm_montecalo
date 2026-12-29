@@ -1,7 +1,7 @@
 # Estado rápido — `zm_montecalo`
 
 > Resumen vivo para arrancar hilos nuevos sin leer los 85 KB de documentación completa.
-> **Actualizado:** 2026-12-29 (rama `feat/vegetacion-zona5-asimetrica` sobre `main` con PR #73–#75, probada in-game): vegetación asimétrica densa europea en Zona 5 (`place_zona5_vegetacion.py`: `circuit_side` con pradera alta, enredaderas y flores 100% pisable `col=0`, despeje + charco de barro en Puerta 6; `forest_right_side` denso en capas con anclaje `root_radius` en talud; sin `distictis_192_violet` ni `gnarled`; 885 `misc_model` + 104 decals). Ya en `main`: PR #73–#75.
+> **Actualizado:** 2026-12-29 (rama `feat/eliminar-helicoptero` sobre `main`, horneada con `-ledSilent` y probada in-game): eliminado por completo el helicóptero estrellado (`11_Helicoptero_Estrellado`, `heli_wreck_fire_light`, 4 `montecalo_fx_marker`, `gen_fase3_3.py`, `_zm_montecalo_carretera.gsc`, `helicoptero_libre` y `heli_corridor`); bosque de Zona 5 cerrado (`place_zona5_vegetacion.py`: **923 `misc_model` + 104 decals**). Ya en `main`: PR #73–#76.
 
 ## Qué está hecho
 - **Pianos, meta y parrilla como decals de pintura (`01_Pianos`, `tools/entorno/place_kerbs.py`):** **278 brushes `mesh` *deferred decal*** (`t7_decal_signage_street_lines_white`, `Signage - Old`) conformados sobre `01_Suelo_Jugable`: **213 franjas azul/blanco** de los 13 pianos + **16 cuadros blancos de meta** + **parrilla real de 3 carriles** (15 cajones escalonados en `⊓`, P1–P15). **Cartel de meta (`place_cartel_meta.py`, `_zm_montecalo_marcador.gsc`, 29-dic, SIN PROBAR):** pórtico oxidado con FINISH; con la electricidad, su pantalla enseña ronda, bajas, headshots y caídas, y el foco central falla. Sin luces nuevas.

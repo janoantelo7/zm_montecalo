@@ -488,9 +488,7 @@ def collect_trees(v, map_text):
     keep = np.hypot(x - v.cx, y - v.cy) < v.r0
     x, y, h = x[keep], y[keep], h[keep]
     d = v.edge(x, y)[0]
-    hx, hy = (c / M for c in CFG['helicoptero_libre']['xy'])
-    ok = ((d > 2.0) & (v.road_dist(x, y) > CFG['nacional']['ancho_m'] / 2 + 2)
-          & (np.hypot(x - hx, y - hy) > CFG['helicoptero_libre']['radio'] / M))
+    ok = (d > 2.0) & (v.road_dist(x, y) > CFG['nacional']['ancho_m'] / 2 + 2)
     x, y, h, d = x[ok], y[ok], h[ok], d[ok]
     z = v.z(x, y)
     vis = v.visible(x, y, z + h)
@@ -582,8 +580,6 @@ def collect_shrubs(v, native):
 
     d_edge = v.edge(x, y)[0]
     d_road = v.road_dist(x, y)
-    hx, hy = (c / M for c in CFG['helicoptero_libre']['xy'])
-    d_heli = np.hypot(x - hx, y - hy)
 
     sf = np.array(mc['valla_sur_u'], float) / M
     nf = np.array(mc['valla_norte_u'], float) / M
@@ -620,7 +616,6 @@ def collect_shrubs(v, native):
 
     ok = ((south_margin | west_margin | talud_margin | out_rect)
           & (d_road > CFG['nacional']['ancho_m'] / 2 + 2.5)
-          & (d_heli > CFG['helicoptero_libre']['radio'] / M)
           & (d_win > float(mc['ventanas_libres_m'])))
     if len(native) > 0:
         d_tree = np.min(np.hypot(x[:, None] - native[None, :, 0], y[:, None] - native[None, :, 1]), axis=1)

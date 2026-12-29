@@ -5,13 +5,6 @@
   "s_range": [100, 6020],
   "preview_path": "tools/entorno/zona5_vegetacion_preview.png",
   "exclusions": {
-    "heli_corridor": {
-      "_nota": "Mantiene despejado de copas bajas y muros de arbustos el encuadre del helicoptero estrellado (11_Helicoptero_Estrellado).",
-      "s_min": 500,
-      "s_max": 1500,
-      "d_clear_shrubs": 285,
-      "d_clear_trees": 320
-    },
     "zombie_windows": {
       "_nota": "Pasillos libres frente a las ventanas/risers de la valla (recta_1..4, curva_4).",
       "width": 160,
@@ -246,7 +239,6 @@
         "scale": [0.9, 1.38],
         "z_sink": [0.5, 3.0],
         "tilt_r": 16,
-        "respect_heli_corridor": "shrubs",
         "models": [
           "p7_foliage_fern_sword_small",
           "p7_foliage_fern_sword_medium",
@@ -270,7 +262,6 @@
         "tilt_r": 0,
         "align_road": true,
         "align_jitter": 16,
-        "respect_heli_corridor": "shrubs",
         "models": [
           "p7_foliage_bush_sakaki_wall_01_sway",
           "p7_foliage_bush_sakaki_wall_02",
@@ -293,7 +284,6 @@
         "root_radius": 52,
         "tilt_r": 0,
         "is_tree": true,
-        "respect_heli_corridor": "trees",
         "models": [
           "p7_foliage_tree_elm_english_tall",
           "p7_foliage_tree_elm_english_dead_tall",
