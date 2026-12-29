@@ -546,6 +546,34 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 
 ---
 
+## 14h. Cartel de meta con pantalla funcional (29-dic, **sin probar en partida**)
+
+**No hay que colocar nada a mano en Radiant.** `tools/entorno/place_cartel_meta.py` pone el cartel en la capa `000_Global/13_Kartodromo` y `scripts/zm/_zm_montecalo_marcador.gsc` lo enciende con `power_on`.
+
+| `targetname` | Entidad | Claves |
+| :--- | :--- | :--- |
+| `mc_meta_leds` | `script_model` (pantalla encendida) | |
+| `mc_meta_foco` | `script_model` (letrero alumbrado) | |
+| `mc_meta_cifra` | 39 `script_model`, uno por cifra | `script_noteworthy` = `ronda`, `bajas`, `headshots` o `caidas`; `script_int` = fila 0–3 (Tank, Niko, Richt, Takeo); `script_count` = orden de la cifra (0 unidades, 1 decenas…) |
+
+**Para probarlo**, con Radiant cerrado y desde la carpeta del mapa:
+1. Copiar los modelos: `Copy-Item model_export\zm_montecalo\05_entorno\mc_env_cartel_*.XMODEL_BIN ..\..\model_export\zm_montecalo\05_entorno\` y `Copy-Item model_export\zm_montecalo\03_barreras\mc_barr_props_guardrails.XMODEL_BIN ..\..\model_export\zm_montecalo\03_barreras\`
+2. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap` (genera antes las 9 texturas `mc_img_meta_*`).
+3. El cartel no necesita pasada de luz propia, pero la de las farolas (§14g) sigue pendiente: hacerla aquí.
+4. `tools\build_and_deploy.ps1 -Link -Deploy` (genera también `mc_cartel_chispa.wav`).
+
+**Qué mirar en partida:**
+- [ ] Ya no se ve el pórtico viejo y se pasa por debajo del nuevo sin agacharse.
+- [ ] Sin electricidad, el letrero y la pantalla están apagados, sin ninguna cifra suelta.
+- [ ] Con electricidad, la ronda y las bajas, headshots y caídas coinciden con el marcador de la partida y cambian al momento.
+- [ ] En cooperativo, cada jugador sale en la fila de su personaje y las filas sin jugador se quedan en blanco.
+- [ ] La pantalla se lee desde la parrilla y no quema. Si no, cambiar `scaleRGB` de `mc_mat_meta_screen` (2.5) en el GDT y repetir `-UpdateGdt` y `-Link`.
+- [ ] El letrero parece alumbrado por el foco, ni pegado ni brillante como un neón. Se ajusta igual en `mc_mat_meta_panel_on` (0.9).
+- [ ] El foco falla cada 8–20 s sin molestar y el chasquido solo se oye cerca. Tiempos: los `#define` de `_zm_montecalo_marcador.gsc`.
+- [ ] Las cifras y el letrero no parpadean a lo lejos (*z-fighting*) ni desaparecen.
+
+---
+
 ## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).

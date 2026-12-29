@@ -114,6 +114,11 @@ def update_gdt(mats_of):
             "numLods": "4", "autogenMediumLod": "1", "autogenMediumLodPercent": "50", "autogenLowLod": "1",
             "autogenLowLodPercent": "25", "autogenLowestLod": "1", "autogenLowestLodPercent": "10",
             "materials": "".join(x + "\\r\\n" for x in mats), "noCastShadow": "0", "scale": "1", "type": "rigid"})
+    write_blocks(new)
+
+
+def write_blocks(new, anchor=ANCHOR):
+    """Crea o sustituye bloques {nombre: texto} del GDT; los nuevos van detras de `anchor`."""
     path = os.path.join(REPO, "source_data", "zm_montecalo_assets.gdt")
     raw = open(path, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in raw else "\n"
@@ -121,7 +126,7 @@ def update_gdt(mats_of):
 
     def find(n):
         return re.search(r'\t"%s" \( "[^"]+" \)\n\t\{\n.*?\n\t\}\n' % re.escape(n), s, re.S)
-    pos = find(ANCHOR).end()
+    pos = find(anchor).end()
     for n, b in new.items():
         m = find(n)
         if m:

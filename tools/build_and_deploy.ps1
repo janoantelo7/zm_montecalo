@@ -139,6 +139,22 @@ $TextureGenerators = @(
         )
     },
     @{
+        Name    = "Cartel de meta (cartel_meta_texturas.py)"
+        Script  = "tools\entorno\cartel_meta_texturas.py"
+        Args    = @()
+        Outputs = @(
+            "mc_img_meta_trim_c.tif",
+            "mc_img_meta_trim_n.tif",
+            "mc_img_meta_trim_g.tif",
+            "mc_img_meta_panel_c.tif",
+            "mc_img_meta_panel_n.tif",
+            "mc_img_meta_panel_g.tif",
+            "mc_img_meta_panel_e.tif",
+            "mc_img_meta_screen_c.tif",
+            "mc_img_meta_screen_e.tif"
+        )
+    },
+    @{
         Name    = "Farolas y focos LED (gen_farolas.py)"
         Script  = "tools\entorno\gen_farolas.py"
         Args    = @("--only-textures")
@@ -430,6 +446,12 @@ $SoundGenerators = @(
             "mc_eegg_light_red.wav",
             "mc_eegg_light_green.wav"
         )
+    },
+    @{
+        Name    = "Chasquido del cartel de meta (gen_cartel_chispa.py)"
+        Script  = "tools\sonido\gen_cartel_chispa.py"
+        Args    = @()
+        Outputs = @("mc_cartel_chispa.wav")
     }
 )
 

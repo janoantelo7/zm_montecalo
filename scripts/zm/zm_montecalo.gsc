@@ -67,6 +67,7 @@
 #using scripts\zm\_zm_montecalo_trials;
 #using scripts\zm\_zm_montecalo_secrets;
 #using scripts\zm\_zm_montecalo_hud;
+#using scripts\zm\_zm_montecalo_marcador;
 #using scripts\zm\_zm_montecalo_eegg_reward;
 #using scripts\zm\_zm_montecalo_eegg;
 #using scripts\zm\_zm_montecalo_castillo;
@@ -114,6 +115,9 @@ function main()
 
 	// HUD del circuito (zona actual, electricidad/PaP, Luna de Sangre y desafios)
 	zm_montecalo_hud::init();
+
+	// Cartel de meta: pantalla con ronda y estadisticas, y foco que falla
+	zm_montecalo_marcador::init();
 
 	// Megafonia: despues de los modulos cuyos avisos anuncia
 	zm_montecalo_pa::init();
