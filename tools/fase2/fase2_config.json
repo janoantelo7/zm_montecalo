@@ -143,7 +143,13 @@
       {"name": "carretera_ne",     "xy": [ 1440,  -150], "face": 270, "active": true,  "sector": "carretera"},
       {"name": "carretera_bar_ne", "xy": [ 2620,  -385], "face": 255, "active": true,  "sector": "carretera"},
       {"name": "carretera_nw",     "xy": [-1100,   265], "face": 270, "active": true, "power": true,  "sector": "carretera"},
-      {"name": "carretera_oeste",  "xy": [-2105,  -830], "face": 180, "active": true, "power": true,  "sector": "carretera"}
+      {"name": "carretera_oeste",  "xy": [-2105,  -830], "face": 180, "active": true, "power": true,  "sector": "carretera"},
+      {"name": "carretera_heli",   "xy": [ 2029,  -268], "face": 258, "active": true,  "sector": "carretera"},
+      {"name": "carretera_norte_e","xy": [  815,   -22], "face": 259, "active": true,  "sector": "carretera"},
+      {"name": "carretera_puerta6","xy": [  189,    93], "face": 260, "active": true,  "sector": "carretera"},
+      {"name": "carretera_norte_o","xy": [ -445,   196], "face": 262, "active": true,  "sector": "carretera"},
+      {"name": "carretera_caja",   "xy": [-1707,   171], "face": 286, "active": true,  "sector": "carretera"},
+      {"name": "carretera_curva_o","xy": [-2287,  -168], "face": 321, "active": true,  "sector": "carretera"}
     ],
     "fill_enabled": false,
     "fill_spacing": 1350,
@@ -151,7 +157,7 @@
     "fill_radius": 900,
     "fill_stops": 7.6,
     "fill_color": "0.50 0.64 0.88",
-    "note": "Las 26 farolas del circuito son las 26 de MONTECALO.blend (objetos light*, blend_xy = sitio original; xy = sitio final, movido solo donde pisaba neumaticos, valla o una ventana de zombis). Todas encendidas desde el principio, luz calida, 8.9 stops: cada una alumbra algo menos que las 9.9 de antes porque el foco esta mas bajo. NO anadir mas farolas al circuito (Alvaro, 29-dic). Las 4 carretera_* son de la Zona 5, fuera del circuito: 2 se encienden con la electricidad. Aparte, 5 focos de pared y 2 del puente. SSI zm_factory, falloffdistance=12, bulbRadius=0.01, sin culling_cutoff."
+    "note": "Las 26 farolas del circuito son las 26 de MONTECALO.blend (objetos light*, blend_xy = sitio original; xy = sitio final, movido solo donde pisaba neumaticos, valla o una ventana de zombis). Todas encendidas desde el principio, luz calida, 8.9 stops: cada una alumbra algo menos que las 9.9 de antes porque el foco esta mas bajo. NO anadir mas farolas al circuito (Alvaro, 29-dic). Las 10 carretera_* son de la Zona 5, fuera del circuito (arcen exterior cada ~560-635 u.; las 6 nuevas siempre encendidas y carretera_nw/carretera_oeste esperan a la electricidad). Aparte, 5 focos de pared y 2 del puente. SSI zm_factory, falloffdistance=12, bulbRadius=0.01, sin culling_cutoff."
   },
   "bar_south_door": {"s0": 40, "s1": 104},
   "shotgun_wall_t": 0.57

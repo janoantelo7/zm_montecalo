@@ -173093,6 +173093,101 @@ layer "000_Global/08_Volumenes_Tecnicos"
 "_color" "0 0.5 0"
 }
 // === END_AUTO_MONTECALO_SUN_BASE ===
+// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ===
+{
+guid "{F3E40001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "1"
+"origin" "-672 -170 286"
+"angles" "0 257 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "1"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40002-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( -693.57 -196.82 275 ) ( -653.57 -196.82 275 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -693.57 -196.82 297 ) ( -653.57 -156.82 297 ) ( -653.57 -196.82 297 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -693.57 -196.82 275 ) ( -653.57 -196.82 297 ) ( -653.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -653.57 -196.82 275 ) ( -653.57 -156.82 297 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -653.57 -156.82 275 ) ( -693.57 -156.82 297 ) ( -693.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -693.57 -156.82 275 ) ( -693.57 -196.82 297 ) ( -693.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+{
+guid "{F3E40004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "2"
+"origin" "1495.09 -1171.51 290.76"
+"angles" "0 265 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "2"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40005-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1474.48 -1198.48 301.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1198.48 301.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 301.76 ) ( 1514.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1514.48 -1158.48 279.76 ) ( 1474.48 -1158.48 301.76 ) ( 1474.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1474.48 -1158.48 279.76 ) ( 1474.48 -1198.48 301.76 ) ( 1474.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+{
+guid "{F3E40007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "3"
+"origin" "-2048 -1745 172"
+"angles" "0 4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "3"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40008-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2061.02 -1764.51 183 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1764.51 183 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 183 ) ( -2021.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2021.02 -1724.51 161 ) ( -2061.02 -1724.51 183 ) ( -2061.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2061.02 -1724.51 161 ) ( -2061.02 -1764.51 183 ) ( -2061.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// === END_AUTO_MONTECALO_EEGG_ENTS ===
 // === BEGIN_AUTO_MONTECALO_LIGHTS ===
 {
 guid "{F2E10001-F5B1-11F1-9084-50BBB5EE4073}"
@@ -174652,6 +174747,318 @@ layer "000_Global/07_Iluminacion"
 guid "{F2E1003D-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "misc_model"
+"model" "mc_env_farola_on"
+"origin" "2029 -268 205.4"
+"angles" "0 258 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{F2E1003E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "1.0 0.74 0.44"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "farola_carretera_heli"
+"origin" "2017.36 -322.78 536.4"
+"radius" "680"
+"shadowUpdate" "Never"
+"stops" "9.9"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.5"
+"fov_outer" "104"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.0"
+"roundness" "1"
+"shadowmapScale" "1"
+"superellipse" "0.1 1 0.1 1"
+"volumetricSampleCount" "1"
+"cut_on" "4"
+"spawnflags" "68"
+}
+{
+guid "{F2E1003F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "misc_model"
+"model" "mc_env_farola_on"
+"origin" "815 -22 170.11"
+"angles" "0 259 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{F2E10040-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "1.0 0.74 0.44"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "farola_carretera_norte_e"
+"origin" "804.31 -76.97 501.11"
+"radius" "680"
+"shadowUpdate" "Never"
+"stops" "9.9"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.5"
+"fov_outer" "104"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.0"
+"roundness" "1"
+"shadowmapScale" "1"
+"superellipse" "0.1 1 0.1 1"
+"volumetricSampleCount" "1"
+"cut_on" "4"
+"spawnflags" "68"
+}
+{
+guid "{F2E10041-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "misc_model"
+"model" "mc_env_farola_on"
+"origin" "189 93 146.01"
+"angles" "0 260 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{F2E10042-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "1.0 0.74 0.44"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "farola_carretera_puerta6"
+"origin" "179.28 37.85 477.01"
+"radius" "680"
+"shadowUpdate" "Never"
+"stops" "9.9"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.5"
+"fov_outer" "104"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.0"
+"roundness" "1"
+"shadowmapScale" "1"
+"superellipse" "0.1 1 0.1 1"
+"volumetricSampleCount" "1"
+"cut_on" "4"
+"spawnflags" "68"
+}
+{
+guid "{F2E10043-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "misc_model"
+"model" "mc_env_farola_on"
+"origin" "-445 196 127.41"
+"angles" "0 262 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{F2E10044-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "1.0 0.74 0.44"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "farola_carretera_norte_o"
+"origin" "-452.79 140.54 458.41"
+"radius" "680"
+"shadowUpdate" "Never"
+"stops" "9.9"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.5"
+"fov_outer" "104"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.0"
+"roundness" "1"
+"shadowmapScale" "1"
+"superellipse" "0.1 1 0.1 1"
+"volumetricSampleCount" "1"
+"cut_on" "4"
+"spawnflags" "68"
+}
+{
+guid "{F2E10045-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "misc_model"
+"model" "mc_env_farola_on"
+"origin" "-1707 171 97.2"
+"angles" "0 286 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{F2E10046-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "1.0 0.74 0.44"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "farola_carretera_caja"
+"origin" "-1691.56 117.17 428.2"
+"radius" "680"
+"shadowUpdate" "Never"
+"stops" "9.9"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.5"
+"fov_outer" "104"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.0"
+"roundness" "1"
+"shadowmapScale" "1"
+"superellipse" "0.1 1 0.1 1"
+"volumetricSampleCount" "1"
+"cut_on" "4"
+"spawnflags" "68"
+}
+{
+guid "{F2E10047-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "misc_model"
+"model" "mc_env_farola_on"
+"origin" "-2287 -168 80.68"
+"angles" "0 321 0"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"static" "1"
+}
+{
+guid "{F2E10048-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"_color" "1.0 0.74 0.44"
+"animmode" "loop"
+"animscale" "1"
+"bulbRadius" "0.01"
+"def" "white_light"
+"dirSpan" "100 100 100"
+"exploderFade" "1"
+"name" "farola_carretera_curva_o"
+"origin" "-2243.48 -203.24 411.68"
+"radius" "680"
+"shadowUpdate" "Never"
+"stops" "9.9"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.5"
+"fov_outer" "104"
+"fov_inner" "45"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "2.0"
+"roundness" "1"
+"shadowmapScale" "1"
+"superellipse" "0.1 1 0.1 1"
+"volumetricSampleCount" "1"
+"cut_on" "4"
+"spawnflags" "68"
+}
+{
+guid "{F2E10049-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/07_Iluminacion"
+"classname" "misc_model"
 "model" "mc_env_foco_led_on"
 "origin" "260 -1111 272"
 "angles" "0 262.5 0"
@@ -174663,7 +175070,7 @@ layer "000_Global/07_Iluminacion"
 "static" "1"
 }
 {
-guid "{F2E1003E-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E1004A-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
@@ -174701,7 +175108,7 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 {
-guid "{F2E1003F-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E1004B-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "misc_model"
 "model" "mc_env_foco_led_on"
@@ -174715,7 +175122,7 @@ layer "000_Global/07_Iluminacion"
 "static" "1"
 }
 {
-guid "{F2E10040-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E1004C-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
@@ -174753,7 +175160,7 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 {
-guid "{F2E10041-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E1004D-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "misc_model"
 "model" "mc_env_foco_led_on"
@@ -174767,7 +175174,7 @@ layer "000_Global/07_Iluminacion"
 "static" "1"
 }
 {
-guid "{F2E10042-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E1004E-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
@@ -174805,7 +175212,7 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 {
-guid "{F2E10043-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E1004F-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "misc_model"
 "model" "mc_env_foco_led_on"
@@ -174819,7 +175226,7 @@ layer "000_Global/07_Iluminacion"
 "static" "1"
 }
 {
-guid "{F2E10044-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E10050-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
@@ -174857,7 +175264,7 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 {
-guid "{F2E10045-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E10051-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "misc_model"
 "model" "mc_env_foco_led_on"
@@ -174871,7 +175278,7 @@ layer "000_Global/07_Iluminacion"
 "static" "1"
 }
 {
-guid "{F2E10046-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E10052-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
@@ -174909,7 +175316,7 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 {
-guid "{F2E10047-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E10053-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "misc_model"
 "model" "mc_env_foco_puente_on"
@@ -174923,7 +175330,7 @@ layer "000_Global/07_Iluminacion"
 "static" "1"
 }
 {
-guid "{F2E10048-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E10054-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
@@ -174961,7 +175368,7 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 {
-guid "{F2E10049-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E10055-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "misc_model"
 "model" "mc_env_foco_puente_on"
@@ -174975,7 +175382,7 @@ layer "000_Global/07_Iluminacion"
 "static" "1"
 }
 {
-guid "{F2E1004A-F5B1-11F1-9084-50BBB5EE4073}"
+guid "{F2E10056-F5B1-11F1-9084-50BBB5EE4073}"
 layer "000_Global/07_Iluminacion"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
@@ -175013,98 +175420,3 @@ layer "000_Global/07_Iluminacion"
 "spawnflags" "68"
 }
 // === END_AUTO_MONTECALO_LIGHTS ===
-// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ===
-{
-guid "{F3E40001-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "1"
-"origin" "-672 -170 286"
-"angles" "0 257 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40003-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "1"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40002-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( -693.57 -196.82 275 ) ( -653.57 -196.82 275 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -196.82 297 ) ( -653.57 -156.82 297 ) ( -653.57 -196.82 297 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -196.82 275 ) ( -653.57 -196.82 297 ) ( -653.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -653.57 -196.82 275 ) ( -653.57 -156.82 297 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -653.57 -156.82 275 ) ( -693.57 -156.82 297 ) ( -693.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -156.82 275 ) ( -693.57 -196.82 297 ) ( -693.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-{
-guid "{F3E40004-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "2"
-"origin" "1495.09 -1171.51 290.76"
-"angles" "0 265 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40006-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "2"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40005-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1198.48 301.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1198.48 301.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 301.76 ) ( 1514.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1514.48 -1158.48 279.76 ) ( 1474.48 -1158.48 301.76 ) ( 1474.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1158.48 279.76 ) ( 1474.48 -1198.48 301.76 ) ( 1474.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-{
-guid "{F3E40007-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "3"
-"origin" "-2048 -1745 172"
-"angles" "0 4 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40009-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "3"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40008-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1764.51 183 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1764.51 183 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 183 ) ( -2021.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2021.02 -1724.51 161 ) ( -2061.02 -1724.51 183 ) ( -2061.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1724.51 161 ) ( -2061.02 -1764.51 183 ) ( -2061.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-// === END_AUTO_MONTECALO_EEGG_ENTS ===

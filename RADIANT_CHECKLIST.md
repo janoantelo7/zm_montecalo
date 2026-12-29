@@ -537,6 +537,7 @@ No hay que colocar nada a mano: `tools/entorno/place_castillo.py` lo deja en el 
 
 **Qué mirar en partida:**
 - [ ] La recta larga del este, la curva 10 y el borde sur hasta la 9 ya no están a oscuras.
+- [ ] Zona 5 (`carretera_heli_zone`): las 6 farolas nuevas (`carretera_heli`, `carretera_norte_e`, `carretera_puerta6`, `carretera_norte_o`, `carretera_caja`, `carretera_curva_o`) cubren el tramo exterior del helicóptero a la curva oeste sin pisar coches, karts ni ventanas.
 - [ ] La luz es cálida y no quema el asfalto bajo los postes. Si quema o falta, cambiar `pole_types.calle.stops` (8.9) de 0,3 en 0,3, repetir `gen_lighting.py --map map_source\zm\zm_montecalo.map` y los pasos 3 a 5.
 - [ ] Ningún poste estorba al pasar ni tapa una ventana de zombis (las más justas: `blend_10`, `blend_21`, `blend_24` y `blend_26`).
 - [ ] Los semáforos 1 y 3 del Easter Egg se ven y se les puede disparar en sus farolas nuevas (`docs/EASTER_EGG.md`).
