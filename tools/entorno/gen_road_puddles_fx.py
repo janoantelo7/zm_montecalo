@@ -252,6 +252,8 @@ def build_misc_model(ent_idx, guid, model, x, y, z, angles, scale=1.0):
 
 
 def build_fx_struct(ent_idx, guid, x, y, z, fx_kind, yaw_deg=0.0):
+    # 'clave:power' = solo con electricidad (_zm_montecalo_fx.csc)
+    fx_kind, _, when = fx_kind.partition(':')
     return '\n'.join([
         f'// entity {ent_idx}',
         '{',
@@ -260,6 +262,7 @@ def build_fx_struct(ent_idx, guid, x, y, z, fx_kind, yaw_deg=0.0):
         '"classname" "script_struct"',
         '"targetname" "montecalo_ambient_fx"',
         f'"script_string" "{fx_kind}"',
+        *(['"script_noteworthy" "power"'] if when == 'power' else []),
         f'"origin" "{fm(x)} {fm(y)} {fm(z)}"',
         f'"angles" "0 {fm(yaw_deg % 360.0)} 0"',
         '}',
@@ -981,10 +984,11 @@ def collect_ambient_fx_specs(cfg, pts, tang, out_n, s_cum, xs, ys, g):
         face = float(pole.get('face', 0.0))
         pz = float(ground_z(xs, ys, g, px, py))
         lx, ly, lz = local_to_world(px, py, pz, face, kind['light_local'] if kind else FAROLA_LIGHT_LOCAL)
+        when = ':power' if pole.get('power', cfg['lighting'].get('power')) else ''
         # Motas en el cono de luz (~85 u. debajo del foco LED)
-        fx_list.append((lx, ly, lz - 85.0, 'light_motes', face))
+        fx_list.append((lx, ly, lz - 85.0, 'light_motes' + when, face))
         if pole.get('name') in moth_poles:
-            fx_list.append((lx, ly, lz - 18.0, 'light_moths', face))
+            fx_list.append((lx, ly, lz - 18.0, 'light_moths' + when, face))
 
     # Motas suaves delante de la fachada sur del Bar (zona terraza)
     for bx, by in ((1890.0, -1245.0), (2180.0, -1180.0)):
@@ -1103,8 +1107,8 @@ def main():
     ents_block = '\n'.join(ents_lines)
 
     n_fog = sum(1 for x in fx_specs if x[3].startswith('ground_fog'))
-    n_motes = sum(1 for x in fx_specs if x[3] == 'light_motes')
-    n_moths = sum(1 for x in fx_specs if x[3] == 'light_moths')
+    n_motes = sum(1 for x in fx_specs if x[3].startswith('light_motes'))
+    n_moths = sum(1 for x in fx_specs if x[3].startswith('light_moths'))
     n_flare = sum(1 for x in fx_specs if x[3].startswith('flare_'))
     print(f'[CHARCOS] {len(puddle_specs)} decals conformados (Water + Grunge/Oil/Dirt)')
     print(f'[LINEAS]  {len(track_line_meshes)} cintas de linea blanca de limite de pista ({MAT_TRACK_LINE})')

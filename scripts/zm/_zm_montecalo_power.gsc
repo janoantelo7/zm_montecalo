@@ -5,10 +5,14 @@
 
 #insert scripts\shared\shared.gsh;
 
+#precache( "model", "mc_env_farola_on" );
+#precache( "model", "mc_env_farola_calle_on" );
+#precache( "model", "mc_env_foco_led_on" );
+#precache( "model", "mc_env_foco_puente_on" );
+
 #namespace zm_montecalo_power;
 
-#define POWER_LAMP_TN          "mc_power_lamp"        // farolas apagadas hasta dar la luz
-#define POWER_LAMP_ON_MODEL    "mc_env_farola_on"
+#define POWER_LAMP_TN          "mc_power_lamp"        // farolas y focos apagados hasta dar la luz
 #define POWER_MUSIC_DELAY      4                      // segundos entre el interruptor y la musica
 
 //*****************************************************************************
@@ -41,7 +45,8 @@ function private watch_power_events()
 // Estados de luz (ver worldspawn y docs/ESTADO_MAPA_RADIANT.md):
 //   estado 2 = set_lighting_state( 1 ): sin electricidad, lo pone zm_usermap.gsc
 //   estado 1 = set_lighting_state( 0 ): con electricidad
-// Las luces con lightingstate1 "1" y lightingstate2 "0" se encienden aqui.
+// Las luces con lightingstate1 "1" y lightingstate2 "0" se encienden aqui: todas las
+// farolas y focos menos el Bar. Bidones, hogueras y karts arden siempre.
 function private watch_power_lights()
 {
 	level flag::wait_till( "power_on" );
@@ -55,11 +60,26 @@ function private watch_power_lights()
 	level util::set_lighting_state( 0 );
 	foreach ( e_lamp in GetEntArray( POWER_LAMP_TN, "targetname" ) )
 	{
-		e_lamp SetModel( POWER_LAMP_ON_MODEL );
+		e_lamp SetModel( lamp_on_model( e_lamp.model ) );
 	}
 
 	wait( POWER_MUSIC_DELAY );
 	level thread zm_audio::sndMusicSystem_PlayState( "power_on" );
+}
+
+// Modelo encendido de cada luminaria (los coloca apagados tools/fase2/gen_lighting.py)
+function private lamp_on_model( str_off )
+{
+	switch ( str_off )
+	{
+		case "mc_env_farola_calle_off":
+			return "mc_env_farola_calle_on";
+		case "mc_env_foco_led_off":
+			return "mc_env_foco_led_on";
+		case "mc_env_foco_puente_off":
+			return "mc_env_foco_puente_on";
+	}
+	return "mc_env_farola_on";
 }
 
 function private spotlight_sweep_think()

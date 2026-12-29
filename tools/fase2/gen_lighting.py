@@ -6,11 +6,16 @@ y luminarias LED fisicas montadas sobre edificios/estructuras para que CADA punt
 salga de un foco real con panel LED emisivo (`lit_emissive`), sin luces flotantes:
 
   1. Farolas (`cfg['poles']`): las 26 del circuito son las del MONTECALO.blend original
-     (`"model": "calle"`, ver `cfg['pole_types']`); las 4 de la carretera usan `mc_env_farola_on/off`.
+     (`"model": "calle"`, ver `cfg['pole_types']`); las 10 de la carretera usan `mc_env_farola_on/off`.
      Cada una lleva su `PRIMARY_SPOT` justo debajo del foco.
   2. Focos fisicos montados (`PRIMARY_SPOT` justo delante del panel LED):
      - Fachada sur del Bar y aleros de las carpas: `mc_env_foco_led_on` anclado a ras.
      - Barandilla norte del puente peatonal: `mc_env_foco_puente_on`.
+  Con `"power": true` en `lighting` (29-dic) todo arranca APAGADO hasta dar la electricidad: `light` con
+  `lightingstate2 0` y luminaria `script_model` `mc_power_lamp` con el modelo `_off`, que cambia
+  `_zm_montecalo_power.gsc`. La fachada del Bar luce siempre. Para dejar una luz siempre encendida:
+  `"power": false` en su entrada de `poles`, `paddock_spots` o `bridge_spots`.
+
   3. Sin rellenos invisibles flotantes por defecto (`fill_enabled: false`).
 
 Calibracion validada para SSI `zm_factory` (skill `bo3-radiant-lighting`):
@@ -187,6 +192,11 @@ def _sync_global_lighting(text):
     return '\n'.join(lines)
 
 
+def off_model(m_on):
+    assert m_on.endswith('_on'), m_on
+    return m_on[:-3] + '_off'
+
+
 def model(m, x, y, z, ang):
     return kvs([('classname', 'misc_model'), ('model', m), ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))),
                 ('angles', ang), ('lightingstate1', '1'), ('lightingstate2', '1'), ('lightingstate3', '1'),
@@ -194,7 +204,7 @@ def model(m, x, y, z, ang):
 
 
 def power_lamp(m_off, x, y, z, ang):
-    """Farola que arranca apagada: _zm_montecalo_power.gsc le pone mc_env_farola_on al dar la luz."""
+    """Luminaria que arranca apagada (`*_off`): _zm_montecalo_power.gsc le pone el modelo `*_on` al dar la luz."""
     return kvs([('classname', 'script_model'), ('model', m_off), ('targetname', 'mc_power_lamp'),
                 ('origin', '%s %s %s' % (F2.fm(x), F2.fm(y), F2.fm(z))), ('angles', ang),
                 ('client_server', 'ServerSide'), ('modelscale', '1')])
@@ -238,8 +248,9 @@ def main():
     spot_color = cfg.get('spot_color', cfg.get('color', '0.80 0.88 0.96'))
     bar_spot_color = cfg.get('bar_spot_color', spot_color)
     fd = cfg.get('falloff_distance', 12)
+    all_power = bool(cfg.get('power', False))     # todo menos el Bar espera a la electricidad
     ents = []
-    count = {'farolas_on': 0, 'farolas_off': 0, 'focos': 0, 'relleno': 0, 'con_luz': 0}
+    count = {'farolas_on': 0, 'farolas_off': 0, 'focos': 0, 'relleno': 0, 'con_luz': 0, 'focos_con_luz': 0}
 
     # ---- 1) farolas perimetrales reales del circuito (mc_env_farola_on / mc_env_farola_off)
     # Local +X apunta hacia delante -> angles "0 <face> 0".
@@ -260,9 +271,9 @@ def main():
             gz = float(gz_raw)
         active = bool(p.get('active', True))
         mname = kind.get('model_on', pole_model_on) if active else pole_model_off
-        power = active and bool(p.get('power', False))   # solo con electricidad (lightingstate1)
+        power = active and bool(p.get('power', all_power))   # solo con electricidad (lightingstate1)
         if power:
-            ents += F2.ent(power_lamp(pole_model_off, x, y, gz, '0 %s 0' % F2.fm(face)))
+            ents += F2.ent(power_lamp(off_model(mname), x, y, gz, '0 %s 0' % F2.fm(face)))
             count['con_luz'] += 1
         else:
             ents += F2.ent(model(mname, x, y, gz, '0 %s 0' % F2.fm(face)))
@@ -293,14 +304,18 @@ def main():
     spot_cut_on = cfg.get('spot_cut_on', 4)
 
     def add_mounted_spot(name, mx, my, mz, yaw_deg, mname, light_local, col, rad, st, fovo, fovi,
-                         shadows=True, shadow_update='Never', cut_on=spot_cut_on):
+                         shadows=True, shadow_update='Never', cut_on=spot_cut_on, power=False):
         yaw = yaw_deg % 360.0
-        ents.extend(F2.ent(model(mname, mx, my, mz, '0 %s 0' % F2.fm(yaw))))
+        if power:
+            ents.extend(F2.ent(power_lamp(off_model(mname), mx, my, mz, '0 %s 0' % F2.fm(yaw))))
+            count['focos_con_luz'] += 1
+        else:
+            ents.extend(F2.ent(model(mname, mx, my, mz, '0 %s 0' % F2.fm(yaw))))
         lx, ly, lz = local_to_world(mx, my, mz, yaw, light_local)
         count['focos'] += 1
         ents.extend(F2.ent(light('foco_' + name, lx, ly, lz, col, rad, st,
                                  spot=True, falloff_distance=fd, fov_outer=fovo, fov_inner=fovi,
-                                 shadows=shadows, shadow_update=shadow_update, cut_on=cut_on)))
+                                 shadows=shadows, shadow_update=shadow_update, cut_on=cut_on, power=power)))
 
     # 2a) Paddock / Carpas: anclados a ras del alero real de mc_bldg_box_west/east
     for sp in cfg.get('paddock_spots', []):
@@ -315,6 +330,7 @@ def main():
             sp.get('fov_inner', base_fov_i),
             shadows=bool(sp.get('shadows', True)),
             shadow_update=sp.get('shadow_update', 'Never'),
+            power=bool(sp.get('power', all_power)),
         )
 
     # 2b) Fachada sur del Bar / Terraza: anclados a ras de BAR_SOUTH_FACE
@@ -350,6 +366,7 @@ def main():
             spot_color, br_rad, br_st, br_fov_o, br_fov_i,
             shadows=bool(bs.get('shadows', True)),
             shadow_update=bs.get('shadow_update', 'Never'),
+            power=bool(bs.get('power', all_power)),
         )
 
     # ---- 3) relleno lunar ambiental (desactivado por defecto: toda la luz sale de focos fisicos)
@@ -369,7 +386,7 @@ def main():
     while text.endswith('\n'):
         text = text[:-1]
     text = text + '\n' + '\n'.join([B] + ents + [E]) + '\n'
-    print('[LUZ] %(farolas_on)d farolas activas (%(con_luz)d se encienden con la electricidad), %(farolas_off)d postes apagados, %(focos)d focos dirigidos, %(relleno)d rellenos lunares' % count)
+    print('[LUZ] %(farolas_on)d farolas activas (%(con_luz)d se encienden con la electricidad), %(farolas_off)d postes apagados, %(focos)d focos dirigidos (%(focos_con_luz)d con la electricidad), %(relleno)d rellenos lunares' % count)
     if not a.dry_run:
         with open(a.map_path, 'w', encoding='utf-8', newline='') as fh:
             fh.write(text.replace('\n', nl))

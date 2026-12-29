@@ -71,7 +71,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 * **Gran hoguera de neumáticos del Paddock (24-dic-2026, pedida por Álvaro):** una montaña de casi 300 neumáticos ardiendo, de unos 2,5 m de alto, con llamas y columna de humo negro, en el hueco sin salida entre la chicane y las dos barreras azules, junto a los boxes. Es decorado: no hace daño y no se puede entrar ni subir. Da luz cálida a su alrededor. La hoguera pequeña de la escapatoria suroeste se mantiene.
 * **Barrera azul saltable (24-dic-2026, pedida por Álvaro):** la mini barrera azul al oeste de los boxes bloquea al andar, pero el jugador puede saltarla. Los zombis la rodean. Las dos orillas son del Paddock, así que no se salta ninguna puerta de pago.
 
-* **Farolas del circuito (29-dic-2026, pedidas por Álvaro):** las 26 del modelo original del circuito (`MONTECALO.blend`), en su sitio, con luz cálida y encendidas desde el principio. Sustituyen a todas las anteriores del circuito y no se añaden más. Entre farola y farola, la luz la pone la luna.
+* **Farolas del circuito (29-dic-2026, pedidas por Álvaro):** las 26 del modelo original del circuito (`MONTECALO.blend`), en su sitio, con luz cálida, apagadas hasta dar la corriente. Sustituyen a todas las anteriores del circuito y no se añaden más. Entre farola y farola, la luz la pone la luna.
 
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
@@ -157,7 +157,7 @@ Plano: `docs/img/fase2_zonas_final.png`.
 * **Audio:** Sonido ambiente de viento en los pinos, truenos lejanos, estática de radio militar en el paddock y el golpe metálico de las Copas Pistón al romperse.
   * *Implementado (24-dic-2026, pendiente de prueba):* viento, fuego, farolas, crujidos y truenos propios, eco en el Bar y las carpas, y **megafonía del kartódromo** con voces provisionales de Windows, a la espera de voces grabadas.
   * *Diálogos (24-dic-2026, pendiente de prueba):* Dempsey, Nikolai, Richtofen y Takeo hablan con sus frases de Der Eisendrache en castellano (bajas, perks, caja, munición, potenciadores...).
-* **La electricidad se nota:** 2 farolas de la carretera están apagadas hasta dar la corriente, y las perks se iluminan al darla. Las del circuito lucen siempre (29-dic).
+* **La electricidad se nota (29-dic-2026, decisión de Álvaro; pendiente de prueba):** hasta dar la corriente solo hay luz en el Bar (dentro y en su fachada) y la del fuego: hogueras, bidones, karts y helicóptero. Al darla se encienden de golpe todas las farolas del circuito y de la carretera, los focos de las carpas y los del puente, y también las perks.
 
 ---
 
