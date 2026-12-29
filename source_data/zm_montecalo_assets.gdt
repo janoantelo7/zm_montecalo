@@ -11405,26 +11405,6 @@
 		"scale" "1"
 		"type" "rigid"
 	}
-	"mc_env_isla_neumaticos" ( "xmodel.gdf" )
-	{
-		"BulletCollisionLOD" "None"
-		"ShadowLOD" "Auto"
-		"autogenLowLod" "1"
-		"autogenLowLodPercent" "25"
-		"autogenLowestLod" "1"
-		"autogenLowestLodPercent" "10"
-		"autogenMediumLod" "1"
-		"autogenMediumLodPercent" "50"
-		"dropLOD" "Auto"
-		"filename" "zm_montecalo\\05_entorno\\mc_env_isla_neumaticos.XMODEL_BIN"
-		"highLodDist" "0"
-		"lodPresets" "custom"
-		"materials" "mtl_p7_tire_rubber_worn\r\n"
-		"noCastShadow" "0"
-		"numLods" "4"
-		"scale" "1"
-		"type" "rigid"
-	}
 	"mc_env_farola_calle_on" ( "xmodel.gdf" )
 	{
 		"BulletCollisionLOD" "None"
