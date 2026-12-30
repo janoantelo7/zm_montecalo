@@ -177837,101 +177837,6 @@ layer "000_Global/08_Volumenes_Tecnicos"
 "_color" "0 0.5 0"
 }
 // === END_AUTO_MONTECALO_SUN_BASE ===
-// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ===
-{
-guid "{F3E40001-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "1"
-"origin" "-672 -170 286"
-"angles" "0 257 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40003-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "1"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40002-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( -693.57 -196.82 275 ) ( -653.57 -196.82 275 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -196.82 297 ) ( -653.57 -156.82 297 ) ( -653.57 -196.82 297 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -196.82 275 ) ( -653.57 -196.82 297 ) ( -653.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -653.57 -196.82 275 ) ( -653.57 -156.82 297 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -653.57 -156.82 275 ) ( -693.57 -156.82 297 ) ( -693.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -156.82 275 ) ( -693.57 -196.82 297 ) ( -693.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-{
-guid "{F3E40004-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "2"
-"origin" "1495.09 -1171.51 290.76"
-"angles" "0 265 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40006-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "2"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40005-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1198.48 301.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1198.48 301.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 301.76 ) ( 1514.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1514.48 -1158.48 279.76 ) ( 1474.48 -1158.48 301.76 ) ( 1474.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1158.48 279.76 ) ( 1474.48 -1198.48 301.76 ) ( 1474.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-{
-guid "{F3E40007-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "3"
-"origin" "-2048 -1745 172"
-"angles" "0 4 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40009-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "3"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40008-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1764.51 183 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1764.51 183 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 183 ) ( -2021.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2021.02 -1724.51 161 ) ( -2061.02 -1724.51 183 ) ( -2061.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1724.51 161 ) ( -2061.02 -1764.51 183 ) ( -2061.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-// === END_AUTO_MONTECALO_EEGG_ENTS ===
 // === BEGIN_AUTO_MONTECALO_LIGHTS ===
 {
 guid "{F2E10001-F5B1-11F1-9084-50BBB5EE4073}"
@@ -190523,3 +190428,98 @@ layer "000_Global/04_Entorno_Nativo"
 "modelscale" "1.071"
 }
 // === END_AUTO_MONTECALO_ZONA5_VEG_ENTS ===
+// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ===
+{
+guid "{F3E40001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "1"
+"origin" "-672 -170 286"
+"angles" "0 257 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "1"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40002-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( -646.52 -170.75 272 ) ( -701.31 -185.81 272 ) ( -652.59 -197.06 272 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -646.52 -170.75 300 ) ( -652.59 -197.06 300 ) ( -701.31 -185.81 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -646.52 -170.75 272 ) ( -652.59 -197.06 272 ) ( -652.59 -197.06 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -652.59 -197.06 272 ) ( -701.31 -185.81 272 ) ( -701.31 -185.81 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -701.31 -185.81 272 ) ( -695.23 -159.5 272 ) ( -695.23 -159.5 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -695.23 -159.5 272 ) ( -646.52 -170.75 272 ) ( -646.52 -170.75 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+{
+guid "{F3E40004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "2"
+"origin" "1495.09 -1171.51 290.26"
+"angles" "0 265 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "2"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40005-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( 1520.43 -1168.71 276.26 ) ( 1468.27 -1191.25 276.26 ) ( 1518.08 -1195.61 276.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1520.43 -1168.71 297.26 ) ( 1518.08 -1195.61 297.26 ) ( 1468.27 -1191.25 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1520.43 -1168.71 276.26 ) ( 1518.08 -1195.61 276.26 ) ( 1518.08 -1195.61 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1518.08 -1195.61 276.26 ) ( 1468.27 -1191.25 276.26 ) ( 1468.27 -1191.25 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1468.27 -1191.25 276.26 ) ( 1470.62 -1164.35 276.26 ) ( 1470.62 -1164.35 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1470.62 -1164.35 276.26 ) ( 1520.43 -1168.71 276.26 ) ( 1520.43 -1168.71 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+{
+guid "{F3E40007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "3"
+"origin" "-2048 -1745 172"
+"angles" "0 4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "3"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40008-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( -2054.73 -1720.41 158 ) ( -2024.31 -1768.4 158 ) ( -2027.8 -1718.53 158 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2054.73 -1720.41 186 ) ( -2027.8 -1718.53 186 ) ( -2024.31 -1768.4 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2054.73 -1720.41 158 ) ( -2027.8 -1718.53 158 ) ( -2027.8 -1718.53 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2027.8 -1718.53 158 ) ( -2024.31 -1768.4 158 ) ( -2024.31 -1768.4 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2024.31 -1768.4 158 ) ( -2051.24 -1770.29 158 ) ( -2051.24 -1770.29 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2051.24 -1770.29 158 ) ( -2054.73 -1720.41 158 ) ( -2054.73 -1720.41 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// === END_AUTO_MONTECALO_EEGG_ENTS ===
