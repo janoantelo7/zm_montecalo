@@ -183,7 +183,7 @@ function private run_lights( b_green )
 
 	for ( i = 1; i <= EEGG_LIGHT_COUNT; i++ )
 	{
-		a_triggers[ i ] thread light_think( a_models[ i ], b_green );
+		level thread light_watch( a_triggers[ i ], a_models[ i ], b_green, i );
 	}
 
 	while ( level.montecalo_eegg_lights_hit < EEGG_LIGHT_COUNT )
@@ -219,59 +219,94 @@ function private get_lights( str_targetname )
 	return a_lights;
 }
 
-// self = trigger_damage del semaforo
-function private light_think( e_model, b_green )
+// Escucha el impacto tanto en el trigger_damage como en el script_model para
+// que ningun disparo se pierda entre la colision del modelo y la caja trigger.
+function private light_watch( e_trigger, e_model, b_green, n_id )
 {
 	level endon( "end_game" );
 
-	n_next_denied = 0;
+	s_state = SpawnStruct();
+	s_state.b_done = false;
+	s_state.n_next_denied = 0;
+	s_state.e_model = e_model;
+	s_state.b_green = b_green;
+	s_state.n_id = n_id;
 
-	while ( true )
+	e_model SetCanDamage( true );
+	e_model.maxhealth = 999999;
+	e_model.health = 999999;
+
+	e_trigger thread light_damage_listener( s_state, false );
+	e_model thread light_damage_listener( s_state, true );
+
+	s_state waittill( "light_activated" );
+
+	e_model SetCanDamage( false );
+}
+
+// self = trigger_damage o script_model del semaforo
+function private light_damage_listener( s_state, b_is_model )
+{
+	level endon( "end_game" );
+	s_state endon( "light_activated" );
+
+	while ( !s_state.b_done )
 	{
 		self waittill( "damage", n_damage, e_attacker, v_dir, v_point, str_mod, str_tag, str_model, str_part, w_weapon );
+
+		if ( b_is_model )
+		{
+			self.health = 999999;
+		}
+
+		if ( s_state.b_done )
+		{
+			return;
+		}
 
 		if ( !isdefined( e_attacker ) || !IsPlayer( e_attacker ) )
 		{
 			continue;
 		}
 
-		if ( !b_green )
+		if ( s_state.b_green )
 		{
-			break;
+			if ( !isdefined( w_weapon ) || w_weapon == level.weaponNone )
+			{
+				w_weapon = e_attacker GetCurrentWeapon();
+			}
+
+			if ( !zm_weapons::is_weapon_upgraded( w_weapon ) )
+			{
+				if ( GetTime() >= s_state.n_next_denied )
+				{
+					s_state.n_next_denied = GetTime() + EEGG_DENIED_COOLDOWN_MS;
+					e_attacker PlaySound( "zmb_no_cha_ching" );
+				}
+				continue;
+			}
 		}
 
-		if ( !isdefined( w_weapon ) || w_weapon == level.weaponNone )
-		{
-			w_weapon = e_attacker GetCurrentWeapon();
-		}
+		s_state.b_done = true;
 
-		if ( zm_weapons::is_weapon_upgraded( w_weapon ) )
+		if ( s_state.b_green )
 		{
-			break;
+			s_state.e_model SetModel( EEGG_MODEL_GREEN );
+			s_state.e_model PlaySound( EEGG_SND_GREEN );
 		}
+		else
+		{
+			s_state.e_model SetModel( EEGG_MODEL_RED );
+			s_state.e_model PlaySound( EEGG_SND_RED );
+		}
+		play_sparks( s_state.e_model.origin );
 
-		if ( GetTime() >= n_next_denied )
-		{
-			n_next_denied = GetTime() + EEGG_DENIED_COOLDOWN_MS;
-			e_attacker PlaySound( "zmb_no_cha_ching" );
-		}
+		level.montecalo_eegg_lights_hit++;
+		log( "Semaforo " + s_state.n_id + " (" + level.montecalo_eegg_lights_hit + "/" + EEGG_LIGHT_COUNT + ")" );
+		level notify( "montecalo_eegg_light_hit" );
+		s_state notify( "light_activated" );
+		return;
 	}
-
-	if ( b_green )
-	{
-		e_model SetModel( EEGG_MODEL_GREEN );
-		e_model PlaySound( EEGG_SND_GREEN );
-	}
-	else
-	{
-		e_model SetModel( EEGG_MODEL_RED );
-		e_model PlaySound( EEGG_SND_RED );
-	}
-	play_sparks( e_model.origin );
-
-	level.montecalo_eegg_lights_hit++;
-	log( "Semaforo " + self.script_int + " (" + level.montecalo_eegg_lights_hit + "/" + EEGG_LIGHT_COUNT + ")" );
-	level notify( "montecalo_eegg_light_hit" );
 }
 
 // Chispazo breve. Va sobre una entidad propia para poder cortarlo aunque el FX

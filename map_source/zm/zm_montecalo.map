@@ -153904,6 +153904,180 @@ layer "000_Global/01_Suelo_Jugable"
  }
 }
 // === END_AUTO_MONTECALO_ZONA5_VEG_WORLD ===
+// === BEGIN_AUTO_MONTECALO_RUBBLE_MOUND_BRUSHES ===
+// rubble_mound_decal (base_se)
+{
+ guid "{F4A70001-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_rubble_concrete_md_blend
+  lightmap_gray
+  5 5 0 8
+  (
+	v -1187.45 -1350.32 48.92 c 255 255 255 0 t 100.16 -1298.46 0.1 -1.27
+	v -1213.35 -1324.96 53.15 c 255 255 255 0 t 390.16 -1298.46 0.38 -1.27
+	v -1239.25 -1299.6 56.39 c 255 255 255 0 t 680.16 -1298.46 0.66 -1.27
+	v -1265.15 -1274.23 59.94 c 255 255 255 0 t 970.16 -1298.46 0.95 -1.27
+	v -1291.05 -1248.87 64.03 c 255 255 255 0 t 1260.16 -1298.46 1.23 -1.27
+  )
+  (
+	v -1166.81 -1329.24 51.38 c 255 255 255 0 t 100.16 -1062.46 0.1 -1.04
+	v -1192.71 -1303.88 54.27 c 255 255 255 152 t 390.16 -1062.46 0.38 -1.04
+	v -1218.61 -1278.52 57.03 c 255 255 255 153 t 680.16 -1062.46 0.66 -1.04
+	v -1244.51 -1253.16 59.61 c 255 255 255 142 t 970.16 -1062.46 0.95 -1.04
+	v -1270.41 -1227.79 61.75 c 255 255 255 0 t 1260.16 -1062.46 1.23 -1.04
+  )
+  (
+	v -1146.17 -1308.17 50.57 c 255 255 255 0 t 100.16 -826.46 0.1 -0.81
+	v -1172.07 -1282.8 52.62 c 255 255 255 191 t 390.16 -826.46 0.38 -0.81
+	v -1197.97 -1257.44 55.08 c 255 255 255 225 t 680.16 -826.46 0.66 -0.81
+	v -1223.87 -1232.08 57.5 c 255 255 255 194 t 970.16 -826.46 0.95 -0.81
+	v -1249.77 -1206.72 59.95 c 255 255 255 0 t 1260.16 -826.46 1.23 -0.81
+  )
+  (
+	v -1125.53 -1287.09 51.55 c 255 255 255 0 t 100.16 -590.46 0.1 -0.58
+	v -1151.43 -1261.73 53.45 c 255 255 255 124 t 390.16 -590.46 0.38 -0.58
+	v -1177.33 -1236.36 55.75 c 255 255 255 178 t 680.16 -590.46 0.66 -0.58
+	v -1203.23 -1211 58.21 c 255 255 255 122 t 970.16 -590.46 0.95 -0.58
+	v -1229.13 -1185.64 60.78 c 255 255 255 0 t 1260.16 -590.46 1.23 -0.58
+  )
+  (
+	v -1104.89 -1266.01 52.84 c 255 255 255 0 t 100.16 -354.46 0.1 -0.35
+	v -1130.79 -1240.65 54.61 c 255 255 255 0 t 390.16 -354.46 0.38 -0.35
+	v -1156.69 -1215.29 56.8 c 255 255 255 0 t 680.16 -354.46 0.66 -0.35
+	v -1182.59 -1189.93 59.14 c 255 255 255 0 t 970.16 -354.46 0.95 -0.35
+	v -1208.49 -1164.56 61.78 c 255 255 255 0 t 1260.16 -354.46 1.23 -0.35
+  )
+  decalLayerSort "Grunge"
+  decalEditorSort -1
+ }
+}
+// rubble_mound_decal (base_mid)
+{
+ guid "{F4A70002-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_stone_pebbles_01_warm_blend
+  lightmap_gray
+  5 5 0 8
+  (
+	v -1218.04 -1297.39 57.35 c 255 255 255 0 t 135.03 -1492.35 0.13 -1.46
+	v -1250.03 -1270.17 61.06 c 255 255 255 0 t 471.03 -1492.35 0.46 -1.46
+	v -1282.01 -1242.95 65.7 c 255 255 255 0 t 807.03 -1492.35 0.79 -1.46
+	v -1314 -1215.73 68.69 c 255 255 255 0 t 1143.03 -1492.35 1.12 -1.46
+	v -1345.98 -1188.51 68.58 c 255 255 255 0 t 1479.03 -1492.35 1.44 -1.46
+  )
+  (
+	v -1195.68 -1271.12 54.46 c 255 255 255 0 t 135.03 -1216.35 0.13 -1.19
+	v -1227.67 -1243.9 57.13 c 255 255 255 127 t 471.03 -1216.35 0.46 -1.19
+	v -1259.65 -1216.68 60.22 c 255 255 255 156 t 807.03 -1216.35 0.79 -1.19
+	v -1291.64 -1189.46 63.03 c 255 255 255 150 t 1143.03 -1216.35 1.12 -1.19
+	v -1323.62 -1162.24 66.36 c 255 255 255 0 t 1479.03 -1216.35 1.44 -1.19
+  )
+  (
+	v -1173.32 -1244.85 55.11 c 255 255 255 0 t 135.03 -940.35 0.13 -0.92
+	v -1205.31 -1217.63 57.81 c 255 255 255 178 t 471.03 -940.35 0.46 -0.92
+	v -1237.29 -1190.4 60.7 c 255 255 255 215 t 807.03 -940.35 0.79 -0.92
+	v -1269.28 -1163.18 63.51 c 255 255 255 184 t 1143.03 -940.35 1.12 -0.92
+	v -1301.26 -1135.96 66.31 c 255 255 255 0 t 1479.03 -940.35 1.44 -0.92
+  )
+  (
+	v -1150.96 -1218.57 56.48 c 255 255 255 0 t 135.03 -664.35 0.13 -0.65
+	v -1182.95 -1191.35 59.07 c 255 255 255 144 t 471.03 -664.35 0.46 -0.65
+	v -1214.93 -1164.13 62.01 c 255 255 255 174 t 807.03 -664.35 0.79 -0.65
+	v -1246.92 -1136.91 64.94 c 255 255 255 75 t 1143.03 -664.35 1.12 -0.65
+	v -1278.9 -1109.69 67.77 c 255 255 255 0 t 1479.03 -664.35 1.44 -0.65
+  )
+  (
+	v -1128.6 -1192.3 58.33 c 255 255 255 0 t 135.03 -388.35 0.13 -0.38
+	v -1160.59 -1165.08 60.61 c 255 255 255 0 t 471.03 -388.35 0.46 -0.38
+	v -1192.57 -1137.86 63.11 c 255 255 255 0 t 807.03 -388.35 0.79 -0.38
+	v -1224.56 -1110.64 66.22 c 255 255 255 0 t 1143.03 -388.35 1.12 -0.38
+	v -1256.54 -1083.42 69.27 c 255 255 255 0 t 1479.03 -388.35 1.44 -0.38
+  )
+  decalLayerSort "Grunge"
+  decalEditorSort -1
+ }
+}
+// rubble_mound_decal (base_nw)
+{
+ guid "{F4A70003-F5B1-11F1-9084-50BBB5EE4073}"
+ mesh
+ {
+ layer "000_Global/14_Ambientacion"
+ contents nonColliding;
+ toolFlags;
+  t7_decal_grunge_dirt_erosion
+  lightmap_gray
+  5 5 0 8
+  (
+	v -1281.19 -1240.86 65.39 c 255 255 255 0 t 0 0 0 0
+	v -1307.22 -1210.49 68.16 c 255 255 255 0 t 256 0 2 0
+	v -1333.25 -1180.12 68.77 c 255 255 255 0 t 512 0 4 0
+	v -1359.28 -1149.75 72.12 c 255 255 255 0 t 768 0 6 0
+	v -1385.31 -1119.38 73.6 c 255 255 255 0 t 1024 0 8 0
+  )
+  (
+	v -1256.13 -1219.39 59.91 c 255 255 255 0 t 0 -256 0 -2
+	v -1282.16 -1189.02 62.35 c 255 255 255 110 t 256 -256 2 -2
+	v -1308.19 -1158.65 65.15 c 255 255 255 153 t 512 -256 4 -2
+	v -1334.22 -1128.28 67.93 c 255 255 255 111 t 768 -256 6 -2
+	v -1360.26 -1097.91 70.6 c 255 255 255 0 t 1024 -256 8 -2
+  )
+  (
+	v -1231.07 -1197.91 60 c 255 255 255 0 t 0 -512 0 -4
+	v -1257.11 -1167.54 62.89 c 255 255 255 163 t 256 -512 2 -4
+	v -1283.14 -1137.17 65.77 c 255 255 255 195 t 512 -512 4 -4
+	v -1309.17 -1106.8 68.67 c 255 255 255 170 t 768 -512 6 -4
+	v -1335.2 -1076.43 71.53 c 255 255 255 0 t 1024 -512 8 -4
+  )
+  (
+	v -1206.02 -1176.44 60.86 c 255 255 255 0 t 0 -768 0 -6
+	v -1232.05 -1146.07 63.89 c 255 255 255 137 t 256 -768 2 -6
+	v -1258.08 -1115.7 66.86 c 255 255 255 137 t 512 -768 4 -6
+	v -1284.11 -1085.33 69.83 c 255 255 255 109 t 768 -768 6 -6
+	v -1310.14 -1054.95 72.76 c 255 255 255 0 t 1024 -768 8 -6
+  )
+  (
+	v -1180.96 -1154.96 61.62 c 255 255 255 0 t 0 -1024 0 -8
+	v -1206.99 -1124.59 64.59 c 255 255 255 0 t 256 -1024 2 -8
+	v -1233.03 -1094.22 67.72 c 255 255 255 0 t 512 -1024 4 -8
+	v -1259.06 -1063.85 70.8 c 255 255 255 0 t 768 -1024 6 -8
+	v -1285.09 -1033.48 73.87 c 255 255 255 0 t 1024 -1024 8 -8
+  )
+  decalLayerSort "Grunge"
+  decalEditorSort -1
+ }
+}
+// rubble_mound_clip_se
+{
+ guid "{F4A70050-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1210.81 -1316.29 39.93 ) ( -1236.21 -1207.88 39.93 ) ( -1277.97 -1250.52 39.93 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1210.81 -1316.29 186.74 ) ( -1277.97 -1250.52 186.74 ) ( -1236.21 -1207.88 186.74 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1210.81 -1316.29 39.93 ) ( -1277.97 -1250.52 39.93 ) ( -1277.97 -1250.52 186.74 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1277.97 -1250.52 39.93 ) ( -1236.21 -1207.88 39.93 ) ( -1236.21 -1207.88 186.74 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1236.21 -1207.88 39.93 ) ( -1169.04 -1273.64 39.93 ) ( -1169.04 -1273.64 186.74 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1169.04 -1273.64 39.93 ) ( -1210.81 -1316.29 39.93 ) ( -1210.81 -1316.29 186.74 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// rubble_mound_clip_nw
+{
+ guid "{F4A70051-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/14_Ambientacion"
+ ( -1269.73 -1247.83 46.59 ) ( -1300.08 -1118.74 46.59 ) ( -1349.75 -1169.47 46.59 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1269.73 -1247.83 192.98 ) ( -1349.75 -1169.47 192.98 ) ( -1300.08 -1118.74 192.98 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1269.73 -1247.83 46.59 ) ( -1349.75 -1169.47 46.59 ) ( -1349.75 -1169.47 192.98 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1349.75 -1169.47 46.59 ) ( -1300.08 -1118.74 46.59 ) ( -1300.08 -1118.74 192.98 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1300.08 -1118.74 46.59 ) ( -1220.06 -1197.1 46.59 ) ( -1220.06 -1197.1 192.98 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -1220.06 -1197.1 46.59 ) ( -1269.73 -1247.83 46.59 ) ( -1269.73 -1247.83 192.98 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// === END_AUTO_MONTECALO_RUBBLE_MOUND_BRUSHES ===
 }
 // entity 1
 {
@@ -177837,101 +178011,6 @@ layer "000_Global/08_Volumenes_Tecnicos"
 "_color" "0 0.5 0"
 }
 // === END_AUTO_MONTECALO_SUN_BASE ===
-// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ===
-{
-guid "{F3E40001-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "1"
-"origin" "-672 -170 286"
-"angles" "0 257 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40003-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "1"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40002-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( -693.57 -196.82 275 ) ( -653.57 -196.82 275 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -196.82 297 ) ( -653.57 -156.82 297 ) ( -653.57 -196.82 297 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -196.82 275 ) ( -653.57 -196.82 297 ) ( -653.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -653.57 -196.82 275 ) ( -653.57 -156.82 297 ) ( -653.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -653.57 -156.82 275 ) ( -693.57 -156.82 297 ) ( -693.57 -156.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -693.57 -156.82 275 ) ( -693.57 -196.82 297 ) ( -693.57 -196.82 275 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-{
-guid "{F3E40004-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "2"
-"origin" "1495.09 -1171.51 290.76"
-"angles" "0 265 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40006-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "2"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40005-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1198.48 301.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1198.48 301.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1198.48 279.76 ) ( 1514.48 -1198.48 301.76 ) ( 1514.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1514.48 -1198.48 279.76 ) ( 1514.48 -1158.48 301.76 ) ( 1514.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1514.48 -1158.48 279.76 ) ( 1474.48 -1158.48 301.76 ) ( 1474.48 -1158.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1474.48 -1158.48 279.76 ) ( 1474.48 -1198.48 301.76 ) ( 1474.48 -1198.48 279.76 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-{
-guid "{F3E40007-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "script_model"
-"model" "mc_prop_semaforo_off"
-"targetname" "eegg_gp_light_model"
-"script_int" "3"
-"origin" "-2048 -1745 172"
-"angles" "0 4 0"
-"client_server" "ServerSide"
-"modelscale" "1"
-}
-{
-guid "{F3E40009-F5B1-11F1-9084-50BBB5EE4073}"
-layer "000_Global/15_Easter_Egg"
-"classname" "trigger_damage"
-"targetname" "eegg_gp_light"
-"script_int" "3"
-"spawnflags" "0"
-// brush 0
-{
- guid "{F3E40008-F5B1-11F1-9084-50BBB5EE4073}"
- layer "000_Global/15_Easter_Egg"
- ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1764.51 183 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1764.51 183 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1764.51 161 ) ( -2021.02 -1764.51 183 ) ( -2021.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2021.02 -1764.51 161 ) ( -2021.02 -1724.51 183 ) ( -2021.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2021.02 -1724.51 161 ) ( -2061.02 -1724.51 183 ) ( -2061.02 -1724.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2061.02 -1724.51 161 ) ( -2061.02 -1764.51 183 ) ( -2061.02 -1764.51 161 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
-}
-}
-// === END_AUTO_MONTECALO_EEGG_ENTS ===
 // === BEGIN_AUTO_MONTECALO_LIGHTS ===
 {
 guid "{F2E10001-F5B1-11F1-9084-50BBB5EE4073}"
@@ -190523,3 +190602,1164 @@ layer "000_Global/04_Entorno_Nativo"
 "modelscale" "1.071"
 }
 // === END_AUTO_MONTECALO_ZONA5_VEG_ENTS ===
+// === BEGIN_AUTO_MONTECALO_EEGG_ENTS ===
+{
+guid "{F3E40001-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "1"
+"origin" "-672 -170 286"
+"angles" "0 257 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40003-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "1"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40002-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( -646.52 -170.75 272 ) ( -701.31 -185.81 272 ) ( -652.59 -197.06 272 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -646.52 -170.75 300 ) ( -652.59 -197.06 300 ) ( -701.31 -185.81 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -646.52 -170.75 272 ) ( -652.59 -197.06 272 ) ( -652.59 -197.06 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -652.59 -197.06 272 ) ( -701.31 -185.81 272 ) ( -701.31 -185.81 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -701.31 -185.81 272 ) ( -695.23 -159.5 272 ) ( -695.23 -159.5 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -695.23 -159.5 272 ) ( -646.52 -170.75 272 ) ( -646.52 -170.75 300 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+{
+guid "{F3E40004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "2"
+"origin" "1495.09 -1171.51 290.26"
+"angles" "0 265 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "2"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40005-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( 1520.43 -1168.71 276.26 ) ( 1468.27 -1191.25 276.26 ) ( 1518.08 -1195.61 276.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1520.43 -1168.71 297.26 ) ( 1518.08 -1195.61 297.26 ) ( 1468.27 -1191.25 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1520.43 -1168.71 276.26 ) ( 1518.08 -1195.61 276.26 ) ( 1518.08 -1195.61 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1518.08 -1195.61 276.26 ) ( 1468.27 -1191.25 276.26 ) ( 1468.27 -1191.25 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1468.27 -1191.25 276.26 ) ( 1470.62 -1164.35 276.26 ) ( 1470.62 -1164.35 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1470.62 -1164.35 276.26 ) ( 1520.43 -1168.71 276.26 ) ( 1520.43 -1168.71 297.26 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+{
+guid "{F3E40007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "script_model"
+"model" "mc_prop_semaforo_off"
+"targetname" "eegg_gp_light_model"
+"script_int" "3"
+"origin" "-2048 -1745 172"
+"angles" "0 4 0"
+"client_server" "ServerSide"
+"modelscale" "1"
+}
+{
+guid "{F3E40009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/15_Easter_Egg"
+"classname" "trigger_damage"
+"targetname" "eegg_gp_light"
+"script_int" "3"
+"spawnflags" "0"
+// brush 0
+{
+ guid "{F3E40008-F5B1-11F1-9084-50BBB5EE4073}"
+ layer "000_Global/15_Easter_Egg"
+ ( -2054.73 -1720.41 158 ) ( -2024.31 -1768.4 158 ) ( -2027.8 -1718.53 158 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2054.73 -1720.41 186 ) ( -2027.8 -1718.53 186 ) ( -2024.31 -1768.4 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2054.73 -1720.41 158 ) ( -2027.8 -1718.53 158 ) ( -2027.8 -1718.53 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2027.8 -1718.53 158 ) ( -2024.31 -1768.4 158 ) ( -2024.31 -1768.4 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2024.31 -1768.4 158 ) ( -2051.24 -1770.29 158 ) ( -2051.24 -1770.29 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -2051.24 -1770.29 158 ) ( -2054.73 -1720.41 158 ) ( -2054.73 -1720.41 186 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// === END_AUTO_MONTECALO_EEGG_ENTS ===
+// === BEGIN_AUTO_MONTECALO_RUBBLE_MOUND_ENTS ===
+// rubble_mound (core_se)
+{
+guid "{F4A70004-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_pile_02"
+"origin" "-1213.35 -1294.59 46.96"
+"angles" "0 132 0"
+"modelscale" "0.88"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (core_center)
+{
+guid "{F4A70005-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_pile_02"
+"origin" "-1259.19 -1241.35 44.6"
+"angles" "0 136 0"
+"modelscale" "1.24"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (core_nw)
+{
+guid "{F4A70006-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_pile_02"
+"origin" "-1310.68 -1186.74 53.22"
+"angles" "0 140 0"
+"modelscale" "1.15"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (core_front_se)
+{
+guid "{F4A70007-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_pile_01"
+"origin" "-1220.03 -1244.24 49.56"
+"angles" "0 115 0"
+"modelscale" "0.88"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (core_front_nw)
+{
+guid "{F4A70008-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_pile_01"
+"origin" "-1268.34 -1183.52 54.64"
+"angles" "0 158 0"
+"modelscale" "0.92"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_med_1)
+{
+guid "{F4A70009-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_med_brown"
+"origin" "-1207.16 -1278.27 59.03"
+"angles" "0 128 0"
+"modelscale" "0.98"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_med_2)
+{
+guid "{F4A7000A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_med_red"
+"origin" "-1227.72 -1247.81 65.96"
+"angles" "0 165 0"
+"modelscale" "1.18"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_med_3)
+{
+guid "{F4A7000B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_med_brown"
+"origin" "-1247.4 -1219.31 70.58"
+"angles" "0 95 0"
+"modelscale" "1.24"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_med_4)
+{
+guid "{F4A7000C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_med_red"
+"origin" "-1271.84 -1195.67 71.24"
+"angles" "0 205 0"
+"modelscale" "1.16"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_med_5)
+{
+guid "{F4A7000D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_med_brown"
+"origin" "-1289.66 -1168.13 71.17"
+"angles" "0 142 0"
+"modelscale" "1.18"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_med_6)
+{
+guid "{F4A7000E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_med_red"
+"origin" "-1306.42 -1142.37 67.94"
+"angles" "0 180 0"
+"modelscale" "1"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_sml_1)
+{
+guid "{F4A7000F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_sml_brown"
+"origin" "-1191.74 -1265.38 51.55"
+"angles" "0 110 0"
+"modelscale" "0.92"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_sml_2)
+{
+guid "{F4A70010-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_sml_red"
+"origin" "-1203.92 -1229.22 53.85"
+"angles" "0 152 0"
+"modelscale" "1.08"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_sml_3)
+{
+guid "{F4A70011-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_sml_brown"
+"origin" "-1217.96 -1194.96 56.47"
+"angles" "0 200 0"
+"modelscale" "1.18"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_sml_4)
+{
+guid "{F4A70012-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_sml_red"
+"origin" "-1239.63 -1165.63 59.26"
+"angles" "0 75 0"
+"modelscale" "1.14"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_sml_5)
+{
+guid "{F4A70013-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_sml_brown"
+"origin" "-1260.28 -1138.13 61.81"
+"angles" "0 132 0"
+"modelscale" "1.12"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (brick_sml_6)
+{
+guid "{F4A70014-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_pile_01_sml_red"
+"origin" "-1284.09 -1113.85 64.41"
+"angles" "0 240 0"
+"modelscale" "0.98"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (block_1)
+{
+guid "{F4A70015-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_lg_01_no_metal"
+"origin" "-1240.49 -1243.7 75.07"
+"angles" "14 118 -8"
+"modelscale" "0.72"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (block_2)
+{
+guid "{F4A70016-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_lg_03_no_metal"
+"origin" "-1286.63 -1187.9 77.81"
+"angles" "-12 162 10"
+"modelscale" "0.68"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (block_3)
+{
+guid "{F4A70017-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_med_00_no_metal"
+"origin" "-1216.19 -1273.19 65.82"
+"angles" "10 72 6"
+"modelscale" "0.85"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (block_4)
+{
+guid "{F4A70018-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_med_01_no_metal"
+"origin" "-1260.08 -1223.68 80.72"
+"angles" "-14 220 12"
+"modelscale" "0.88"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (block_5)
+{
+guid "{F4A70019-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_med_02_no_metal"
+"origin" "-1254.93 -1189.83 69.19"
+"angles" "8 45 -10"
+"modelscale" "0.8"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (block_6)
+{
+guid "{F4A7001A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_med_01_no_metal"
+"origin" "-1306.18 -1164.99 79.66"
+"angles" "12 145 8"
+"modelscale" "0.82"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (block_7)
+{
+guid "{F4A7001B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_med_00_no_metal"
+"origin" "-1223.64 -1217.91 64.32"
+"angles" "-9 290 7"
+"modelscale" "0.75"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (skirt_sc_se)
+{
+guid "{F4A7001C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_scattered_01"
+"origin" "-1211.88 -1207.33 56.21"
+"angles" "0 128 0"
+"modelscale" "0.82"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (skirt_sc_nw)
+{
+guid "{F4A7001D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_scattered_01"
+"origin" "-1255.99 -1142.32 61.95"
+"angles" "0 148 0"
+"modelscale" "0.9"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (flank_se)
+{
+guid "{F4A7001E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_pile_03"
+"origin" "-1186.99 -1294.83 49.4"
+"angles" "0 124 0"
+"modelscale" "0.68"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (flank_nw)
+{
+guid "{F4A7001F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_pile_03"
+"origin" "-1312.62 -1128.69 63.28"
+"angles" "0 146 0"
+"modelscale" "0.82"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_01)
+{
+guid "{F4A70020-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_08"
+"origin" "-1202.09 -1137.09 65.41"
+"angles" "-4.8 97.11 8.21"
+"modelscale" "1.31"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_02)
+{
+guid "{F4A70021-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_03"
+"origin" "-1227.3 -1144.25 64.3"
+"angles" "-0.45 242.74 -4.36"
+"modelscale" "1.58"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_03)
+{
+guid "{F4A70022-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_03"
+"origin" "-1239.11 -1113.25 66.72"
+"angles" "-9.87 344.46 -5.38"
+"modelscale" "1.32"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_04)
+{
+guid "{F4A70023-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_07"
+"origin" "-1288.53 -1107.37 69.94"
+"angles" "-1.66 140.96 -3.23"
+"modelscale" "1.39"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_05)
+{
+guid "{F4A70024-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_03"
+"origin" "-1272.58 -1128.82 69.81"
+"angles" "10.61 152.8 -5.56"
+"modelscale" "1.23"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_06)
+{
+guid "{F4A70025-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_10"
+"origin" "-1180.94 -1273.63 54.69"
+"angles" "8.67 257.34 -5.5"
+"modelscale" "0.97"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_07)
+{
+guid "{F4A70026-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_cinder_block"
+"origin" "-1171.63 -1258.86 56.47"
+"angles" "2.82 245.39 2.28"
+"modelscale" "1.05"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_08)
+{
+guid "{F4A70027-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_08"
+"origin" "-1258.25 -1109.3 69.41"
+"angles" "-6.61 354.45 -2.28"
+"modelscale" "1.39"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_09)
+{
+guid "{F4A70028-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_01"
+"origin" "-1220.89 -1144.93 63.89"
+"angles" "-8.83 312.17 10.73"
+"modelscale" "1.41"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_10)
+{
+guid "{F4A70029-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_10"
+"origin" "-1166.61 -1263.31 55.22"
+"angles" "-0.96 100.2 -10.06"
+"modelscale" "1.15"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_11)
+{
+guid "{F4A7002A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_04"
+"origin" "-1218.72 -1208.92 61.51"
+"angles" "8.86 181.35 -10.91"
+"modelscale" "1.04"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_12)
+{
+guid "{F4A7002B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_03"
+"origin" "-1241.72 -1089.98 68.51"
+"angles" "6.73 5.1 -3.83"
+"modelscale" "1.32"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_13)
+{
+guid "{F4A7002C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_10"
+"origin" "-1197.08 -1137.74 64.62"
+"angles" "11.39 42.32 2.14"
+"modelscale" "1.06"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_14)
+{
+guid "{F4A7002D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_03"
+"origin" "-1169.24 -1242.58 58.91"
+"angles" "-4.64 254.23 10.12"
+"modelscale" "1.24"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_15)
+{
+guid "{F4A7002E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_01"
+"origin" "-1172.47 -1295.53 54.66"
+"angles" "2.54 294.78 10.9"
+"modelscale" "1.11"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_16)
+{
+guid "{F4A7002F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_hlf_02"
+"origin" "-1180.1 -1249.2 55.14"
+"angles" "-6.86 48.3 -7.69"
+"modelscale" "1.28"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_17)
+{
+guid "{F4A70030-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_00"
+"origin" "-1193.62 -1179.5 62.91"
+"angles" "8.53 207.85 10.67"
+"modelscale" "0.92"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_18)
+{
+guid "{F4A70031-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_03"
+"origin" "-1178.48 -1288.9 55.95"
+"angles" "-9.68 108.16 -10.18"
+"modelscale" "0.75"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_19)
+{
+guid "{F4A70032-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_04"
+"origin" "-1181.93 -1289.07 55.53"
+"angles" "9.71 218.75 -11.64"
+"modelscale" "0.99"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_20)
+{
+guid "{F4A70033-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_05"
+"origin" "-1171.17 -1237.14 57.3"
+"angles" "-1.58 353.15 -3.3"
+"modelscale" "1.23"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_21)
+{
+guid "{F4A70034-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_00"
+"origin" "-1205.95 -1207.16 61.3"
+"angles" "-8.34 304.34 -5.33"
+"modelscale" "0.92"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_22)
+{
+guid "{F4A70035-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_03"
+"origin" "-1176.71 -1258.86 57.8"
+"angles" "1.21 145.74 1.16"
+"modelscale" "1.19"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_23)
+{
+guid "{F4A70036-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_03"
+"origin" "-1244.76 -1179.19 65.9"
+"angles" "5.18 207.96 -3.53"
+"modelscale" "0.94"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_24)
+{
+guid "{F4A70037-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_cinder_block"
+"origin" "-1271.87 -1080.61 72.23"
+"angles" "7.13 146.9 -3.08"
+"modelscale" "1.03"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_25)
+{
+guid "{F4A70038-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_02"
+"origin" "-1278.97 -1074.03 73"
+"angles" "11.13 161.93 5.19"
+"modelscale" "0.94"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_26)
+{
+guid "{F4A70039-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_02"
+"origin" "-1233.33 -1185.43 61.23"
+"angles" "10.92 51.76 11.9"
+"modelscale" "1.43"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_27)
+{
+guid "{F4A7003A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_01"
+"origin" "-1259.82 -1074.26 73.1"
+"angles" "7.12 345.87 -4.36"
+"modelscale" "1.26"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_28)
+{
+guid "{F4A7003B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_03"
+"origin" "-1203.98 -1235 60.56"
+"angles" "-3.07 282.74 3.16"
+"modelscale" "0.9"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_29)
+{
+guid "{F4A7003C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_02"
+"origin" "-1188.12 -1225 56.79"
+"angles" "8.82 299.38 2.45"
+"modelscale" "1.11"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_30)
+{
+guid "{F4A7003D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_hlf_01"
+"origin" "-1223 -1129.48 64.89"
+"angles" "0.97 77.32 10.9"
+"modelscale" "1.19"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_31)
+{
+guid "{F4A7003E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_01"
+"origin" "-1199.06 -1153.2 64.17"
+"angles" "-10.19 292.54 11.8"
+"modelscale" "0.9"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_32)
+{
+guid "{F4A7003F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_04"
+"origin" "-1273.22 -1148.16 67.45"
+"angles" "-2 302.72 5.79"
+"modelscale" "1.07"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_33)
+{
+guid "{F4A70040-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_03"
+"origin" "-1217 -1152.41 67.47"
+"angles" "11.99 302.16 2.65"
+"modelscale" "1"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_34)
+{
+guid "{F4A70041-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_10"
+"origin" "-1220 -1217.91 59.73"
+"angles" "4.88 108.65 6.29"
+"modelscale" "1.12"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_35)
+{
+guid "{F4A70042-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_08"
+"origin" "-1257.38 -1143.84 66.14"
+"angles" "-10.58 4.06 -4.17"
+"modelscale" "1.13"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_36)
+{
+guid "{F4A70043-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_02"
+"origin" "-1190.77 -1249.4 57.5"
+"angles" "-8.84 31.27 -6.87"
+"modelscale" "0.9"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_37)
+{
+guid "{F4A70044-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_01"
+"origin" "-1200.82 -1224.68 57.24"
+"angles" "-5.44 234.83 6.63"
+"modelscale" "1.18"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_38)
+{
+guid "{F4A70045-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_07"
+"origin" "-1221.28 -1139.68 65.44"
+"angles" "10.22 359.44 -0.45"
+"modelscale" "1.21"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_39)
+{
+guid "{F4A70046-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_cinder_block"
+"origin" "-1166.72 -1226.03 58.76"
+"angles" "2.47 46.69 -9.25"
+"modelscale" "1.09"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_40)
+{
+guid "{F4A70047-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_03"
+"origin" "-1205.02 -1200.72 61.16"
+"angles" "11.2 210.99 -7.74"
+"modelscale" "0.82"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_41)
+{
+guid "{F4A70048-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_brick_chunk_01"
+"origin" "-1231.69 -1154.32 63.71"
+"angles" "-4.23 161.92 7.09"
+"modelscale" "1.63"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_42)
+{
+guid "{F4A70049-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_rockychunks_small_10"
+"origin" "-1316.57 -1096.03 71.08"
+"angles" "-1.01 78.01 8.84"
+"modelscale" "1.11"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_43)
+{
+guid "{F4A7004A-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_03"
+"origin" "-1253.38 -1086.22 73.58"
+"angles" "11.67 113.79 2.82"
+"modelscale" "1.02"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_44)
+{
+guid "{F4A7004B-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_03"
+"origin" "-1236.01 -1097.54 70.31"
+"angles" "5.43 215.53 -7.85"
+"modelscale" "0.98"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_45)
+{
+guid "{F4A7004C-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_04"
+"origin" "-1248.62 -1128.72 68.01"
+"angles" "1.19 356.54 -8.94"
+"modelscale" "0.97"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_46)
+{
+guid "{F4A7004D-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_boulder_rock_05"
+"origin" "-1273.44 -1096.86 70.01"
+"angles" "-0.9 270.88 6.38"
+"modelscale" "1.06"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_47)
+{
+guid "{F4A7004E-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_debris_concrete_rubble_sm_06"
+"origin" "-1166.02 -1249.57 55.63"
+"angles" "0.39 273.95 5.5"
+"modelscale" "0.91"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// rubble_mound (scatter_48)
+{
+guid "{F4A7004F-F5B1-11F1-9084-50BBB5EE4073}"
+layer "000_Global/14_Ambientacion"
+"classname" "misc_model"
+"model" "p7_cinder_block"
+"origin" "-1173.49 -1251.6 56.5"
+"angles" "7.22 204.26 0.76"
+"modelscale" "0.89"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+}
+// === END_AUTO_MONTECALO_RUBBLE_MOUND_ENTS ===

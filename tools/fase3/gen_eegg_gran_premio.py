@@ -157,7 +157,10 @@ def update_gdt(specs):
         MAT_CHALK: GB.MAT_ALPHA_BLOCK.format(name=MAT_CHALK, img=IMG_CHALK),
     }
     for name, (_, mats) in specs:
-        new[name] = GF.XM_BLOCK.format(name=name, folder=FOLDER, mats='\\r\\n'.join(mats) + '\\r\\n')
+        block = GF.XM_BLOCK.format(name=name, folder=FOLDER, mats='\\r\\n'.join(mats) + '\\r\\n')
+        if name.startswith('mc_prop_semaforo_'):
+            block = block.replace('"BulletCollisionLOD" "None"', '"BulletCollisionLOD" "High"')
+        new[name] = block
     for name in new:
         text = re.sub(r'\t"%s" \( "[^"]+" \)\n\t\{\n.*?\n\t\}\n' % re.escape(name), '', text, flags=re.S)
     body = text.rstrip()
@@ -199,18 +202,27 @@ def build_entities(cfg):
     def vec(p):
         return '%s %s %s' % tuple(fm(c) for c in p)
 
-    half, half_z = cfg['trigger_half'], cfg['trigger_half_z']
+    x_back = cfg.get('trigger_x_back', 5)
+    x_front = cfg.get('trigger_x_front', 22)
+    half_y = cfg.get('trigger_half_y', 25)
+    half_z = cfg.get('trigger_half_z', 14)
     for li in cfg['lights']:
         if 'bridge_u' in li:
             u = li['bridge_u']
             x, y, _ = GB.bridge_world(u, 0.0)
-            z = GB.deck_z(u) - 14.5       # tablero de 7,5 u. + media carcasa
+            z_deck_bot = GB.deck_z(u) - GB.BRIDGE_DECK_THICK
+            z = GB.deck_z(u) - 15.0       # tablero de 7,5 u. + media carcasa + 1,0 u. de holgura
+            z1 = min(z + half_z, z_deck_bot - 0.5)
         else:
             x, y, z = li['origin']
+            z1 = z + half_z
+        z0 = z - half_z
         yaw = li['yaw']
         a = math.radians(yaw)
-        cx, cy = x + 7.0 * math.cos(a), y + 7.0 * math.sin(a)
-        box = G2.aabb(cx - half, cy - half, cx + half, cy + half, z - half_z, z + half_z)
+        fx, fy = math.cos(a), math.sin(a)
+        p_back = (x - x_back * fx, y - x_back * fy)
+        p_front = (x + x_front * fx, y + x_front * fy)
+        box = G2.oriented_box(p_back, p_front, half_y, z0, z1)
         ents.add([('classname', 'script_model'), ('model', 'mc_prop_semaforo_off'),
                   ('targetname', 'eegg_gp_light_model'), ('script_int', li['id']),
                   ('origin', vec((x, y, z))), ('angles', '0 %s 0' % fm(yaw)),
