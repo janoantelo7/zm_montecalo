@@ -304,7 +304,7 @@ No hay que colocar nada a mano: `mc_bldg_box_west`, `mc_bldg_box_east` y `mc_env
 
 | Elemento | Tipo de Entidad | `targetname` | Obligatorio | Detalles |
 | :--- | :--- | :--- | :--- | :--- |
-| **Terminal de desafíos** | `trigger_use` | `montecalo_trial_terminal` | Sí (sin él, los desafíos no existen; solo hay un log `[Trials]`) | Uno solo en todo el mapa. Coste `500` pts. Inicia un reto aleatorio (nunca el mismo dos veces seguidas); al completarlo se recoge aquí la recompensa. Cooldown de `30` s tras recoger la recompensa o fallar. Colócalo junto a un modelo de panel/ordenador (p. ej. en boxes o en el Paddock). No necesita electricidad. |
+| **Terminal de desafíos** | `trigger_use` | `montecalo_trial_terminal` | Sí (sin él, los desafíos no existen; solo hay un log `[Trials]`) | Uno solo en todo el mapa. Coste `500` pts. El primer reto es siempre *Cuerpo a cuerpo* (también al empezar el paso 2 del Easter Egg) y el resto aleatorios sin repetir seguidos; al completarlo se recoge aquí la recompensa. Cooldown de `30` s tras recoger la recompensa o fallar. Colócalo junto a un modelo de panel/ordenador (p. ej. en boxes o en el Paddock). No necesita electricidad. |
 | **Zona de control** | `trigger_multiple` | `montecalo_trial_zone` | No | Puede haber varias (p. ej. una curva técnica y el Paddock). Para el reto "Control de curva" cuenta la baja si el **jugador que la hace** está dentro de alguna. Sin ninguna, ese reto se quita del pool. `script_string` (opcional) = nombre del sitio que sale en el aviso del reto (p. ej. `la curva de la Juggernog`); se usa el de la primera zona. |
 
 **Retos** (bajas de todo el equipo; objetivo y tiempo ajustables con `#define`):
