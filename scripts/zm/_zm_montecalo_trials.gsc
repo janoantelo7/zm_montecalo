@@ -15,6 +15,7 @@
 // --- Ajustes (cambiar aqui, no en el codigo) --------------------------------
 #define TRIAL_TERMINAL_TARGETNAME  "montecalo_trial_terminal"
 #define TRIAL_ZONE_TARGETNAME      "montecalo_trial_zone"
+#define TRIAL_FIRST_ID             "melee"
 #define TRIAL_COST                 500
 #define TRIAL_COOLDOWN             30     // segundos tras completar (y recoger) o fallar
 #define TRIAL_REWARD_BASE_POINTS   1000   // puntos por jugador en el primer reto superado
@@ -37,8 +38,9 @@
 //
 // Flujo:
 //   1. Un jugador paga TRIAL_COST en el terminal (trigger_use
-//      "montecalo_trial_terminal"): empieza un reto aleatorio distinto del
-//      anterior. Cuenta las bajas de TODO el equipo.
+//      "montecalo_trial_terminal"): el primer reto siempre es TRIAL_FIRST_ID
+//      ("Cuerpo a cuerpo") y el resto son aleatorios distintos del anterior.
+//      Cuenta las bajas de TODO el equipo.
 //   2. Contador en pantalla con progreso y tiempo; aviso a mitad de objetivo.
 //   3. EXITO: la recompensa queda pendiente en el terminal. El primer jugador
 //      que lo use la recoge para todo el equipo (puntos con escala + power-up).
@@ -65,6 +67,7 @@ function init()
 	level.montecalo_trials = [];
 	level.montecalo_trial_current = undefined;
 	level.montecalo_trial_last_index = -1;
+	level.montecalo_eegg_first_offered = false;
 	level.montecalo_trial_kills = 0;
 	level.montecalo_trials_completed = 0;
 
@@ -129,9 +132,25 @@ function private add_trial( str_id, str_name, str_desc, n_goal, n_time, func_fil
 	level.montecalo_trials[ level.montecalo_trials.size ] = s_trial;
 }
 
-// Elige un reto al azar evitando repetir el inmediatamente anterior. Durante el
-// paso 2 del Easter Egg (level.montecalo_eegg_trials_done definido) solo salen
-// los que aun no se han superado, para no depender de la suerte.
+function private find_trial_index( str_id )
+{
+	for ( i = 0; i < level.montecalo_trials.size; i++ )
+	{
+		if ( level.montecalo_trials[ i ].str_id == str_id )
+		{
+			return i;
+		}
+	}
+
+	return undefined;
+}
+
+// Elige el primer reto como TRIAL_FIRST_ID ("Cuerpo a cuerpo"), tanto al
+// estrenar el terminal en la partida como al empezar el paso 2 del Easter Egg
+// (una sola vez en cada caso, para no atascar si se falla en rondas altas).
+// Despues elige al azar evitando repetir el inmediatamente anterior; durante
+// el paso 2 del Easter Egg (level.montecalo_eegg_trials_done definido) solo
+// salen los que aun no se han superado.
 function private pick_trial_index()
 {
 	n_total = level.montecalo_trials.size;
@@ -140,10 +159,27 @@ function private pick_trial_index()
 		return 0;
 	}
 
+	n_first = find_trial_index( TRIAL_FIRST_ID );
+
+	if ( level.montecalo_trial_last_index < 0 && isdefined( n_first ) )
+	{
+		if ( isdefined( level.montecalo_eegg_trials_done ) )
+		{
+			level.montecalo_eegg_first_offered = true;
+		}
+		return n_first;
+	}
+
 	a_candidates = [];
 
 	if ( isdefined( level.montecalo_eegg_trials_done ) )
 	{
+		if ( !IS_TRUE( level.montecalo_eegg_first_offered ) && isdefined( n_first ) && !isdefined( level.montecalo_eegg_trials_done[ TRIAL_FIRST_ID ] ) )
+		{
+			level.montecalo_eegg_first_offered = true;
+			return n_first;
+		}
+
 		for ( i = 0; i < n_total; i++ )
 		{
 			if ( !isdefined( level.montecalo_eegg_trials_done[ level.montecalo_trials[ i ].str_id ] ) )
@@ -154,6 +190,23 @@ function private pick_trial_index()
 
 		if ( a_candidates.size > 0 )
 		{
+			if ( a_candidates.size > 1 )
+			{
+				a_non_repeat = [];
+				for ( j = 0; j < a_candidates.size; j++ )
+				{
+					if ( a_candidates[ j ] != level.montecalo_trial_last_index )
+					{
+						a_non_repeat[ a_non_repeat.size ] = a_candidates[ j ];
+					}
+				}
+
+				if ( a_non_repeat.size > 0 )
+				{
+					return array::random( a_non_repeat );
+				}
+			}
+
 			return array::random( a_candidates );
 		}
 	}

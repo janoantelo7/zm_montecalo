@@ -8,7 +8,7 @@ Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der T
 | :--- | :--- | :--- |
 | 0 | Encender la electricidad. Antes, los semáforos no responden. | Nada (a propósito). |
 | 1 | Disparar a los 3 semáforos ocultos con cualquier arma y en cualquier orden. | Se encienden en rojo, pitido y chispas. |
-| 2 | Completar 3 Desafíos **distintos** en el terminal de la Recta. El terminal deja de repetir los ya hechos. | El HUD normal de los Desafíos. |
+| 2 | Completar 3 Desafíos **distintos** en el terminal de la Recta. *Cuerpo a cuerpo* sale siempre primero y el terminal deja de repetir los ya hechos. | El HUD normal de los Desafíos. |
 | 3 | Eliminar 15 zombis con la trampa eléctrica de la chicane (curva 5). Las bajas se suman entre activaciones. | Aviso a las 5 y a las 10. |
 | 4 | Disparar a los mismos 3 semáforos con un arma del **Pack-a-Punch**, en cualquier orden. | Se ponen en verde. Con un arma normal suena "denegado". |
 | 5 | Cae la Luna de Sangre y sale **El Piloto reforzado**. Hay que eliminarlo, sin límite de tiempo. | Kart un 15 % más grande y con el doble de vida que el normal de esa ronda. |
