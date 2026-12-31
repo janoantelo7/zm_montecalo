@@ -366,6 +366,14 @@ $TextureGenerators = @(
             "mc_img_wallbuy_icr_c.tif",
             "mc_img_wallbuy_mp40_c.tif"
         )
+    },
+    @{
+        Name    = "Neon azul del cartel exterior del Bar (gen_bar_neon_sign.py)"
+        Script  = "tools\bar_interior\gen_bar_neon_sign.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_bar_neon_blue_c.tif"
+        )
     }
 )
 

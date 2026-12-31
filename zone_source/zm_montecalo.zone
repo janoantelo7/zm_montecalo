@@ -70,6 +70,11 @@ xmodel,mc_env_foco_led_on
 xmodel,mc_env_foco_led_off
 xmodel,mc_env_foco_puente_on
 xmodel,mc_env_foco_puente_off
+xmodel,mc_env_foco_obra_on
+xmodel,mc_env_foco_obra_off
+xmodel,mc_bldg_cartel_bar
+xmodel,mc_bldg_cartel_bar_on
+xmodel,p7_light_work_utility_flood_floor_on
 
 // Piezas del Taller de Boxes: el modelo lo elige el script_struct craft_part_spawn (place_giant_f5.py)
 xmodel,p7_hybrid_battery_36

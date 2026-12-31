@@ -3887,6 +3887,7 @@
 	{
 		"colorMap" "mc_img_meta_panel_c"
 		"colorMap00" "mc_img_meta_panel_e"
+		"emissiveFalloff" "0"
 		"glossSurfaceType" "<custom>"
 		"materialCategory" "Geometry"
 		"materialType" "lit_emissive"
@@ -3894,11 +3895,13 @@
 		"surfaceType" "metal"
 		"template" "material.template"
 		"usage" "<not in editor>"
+		"waterRoughness" "0"
 	}
 	"mc_mat_meta_screen" ( "material.gdf" )
 	{
 		"colorMap" "mc_img_meta_screen_c"
 		"colorMap00" "mc_img_meta_screen_e"
+		"emissiveFalloff" "0"
 		"glossSurfaceType" "<custom>"
 		"materialCategory" "Geometry"
 		"materialType" "lit_emissive"
@@ -3906,6 +3909,7 @@
 		"surfaceType" "glass"
 		"template" "material.template"
 		"usage" "<not in editor>"
+		"waterRoughness" "0"
 	}
 	"mc_env_cartel_meta" ( "xmodel.gdf" )
 	{
@@ -11454,6 +11458,89 @@
 		"lodPresets" "custom"
 		"materials" "mc_mat_wallbuy_thundergun\r\n"
 		"noCastShadow" "0"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_foco_obra_on" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_foco_obra_on.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "t7_metal_painted_yellow\r\nt7_plastic_black_matte\r\nmc_mat_farola_housing\r\nmc_mat_farola_led_on\r\n"
+		"noCastShadow" "1"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_env_foco_obra_off" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\05_entorno\\mc_env_foco_obra_off.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "t7_metal_painted_yellow\r\nt7_plastic_black_matte\r\nmc_mat_farola_housing\r\nmc_mat_farola_led_off\r\n"
+		"noCastShadow" "1"
+		"scale" "1"
+		"type" "rigid"
+	}
+	"mc_img_bar_neon_blue_c" ( "image.gdf" )
+	{
+		"arabicUnsafe" "0"
+		"baseImage" "texture_assets\\zm_montecalo\\mc_img_bar_neon_blue_c.tif"
+		"clampU" "0"
+		"clampV" "0"
+		"colorSRGB" "0"
+		"compressionMethod" "compressed no alpha"
+		"coreSemantic" "sRGB3chAlpha"
+		"doNotResize" "0"
+		"forceStreaming" "0"
+		"fromAlpha" "0"
+		"germanUnsafe" "0"
+		"glossVarianceScale" "1"
+		"himipStreaming" "0"
+		"imageType" "Texture"
+		"japaneseUnsafe" "0"
+		"legallyApproved" "0"
+		"matureContent" "0"
+		"mipBase" "1/1"
+		"mipMask" ""
+		"mipMode" "Average"
+		"mipNorm" "0"
+		"noMipMaps" "0"
+		"noPicMip" "0"
+		"premulAlpha" "0"
+		"semantic" "diffuseMap"
+		"streamable" "1"
+		"textureAtlasColumnCount" "1"
+		"textureAtlasRowCount" "1"
+		"type" "image"
+	}
+	"mc_mat_bar_neon_on" ( "material.gdf" )
+	{
+		"colorMap" "mc_img_bar_neon_blue_c"
+		"colorMap00" "mc_img_bar_neon_blue_c"
+		"glossSurfaceType" "<custom>"
+		"materialCategory" "Geometry"
+		"materialType" "lit_emissive"
+		"scaleRGB" "5"
+		"surfaceType" "glass"
+		"template" "material.template"
+		"usage" "<not in editor>"
+	}
+	"mc_bldg_cartel_bar_on" ( "xmodel.gdf" )
+	{
+		"BulletCollisionLOD" "None"
+		"ShadowLOD" "None"
+		"dropLOD" "Auto"
+		"filename" "zm_montecalo\\02_edificios\\mc_bldg_cartel_bar_on.XMODEL_BIN"
+		"highLodDist" "0"
+		"lodPresets" "custom"
+		"materials" "mc_mat_bar_neon_on\r\n"
+		"noCastShadow" "1"
 		"scale" "1"
 		"type" "rigid"
 	}

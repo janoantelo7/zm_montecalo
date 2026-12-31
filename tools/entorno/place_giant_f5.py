@@ -49,7 +49,7 @@ MUSIC = [('start_zone', (2600, -1130)), ('curva_sur_zone', (-1980, -2300)), ('re
 RADIOS = [(1, 'start_zone', (2250, -900)), (2, 'recta_meta_zone', (300, -470)),
           (3, 'paddock_central_zone', (560, -1010)), (4, 'carretera_heli_zone', (1830, -500))]
 
-CHEST = ('chest_carretera', 'carretera_heli_zone', (-1700, 60))
+CHEST = ('chest_carretera', 'carretera_heli_zone', (-1692.0, 116.0), 200.32)
 # Armas de pared pegadas a ras (1.5 u.) de paredes fisicas altas reales (Bar, lona ciega de Boxes y valla de madera).
 # Nota: `spawnable_weapon_frag_grenade.map` trae tiza en y=-4 y trigger en y=-2.5, por eso su origen va +6 u. fuera del muro.
 # Tupla: (arma, zona, (x, y, z), yaw_deg) o (arma, zona, (x, y, z), yaw_deg, chalk_model, targetname) si la vende _zm_montecalo_wallbuys.gsc (sin weapon_upgrade).
@@ -216,11 +216,17 @@ def build(text):
         new += prop('p7_zm_der_radio_receiver', p, face) + use_trigger('montecalo_lore_radio', p, h=48, script_int=n)
 
     # 4) caja y armas de pared (mismo criterio que gen_fase2.py)
-    name, zone, tgt = CHEST
-    p, face = s.find(name, zone, tgt, clear=48, wall=True, keep=80)
-    yaw = ('angles', '0 %s 0' % fm((face - 90) % 360))
-    new += ent(G2.ZBARRIER_KV[:1] + [('origin', v3(p)), yaw, ('script_noteworthy', name + '_zbarrier')] + G2.ZBARRIER_KV[1:])
-    new += ent([('classname', 'script_struct'), ('origin', v3(p)), yaw, ('script_noteworthy', name),
+    name, zone, (cx, cy), cyaw = CHEST
+    cz = G2.zgr(s.grid, cx, cy)
+    p = (cx, cy, cz)
+    p_top = (cx, cy, cz + G2.BOX_BASE_Z)
+    yaw = ('angles', '0 %s 0' % fm(cyaw % 360))
+    s.block(cx, cy, 80)
+    s.marks.append((cx, cy, name))
+    print('[GIANT_F5] %-26s %-21s %5.0f %6.0f (yaw %.1f)' % (name, zone, cx, cy, cyaw % 360))
+    new += ent([('classname', 'misc_prefab'), ('model', G2.BOX_PREFAB), ('origin', v3(p)), yaw])
+    new += ent(G2.ZBARRIER_KV[:1] + [('origin', v3(p_top)), yaw, ('script_noteworthy', name + '_zbarrier')] + G2.ZBARRIER_KV[1:])
+    new += ent([('classname', 'script_struct'), ('origin', v3(p_top)), yaw, ('script_noteworthy', name),
                 ('targetname', 'treasure_chest_use'), ('zombie_cost', '950')])
     for wb in WALLBUYS:
         wname, zone, (x, y, z), yaw_deg = wb[:4]
