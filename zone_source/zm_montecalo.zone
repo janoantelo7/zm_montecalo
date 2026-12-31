@@ -109,6 +109,10 @@ xmodel,mc_prop_semaforo_off
 xmodel,mc_prop_semaforo_red
 xmodel,mc_prop_semaforo_green
 
+// Wunderfizz: al dar la corriente cambia al modelo encendido (_zm_montecalo_wunderfizz.gsc)
+xmodel,mc_prop_wunderfizz_off
+xmodel,mc_prop_wunderfizz_on
+
 // Cartel de meta (_zm_montecalo_marcador.gsc ensena, esconde y cambia estas piezas)
 xmodel,mc_env_cartel_meta_leds
 xmodel,mc_env_cartel_meta_foco
@@ -147,6 +151,10 @@ scriptparsetree,scripts/zm/_zm_montecalo_rounds.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_kart_boss.csc
 scriptparsetree,scripts/zm/_zm_montecalo_perks.gsc
+scriptparsetree,scripts/zm/_zm_montecalo_wunderfizz.gsc
+// Electric Cherry no viene en zm_levelcommon
+scriptparsetree,scripts/zm/_zm_perk_electric_cherry.gsc
+scriptparsetree,scripts/zm/_zm_perk_electric_cherry.csc
 scriptparsetree,scripts/zm/_zm_montecalo_trials.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_util.gsc
 scriptparsetree,scripts/zm/_zm_montecalo_craftables.gsc

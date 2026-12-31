@@ -26,15 +26,20 @@
 
 #using scripts\shared\ai\zombie_utility;
 
-//Perks (solo las del GDD: Juggernog, Speed Cola, Quick Revive, Double Tap 2, Stamin-Up)
-// Deadshot y Mule Kick quitados: si el mapa conserva sus maquinas del template, borrarlas en Radiant.
+//Perks: seis con maquina propia (Juggernog, Speed Cola, Quick Revive, Double Tap 2, Stamin-Up, Mule Kick)
+// y tres que solo salen en la Wunderfizz (Deadshot, Widow's Wine, Electric Cherry).
+// La lista tiene que ser la misma en zm_montecalo.gsc y zm_montecalo.csc.
 #using scripts\zm\_zm_pack_a_punch;
 #using scripts\zm\_zm_pack_a_punch_util;
+#using scripts\zm\_zm_perk_additionalprimaryweapon;
+#using scripts\zm\_zm_perk_deadshot;
 #using scripts\zm\_zm_perk_doubletap2;
+#using scripts\zm\_zm_perk_electric_cherry;
 #using scripts\zm\_zm_perk_juggernaut;
 #using scripts\zm\_zm_perk_quick_revive;
 #using scripts\zm\_zm_perk_sleight_of_hand;
 #using scripts\zm\_zm_perk_staminup;
+#using scripts\zm\_zm_perk_widows_wine;
 
 //Powerups
 #using scripts\zm\_zm_powerup_double_points;
@@ -63,6 +68,7 @@
 #using scripts\zm\_zm_montecalo_rounds;
 #using scripts\zm\_zm_montecalo_kart_boss;
 #using scripts\zm\_zm_montecalo_perks;
+#using scripts\zm\_zm_montecalo_wunderfizz;
 #using scripts\zm\_zm_montecalo_trials;
 #using scripts\zm\_zm_montecalo_secrets;
 #using scripts\zm\_zm_montecalo_hud;
@@ -106,6 +112,7 @@ function main()
 	zm_montecalo_teleporter::init();
 	zm_montecalo_traps::init();
 	zm_montecalo_perks::init();
+	zm_montecalo_wunderfizz::init();   // Bebida al azar, tras perks
 	zm_montecalo_trials::init();
 
 	// Secretos de exploracion (cancion secreta + radios de lore)

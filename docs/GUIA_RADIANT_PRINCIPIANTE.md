@@ -63,7 +63,7 @@ Objetivo de esta guía: pasar de "nunca he abierto Radiant" a **probar en partid
 
 ## 2. Colocar las perks del GDD
 
-Los scripts de esta rama cargan solo las 5 perks del GDD. Reparto:
+Los scripts cargan las perks del GDD. Reparto de las que tienen máquina propia (Deadshot, Widow's Wine y Electric Cherry solo salen en la Wunderfizz):
 
 | Perk | Zona (`info_volume`) | Dónde, según el GDD |
 | :--- | :--- | :--- |
@@ -72,14 +72,15 @@ Los scripts de esta rama cargan solo las 5 perks del GDD. Reparto:
 | Speed Cola | `recta_meta_zone` | Junto al contenedor central |
 | Stamin-Up | `recta_meta_zone` | ⚠️ **Suposición mía**: el GDD no dice zona |
 | Double Tap 2 | `paddock_central_zone` | ⚠️ **Suposición mía**: el GDD no dice zona |
+| Mule Kick | `curva_sur_zone` | Contra la valla sur, en la recta de meta (31-dic) |
 
 Si prefieres otro reparto para Stamin-Up o Double Tap, dímelo: se cambia en una línea de `scripts/zm/_zm_montecalo_perks.gsc`.
 
 ### Pasos
 
 1. Busca en el mapa la **sala de prueba del template** (suele estar junto al punto de spawn inicial). Verás una fila de máquinas de perks.
-2. **Borra Deadshot y Mule Kick** (selecciona cada máquina → **Supr**). ¡Importante! Sus scripts ya no se cargan; si dejas las máquinas, la partida puede dar error.
-3. Para cada una de las 5 restantes:
+2. **Borra la máquina de Deadshot del template** (selecciónala → **Supr**): en este mapa solo sale en la Wunderfizz. La de Mule Kick ya la coloca `tools/fase2/place_perk_nooks.py` contra la valla sur; si queda otra del template, bórrala también.
+3. Para cada una de las restantes:
    1. Selecciónala en la vista 3D.
    2. En la vista 2D (desde arriba), arrástrala hasta su zona.
    3. Cambia a vista de frente/lado (**Ctrl + Tab**) y ajusta la altura para que **apoye en el suelo**, sin hundirse.
@@ -144,7 +145,7 @@ No hay final comprable: se quitó el 25-dic-2026. No hay que colocar nada.
 
 ### Qué comprobar en partida
 
-1. Arriba a la izquierda, al empezar, debe salir en verde: **`[Perks] Las 5 perks del GDD estan en su zona.`** Si sale algo en amarillo, te dice qué perk falta, cuál sobra o cuál está en otra zona.
+1. Arriba a la izquierda, al empezar, debe salir en verde: **`[Perks] Las 6 perks del GDD estan en su zona.`** Si sale algo en amarillo, te dice qué perk falta, cuál sobra o cuál está en otra zona.
 2. Abre la consola del juego con la tecla **º** (a la izquierda del 1) y escribe:
    - `/developer 1`
    - `/set montecalo_dev_points 50000` → te da puntos para comprar puertas y perks.
@@ -159,7 +160,7 @@ No hay final comprable: se quitó el 25-dic-2026. No hay que colocar nada.
 | :--- | :--- |
 | El Link falla con `.alias.sz` | Coma decimal de Windows → ver skill de troubleshooting. |
 | `syntax error` en un `.gsc` al hacer Link | Error de script → pásame la línea completa. |
-| Error al cargar la partida que menciona `deadshot` o `additionalprimaryweapon` | Te quedó una máquina de Deadshot o Mule Kick en el mapa → bórrala. |
+| Error al cargar la partida que menciona una perk | Falta su `#using` en `zm_montecalo.gsc` o en `zm_montecalo.csc`: la lista debe ser igual en los dos. |
 | Los zombis no salen en una zona | Volumen sin `target` o structs sin el mismo `targetname` (sección 3). |
 | Los zombis aparecen pero no se mueven | Navmesh/paths; lo vemos aparte. |
 | El aviso dice que una perk "está fuera de cualquier zona" | La máquina está fuera del `info_volume`: agranda la caja o mueve la máquina. |

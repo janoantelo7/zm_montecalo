@@ -16,9 +16,15 @@ barreras son mas anchos que la valla y dejaban las maquinas a 1-3 m de ella.
   step    altura de la tarima sobre el suelo (tapa el bordillo que hay junto a la valla)
   booth   true = caseta completa; false = solo tarima (el muro ya tapa la espalda)
 
-Solo toca "origin"/"angles" de esas perks y su propio bloque de brushes del
-worldspawn (PERK_NOOKS), asi que se puede repetir sin regenerar la Fase 2 ni las luces.
-Repetirlo despues de gen_fase2.py o si se mueve la valla.
+Las entradas "new_*" de "perks" que aun no estan en el .map las crea este script: con
+"prefab", un misc_prefab (maquina de chicles); con "model" y "entity", una entidad con esas
+claves: el script_struct "zm_perk_machine" que lee zm_perks::perk_machine_spawn_init (Mule
+Kick) o un script_model (Wunderfizz, que no tiene prefab en las Mod Tools). "clip" [ancho,
+fondo atras, fondo delante, alto] anade una colision; las de Treyarch ya traen la suya.
+
+Solo toca "origin"/"angles" de esas perks y sus propios bloques (PERK_NOOKS en el
+worldspawn y PERK_NOOKS_ENTS al final), asi que se puede repetir sin regenerar la Fase 2
+ni las luces. Repetirlo despues de gen_fase2.py o si se mueve la valla.
 
 Uso (el repo vive en <BO3_ROOT>/usermaps/zm_montecalo):
   uv run --with numpy python tools\\fase2\\place_perk_nooks.py [--dry-run]
@@ -39,6 +45,8 @@ MAP_PATH = os.path.abspath(os.path.join(REPO, '..', '..', 'map_source', 'zm', 'z
 LAYER = '000_Global/06_Fase2_Zonas'
 BEGIN = '// === BEGIN_AUTO_MONTECALO_PERK_NOOKS ==='
 END = '// === END_AUTO_MONTECALO_PERK_NOOKS ==='
+ENTS_BEGIN = '// === BEGIN_AUTO_MONTECALO_PERK_NOOKS_ENTS ==='
+ENTS_END = '// === END_AUTO_MONTECALO_PERK_NOOKS_ENTS ==='
 SEALS_END = '// === END_AUTO_MONTECALO_FASE2_SEALS ==='
 
 # Medidas tomadas del nicho de Quick Revive, donde la maquina encaja: origen a 27 u. del fondo
@@ -110,7 +118,7 @@ class Brushes:
             a, b = q[i], q[(i + 1) % 4]
             faces.append([(a[0], a[1], z0), (a[0], a[1], top[i]), (b[0], b[1], z0)])
         self.count += 1
-        out = ['{', ' guid "{F2E9%04X-F5B1-11F1-9084-50BBB5EE4073}"' % self.count, ' layer "%s"' % LAYER, '  contents detail;']
+        out = ['{', ' guid "{F2E9%04X-F5B1-11F1-9084-50BBB5EE4073}"' % self.count, ' layer "%s"' % LAYER] + ([] if mat == 'clip' else ['  contents detail;'])
         for p1, p2, p3 in faces:
             a = [p2[k] - p1[k] for k in range(3)]; b = [p3[k] - p1[k] for k in range(3)]
             n = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
@@ -152,9 +160,26 @@ def set_pose(lines, start, end, pose):
         lines[hits[0]] = '"%s" "%s"' % (key, val)
 
 
+def machine_key(guid, perk):
+    if guid.startswith('new_'):
+        return '"model" "%s"' % (perk.get('prefab') or perk['model'])
+    return 'guid "%s"' % guid
+
+
+def new_machine(n, perk, pose):
+    """Entidad de una maquina "new_*" que no esta en el .map."""
+    x, y, z, yaw = pose
+    kv = [('origin', '%s %s %s' % (fm(x), fm(y), fm(z))), ('angles', '0 %s 0' % fm(yaw))]
+    if 'prefab' in perk:
+        kv = [('classname', 'misc_prefab'), ('model', perk['prefab'])] + kv
+    else:
+        kv = list(perk['entity'].items()) + [('model', perk['model'])] + kv
+    return ['{', 'guid "{F2EA%04X-F5B1-11F1-9084-50BBB5EE4073}"' % n, 'layer "%s"' % LAYER] + ['"%s" "%s"' % p for p in kv] + ['}']
+
+
 def find_machine(lines, guid, perk):
     """Rango de lineas de la entidad: por GUID, o por prefab si la crea gen_fase2.py."""
-    key = '"model" "%s"' % perk['prefab'] if guid.startswith('new_') else 'guid "%s"' % guid
+    key = machine_key(guid, perk)
     hits = [i for i, l in enumerate(lines) if l == key]
     if len(hits) != 1:
         raise RuntimeError('%s: esperaba 1 entidad y hay %d' % (perk['name'], len(hits)))
@@ -177,21 +202,39 @@ def main():
         raw = fh.read()
     nl = '\r\n' if '\r\n' in raw else '\n'
     text = raw.replace('\r\n', '\n')
-    text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\n', '', text, flags=re.S)
+    text = re.sub(re.escape(ENTS_BEGIN) + r'.*?' + re.escape(ENTS_END) + r'\n?', '', text, flags=re.S)
+    # el bloque de brushes se queda donde estaba, para no ensuciar el diff
+    text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\n', BEGIN + '\n', text, flags=re.S)
     ground = Ground(text)
     lines = text.split('\n')
 
     br = Brushes()
+    ents = []
     for guid, p in perks.items():
         if 'nook' not in p:
             continue
         pose = machine_pose(p['nook'], ground)
-        a, b = find_machine(lines, guid, p)
-        set_pose(lines, a, b, pose)
+        if guid.startswith('new_') and machine_key(guid, p) not in lines:
+            ents += new_machine(int(ents.count('{')) + 1, p, pose)
+        else:
+            a, b = find_machine(lines, guid, p)
+            set_pose(lines, a, b, pose)
         build_nook(br, p['nook'], ground)
+        if 'clip' in p:
+            f, v0, z, _ = layout(p['nook'], ground)
+            w, back, front, h = p['clip']
+            br.box(f, -w / 2, w / 2, v0 - back, v0 + front, z, z + h, 'clip')
         print('[PERKS] %s -> %s (%s, %s, %s) yaw %s' % ((p['name'], p['zone']) + tuple(fm(v) for v in pose)))
-    at = lines.index(SEALS_END) + 1
-    lines[at:at] = [BEGIN] + br.lines + [END]
+    if BEGIN in lines:
+        at = lines.index(BEGIN)
+        lines[at:at + 1] = [BEGIN] + br.lines + [END]
+    else:
+        at = lines.index(SEALS_END) + 1
+        lines[at:at] = [BEGIN] + br.lines + [END]
+    if ents:
+        while lines and lines[-1] == '':
+            lines.pop()
+        lines += [ENTS_BEGIN] + ents + [ENTS_END, '']
     print('[PERKS] %d brushes de casetas y tarimas' % br.count)
     if not args.dry_run:
         with open(args.map, 'w', encoding='utf-8', newline='') as fh:

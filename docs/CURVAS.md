@@ -34,6 +34,8 @@ La meta queda entre la 10 y la 1, al final de la recta larga del sur del mapa (�
 | Curva 5 | Trampa eléctrica (el 24-dic se cambió por una torreta y se volvió a la trampa). En el resto de documentos y en los scripts se llama «la **chicane**» |
 | Entre la 9 y la 10 | Copa Pistón de plata |
 | Curva 10, entrada | Juggernog |
+| Curva 10, salida | Wunderfizz, contra la valla sur (31-dic) |
+| Recta de meta, a la altura de la curva 8 | Mule Kick, contra la valla sur (31-dic) |
 
 ## Ojo con los nombres
 

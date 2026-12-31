@@ -13,6 +13,8 @@
 #precache( "fx", "zombie/fx_perk_sleight_of_hand_factory_zmb" );
 #precache( "fx", "zombie/fx_perk_stamin_up_factory_zmb" );
 #precache( "fx", "zombie/fx_perk_doubletap2_factory_zmb" );
+#precache( "fx", "zombie/fx_perk_mule_kick_factory_zmb" );
+#precache( "fx", "zombie/fx_perk_daiquiri_factory_zmb" );
 
 #namespace zm_montecalo_perks;
 
@@ -32,6 +34,8 @@
 //      The Giant. Tiene que ir DESPUES de zm_usermap::main(), porque
 //      zm_perks::init() escribe antes los FX genericos. En solitario, Quick
 //      Revive ya arranca encendida, como en todos los mapas de Treyarch.
+//   4. Quitar el limite de 4 perks por jugador (zm_perks::init() lo pone a 4): se
+//      pueden llevar todas a la vez (decision de Alvaro 2026-12-31).
 //
 // Tabla del GDD (seccion 3 y 4):
 //   Quick Revive  -> start_zone           (Zona 1, spawn)
@@ -39,6 +43,9 @@
 //   Speed Cola    -> recta_meta_zone      (Zona 3, contenedor central)
 //   Stamin-Up     -> recta_meta_zone      (confirmado por Alvaro 2026-12-16)
 //   Double Tap 2  -> paddock_central_zone (confirmado por Alvaro 2026-12-16)
+//   Mule Kick     -> curva_sur_zone       (pedida por Alvaro 2026-12-31)
+//   Deadshot, Widow's Wine y Electric Cherry no tienen maquina: solo salen en la
+//   Wunderfizz (_zm_montecalo_wunderfizz.gsc).
 //
 // Para cambiar el reparto basta con editar register_gdd_perks().
 // Uso: llamar a zm_montecalo_perks::init() DESPUES de zm_usermap::main().
@@ -50,6 +57,9 @@
 function init()
 {
 	register_gdd_perks();
+
+	// Sin limite: tantas como perks haya cargadas (ver punto 4 de la cabecera)
+	level.perk_purchase_limit = level._custom_perks.size;
 
 	// FX de luz de las maquinas (ver punto 3 de la cabecera)
 	zm_usermap::perk_init();
@@ -74,6 +84,7 @@ function private register_gdd_perks()
 	add_gdd_perk( "specialty_fastreload",  "Speed Cola",    "recta_meta_zone" );
 	add_gdd_perk( "specialty_staminup",    "Stamin-Up",     "recta_meta_zone" );
 	add_gdd_perk( "specialty_doubletap2",  "Double Tap 2",  "paddock_central_zone" );
+	add_gdd_perk( "specialty_additionalprimaryweapon", "Mule Kick", "curva_sur_zone" );
 }
 
 function private add_gdd_perk( str_perk, str_name, str_zone )
@@ -157,6 +168,6 @@ function private check_perk_machines()
 
 	if ( n_problems == 0 )
 	{
-		IPrintLn( "^2[Perks] Las 5 perks del GDD estan en su zona." );
+		IPrintLn( "^2[Perks] Las " + level.montecalo_perk_zones.size + " perks del GDD estan en su zona." );
 	}
 }
