@@ -38,10 +38,13 @@ def gdt(mats_of):
                   .replace('"doNotResize" "0"', '"doNotResize" "1"')
                   .replace('"noPicMip" "0"', '"noPicMip" "1"')
                   .replace('"streamable" "1"', '"streamable" "0"'))
+    # lit_emissive usa waterRoughness como profundidad de paralaje layerDepth (0.1 por defecto),
+    # que desplaza y recorta los LEDs y cifras al mirar de lado.
     for m, c, e, hdr, surf in (("mc_mat_meta_panel_on", "mc_img_meta_panel_c", "mc_img_meta_panel_e", LAMP_HDR, "metal"),
                                ("mc_mat_meta_screen", "mc_img_meta_screen_c", "mc_img_meta_screen_e", SCREEN_HDR, "glass")):
-        new[m] = X.block(m, "material.gdf", dict(base, colorMap=c, colorMap00=e, materialType="lit_emissive",
-                                                 scaleRGB=str(hdr), surfaceType=surf))
+        new[m] = X.block(m, "material.gdf", dict(base, colorMap=c, colorMap00=e, emissiveFalloff="0",
+                                                 materialType="lit_emissive", scaleRGB=str(hdr), surfaceType=surf,
+                                                 waterRoughness="0"))
     for m, mats in mats_of.items():
         kv = {"BulletCollisionLOD": "None", "ShadowLOD": "Auto", "dropLOD": "Auto",
               "filename": "zm_montecalo\\\\05_entorno\\\\%s.XMODEL_BIN" % m, "highLodDist": "0", "lodPresets": "custom",

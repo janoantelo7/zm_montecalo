@@ -153,5 +153,20 @@ function custom_add_weapons()
 
 	// La Thundergun solo se compra en el castillo: fuera de la caja misteriosa
 	zm_montecalo_castillo::remove_gun_from_box();
+
+	// Sacar GKZ-45 Mk3 y PPSh-41 de la caja (faltan sus sonidos de disparo en zm_levelcommon)
+	foreach ( str_weap in array( "raygun_mark3", "smg_ppsh" ) )
+	{
+		w_drop = GetWeapon( str_weap );
+		if ( IsDefined( level.zombie_weapons[ w_drop ] ) )
+		{
+			level.zombie_weapons[ w_drop ].is_in_box = false;
+		}
+	}
+
+	// Anadir la Razorback (smg_longrange) a la caja en lugar de la PPSh-41
+	zm_utility::include_weapon( "smg_longrange", true );
+	zm_utility::include_weapon( "smg_longrange_upgraded", false );
+	zm_weapons::add_zombie_weapon( "smg_longrange", "smg_longrange_upgraded", undefined, 5000, "smg", undefined, undefined, undefined, false, "" );
 }
 
