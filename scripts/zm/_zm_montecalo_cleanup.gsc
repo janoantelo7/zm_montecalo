@@ -51,7 +51,31 @@ function init()
 	level.zm_custom_spawn_location_selection = &pick_spawn_location;
 	level.dog_spawn_func = &pick_dog_location;
 	level.custom_dog_target_validity_check = &check_dog_target;
+	level.gib_on_damage = &on_zombie_gibbed;
 	level thread cleanup_main();
+}
+
+// Los Terrain Patches curvos de 01_Suelo_Jugable hacen que setPitchOrient()
+// incline y levante el torso de los crawlers en el aire. Al limpiar el pitch
+// quedan pegados al suelo sobre las pendientes suaves del circuito.
+function private on_zombie_gibbed()
+{
+	if ( !isdefined( self ) || !IsAlive( self ) )
+	{
+		return;
+	}
+
+	if ( IS_TRUE( self.missingLegs ) && !IS_TRUE( self.montecalo_crawler_flat ) )
+	{
+		self flatten_crawler();
+	}
+}
+
+function private flatten_crawler()
+{
+	self.montecalo_crawler_flat = true;
+	self ClearPitchOrient();
+	self AllowPitchAngle( 0 );
 }
 
 function private cleanup_main()
@@ -86,6 +110,10 @@ function private cleanup_main()
 
 		foreach ( e_ai in GetAITeamArray( "axis" ) )
 		{
+			if ( isdefined( e_ai ) && IsAlive( e_ai ) && IS_TRUE( e_ai.missingLegs ) && !IS_TRUE( e_ai.montecalo_crawler_flat ) )
+			{
+				e_ai flatten_crawler();
+			}
 			if ( isdefined( e_ai ) && e_ai can_be_recycled() )
 			{
 				if ( !b_grace && e_ai should_recycle( b_round_end ) )
