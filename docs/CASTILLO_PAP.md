@@ -8,7 +8,7 @@
 2. **35 segundos en el castillo.** El reloj con la aguja roja está encima del Pack-a-Punch. Al acabar, todos vuelven al Bar. Con el panel junto al pad se puede volver antes.
 3. **Se pisa el patio, la escalera y lo alto de la muralla.** La puerta de entrada está cerrada con un portón de madera y hierro. No se puede saltar fuera.
 4. **No hay zombis, perros ni El Piloto.** A quien está allí no lo persigue nadie.
-5. **Pack-a-Punch** contra el muro este del patio y **Thundergun** en la pared de la torre: 10.000 puntos (28-dic, antes 5000); munición 5000, o 9000 si está mejorada (antes 2500 y 4500). Hasta la primera compra solo se ve la silueta. No sale en ningún otro sitio.
+5. **Pack-a-Punch** contra el muro este del patio y **Thundergun** en la pared de la torre: se desbloquea solo al completar el Easter Egg (`eegg_complete`; antes solo se ve la silueta sin opción de compra). Cuesta 10.000 puntos; munición 5000, o 9000 si está mejorada. Hasta la primera compra solo se ve la silueta. No sale en ningún otro sitio.
 
 | Situación | Qué pasa |
 | :--- | :--- |

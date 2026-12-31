@@ -1,4 +1,5 @@
 #using scripts\shared\callbacks_shared;
+#using scripts\shared\flag_shared;
 #using scripts\shared\util_shared;
 #using scripts\zm\_zm_utility;
 #using scripts\zm\_zm_montecalo_wallbuys;
@@ -13,6 +14,7 @@
 #define CASTLE_GUN_AMMO_COST        5000
 #define CASTLE_GUN_AMMO_COST_PAP    9000
 #define CASTLE_GUN_STRUCT           "castillo_thundergun"  // script_struct: sitio del arma
+#define CASTLE_GUN_UNLOCK_FLAG      "eegg_complete"        // flag del Easter Egg necesario para comprarla
 
 //*****************************************************************************
 // CASTILLO DE VIMIANZO - Patio del Pack-a-Punch y compra de la Thundergun
@@ -21,7 +23,8 @@
 // enter_castle() y leave_castle(). Aqui no salen zombis, perros ni El Piloto: siguen
 // saliendo en el circuito y no persiguen a quien esta en el castillo.
 //
-// En la pared de la torre, en el patio: solo la silueta hasta que alguien la compra.
+// En la pared de la torre, en el patio: solo la silueta hasta completar el Easter
+// Egg (flag "eegg_complete"); antes no aparece ninguna opcion de compra.
 // La compra es de _zm_montecalo_wallbuys.gsc.
 // Es el unico sitio donde se consigue: remove_gun_from_box() la quita de la caja.
 //
@@ -33,6 +36,19 @@ function init()
 	// Nadie muere por estar en un rincon del castillo que quede fuera de su info_volume
 	level.player_out_of_playable_area_monitor_callback = &out_of_area_can_kill;
 	callback::on_spawned( &leave_castle );
+
+	level thread unlock_castle_gun_after_eegg();
+}
+
+function private unlock_castle_gun_after_eegg()
+{
+	level endon( "end_game" );
+
+	while ( !level flag::exists( CASTLE_GUN_UNLOCK_FLAG ) )
+	{
+		wait( 0.05 );
+	}
+	level flag::wait_till( CASTLE_GUN_UNLOCK_FLAG );
 
 	level thread zm_montecalo_wallbuys::sell_gun( CASTLE_GUN_STRUCT, CASTLE_GUN_WEAPON, "Thundergun", CASTLE_GUN_COST, CASTLE_GUN_AMMO_COST, CASTLE_GUN_AMMO_COST_PAP );
 }

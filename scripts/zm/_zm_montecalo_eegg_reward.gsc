@@ -23,8 +23,8 @@
 //     maximo. No da puntos.
 //   - Opcional: power-up en el script_struct "eegg_reward_drop" si existe.
 //
-// La Thundergun ya no es parte del premio: se compra en el castillo
-// (_zm_montecalo_castillo.gsc).
+// Al completar el Easter Egg (flag "eegg_complete") tambien se desbloquea la
+// compra de la Thundergun en el castillo (_zm_montecalo_castillo.gsc).
 //
 // Uso: zm_montecalo_eegg_reward::init() DESPUES de zm_usermap::main() y
 // manage_zones(), y ANTES de zm_montecalo_eegg::init().
