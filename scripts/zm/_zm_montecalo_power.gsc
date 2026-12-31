@@ -9,6 +9,8 @@
 #precache( "model", "mc_env_farola_calle_on" );
 #precache( "model", "mc_env_foco_led_on" );
 #precache( "model", "mc_env_foco_puente_on" );
+#precache( "model", "mc_env_foco_obra_on" );
+#precache( "model", "mc_bldg_cartel_bar_on" );
 
 #namespace zm_montecalo_power;
 
@@ -78,6 +80,10 @@ function private lamp_on_model( str_off )
 			return "mc_env_foco_led_on";
 		case "mc_env_foco_puente_off":
 			return "mc_env_foco_puente_on";
+		case "mc_env_foco_obra_off":
+			return "mc_env_foco_obra_on";
+		case "mc_bldg_cartel_bar":
+			return "mc_bldg_cartel_bar_on";
 	}
 	return "mc_env_farola_on";
 }

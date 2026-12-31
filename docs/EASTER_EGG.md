@@ -16,7 +16,7 @@ Propuesta de Jano del 22-dic, aprobada por Álvaro el 24-dic. Estilo *Kino der T
 ## Recompensa
 
 - Todas las perks gratis a cada jugador vivo y munición al máximo. Ya no da +5000 puntos.
-- La **Thundergun ya no es parte del premio** (Álvaro, 25-dic): se compra por 10.000 en el Castillo de Vimianzo, sin hacer el Easter Egg. Ver `docs/CASTILLO_PAP.md`.
+- La **Thundergun se desbloquea para compra** por 10.000 puntos en el Castillo de Vimianzo al completar el Easter Egg (`eegg_complete`); antes solo se ve la silueta en la pared sin opción de compra. Ver `docs/CASTILLO_PAP.md`.
 
 ## Dónde está cada cosa
 

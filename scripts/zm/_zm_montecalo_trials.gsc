@@ -419,8 +419,8 @@ function private run_trial( e_trig, e_buyer )
 	}
 	else
 	{
-		hud_trial = create_trial_hud( 100 );
-		hud_trial_timer = create_trial_hud( 118 );
+		hud_trial = create_trial_hud( 14 );
+		hud_trial_timer = create_trial_hud( 32 );
 		hud_trial_timer SetTimer( s_trial.n_time );
 	}
 	n_end_time = GetTime() + ( s_trial.n_time * 1000 );

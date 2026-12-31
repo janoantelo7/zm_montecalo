@@ -32,8 +32,9 @@
 #define HUD_TRIAL_CORNER_Y        62
 
 #define HUD_ZONE_BANNER_Y         22
-#define HUD_TRIAL_ACTIVE_Y        102
-#define HUD_TRIAL_TIMER_Y         118
+#define HUD_ZONE_BANNER_TRIAL_Y   54
+#define HUD_TRIAL_ACTIVE_Y        14
+#define HUD_TRIAL_TIMER_Y         32
 
 // --- Tiempos de transicion ---------------------------------------------------
 #define HUD_ZONE_POLL_DELAY       0.5
@@ -238,6 +239,15 @@ function private show_zone_banner( str_display )
 	if ( !isdefined( hud_banner ) )
 	{
 		return;
+	}
+
+	if ( level flag::exists( "trial_active" ) && level flag::get( "trial_active" ) )
+	{
+		hud_banner.y = HUD_ZONE_BANNER_TRIAL_Y;
+	}
+	else
+	{
+		hud_banner.y = HUD_ZONE_BANNER_Y;
 	}
 
 	hud_banner SetText( str_display );
@@ -515,7 +525,7 @@ function private trial_corner_hud_think()
 // (Evita duplicar elementos HUD con _zm_montecalo_trials)
 //*****************************************************************************
 
-// Muestra o actualiza el marcador centrado del Desafio activo (y=102).
+// Muestra o actualiza el marcador centrado del Desafio activo (y=14).
 function update_trial_hud( str_text )
 {
 	if ( !isdefined( level.montecalo_hud_trial_active ) )

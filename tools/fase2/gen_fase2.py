@@ -64,6 +64,8 @@ G_OLD_ZONE = '{CAAD60D3-C7A9-45D3-8667-F3A09D06530E}'
 G_OLD_STRUCTS = ['{C568EE3B-A898-4679-98BF-E7B1777BD9BB}', '{F2E1084E-7959-4D2B-9172-52811C47A53C}',
                  '{471A2013-2994-4F17-B4E6-90D5F613FE87}', '{1B2A5C7F-822D-4588-9CC9-4E9E3C742D28}']
 G_BOX_PREFAB = '{E7DD248F-D4E2-495B-9B61-754A7209105C}'      # bloques de hormigon bajo la caja inicial
+BOX_PREFAB = '_prefabs/zm/zm_core/buyable_magic_box_start.map'
+BOX_BASE_Z = 15
 G_WALLBUY_SHOTGUN = '{CB6324B4-1C5C-4D35-B839-4FD6490D111F}'
 G_POWER = '{03FC8C4D-0512-4201-97AA-1B07B23EC1DC}'
 G_PLAYER_START = '{A461D6F4-EB4F-41A1-96E0-12917846D930}'
@@ -318,9 +320,9 @@ def farthest_points(cands, n, avoid, min_avoid, start):
 
 # ------------------------------------------------------------------ main
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--map', default=MAP_PATH); a = ap.parse_args()
     random.seed(935)
-    with open(MAP_PATH, 'r', encoding='utf-8', newline='') as fh:
+    with open(a.map, 'r', encoding='utf-8', newline='') as fh:
         raw = fh.read()
     nl = '\r\n' if '\r\n' in raw else '\n'
     text = raw.replace('\r\n', '\n')
@@ -700,11 +702,17 @@ def main():
             sx, sy = CFG['seeds'][ch['zone']]; face = yaw_of(sx - x, sy - y)
         yaw = (face - 90) % 360; z = zgr(grid, x, y)
         placed.append((x, y))
-        zb = z
         if ch['name'] == 'start_chest':
             doc.set_kv(G_BOX_PREFAB, 'origin', '%s %s %s' % (fm(x), fm(y), fm(z)))
             doc.set_kv(G_BOX_PREFAB, 'angles', '0 %s 0' % fm(yaw))
-            zb = z + 15                          # encima de los bloques de hormigon del prefab
+        else:
+            new += ent([
+                ('classname', 'misc_prefab'),
+                ('model', BOX_PREFAB),
+                ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))),
+                ('angles', '0 %s 0' % fm(yaw)),
+            ])
+        zb = z + BOX_BASE_Z                      # encima de los bloques de hormigon y tablon del prefab
         org = '%s %s %s' % (fm(x), fm(y), fm(zb))
         new += ent(ZBARRIER_KV[:1] + [('origin', org), ('angles', '0 %s 0' % fm(yaw)), ('script_noteworthy', ch['name'] + '_zbarrier')] + ZBARRIER_KV[1:])
         new += ent([('classname', 'script_struct'), ('origin', org), ('angles', '0 %s 0' % fm(yaw)), ('script_noteworthy', ch['name']),
@@ -788,9 +796,9 @@ def main():
     for r in rep:
         print('[FASE2]', r)
     if not a.dry_run:
-        with open(MAP_PATH, 'w', encoding='utf-8', newline='') as fh:
+        with open(a.map, 'w', encoding='utf-8', newline='') as fh:
             fh.write(doc.text().replace('\n', nl))
-        print('[MAP] actualizado: %s' % MAP_PATH)
+        print('[MAP] actualizado: %s' % a.map)
 
 
 if __name__ == '__main__':
