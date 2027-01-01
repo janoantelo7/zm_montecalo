@@ -155,6 +155,18 @@ $TextureGenerators = @(
         )
     },
     @{
+        Name    = "Wunderfizz (gen_wunderfizz.py)"
+        Script  = "tools\entorno\gen_wunderfizz.py"
+        Args    = @("--only-textures")
+        Outputs = @(
+            "mc_img_wfizz_c.tif",
+            "mc_img_wfizz_n.tif",
+            "mc_img_wfizz_g.tif",
+            "mc_img_wfizz_orb_on_c.tif",
+            "mc_img_wfizz_sign_on_c.tif"
+        )
+    },
+    @{
         Name    = "Farolas y focos LED (gen_farolas.py)"
         Script  = "tools\entorno\gen_farolas.py"
         Args    = @("--only-textures")

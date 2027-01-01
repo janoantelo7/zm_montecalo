@@ -76,7 +76,7 @@ El mapa se divide en **5 zonas interconectadas** con puertas/escombros comprable
 ### Zona 1: Curva Sur (Zona de Spawn)
 * **Ubicación:** Parte inferior de la pista (curva amplia de entrada).
 * **Elementos:** Karts destruidos en llamas como cobertura ligera, una Copa Pistón de bronce en la esquina inferior derecha, barricadas de alambre de espino en los bordes.
-* **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquina de *Quick Revive* (o *GobbleGum*).
+* **Equipamiento:** Arma de pared inicial (Pistola/Escopeta básica - 500 pts) y máquinas de *Quick Revive* y de chicles (*GobbleGum*).
 * **Salidas:** Dos rutas (hacia la Recta Principal o hacia la Zona de Curvas Técnicas).
 * **Estado actual (Fase 2, 2026-12-12; spawns movidos dentro del Bar el 14-dic):** el spawn de jugadores está **en el Bar** (decisión de Álvaro), así que en el `.map` la zona de spawn (`start_zone`) es el Bar (abierto por una puerta en su pared sur), los spawns, el tablero del puente y la franja sur detrás de la valla. La Curva Sur del GDD se reparte entre `start_zone` y `curva_sur_zone`. Posiciones exactas en `docs/ESTADO_MAPA_RADIANT.md` §5.
 
@@ -118,13 +118,14 @@ Plano: `docs/img/fase2_zonas_final.png`.
 | 6 | Recta Principal ↔ Carretera / Helicóptero (hueco en la valla) | 1500 |
 | 7 | Spawn ↔ Paddock por el puente (atajo, añadido en la Fase 2) | 1500 |
 
-**Reparto actual:** Quick Revive (nicho de la pared norte dentro del Bar) y escopeta en el spawn; Juggernog, subfusil y fusil en la Curva Sur; Speed Cola y **Stamin-Up** (casetas contra la valla norte) en la Recta Principal; Double Tap 2.0 (dentro de la carpa este), interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van integradas en un muro, valla o lona, sin que se les vea la trasera.
+**Reparto actual:** Quick Revive (nicho de la pared norte dentro del Bar), máquina de chicles y escopeta en el spawn; Juggernog, Mule Kick, Wunderfizz, subfusil y fusil en la Curva Sur; Speed Cola y **Stamin-Up** (casetas contra la valla norte) en la Recta Principal; Double Tap 2.0 (dentro de la carpa este), interruptor y caja inicial en el Paddock; cajas extra en la Curva Sur y la Recta. Todas las perks van integradas en un muro, valla o lona, sin que se les vea la trasera.
 
 ---
 
 ## 4. Mecánicas de Juego
-* **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito). *Opcional:* Wunderfizz en una esquina oculta.
-  * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`). La Zona 5 (Carretera) no lleva perk. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
+* **Perks Base:** Juggernog, Speed Cola, Quick Revive, Double Tap 2.0, Stamin-Up (fundamental para correr por el circuito) y Mule Kick (tercera arma).
+  * **Mule Kick, Wunderfizz, chicles y sin límite (31-dic-2026, decisión de Álvaro; pendiente de prueba):** se añaden la máquina de Mule Kick (Curva Sur, 4000 puntos), la **Wunderfizz** (Curva Sur, 1500 puntos: una bebida al azar de las que faltan) y la **máquina de chicles** GobbleGum (spawn, frente a la terraza del Bar). Deadshot, Widow's Wine y Electric Cherry solo salen en la Wunderfizz. Se quita el límite de 4 perks: se pueden llevar las nueve a la vez. Las posiciones son propuesta de Claude y se cambian en `fase2_config.json`.
+  * **Reparto por zona (cerrado 2026-12-16, decisión de Álvaro):** Quick Revive → spawn (`start_zone`), Juggernog → Curvas Técnicas (`curva_sur_zone`), Speed Cola y Stamin-Up → Recta Principal (`recta_meta_zone`), Double Tap 2.0 → Paddock (`paddock_central_zone`), Mule Kick → Curvas Técnicas (`curva_sur_zone`, 31-dic). La Zona 5 (Carretera) no lleva perk. El reparto se comprueba en partida con `scripts/zm/_zm_montecalo_perks.gsc`.
   * **Luz de las máquinas (24-dic-2026, pedida por Álvaro; pendiente de prueba):** las perks se iluminan al activar la electricidad. En solitario, Quick Revive está encendida desde el principio.
 * **Copas Pistón (Mecánica Única):**
   * Tres trofeos con forma de pistón sobre una biela, de 46 u. de alto: bronce y plata en la Curva Sur, oro en la Recta de Meta.

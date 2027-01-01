@@ -684,7 +684,9 @@ def main():
             yaw = (face + p.get('yaw_off', 90)) % 360
             z = zgr(grid, x, y)
         placed.append((x, y))
-        if g.startswith('new_'):
+        if g.startswith('new_') and 'prefab' not in p:
+            pass                                 # entidad propia: la crea place_perk_nooks.py
+        elif g.startswith('new_'):
             new += ent([('classname', 'misc_prefab'), ('model', p['prefab']), ('origin', '%s %s %s' % (fm(x), fm(y), fm(z))),
                         ('angles', '0 %s 0' % fm(yaw))])
         else:

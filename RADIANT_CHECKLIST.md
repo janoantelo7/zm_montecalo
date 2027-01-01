@@ -233,6 +233,9 @@ Estas no las controla ningún script custom: basta con colocar el prefab estánd
 | **Speed Cola** | `recta_meta_zone` | Prefab de perk `vending_sleight` | ✅ Caseta contra la valla norte, junto a la puerta 6 (`131.6, -366.2`, 2026-12-24). |
 | **Stamin-Up** | `recta_meta_zone` | Prefab `vending_marathon_struct` | ✅ Caseta contra la valla norte, lado oeste (`-1173.8, -203.1`, 2026-12-24). |
 | **Double Tap 2.0** | `paddock_central_zone` | Prefab `vending_doubletap2` | ✅ Dentro de la carpa este, contra la lona sur (`739.6, -1164.9`, 2026-12-24). |
+| **Mule Kick** (tercera arma) | `curva_sur_zone` | `script_struct` `zm_perk_machine` | ✅ Caseta contra la valla sur (`-438.9, -2154.1`, 2026-12-31). Pendiente de prueba (§14j). |
+| **Wunderfizz** | `curva_sur_zone` | `script_model` con `targetname` `mc_wunderfizz` | ✅ Caseta contra la valla sur (`-1291.1, -2343.7`, 2026-12-31). Pendiente de prueba (§14j). |
+| **Máquina de chicles** | `start_zone` | Prefab `vending_bgb_struct` | ✅ Caseta contra la valla sur, frente al Bar (`1934, -1485.4`, 2026-12-31). Pendiente de prueba (§14j). |
 | **ICR-1 de pared** | `paddock_central_zone` | `script_struct` `mc_wallbuy_icr` + tiza `mc_prop_wallbuy_icr` | ✅ Lona sur de la carpa este, enfrente del interruptor (`576.91, -1162.11`, `yaw 348.56`, 2026-12-25). La compra la crea `_zm_montecalo_wallbuys.gsc`: no ponerle `weapon_upgrade`. Desde el 28-dic el arma está oculta hasta la primera compra (solo se ve la tiza); no hay que tocar nada en Radiant, basta con `-Link`. Falta verla en partida. |
 | **Interruptor de electricidad** | `paddock_central_zone` | Prefab `power_switch` | ✅ Dentro de la carpa este (`mc_bldg_box_east`, `644.12, -975.03, 167.5`, `yaw 348.5`), pegado a la pared interior norte. **24-dic:** la estantería de al lado (`place_giant_f2.py`) se ha movido 32 u. al oeste (`567.8 -970`) porque lo tapaba; falta verlo en partida. |
 | **Caja Misteriosa (inicial)** | `paddock_central_zone` | `zbarrier_zmcore_MagicBox` (`start_chest_zbarrier`) + struct `treasure_chest_use` (`start_chest`) a `z + 15` sobre `_prefabs/zm/zm_core/buyable_magic_box_start.map` | ✅ Caja real con ladrillos (`p7_cinder_block`), tablón y `clip` permanente (también vacía con el oso y las cajas negras). |
@@ -420,7 +423,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 | Elemento | Entidad / `targetname` | Qué hace |
 | :--- | :--- | :--- |
 | **Farolas y focos con la electricidad** (desde el 29-dic, todos menos el Bar: ver §14i) | `script_model` `mc_power_lamp` + su `light` con `lightingstate2 0` | Apagadas hasta `power_on`; entonces el script cambia el modelo y pasa al estado de luz 1. Se eligen con `"power"` en `fase2_config.json`. |
-| **Perks iluminadas con la electricidad** (las 5) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
+| **Perks iluminadas con la electricidad** (las 6 con máquina) | Solo script (`_zm_montecalo_perks.gsc`, `zm_usermap::perk_init()`) | Cada máquina enciende su FX de luz de *The Giant* unos 3 s después de `power_on`. No añade ninguna `light`. En solitario, Quick Revive ya empieza encendida. |
 | **Megafonía** (7) | `script_struct` `mc_pa_speaker` + altavoz en el poste | Avisos de electricidad, teletransporte, trampas, kart, y Luna de Sangre (`_zm_montecalo_pa.gsc`). |
 | **Sonido ambiente** (12) | `script_struct` `mc_snd_emitter` (`script_sound` = alias; `script_string` `power` u `oneshot`) | Viento, fuego, zumbido de farolas y crujidos de metal. |
 | **Reverberación** (Bar y carpas) | `trigger_multiple` `ambient_package` (`script_ambientroom` = `mc_room_bar`, `mc_room_tent`) | Salas definidas en `sound/ambients/zm_montecalo_ambient.csv`. |
@@ -435,7 +438,7 @@ No requiere ninguna entidad extra en Radiant: lee automáticamente los `info_vol
 **Qué mirar en partida:**
 - [ ] Al morir y volver, se reaparece en la zona de los compañeros y no siempre en el Bar.
 - [ ] Al dar la luz se encienden las farolas y suena el arranque (detalle en §14i).
-- [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 5. Para este cambio basta con `-Link -Deploy`.
+- [ ] Las perks están sin luz antes de la corriente (salvo Quick Revive en solitario) y unos 3 s después de darla se iluminan las 6. Para este cambio basta con `-Link -Deploy`.
 - [ ] La pista se ve igual de bien que antes de estas mejoras (la niebla nueva se quitó el 24-dic).
 - [ ] Los relámpagos iluminan el cielo sin dejarlo negro (cielo por script + `skybox_zm_factory` a la vez: es lo que más dudas da).
 - [ ] La Barrera de Fuego mata zombis, no tumba jugadores y no deja llamas al apagarse.
@@ -588,6 +591,37 @@ Para dejar una luz siempre encendida (por ejemplo, la del interruptor, `carpa_es
 
 ---
 
+## 14j. Mule Kick, Wunderfizz, chicles y sin límite de perks (31-dic, **sin compilar ni probar en partida**)
+
+- **Mule Kick** (4000 puntos): permite llevar tres armas. Máquina de serie.
+- **Wunderfizz** (1500 puntos, `_zm_montecalo_wunderfizz.gsc`): necesita la electricidad. Da una bebida al azar de las que el jugador no tiene, y solo la puede coger quien paga, durante 10 segundos. Si no la coge, pierde los puntos. Salen las seis perks con máquina más **Deadshot, Widow's Wine y Electric Cherry**, que solo se consiguen aquí.
+- **Chicles (GobbleGum):** máquina de serie. Usa el paquete de chicles que cada jugador tenga elegido en el menú del juego.
+- **Límite de perks:** ya no hay (antes 4). Se pueden llevar las nueve.
+
+**Para probarlo:**
+1. Cerrar Radiant y copiar a la raíz de BO3 los dos modelos: `New-Item -ItemType Directory -Force ..\..\model_export\zm_montecalo\04_props; Copy-Item model_export\zm_montecalo\04_props\mc_prop_wunderfizz_* ..\..\model_export\zm_montecalo\04_props\`
+2. Generar las texturas: `python tools\entorno\gen_wunderfizz.py --only-textures` (necesita `numpy`; si faltan, también las hace el paso 4).
+3. `tools\build_and_deploy.ps1 -SyncMap ToBO3 -UpdateGdt -CompileMap`
+4. `tools\build_and_deploy.ps1 -Link -Deploy`. No hay luces nuevas, así que no hace falta repetir la pasada de luz.
+
+**Qué mirar en Radiant y al enlazar:**
+- [ ] Las máquinas de Mule Kick y de chicles miran a la pista y no a la valla. Si alguna sale girada, cambiar `yaw` en su entrada de `fase2_config.json` y repetir `place_perk_nooks.py`.
+- [ ] El prefab de chicles aparece (`map_source\_prefabs\zm\zm_core\vending_bgb_struct.map`). Si falta, hay que instalar los assets adicionales de las Mod Tools.
+- [ ] El Linker no se queja de `_zm_perk_electric_cherry` ni de `_zm_perk_widows_wine`.
+
+**Qué mirar en partida:**
+- [ ] No se les ve la trasera a las tres máquinas, y los zombis no se atascan en las casetas.
+- [ ] Mule Kick: se compra una tercera arma y se pierde al caer.
+- [ ] Wunderfizz: apagada pide electricidad; al darla se encienden la bola y el rótulo, y saltan chispas.
+- [ ] Por 1500 puntos giran las botellas unos 4 segundos en el hueco y se para en una. La botella se ve centrada, sin meterse en el mueble (altura y distancia: `WFIZZ_BOTTLE_Z` y `WFIZZ_BOTTLE_FWD` en el script).
+- [ ] Otro jugador no puede coger la bebida. A los 10 segundos desaparece.
+- [ ] Salen Deadshot, Widow's Wine y Electric Cherry, hacen su efecto y su icono se ve en pantalla.
+- [ ] Con las nueve, la máquina avisa de que ya se tienen todas y no cobra.
+- [ ] Se pueden comprar más de 4 perks en las máquinas normales.
+- [ ] La máquina de chicles da un chicle, se puede usar y el precio sube con cada compra.
+- [ ] Sonidos de la Wunderfizz (`zmb_rand_perk_*`): puede que no vengan en las Mod Tools. En ese caso la máquina funciona en silencio.
+
+---
 ## 15. Resumen de Flags Globales del Nivel
 
 - `always_on`: Activo desde el inicio (`start_zone`).
